@@ -33,6 +33,21 @@ h2{color:#e8b84b}li{margin:.35em 0}.tip{border-inline-start:4px solid #e8b84b;pa
 .card img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
 .card .body{padding:14px 18px}.card h3{margin:.2em 0}
 footer{text-align:center;color:#c9a86a}</style>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+
+<style>
+.plat-nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;justify-content:center;margin:1rem 0}
+.plat-nav a{font-weight:700}
+.recipe-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.ra-btn{background:#211609;color:#e8b84b;border:1px solid #e8b84b;padding:10px 20px;border-radius:999px;font-weight:800;cursor:pointer;font-family:inherit;font-size:1rem;text-decoration:none}
+.badge.live,.status.live{background:#2e7d32;color:#fff}
+.mobile-bar{display:none}
+@media(max-width:760px){body{padding-bottom:76px}.mobile-bar{position:fixed;z-index:55;left:0;right:0;bottom:0;display:flex;gap:.65rem;padding:.65rem .8rem calc(.65rem + env(safe-area-inset-bottom));background:rgba(23,16,8,.96);border-top:1px solid #3a2a12}
+.mobile-bar a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem .5rem;border-radius:999px;font-weight:800;text-decoration:none}
+.mb-watch{background:linear-gradient(135deg,#f3c96b,#c98a1b);color:#2a1500}.mb-sub{background:#c62828;color:#fff}}
+@media print{.mobile-bar,.recipe-actions,.plat-nav,.btns{display:none!important}body{background:#fff;color:#111}section{background:#fff;border-color:#ccc}h1,h2{color:#111}}
+</style>
 </head>
 <body>
 <header><div class="top"><a class="brand" href="index.html">وصفه <b>وتكه</b></a><a href="index.html">← كل الوصفات</a></div></header>
@@ -57,20 +72,73 @@ footer{text-align:center;color:#c9a86a}</style>
 <div class="btns"><a class="btn" href="recipes/chicken-biryani.html">الوصفة مكتوبة</a>
 <a class="btn alt" href="https://www.instagram.com/wasfawtakka/reel/DhAbu5jBCxY/" target="_top" rel="noopener">▶ شاهد الفيديو</a></div></div></article>
 <article class="card"><a href="recipes/buffalo-wings.html"><img src="recipes/images/buffalo-wings.jpg" alt="أجنحة البافلو" width="720" height="540" loading="lazy"></a>
-<div class="body"><h3>أجنحة البافلو</h3><p class="meta">مطبخ أمريكي · حارة</p><p><span class="badge">تنزل ٢١ ديسمبر 2026</span></p>
+<div class="body"><h3>أجنحة البافلو</h3><p class="meta">مطبخ أمريكي · حارة</p><p><span class="badge" data-publish="2026-12-21T12:00:00+03:00">تنزل ٢١ ديسمبر 2026</span></p>
 <div class="btns"><a class="btn" href="recipes/buffalo-wings.html">الوصفة مكتوبة</a>
 <a class="btn alt" href="https://www.youtube.com/watch?v=GAD6to0mMR8" target="_top" rel="noopener">▶ شاهد الفيديو</a></div></div></article>
 <article class="card"><a href="recipes/chicken-maqluba.html"><img src="recipes/images/chicken-maqluba.jpg" alt="المقلوبة الملكية" width="720" height="540" loading="lazy"></a>
-<div class="body"><h3>المقلوبة الملكية</h3><p class="meta">مطبخ شامي · أرز ودجاج</p><p><span class="badge">تنزل ٢٣ ديسمبر 2026</span></p>
+<div class="body"><h3>المقلوبة الملكية</h3><p class="meta">مطبخ شامي · أرز ودجاج</p><p><span class="badge" data-publish="2026-12-23T12:00:00+03:00">تنزل ٢٣ ديسمبر 2026</span></p>
 <div class="btns"><a class="btn" href="recipes/chicken-maqluba.html">الوصفة مكتوبة</a>
 <a class="btn alt" href="https://www.youtube.com/watch?v=PB2HmlIAars" target="_top" rel="noopener">▶ شاهد الفيديو</a></div></div></article>
 <article class="card"><a href="recipes/chicken-quesadilla.html"><img src="recipes/images/chicken-quesadilla.jpg" alt="كاساديا الدجاج المكسيكية" width="720" height="540" loading="lazy"></a>
-<div class="body"><h3>كاساديا الدجاج المكسيكية</h3><p class="meta">مطبخ مكسيكي · سريعة</p><p><span class="badge">تنزل ٢٤ ديسمبر 2026</span></p>
+<div class="body"><h3>كاساديا الدجاج المكسيكية</h3><p class="meta">مطبخ مكسيكي · سريعة</p><p><span class="badge" data-publish="2026-12-24T12:00:00+03:00">تنزل ٢٤ ديسمبر 2026</span></p>
 <div class="btns"><a class="btn" href="recipes/chicken-quesadilla.html">الوصفة مكتوبة</a>
 <a class="btn alt" href="https://www.youtube.com/watch?v=G0J1oYUJHsw" target="_top" rel="noopener">▶ شاهد الفيديو</a></div></div></article>
+<article class="card"><div class="body"><h3>برجر الدجاج المشوي الاقتصادي</h3><p class="meta">وصفة مكتوبة · اقتصادي</p>
+<div class="btns"><a class="btn" href="recipes/grilled-chicken-burger.html">الوصفة مكتوبة</a></div></div></article>
+<article class="card"><div class="body"><h3>البرجر الكرسبي</h3><p class="meta">وصفة مكتوبة · مقرمش</p>
+<div class="btns"><a class="btn" href="recipes/crispy-chicken-burger.html">الوصفة مكتوبة</a></div></div></article>
+<article class="card"><div class="body"><h3>مكرونة بصوص السبانخ بالدجاج</h3><p class="meta">وصفة مكتوبة · صوص أخضر</p>
+<div class="btns"><a class="btn" href="recipes/spinach-pasta.html">الوصفة مكتوبة</a></div></div></article>
 </div>
 <div class="btns"><a class="btn" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">وصفة جديدة كل يوم، اشترك عشان توصلك</a></div>
-</main>
+<nav class="plat-nav" aria-label="تابع وصفه وتكه على كل المنصات"><a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener">Threads</a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">تيليجرام</a><a href="https://x.com/wasfawtakka" target="_top" rel="noopener">X</a><a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener">Pinterest</a><a href="https://cookpad.com/sa/مستخدمين/117649430" target="_top" rel="noopener">Cookpad</a></nav>
+<nav class="mobile-bar" aria-label="شاهد أحدث وصفة واشترك في يوتيوب">
+<a class="mb-watch" href="https://www.youtube.com/watch?v=w2XEgyMsX5c" target="_top" rel="noopener"><span class="mb-label">شاهد أحدث وصفة</span></a>
+<a class="mb-sub" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في يوتيوب</a>
+</nav></main>
 <footer>وصفه وتكه · صلوا على النبي ﷺ</footer>
+
+<script>
+(function(){
+"use strict";
+var SCHED=[{"slug": "kibbeh-bil-laban", "name": "الكبة باللبن", "date": "2026-12-17", "video": "w2XEgyMsX5c", "desc": "كبة شامية باللبن والصنوبر والنعناع", "img": "recipes/images/kibbeh-bil-laban.jpg"}, {"slug": "lentil-soup", "name": "شوربة العدس", "date": "2026-12-18", "video": "gjaVvXAdlaI", "desc": "شوربة عدس صفرا كريمية تدفي في الشتا", "img": "recipes/images/lentil-soup.jpg"}, {"slug": "beef-onion-tagine", "name": "طاجن لحمة بالبصل", "date": "2026-12-19", "video": "M_KFQOXoZ6U", "desc": "لحمة طرية بصوص غني في الفخار", "img": "recipes/images/beef-onion-tagine.jpg"}, {"slug": "talbina", "name": "التلبينة النبوية", "date": "2026-12-20", "video": "abOnh-cBFw8", "desc": "تلبينة دافية بالعسل والتمر", "img": "recipes/images/talbina.jpg"}, {"slug": "buffalo-wings", "name": "أجنحة البافلو", "date": "2026-12-21", "video": "GAD6to0mMR8", "desc": "أجنحة حارة لامعة بصوص البافلو", "img": "recipes/images/buffalo-wings.jpg"}, {"slug": "asian-beef-noodles", "name": "نودلز اللحم الآسيوية", "date": "2026-12-22", "video": "1cFGR8xZhHE", "desc": "نودلز بشرائح لحم وخضار ملونة", "img": "recipes/images/asian-beef-noodles.jpg"}, {"slug": "chicken-maqluba", "name": "المقلوبة بالدجاج", "date": "2026-12-23", "video": "PB2HmlIAars", "desc": "مقلوبة ملكية تنقلب قدامك", "img": "recipes/images/chicken-maqluba.jpg"}, {"slug": "chicken-quesadilla", "name": "كاساديا الدجاج", "date": "2026-12-24", "video": "G0J1oYUJHsw", "desc": "كاساديا بجبنة سايحة وحشوة متبلة", "img": "recipes/images/chicken-quesadilla.jpg"}];
+function nowSaudi(){return new Date();}
+SCHED.forEach(function(s){s.t=new Date(s.date+"T12:00:00+03:00").getTime();});
+var now=Date.now();
+document.querySelectorAll("[data-publish]").forEach(function(el){
+  var t=new Date(el.getAttribute("data-publish")).getTime();
+  if(now>=t){el.textContent="نزلت · شاهدها دلوقتي";el.classList.add("live");}
+});
+var latest=null;
+SCHED.forEach(function(s){if(now>=s.t)latest=s;});
+if(latest){
+  var prefix=document.body.getAttribute("data-root")||"";
+  document.querySelectorAll(".mb-watch").forEach(function(a){
+    a.href="https://www.youtube.com/watch?v="+latest.video;
+    var lbl=a.querySelector(".mb-label"); if(lbl)lbl.textContent="شاهد أحدث وصفة: "+latest.name;
+  });
+  var chip=document.querySelector(".hero-chip");
+  var badge=document.querySelector(".hero-badge");
+  var heroImg=document.querySelector(".hero-arch img");
+  if(chip&&badge&&heroImg){
+    chip.textContent="أحدث وصفة";
+    badge.querySelector("strong").textContent=latest.name;
+    badge.querySelector("span").textContent=latest.desc;
+    heroImg.src=latest.img; heroImg.alt=latest.name+" — وصفه وتكه";
+  }
+}
+/* GA4 conversion events */
+var PLAT={"youtube.com":"youtube","tiktok.com":"tiktok","instagram.com":"instagram","facebook.com":"facebook","threads.com":"threads","t.me":"telegram","x.com":"x","pinterest.com":"pinterest","cookpad.com":"cookpad"};
+document.addEventListener("click",function(e){
+  var a=e.target.closest?e.target.closest("a"):null; if(!a||!a.href)return;
+  if(typeof gtag!=="function")return;
+  var url=a.href, host="";
+  try{host=new URL(url).hostname.replace(/^www\./,"");}catch(_){}
+  if(url.indexOf("sub_confirmation=1")>-1){gtag("event","subscribe_click",{link_url:url,page_path:location.pathname});return;}
+  if(/youtube\.com\/watch|instagram\.com\/.*\/reel\//.test(url)){gtag("event","watch_click",{link_url:url,platform:PLAT[host]||host,page_path:location.pathname});return;}
+  if(PLAT[host]){gtag("event","platform_click",{link_url:url,platform:PLAT[host],page_path:location.pathname});}
+});
+})();
+</script>
 </body>
 </html>
