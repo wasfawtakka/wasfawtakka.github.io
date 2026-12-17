@@ -10,43 +10,89 @@
 a{color:#e8b84b}h1{font-size:2.4rem}.brand{font-size:1.8rem;font-weight:900}.brand b{color:#e8b84b}
 .btn{display:inline-block;background:linear-gradient(135deg,#f3c96b,#c98a1b);color:#2a1500;padding:12px 28px;border-radius:999px;font-weight:800;text-decoration:none;margin:10px 6px}
 .btn.alt{background:transparent;color:#e8b84b;border:1px solid #e8b84b}
-.plat-nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;justify-content:center;margin:2rem 0}</style>
+.plat-nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;justify-content:center;margin:2rem 0}
+.brand{display:inline-flex;gap:.38em;color:#f5ead2;text-decoration:none}
+.search404{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:1.6rem auto;max-width:34rem}
+.search404 input{flex:1;min-width:min(18rem,100%);min-height:3.2rem;border-radius:999px;border:1.5px solid #4a3517;background:#211609;color:#f5ead2;font:inherit;font-weight:700;padding:.6rem 1.3rem}
+.search404 button{min-height:3.2rem;border:0;border-radius:999px;background:linear-gradient(135deg,#f3c96b,#c98a1b);color:#2a1500;font:inherit;font-weight:900;padding:.6rem 1.8rem;cursor:pointer;white-space:nowrap}
+.plat-nav bdi{unicode-bidi:isolate}
+footer{color:#c9a86a;line-height:1.8;margin-top:1rem}
+</style>
 </head><body>
-<div class="brand">وصفه <b>وتكه</b></div>
+<a class="brand" href="/" aria-label="وصفه وتكه — الصفحة الرئيسية"><span>وصفه</span><b>وتكه</b></a>
 <h1>الصفحة دي مش على السفرة 🍽️</h1>
 <p>الرابط اللي دخلته مش موجود أو اتنقل، بس الوصفات كلها مستنياك.</p>
+<form class="search404" action="/" method="get" role="search">
+<label class="sr-only" for="q404" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ابحث عن وصفة</label>
+<input id="q404" name="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث بالاسم أو بالمكون… صنوبر، دجاج، جبنة">
+<button type="submit">ابحث</button>
+</form>
 <a class="btn" href="/">ارجع لكل الوصفات</a>
 <a class="btn alt" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة</a>
-<nav class="plat-nav" aria-label="تابع وصفه وتكه"><a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener">Threads</a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">تيليجرام</a><a href="https://x.com/wasfawtakka" target="_top" rel="noopener">X</a><a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener">Pinterest</a><a href="https://cookpad.com/sa/مستخدمين/117649430" target="_top" rel="noopener">Cookpad</a></nav>
-<p>صلوا على النبي ﷺ</p>
+<nav class="plat-nav" aria-label="تابع وصفه وتكه"><a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">قناة تيليجرام</a><a href="https://x.com/wasfawtakka" target="_top" rel="noopener"><bdi>X</bdi></a><a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener"><bdi>Pinterest</bdi></a><a href="https://cookpad.com/sa/مستخدمين/117649430" target="_top" rel="noopener"><bdi>Cookpad</bdi></a></nav>
+<footer><p>صلوا على النبي ﷺ</p><p>للتواصل مع البراند، تابعنا عبر منصات «وصفه وتكه» الرسمية في الروابط اللي فوق، وانضم لقناة تيليجرام.</p><p>© <span class="year-now">2026</span> وصفه وتكه <bdi>Wasfa w Takka</bdi> — جميع الحقوق محفوظة.</p></footer>
 
 <script>
 (function(){
 "use strict";
-var SCHED=[{"slug": "kibbeh-bil-laban", "name": "الكبة باللبن", "date": "2026-12-17", "video": "w2XEgyMsX5c", "desc": "كبة شامية باللبن والصنوبر والنعناع", "img": "recipes/images/kibbeh-bil-laban.jpg"}, {"slug": "lentil-soup", "name": "شوربة العدس", "date": "2026-12-18", "video": "gjaVvXAdlaI", "desc": "شوربة عدس صفرا كريمية تدفي في الشتا", "img": "recipes/images/lentil-soup.jpg"}, {"slug": "beef-onion-tagine", "name": "طاجن لحمة بالبصل", "date": "2026-12-19", "video": "M_KFQOXoZ6U", "desc": "لحمة طرية بصوص غني في الفخار", "img": "recipes/images/beef-onion-tagine.jpg"}, {"slug": "talbina", "name": "التلبينة النبوية", "date": "2026-12-20", "video": "abOnh-cBFw8", "desc": "تلبينة دافية بالعسل والتمر", "img": "recipes/images/talbina.jpg"}, {"slug": "buffalo-wings", "name": "أجنحة البافلو", "date": "2026-12-21", "video": "GAD6to0mMR8", "desc": "أجنحة حارة لامعة بصوص البافلو", "img": "recipes/images/buffalo-wings.jpg"}, {"slug": "asian-beef-noodles", "name": "نودلز اللحم الآسيوية", "date": "2026-12-22", "video": "1cFGR8xZhHE", "desc": "نودلز بشرائح لحم وخضار ملونة", "img": "recipes/images/asian-beef-noodles.jpg"}, {"slug": "chicken-maqluba", "name": "المقلوبة بالدجاج", "date": "2026-12-23", "video": "PB2HmlIAars", "desc": "مقلوبة ملكية تنقلب قدامك", "img": "recipes/images/chicken-maqluba.jpg"}, {"slug": "chicken-quesadilla", "name": "كاساديا الدجاج", "date": "2026-12-24", "video": "G0J1oYUJHsw", "desc": "كاساديا بجبنة سايحة وحشوة متبلة", "img": "recipes/images/chicken-quesadilla.jpg"}];
+var SCHED=[{"slug": "kibbeh-bil-laban", "name": "الكبة باللبن", "date": "2026-12-17", "video": "w2XEgyMsX5c", "desc": "كبة شامية باللبن والصنوبر والنعناع", "img": "recipes/images/kibbeh-bil-laban.jpg"}, {"slug": "lentil-soup", "name": "شوربة العدس الأصفر", "date": "2026-12-18", "video": "gjaVvXAdlaI", "desc": "شوربة عدس صفرا كريمية تدفي في الشتا", "img": "recipes/images/lentil-soup.jpg"}, {"slug": "beef-onion-tagine", "name": "طاجن لحمة بالبصل", "date": "2026-12-19", "video": "M_KFQOXoZ6U", "desc": "لحمة طرية بصوص غني في الفخار", "img": "recipes/images/beef-onion-tagine.jpg"}, {"slug": "talbina", "name": "التلبينة النبوية", "date": "2026-12-20", "video": "abOnh-cBFw8", "desc": "تلبينة دافية بالعسل والتمر", "img": "recipes/images/talbina.jpg"}, {"slug": "buffalo-wings", "name": "أجنحة البافلو", "date": "2026-12-21", "video": "GAD6to0mMR8", "desc": "أجنحة حارة لامعة بصوص البافلو", "img": "recipes/images/buffalo-wings.jpg"}, {"slug": "asian-beef-noodles", "name": "نودلز اللحم الآسيوية", "date": "2026-12-22", "video": "1cFGR8xZhHE", "desc": "نودلز بشرائح لحم وخضار ملونة", "img": "recipes/images/asian-beef-noodles.jpg"}, {"slug": "chicken-maqluba", "name": "المقلوبة الملكية", "date": "2026-12-23", "video": "PB2HmlIAars", "desc": "مقلوبة ملكية تنقلب قدامك", "img": "recipes/images/chicken-maqluba.jpg"}, {"slug": "chicken-quesadilla", "name": "كاساديا الدجاج المكسيكية", "date": "2026-12-24", "video": "G0J1oYUJHsw", "desc": "كاساديا بجبنة سايحة وحشوة متبلة", "img": "recipes/images/chicken-quesadilla.jpg"}];
 function nowSaudi(){return new Date();}
 SCHED.forEach(function(s){s.t=new Date(s.date+"T12:00:00+03:00").getTime();});
 var now=Date.now();
+document.querySelectorAll(".year-now").forEach(function(el){
+  try{el.textContent=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Riyadh",year:"numeric"}).format(new Date());}
+  catch(_){el.textContent=String(new Date().getFullYear());}
+});
+/* Sort homepage cards: published newest first, then upcoming nearest first, undated last.
+   Publish instants carry +03:00, so comparison is correct in Saudi time anywhere. */
+var grid=document.getElementById("grid");
+if(grid){
+  var cards=Array.prototype.slice.call(grid.querySelectorAll(".card"));
+  cards.sort(function(a,b){
+    var ta=a.getAttribute("data-publish")?new Date(a.getAttribute("data-publish")).getTime():null;
+    var tb=b.getAttribute("data-publish")?new Date(b.getAttribute("data-publish")).getTime():null;
+    var ga=ta===null?2:(ta<=now?0:1), gb=tb===null?2:(tb<=now?0:1);
+    if(ga!==gb)return ga-gb;
+    if(ta===null||tb===null)return 0;
+    return ga===0?tb-ta:ta-tb;
+  });
+  cards.forEach(function(c){grid.appendChild(c);});
+}
 document.querySelectorAll("[data-publish]").forEach(function(el){
   var t=new Date(el.getAttribute("data-publish")).getTime();
-  if(now>=t){el.textContent="نزلت · شاهدها دلوقتي";el.classList.add("live");}
+  var card=el.closest?el.closest(".card,article"):null;
+  if(now>=t){
+    if(el.classList.contains("status")||el.classList.contains("badge")){
+      el.textContent="نزلت · شاهدها دلوقتي";el.classList.add("live");
+    }
+    if(card){
+      card.classList.remove("soon");
+      var tag=card.querySelector(".platform-tag");
+      if(tag)tag.textContent="يوتيوب";
+    }
+  }
 });
 var latest=null;
 SCHED.forEach(function(s){if(now>=s.t)latest=s;});
 if(latest){
-  var prefix=document.body.getAttribute("data-root")||"";
   document.querySelectorAll(".mb-watch").forEach(function(a){
     a.href="https://www.youtube.com/watch?v="+latest.video;
+    a.setAttribute("aria-label","شاهد أحدث وصفة: "+latest.name);
     var lbl=a.querySelector(".mb-label"); if(lbl)lbl.textContent="شاهد أحدث وصفة: "+latest.name;
   });
   var chip=document.querySelector(".hero-chip");
   var badge=document.querySelector(".hero-badge");
   var heroImg=document.querySelector(".hero-arch img");
+  var heroLink=document.querySelector(".hero-latest");
   if(chip&&badge&&heroImg){
     chip.textContent="أحدث وصفة";
     badge.querySelector("strong").textContent=latest.name;
     badge.querySelector("span").textContent=latest.desc;
     heroImg.src=latest.img; heroImg.alt=latest.name+" — وصفه وتكه";
+  }
+  if(heroLink){
+    heroLink.href="https://www.youtube.com/watch?v="+latest.video;
+    heroLink.setAttribute("aria-label","شاهد أحدث وصفة: "+latest.name);
   }
 }
 /* GA4 conversion events */
