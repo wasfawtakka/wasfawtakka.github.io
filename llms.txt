@@ -1,0 +1,44 @@
+# وصفه وتكه | Wasfa w Takka
+
+> وصفات عربية وعالمية مجرّبة بالمقادير والفيديو، فيديو جديد كل يوم. الموقع الرسمي للبراند.
+
+## الوصفات
+
+- [السليق الطائفي](https://wasfawtakka.github.io/recipes/saleeg-taifi.html)
+- [الجريش النجدي](https://wasfawtakka.github.io/recipes/jareesh-najdi.html)
+- [البسطيلة المغربية](https://wasfawtakka.github.io/recipes/moroccan-pastilla.html)
+- [الكبة باللبن](https://wasfawtakka.github.io/recipes/kibbeh-bil-laban.html)
+- [برياني الدجاج](https://wasfawtakka.github.io/recipes/chicken-biryani.html)
+- [تشيز كيك الكراميل المملح](https://wasfawtakka.github.io/recipes/salted-caramel-cheesecake.html)
+- [شوربة العدس الأصفر](https://wasfawtakka.github.io/recipes/lentil-soup.html)
+- [طاجن لحمة بالبصل](https://wasfawtakka.github.io/recipes/beef-onion-tagine.html)
+- [التلبينة النبوية](https://wasfawtakka.github.io/recipes/talbina.html)
+- [أجنحة البافلو](https://wasfawtakka.github.io/recipes/buffalo-wings.html)
+- [نودلز اللحم الآسيوية](https://wasfawtakka.github.io/recipes/asian-beef-noodles.html)
+- [المقلوبة الملكية](https://wasfawtakka.github.io/recipes/chicken-maqluba.html)
+- [كاساديا الدجاج](https://wasfawtakka.github.io/recipes/chicken-quesadilla.html)
+- [سماش برجر البيت](https://wasfawtakka.github.io/recipes/smash-burger.html)
+- [برجر الدجاج المشوي](https://wasfawtakka.github.io/recipes/grilled-chicken-burger.html)
+- [كفتة لا تفك من السيخ](https://wasfawtakka.github.io/recipes/kofta-skewer.html)
+- [مكرونة بصوص السبانخ](https://wasfawtakka.github.io/recipes/spinach-pasta.html)
+- [البرجر الكرسبي](https://wasfawtakka.github.io/recipes/crispy-chicken-burger.html)
+- [فيلي تشيز ستيك](https://wasfawtakka.github.io/recipes/philly-cheesesteak.html)
+
+## أقسام الموقع
+
+- [تكة اليوم](https://wasfawtakka.github.io/takka-today.html): تحدي طبخ يومي
+- [عيادة التكة](https://wasfawtakka.github.io/clinic.html): ليه الوصفة باظت وحلولها
+- [أدوات التكة](https://wasfawtakka.github.io/tools.html): بدائل وقلاية هوائية وأكواب لجرام
+- [معجم لهجات المكونات](https://wasfawtakka.github.io/glossary.html)
+- [المنيو](https://wasfawtakka.github.io/menu.html): منيو قابل للمشاركة برابط
+- [أكلات سعودية](https://wasfawtakka.github.io/saudi.html)
+- [أكلات مصرية](https://wasfawtakka.github.io/egyptian.html)
+- [وصفات دجاج](https://wasfawtakka.github.io/chicken.html)
+- [حلويات](https://wasfawtakka.github.io/desserts.html)
+
+## المنصات
+
+- يوتيوب: https://www.youtube.com/@WasfaWTakka
+- تيك توك: https://www.tiktok.com/@wasfawtakka
+- إنستجرام: https://www.instagram.com/wasfawtakka
+- فيسبوك: https://www.facebook.com/WasfaWTakka
