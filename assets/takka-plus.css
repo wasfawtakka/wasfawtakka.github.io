@@ -1,0 +1,9 @@
+/* takka-plus: remix / tts / menu */
+.takka-plus{background:#211609;border:1px solid #e8b84b;border-radius:14px;padding:18px 24px;margin:18px 0}
+.takka-plus h2{color:#e8b84b;margin-top:0}
+.takka-plus .tp-btns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.takka-plus button{background:#171008;color:#e8b84b;border:1px solid #e8b84b;padding:10px 18px;border-radius:999px;font-weight:800;cursor:pointer;font-family:inherit;font-size:1rem}
+.takka-plus button.on{background:#e8b84b;color:#241605}
+.takka-plus .tp-note{background:#171008;border-inline-start:4px solid #e8b84b;padding:10px 14px;border-radius:8px;min-height:1em}
+.takka-plus mark{background:#e8b84b;color:#241605;padding:0 .25em;border-radius:4px;font-weight:800}
+@media print{.takka-plus{display:none!important}}
