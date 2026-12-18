@@ -89,20 +89,14 @@ menuBtn.addEventListener('click',function(){
 });
 })();
 
-/* إصلاح رابط قناة واتساب: أندرويد يفتح التطبيق مباشرة، ولو المتصفح الداخلي منع الخروج يروح لصفحة القناة بدل ما يقف */
+
+/* إصلاح رابط قناة واتساب: رابط https مباشر بدون www وبنفس تبويب الصفحة زي باقي المنصات */
 (function(){
   function fixWhatsApp(){
     var wa='https://whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24';
-    var isAndroid=/Android/i.test(navigator.userAgent);
-    var links=document.querySelectorAll('a[href*="whatsapp.com/channel/"]');
-    links.forEach(function(a){
-      a.removeAttribute('target');
-      if(!isAndroid){a.href=wa;return;}
-      a.href='intent://whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24#Intent;scheme=https;package=com.whatsapp;S.browser_fallback_url='+encodeURIComponent(wa)+';end';
-      a.addEventListener('click',function(){
-        var t=setTimeout(function(){if(!document.hidden){location.href=wa;}},1600);
-        document.addEventListener('visibilitychange',function(){if(document.hidden){clearTimeout(t);}},{once:true});
-      });
+    document.querySelectorAll('a[href*="whatsapp.com/channel/"]').forEach(function(a){
+      a.href=wa;
+      a.setAttribute('target','_top');
     });
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fixWhatsApp);}else{fixWhatsApp();}
