@@ -95,7 +95,7 @@ menuBtn.addEventListener('click',function(){
 (function(){
   function fixWhatsApp(){
     document.querySelectorAll('a[href*="whatsapp.com/channel/"]').forEach(function(a){
-      a.href='/whatsapp.html';
+      a.href='whatsapp://channel/0029VbETNaaFsn0igE6r0z24';
       a.removeAttribute('target');
     });
   }
