@@ -7,3 +7,9 @@
 .takka-plus .tp-note{background:#171008;border-inline-start:4px solid #e8b84b;padding:10px 14px;border-radius:8px;min-height:1em}
 .takka-plus mark{background:#e8b84b;color:#241605;padding:0 .25em;border-radius:4px;font-weight:800}
 @media print{.takka-plus{display:none!important}}
+
+/* أكمل من حيث وقفت */
+.recent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.recent-card{display:block;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(240,165,0,.35);color:inherit;text-decoration:none}
+.recent-card img{width:100%;height:110px;object-fit:cover;display:block}
+.recent-card span{display:block;padding:.6rem .8rem;font-weight:700;font-size:.92rem;line-height:1.5}

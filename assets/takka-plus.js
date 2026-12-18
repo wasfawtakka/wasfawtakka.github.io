@@ -101,3 +101,33 @@ menuBtn.addEventListener('click',function(){
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fixWhatsApp);}else{fixWhatsApp();}
 })();
+
+/* أكمل من حيث وقفت: آخر الوصفات المشاهدة على نفس الجهاز */
+(function(){
+  var KEY="wasfa-recent";
+  function read(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
+  if(/\/recipes\/[^\/]+\.html$/.test(location.pathname)){
+    var h=document.querySelector("h1");
+    var og=document.querySelector('meta[property="og:image"]');
+    if(h){
+      var item={url:location.pathname,title:h.textContent.trim(),img:og?og.getAttribute("content"):""};
+      var list=read().filter(function(x){return x.url!==item.url});
+      list.unshift(item); list=list.slice(0,8);
+      try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}
+    }
+  }
+  var box=document.getElementById("recent-recipes");
+  if(box){
+    var items=read().slice(0,4);
+    if(items.length){
+      box.hidden=false;
+      var grid=box.querySelector(".recent-grid");
+      items.forEach(function(x){
+        var a=document.createElement("a");a.className="recent-card";a.href=x.url;
+        var im=document.createElement("img");im.src=x.img;im.alt=x.title;im.loading="lazy";
+        var sp=document.createElement("span");sp.textContent=x.title;
+        a.appendChild(im);a.appendChild(sp);grid.appendChild(a);
+      });
+    }
+  }
+})();
