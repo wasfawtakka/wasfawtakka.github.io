@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قناة واتساب | وصفه وتكه</title>
+<meta name="description" content="انضم لقناة وصفه وتكه على واتساب: وصفات كاملة... وتكة تظبط الطعم.">
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#171106;color:#f7ead2;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:1.2rem;box-sizing:border-box}
+.box{max-width:26rem;width:100%;text-align:center;background:#241a0c;border:1px solid #8a6a2f;border-radius:1.2rem;padding:2rem 1.4rem}
+h1{color:#e8b84b;margin:.2rem 0 .6rem;font-size:1.7rem}
+p{line-height:1.9;margin:.4rem 0 1.2rem}
+.btn{display:block;background:#25d366;color:#062b16;font-weight:900;font-size:1.15rem;text-decoration:none;border-radius:.9rem;padding:1rem;margin:.7rem 0;border:0;width:100%;cursor:pointer;box-sizing:border-box}
+.copy{background:transparent;color:#e8b84b;border:1px solid #e8b84b;font-size:1rem}
+.note{color:#d8c49a;font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>قناة وصفه وتكه على واتساب</h1>
+<p>وصفات كاملة... وتكة تظبط الطعم 🍳<br>كل يوم وصفة جديدة توصلك على واتساب.</p>
+<a class="btn" href="https://whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24">افتح القناة في واتساب</a>
+<button class="btn copy" id="copyBtn" type="button">انسخ رابط القناة</button>
+<p class="note" id="note">لو الزر مفتحش من متصفح التطبيق، انسخ الرابط والصقه في واتساب أو افتح الصفحة في كروم.</p>
+</div>
+<script>
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var link='https://whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24';
+  function done(){document.getElementById('note').textContent='اتنسخ الرابط ✅ الصقه في واتساب وهيفتح القناة.';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done,function(){fallback();});}else{fallback();}
+  function fallback(){var t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){document.getElementById('note').textContent=link;}t.remove();}
+});
+</script>
+</body>
+</html>
