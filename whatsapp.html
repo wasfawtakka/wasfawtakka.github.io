@@ -19,20 +19,10 @@ p{line-height:1.9;margin:.4rem 0 1.2rem}
 <div class="box">
 <h1>قناة وصفه وتكه على واتساب</h1>
 <p>وصفات كاملة... وتكة تظبط الطعم 🍳<br>كل يوم وصفة جديدة توصلك على واتساب.</p>
-<a class="btn" href="https://wa.me/channel/0029VbETNaaFsn0igE6r0z24">افتح القناة في واتساب</a>
+<a class="btn" href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24">افتح القناة في واتساب</a>
 <button class="btn copy" id="copyBtn" type="button">انسخ رابط القناة</button>
 <p class="note" id="note">لو الزر الأخضر مفتحش من متصفح التطبيق: ١- دوس «انسخ رابط القناة» ٢- الصق الرابط في أي محادثة واتساب عندك ٣- دوس عليه وهيفتح القناة. أو افتح الصفحة دي في كروم والزر هيشتغل.</p>
 
-<a class="btn copy" href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24">تجربة ١: فتح مباشر</a>
-<a class="btn copy" href="intent://channel/0029VbETNaaFsn0igE6r0z24#Intent;scheme=whatsapp;package=com.whatsapp;end">تجربة ٢: فتح بالتطبيق</a>
-<button class="btn copy" id="shareBtn" type="button">تجربة ٣: مشاركة الرابط لواتساب</button>
-<script>
-document.getElementById('shareBtn').addEventListener('click',function(){
-  var link='https://whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24';
-  if(navigator.share){navigator.share({title:'قناة وصفه وتكه',url:link});}
-  else{document.getElementById('note').textContent='المشاركة مش متاحة هنا، استخدم زر النسخ.';}
-});
-</script>
 </div>
 <script>
 document.getElementById('copyBtn').addEventListener('click',function(){
