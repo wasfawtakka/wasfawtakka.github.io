@@ -131,3 +131,42 @@ menuBtn.addEventListener('click',function(){
     }
   }
 })();
+
+/* تغيير كمية الوصفة: نصف / الأصلية / الضعف / 3 أضعاف */
+(function(){
+  if(!/\/recipes\/[^\/]+\.html$/.test(location.pathname))return;
+  var secs=document.querySelectorAll(".ing-sec ul, section ul");
+  var items=[];
+  document.querySelectorAll(".ing-sec li").forEach(function(li){items.push(li)});
+  if(!items.length)return;
+  items.forEach(function(li){li.dataset.orig=li.textContent});
+  var bar=document.createElement("div");bar.className="scale-bar";
+  bar.innerHTML='<span>كمية الوصفة:</span>';
+  [[0.5,"النصف"],[1,"الأصلية"],[2,"الضعف"],[3,"3 أضعاف"]].forEach(function(p){
+    var b=document.createElement("button");b.type="button";b.textContent=p[1];
+    if(p[0]===1)b.className="on";
+    b.onclick=function(){
+      bar.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on");scale(p[0]);
+    };
+    bar.appendChild(b);
+  });
+  var first=document.querySelector(".ing-sec");
+  first.parentNode.insertBefore(bar,first);
+  function fmt(n){
+    if(Math.abs(n-Math.round(n))<0.01)return String(Math.round(n));
+    var fr=[[0.25,"ربع"],[0.5,"نصف"],[0.75,"ثلاثة أرباع"]];
+    for(var i=0;i<fr.length;i++)if(Math.abs(n-fr[i][0])<0.01)return fr[i][1];
+    return String(Math.round(n*100)/100);
+  }
+  function scale(f){
+    items.forEach(function(li){
+      var t=li.dataset.orig;
+      if(f===1){li.textContent=t;return;}
+      t=t.replace(/^نصف\s/,fmt(0.5*f)+" ");
+      t=t.replace(/^ربع\s/,fmt(0.25*f)+" ");
+      t=t.replace(/\d+(?:\.\d+)?/g,function(m){return fmt(parseFloat(m)*f)});
+      li.textContent=t;
+    });
+  }
+})();

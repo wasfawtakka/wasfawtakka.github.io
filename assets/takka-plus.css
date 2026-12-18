@@ -13,3 +13,8 @@
 .recent-card{display:block;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(240,165,0,.35);color:inherit;text-decoration:none}
 .recent-card img{width:100%;height:110px;object-fit:cover;display:block}
 .recent-card span{display:block;padding:.6rem .8rem;font-weight:700;font-size:.92rem;line-height:1.5}
+
+/* تغيير كمية الوصفة */
+.scale-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0;font-weight:800}
+.scale-bar button{border:1px solid rgba(240,165,0,.6);background:transparent;color:inherit;border-radius:999px;padding:.35rem .9rem;font-family:inherit;font-weight:700;cursor:pointer}
+.scale-bar button.on{background:linear-gradient(135deg,#f0a500,#c96a04);color:#2a1500}
