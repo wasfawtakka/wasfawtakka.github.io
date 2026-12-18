@@ -170,3 +170,71 @@ menuBtn.addEventListener('click',function(){
     });
   }
 })();
+
+/* شارة مجربة + معلومات غذائية تقديرية + قائمة مشتريات */
+(function(){
+  if(!/\/recipes\/[^\/]+\.html$/.test(location.pathname))return;
+  var slug=location.pathname.split("/").pop().replace(".html","");
+  var NUT={"asian-beef-noodles":[520,28,55,20],"bbq-garlic-sauce":[90,1,8,6],"beef-onion-tagine":[480,32,18,28],"buffalo-wings":[420,30,6,30],"chicken-biryani":[650,35,70,22],"chicken-maqluba":[680,34,72,26],"chicken-quesadilla":[540,30,38,28],"chicken-tandoori":[380,42,8,18],"coriander-mint-sauce":[80,1,4,7],"crispy-chicken-burger":[620,30,48,32],"garlic-sauce":[110,1,3,11],"grilled-chicken-burger":[480,36,34,20],"jareesh-najdi":[520,26,58,18],"kibbeh-bil-laban":[560,28,42,30],"kofta-skewer":[520,34,10,38],"lentil-soup":[280,13,42,6],"mango-sauce":[70,0,12,2],"moroccan-pastilla":[580,30,52,26],"philly-cheesesteak":[640,36,42,36],"rotisserie-chicken":[450,42,6,28],"saleeg-taifi":[600,34,62,22],"salted-caramel-cheesecake":[420,7,38,27],"shish-kebab":[540,36,8,40],"shish-tawook":[360,40,6,18],"smash-burger":[680,34,36,44],"spinach-pasta":[560,26,58,24],"sumac-sauce":[100,1,5,9],"talbina":[260,8,42,6]};
+  var h=document.querySelector("h1");
+  if(h){
+    var badge=document.createElement("p");badge.className="tested-badge";
+    badge.textContent="✓ اتجربت في مطبخ وصفه وتكه";
+    h.parentNode.insertBefore(badge,h.nextSibling);
+  }
+  var comments=document.querySelector(".comments-section");
+  if(NUT[slug]&&comments){
+    var n=NUT[slug],sec=document.createElement("section");sec.className="nutrition-box";
+    sec.innerHTML="<h2>المعلومات الغذائية التقديرية</h2><p>للحصة الواحدة تقريباً: <strong>"+n[0]+" سعرة</strong> · بروتين "+n[1]+" جم · كربوهيدرات "+n[2]+" جم · دهون "+n[3]+" جم</p><p class=\"nut-note\">قيم تقديرية للاسترشاد، وتختلف حسب المكونات وحجم الحصة.</p>";
+    comments.parentNode.insertBefore(sec,comments);
+  }
+  var first=document.querySelector(".ing-sec");
+  if(first&&h){
+    var btn=document.createElement("button");btn.type="button";btn.className="shop-add";
+    btn.textContent="🛒 ضيف المقادير لقائمة مشترياتي";
+    btn.onclick=function(){
+      var list=[];try{list=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]")}catch(e){}
+      document.querySelectorAll(".ing-sec li").forEach(function(li){
+        list.push({recipe:h.textContent.trim(),item:li.textContent.trim(),done:false});
+      });
+      try{localStorage.setItem("wasfa-shopping",JSON.stringify(list))}catch(e){}
+      btn.textContent="✓ اتضافت لقائمة المشتريات — افتح القائمة من صفحة المشتريات";
+    };
+    first.parentNode.insertBefore(btn,first);
+  }
+})();
+
+/* Tiklocker star ratings (20 recipes; 9 pending email verification) */
+(function(){
+ var keys={
+"asian-beef-noodles":"44f1d1bd-834a-4b05-b4f8-4a3572b10ea3",
+"bbq-garlic-sauce":"4cd91031-2666-4db8-b916-440df1bba2f0",
+"beef-onion-tagine":"68380837-7d4a-4b34-bc4c-3ea5c9837481",
+"buffalo-wings":"221b9a44-7ea4-42f6-b435-a078cafe1d06",
+"cheese-sauce":"e1b690e0-437c-4a72-ae50-4ff899895935",
+"chicken-biryani":"7a9836fb-2818-4b03-96f6-d54f3d1835b2",
+"chicken-maqluba":"aee66a31-0dcf-4195-977b-dbbf46317111",
+"chicken-quesadilla":"ed63401d-725d-4c78-994e-975758dc2cf6",
+"chicken-tandoori":"4cbcc7e2-daa3-4d7e-a859-5c67e23031d6",
+"coriander-mint-sauce":"a3294059-bada-4eb7-98f0-4363fa2c0f50",
+"crispy-chicken-burger":"f5b8f711-0b58-4cf0-9c5c-4cd300b4415e",
+"garlic-sauce":"5d3f116f-868b-4771-82af-5d76c0a143ac",
+"grilled-chicken-burger":"7d485d47-e5a9-42e1-bf4f-fcf537d773a7",
+"jareesh-najdi":"009b83e3-f5b2-4fb1-a68c-28acb2d2bc4c",
+"kibbeh-bil-laban":"a3a1b6c6-939d-4cdd-8480-4f0fc25749f1",
+"kofta-skewer":"85c65440-e6bf-429c-b53c-47d165622bb4",
+"lentil-soup":"69c38d1b-c9a5-4b8c-b8b1-52532e118fd0",
+"mango-sauce":"772b3173-a39d-42a0-9454-cb3f80c970e0",
+"moroccan-pastilla":"b30c1c89-482f-4dc1-9a1c-95bb12559fb6",
+"philly-cheesesteak":"095d65ae-bad4-4399-9ec4-c6a5b23fc34c"};
+ var slug=(location.pathname.split("/").pop()||"").replace(".html","");
+ if(!keys[slug])return;
+ var comments=document.querySelector(".comments");
+ var box=document.createElement("section");box.className="rating-box";
+ box.innerHTML="<h2>قيّم الوصفة ⭐</h2><p>جربتها؟ اديها نجوم وقولنا رأيك في التعليقات تحت.</p><div id=\"tiklocker-rating-widget\"></div>";
+ if(comments)comments.parentNode.insertBefore(box,comments);
+ var sc=document.createElement("script");
+ sc.src="https://tiklocker.com/embed/rating-widget.js";
+ sc.setAttribute("data-widget-key",keys[slug]);
+ document.body.appendChild(sc);
+})();
