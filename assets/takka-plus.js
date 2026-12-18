@@ -236,5 +236,5 @@ menuBtn.addEventListener('click',function(){
  var sc=document.createElement("script");
  sc.src="https://tiklocker.com/embed/rating-widget.js";
  sc.setAttribute("data-widget-key",keys[slug]);
- document.body.appendChild(sc);
+ box.appendChild(sc);
 })();
