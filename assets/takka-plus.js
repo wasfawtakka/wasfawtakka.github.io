@@ -88,3 +88,20 @@ menuBtn.addEventListener('click',function(){
   note.textContent='اتضافت للمنيو. افتح صفحة المنيو وشاركه برابط واحد على واتساب.';
 });
 })();
+
+/* إصلاح رابط قناة واتساب: بدون www وبدون تبويب جديد عشان يحوّل لتطبيق واتساب */
+(function(){
+  function fixWhatsApp(){
+    var links=document.querySelectorAll('a[href*="whatsapp.com/channel/"]');
+    links.forEach(function(a){
+      var wa='https://whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24';
+      if(/Android/i.test(navigator.userAgent)){
+        a.href='intent://whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24#Intent;scheme=https;package=com.whatsapp;S.browser_fallback_url='+encodeURIComponent(wa)+';end';
+      }else{
+        a.href=wa;
+      }
+      a.removeAttribute('target');
+    });
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fixWhatsApp);}else{fixWhatsApp();}
+})();
