@@ -236,5 +236,10 @@ menuBtn.addEventListener('click',function(){
  var sc=document.createElement("script");
  sc.src="https://tiklocker.com/embed/rating-widget.js";
  sc.setAttribute("data-widget-key",keys[slug]);
- box.appendChild(sc);
+ document.body.appendChild(sc);
+ var tries=0;var iv=setInterval(function(){tries++;
+   var w=document.getElementById("tiklocker-rating-widget");
+   if(w&&w.children.length&&w.parentNode!==box){box.appendChild(w);clearInterval(iv);}
+   if(tries>40)clearInterval(iv);
+ },500);
 })();
