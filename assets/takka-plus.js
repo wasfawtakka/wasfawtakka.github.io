@@ -229,7 +229,7 @@ menuBtn.addEventListener('click',function(){
 "philly-cheesesteak":"095d65ae-bad4-4399-9ec4-c6a5b23fc34c"};
  var slug=(location.pathname.split("/").pop()||"").replace(".html","");
  if(!keys[slug])return;
- var comments=document.querySelector(".comments");
+ var comments=document.getElementById("disqus_thread"); if(comments){var sec=comments.closest("section"); comments=sec||comments;}
  var box=document.createElement("section");box.className="rating-box";
  box.innerHTML="<h2>قيّم الوصفة ⭐</h2><p>جربتها؟ اديها نجوم وقولنا رأيك في التعليقات تحت.</p><div id=\"tiklocker-rating-widget\"></div>";
  if(comments)comments.parentNode.insertBefore(box,comments);
