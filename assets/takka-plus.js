@@ -90,13 +90,13 @@ menuBtn.addEventListener('click',function(){
 })();
 
 
-/* إصلاح رابط قناة واتساب: رابط https مباشر بدون www وبنفس تبويب الصفحة زي باقي المنصات */
+
+/* رابط قناة واتساب: صفحة وسيطة على الموقع لأن متصفحات التطبيقات تمنع الخروج المباشر لواتساب */
 (function(){
   function fixWhatsApp(){
-    var wa='https://whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24';
     document.querySelectorAll('a[href*="whatsapp.com/channel/"]').forEach(function(a){
-      a.href=wa;
-      a.setAttribute('target','_top');
+      a.href='/whatsapp.html';
+      a.removeAttribute('target');
     });
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fixWhatsApp);}else{fixWhatsApp();}
