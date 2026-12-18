@@ -1818,9 +1818,8 @@ document.querySelectorAll("[data-publish]").forEach(function(el){
   var t=new Date(el.getAttribute("data-publish")).getTime();
   var card=el.closest?el.closest(".card,article"):null;
   if(now>=t){
-    if(el.classList.contains("status")||el.classList.contains("badge")){
-      el.textContent="نزلت · شاهدها دلوقتي";el.classList.add("live");
-    }
+    var st=card?card.querySelector(".status,.badge"):null;
+    if(st){st.textContent="نزلت · شاهدها دلوقتي";st.classList.add("live");}
     if(card){
       card.classList.remove("soon");
       var tag=card.querySelector(".platform-tag");
