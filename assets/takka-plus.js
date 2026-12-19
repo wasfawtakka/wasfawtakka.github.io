@@ -254,6 +254,9 @@ menuBtn.addEventListener('click',function(){
 })();
 
 (function(){
+ var fix=document.createElement('style');
+ fix.textContent='html,body{overflow-x:hidden!important;max-width:100vw}img,video{max-width:100%}#wasfa-translate .goog-te-gadget-icon,#wasfa-translate .goog-te-gadget span{display:none!important}#wasfa-translate .goog-te-gadget{font-size:0!important;color:transparent!important}#wasfa-translate select{background:transparent;color:#f5e6b8;border:0;font-size:14px;max-width:110px}.goog-te-banner-frame{display:none!important}body{top:0!important}';
+ document.head.appendChild(fix);
  if(document.getElementById("wasfa-translate"))return;
  var bar=document.createElement("div");bar.id="wasfa-translate";
  bar.style.cssText="position:fixed;top:10px;left:10px;z-index:9999;background:rgba(20,16,8,.92);border:1px solid #c9a227;border-radius:999px;padding:4px 10px;font-size:14px;color:#f5e6b8";
