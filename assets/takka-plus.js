@@ -398,3 +398,15 @@ menuBtn.addEventListener('click',function(){
  sec.innerHTML='<h2>🌟 وصفة اليوم</h2><p><a href="recipes/'+r[0]+'.html">'+r[1]+'</a> — جربها النهاردة وقولنا رأيك في التعليقات.</p>';
  main.insertBefore(sec,main.firstChild);
 })();
+
+/* تثبيت التطبيق */
+(function(){
+ var link=document.createElement('link');link.rel='manifest';link.href=(location.pathname.indexOf('/recipes/')!==-1?'../':'')+'manifest.json';document.head.appendChild(link);
+ var deferred=null;
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;
+   var b=document.createElement('button');b.textContent='📱 ثبّت تطبيق وصفه وتكه';b.className='jump-btn';
+   b.style.cssText='position:fixed;bottom:76px;left:12px;z-index:9999';
+   b.addEventListener('click',function(){deferred.prompt();});
+   document.body.appendChild(b);
+ });
+})();
