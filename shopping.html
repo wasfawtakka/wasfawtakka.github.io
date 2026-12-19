@@ -71,7 +71,25 @@ function render(){
 }
 render();
 function text(){return load().map(function(it){return (it.done?"✓ ":"- ")+it.item+" ("+it.recipe+")"}).join("\n");}
-document.getElementById("copyBtn").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(text());document.getElementById("shopMsg").textContent="اتنسخت القائمة ✓";};
-document.getElementById("shareBtn").onclick=function(){if(navigator.share)navigator.share({text:"قائمة مشترياتي من وصفه وتكه:\n"+text()});};
+function copyText(value){
+ var msg=document.getElementById("shopMsg");
+ function done(){msg.textContent="اتنسخت القائمة ✓";}
+ function fallback(){
+  var field=document.createElement("textarea");field.value=value;field.setAttribute("readonly","");
+  field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();
+  try{if(document.execCommand("copy"))done();else msg.textContent="تعذّر النسخ تلقائيًا؛ حدّد النص وانسخه يدويًا.";}
+  catch(e){msg.textContent="تعذّر النسخ تلقائيًا؛ حدّد النص وانسخه يدويًا.";}
+  document.body.removeChild(field);
+ }
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(done).catch(fallback);}
+ else{fallback();}
+}
+document.getElementById("copyBtn").onclick=function(){copyText(text());};
+document.getElementById("shareBtn").onclick=function(){
+ var value="قائمة مشترياتي من وصفه وتكه:\n"+text();
+ var msg=document.getElementById("shopMsg");
+ if(navigator.share){navigator.share({text:value}).catch(function(err){if(err&&err.name!=="AbortError")copyText(value);});}
+ else{copyText(value);}
+};
 document.getElementById("clearBtn").onclick=function(){save([]);render();};
 </script></body></html>

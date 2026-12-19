@@ -1,7 +1,7 @@
 /* وصفه وتكه — ريمكس التكة + قراءة صوتية + منيو */
 (function(){
 "use strict";
-var CATALOG=[{"slug": "saleeg-taifi", "title": "السليق الطائفي"}, {"slug": "jareesh-najdi", "title": "الجريش النجدي"}, {"slug": "moroccan-pastilla", "title": "البسطيلة المغربية"}, {"slug": "kibbeh-bil-laban", "title": "الكبة باللبن"}, {"slug": "chicken-biryani", "title": "برياني الدجاج"}, {"slug": "salted-caramel-cheesecake", "title": "تشيز كيك الكراميل المملح"}, {"slug": "lentil-soup", "title": "شوربة العدس الأصفر"}, {"slug": "beef-onion-tagine", "title": "طاجن لحمة بالبصل"}, {"slug": "talbina", "title": "التلبينة النبوية"}, {"slug": "buffalo-wings", "title": "أجنحة البافلو"}, {"slug": "asian-beef-noodles", "title": "نودلز اللحم الآسيوية"}, {"slug": "chicken-maqluba", "title": "المقلوبة الملكية"}, {"slug": "chicken-quesadilla", "title": "كاساديا الدجاج"}, {"slug": "smash-burger", "title": "سماش برجر البيت"}, {"slug": "grilled-chicken-burger", "title": "برجر الدجاج المشوي"}, {"slug": "kofta-skewer", "title": "كفتة لا تفك من السيخ"}, {"slug": "spinach-pasta", "title": "مكرونة بصوص السبانخ"}, {"slug": "crispy-chicken-burger", "title": "البرجر الكرسبي"}, {"slug": "philly-cheesesteak", "title": "فيلي تشيز ستيك"}];
+var CATALOG=[{"slug": "saleeg-taifi", "title": "السليق الطائفي"}, {"slug": "jareesh-najdi", "title": "الجريش النجدي"}, {"slug": "moroccan-pastilla", "title": "البسطيلة المغربية"}, {"slug": "kibbeh-bil-laban", "title": "الكبة باللبن"}, {"slug": "chicken-biryani", "title": "برياني الدجاج"}, {"slug": "salted-caramel-cheesecake", "title": "تشيز كيك الكراميل المملح"}, {"slug": "lentil-soup", "title": "شوربة العدس الأصفر"}, {"slug": "beef-onion-tagine", "title": "طاجن لحمة بالبصل"}, {"slug": "talbina", "title": "التلبينة النبوية"}, {"slug": "buffalo-wings", "title": "أجنحة البافلو"}, {"slug": "asian-beef-noodles", "title": "نودلز اللحم الآسيوية"}, {"slug": "chicken-maqluba", "title": "المقلوبة الملكية"}, {"slug": "chicken-quesadilla", "title": "كاساديا الدجاج"}, {"slug": "smash-burger", "title": "سماش برجر البيت"}, {"slug": "grilled-chicken-burger", "title": "برجر الدجاج المشوي"}, {"slug": "kofta-skewer", "title": "كفتة لا تفك من السيخ"}, {"slug": "spinach-pasta", "title": "مكرونة بصوص السبانخ"}, {"slug": "crispy-chicken-burger", "title": "البرجر الكرسبي"}, {"slug": "philly-cheesesteak", "title": "فيلي تشيز ستيك"}, {"slug":"chicken-tandoori","title":"دجاج تندوري"},{"slug":"garlic-sauce","title":"صوص الثوم"},{"slug":"mango-sauce","title":"صوص المانجو"},{"slug":"bbq-garlic-sauce","title":"صوص باربكيو بالثوم"},{"slug":"coriander-mint-sauce","title":"صوص الكزبرة والنعناع"},{"slug":"sumac-sauce","title":"صوص السماق"},{"slug":"cheese-sauce","title":"صوص الجبنة"},{"slug":"shish-tawook","title":"شيش طاووق"},{"slug":"rotisserie-chicken","title":"دجاج مشوي"},{"slug":"shish-kebab","title":"شيش كباب"}];
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 var path=location.pathname;
 if(path.indexOf('/recipes/')===-1)return;
@@ -163,7 +163,7 @@ menuBtn.addEventListener('click',function(){
     items.forEach(function(li){
       var t=li.dataset.orig;
       if(f===1){li.textContent=t;return;}
-      t=t.replace(/نصف|ربع|\\d+(?:\\.\\d+)?/g,function(m){
+      t=t.replace(/نصف|ربع|\d+(?:\.\d+)?/g,function(m){
         var n=m==="نصف"?0.5:(m==="ربع"?0.25:parseFloat(m));
         return fmt(n*f);
       });
@@ -325,29 +325,40 @@ menuBtn.addEventListener('click',function(){
  var style=document.createElement('style');
  style.textContent='.fav-btn{display:block;margin:10px auto;padding:10px 20px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;font-size:16px;cursor:pointer}.jump-btn{display:block;margin:10px auto;padding:10px 20px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;font-size:16px;cursor:pointer}.fridge-chip{margin:4px;padding:8px 14px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:inherit;cursor:pointer}.fridge-chip.on{background:#c9a227;color:#1a1408}';
  document.head.appendChild(style);
- function favs(){try{return JSON.parse(localStorage.getItem('wasfa-favs')||'[]');}catch(e){return[];}}
  if(location.pathname.indexOf('/recipes/')!==-1){
-   var slug=(location.pathname.split('/').pop()||'').replace('.html','');
-   var title=(document.querySelector('h1')||{}).textContent||slug;
    var h=document.querySelector('h1');
-   var fb=document.createElement('button');fb.className='fav-btn';
-   function label(){fb.textContent=favs().some(function(f){return f.slug===slug;})?'❤️ محفوظة في مفضلتي':'🤍 احفظها في المفضلة';}
-   label();
-   fb.addEventListener('click',function(){
-     var list=favs();
-     if(list.some(function(f){return f.slug===slug;}))list=list.filter(function(f){return f.slug!==slug;});
-     else list.unshift({slug:slug,title:title.trim()});
-     localStorage.setItem('wasfa-favs',JSON.stringify(list));label();
-   });
    var jb=document.createElement('button');jb.className='jump-btn';jb.textContent='⬇️ انزل للمقادير على طول';
    jb.addEventListener('click',function(){
      var t=[].slice.call(document.querySelectorAll('h2')).filter(function(x){return x.textContent.indexOf('المقادير')!==-1||x.textContent.indexOf('المكونات')!==-1;})[0];
      if(t)t.scrollIntoView({behavior:'smooth'});
    });
-   if(h&&h.parentNode){h.parentNode.insertBefore(jb,h.nextSibling);h.parentNode.insertBefore(fb,jb.nextSibling);}
+   if(h&&h.parentNode)h.parentNode.insertBefore(jb,h.nextSibling);
    return;
  }
  /* الصفحة الرئيسية: مفضلة + تلاجة */
+ var main=document.querySelector('main')||document.body;
+ var MAP={'دجاج':['chicken-biryani','chicken-maqluba','buffalo-wings','crispy-chicken-burger','grilled-chicken-burger','chicken-quesadilla','chicken-tandoori','rotisserie-chicken','shish-tawook','saleeg-taifi'],'لحمة':['beef-onion-tagine','kofta-skewer','shish-kebab','smash-burger','philly-cheesesteak','asian-beef-noodles','kibbeh-bil-laban'],'جبنة':['cheese-sauce','chicken-quesadilla','philly-cheesesteak','smash-burger','spinach-pasta','salted-caramel-cheesecake'],'عدس':['lentil-soup'],'رز':['chicken-biryani','chicken-maqluba','saleeg-taifi'],'زبادي':['kibbeh-bil-laban','chicken-tandoori','garlic-sauce'],'ثوم':['garlic-sauce','bbq-garlic-sauce'],'سبانخ':['spinach-pasta'],'مانجو':['mango-sauce'],'سماق':['sumac-sauce'],'شعير':['talbina'],'جريش':['jareesh-najdi']};
+ var NAMES={'chicken-biryani':'برياني الدجاج','chicken-maqluba':'المقلوبة الملكية','buffalo-wings':'أجنحة البافلو','crispy-chicken-burger':'البرجر الكرسبي','grilled-chicken-burger':'برجر الدجاج المشوي','chicken-quesadilla':'كاساديا الدجاج','chicken-tandoori':'دجاج تندوري','rotisserie-chicken':'الدجاج المشوي','shish-tawook':'شيش طاووق','saleeg-taifi':'السليق الطائفي','beef-onion-tagine':'طاجن لحمة بالبصل','kofta-skewer':'كفتة لا تفك من السيخ','shish-kebab':'شيش كباب','smash-burger':'سماش برجر البيت','philly-cheesesteak':'فيلي تشيز ستيك','asian-beef-noodles':'نودلز اللحم الآسيوية','kibbeh-bil-laban':'الكبة باللبن','cheese-sauce':'صوص الجبنة','spinach-pasta':'مكرونة بصوص السبانخ','salted-caramel-cheesecake':'تشيز كيك الكراميل المملح','lentil-soup':'شوربة العدس الأصفر','garlic-sauce':'صوص الثوم','bbq-garlic-sauce':'صوص الباربكيو بالثوم','mango-sauce':'صوص المانجو','sumac-sauce':'صوص السماق','talbina':'التلبينة النبوية','jareesh-najdi':'الجريش النجدي'};
+ var fridge=document.createElement('section');
+ fridge.innerHTML='<h2>🧊 عندك إيه في التلاجة؟</h2><p>اختار المكونات اللي عندك وهنرشح لك وصفات من عندنا.</p><div id="fridge-chips"></div><div id="fridge-results"></div>';
+ fridge.style.cssText='max-width:1100px;margin:2rem auto;padding:0 1rem';var fol=document.getElementById('follow');if(fol)main.insertBefore(fridge,fol);else main.appendChild(fridge);
+ var chosen={};
+ Object.keys(MAP).forEach(function(ing){
+   var c=document.createElement('button');c.className='fridge-chip';c.textContent=ing;
+   c.addEventListener('click',function(){
+     chosen[ing]=!chosen[ing];c.classList.toggle('on',chosen[ing]);
+     var score={};
+     Object.keys(chosen).filter(function(k){return chosen[k];}).forEach(function(k){
+       MAP[k].forEach(function(s){score[s]=(score[s]||0)+1;});
+     });
+     var out=Object.keys(score).sort(function(a,b){return score[b]-score[a];}).slice(0,6);
+     fridge.querySelector('#fridge-results').innerHTML=out.length?out.map(function(s){return '<p><a href="recipes/'+s+'.html">'+(NAMES[s]||s)+'</a></p>';}).join(''):'';
+   });
+   fridge.querySelector('#fridge-chips').appendChild(c);
+ });
+})();
+
+/* الصفحة الرئيسية: مفضلة + تلاجة */
  var main=document.querySelector('main')||document.body;
  var list=favs();
  if(list.length){
