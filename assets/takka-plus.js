@@ -371,3 +371,17 @@ menuBtn.addEventListener('click',function(){
    fridge.querySelector('#fridge-chips').appendChild(c);
  });
 })();
+
+/* اطلب وصفة من اللي في تلاجتك */
+(function(){
+ if(location.pathname.indexOf('/recipes/')!==-1)return;
+ var main=document.querySelector('main')||document.body;
+ var sec=document.createElement('section');
+ sec.innerHTML='<h2>📩 عندك مكونات ومش عارف تعمل بيها إيه؟</h2><p>اكتب اللي عندك في التلاجة وابعت لنا، وهنرد عليك بوصفة من مطبخ وصفه وتكه، وأحلى طلب كل أسبوع ممكن يبقى فيديو.</p><textarea id="fridge-request" rows="3" style="width:100%;max-width:560px;padding:12px;border-radius:12px" placeholder="مثال: عندي دجاج وبطاطس وجبنة..."></textarea><br><button id="fridge-send" class="jump-btn">ابعت الطلب</button>';
+ main.appendChild(sec);
+ sec.querySelector('#fridge-send').addEventListener('click',function(){
+   var txt=sec.querySelector('#fridge-request').value.trim();
+   if(!txt){alert('اكتب المكونات اللي عندك الأول');return;}
+   location.href='mailto:mbese321@gmail.com?subject='+encodeURIComponent('طلب وصفة من التلاجة')+'&body='+encodeURIComponent('عندي في التلاجة: '+txt);
+ });
+})();
