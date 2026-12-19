@@ -51,7 +51,7 @@ function remix(kind){
   }
   if(kind==='airfryer'){
     steps.forEach(function(li){if(/فرن|قلي|اقلي|تحمير|حمّر/.test(li.textContent)){li.style.outline='2px solid #e8b84b';changed++;}});
-    note.textContent=changed?'في القلاية الهوائية: قلّل الحرارة 15 درجة عن الفرن، والوقت اضربه في 0.8، وقلّب أو رجّ السلة في النص. الخطوات اللي تخص الفرن أو القلي متعلّمة بإطار أصفر، واحسب أرقامك من أداة التحويل في صفحة الأدوات.':'الوصفة دي مش محتاجة فرن ولا قلي، القلاية مش هتفرق فيها.';
+    note.textContent=changed?'القلاية الهوائية مش بديل مطابق للفرن أو القلي في كل وصفة. ابدأ بحرارة أقل قليلًا وراقب النضج مبكرًا، وقلّب أو رجّ السلة عند الحاجة. الوقت والحرارة بيعتمدوا على نوع الأكل وسمكه وحجم الجهاز؛ ما تعتمدش على تحويل ثابت. الخطوات المحتاجة مراجعة متعلّمة بإطار أصفر.':'الوصفة دي مش محتاجة فرن ولا قلي، القلاية مش هتفرق فيها.';
   }
   if(typeof gtag==='function')gtag('event','remix_takka',{kind:kind,recipe:slug});
 }
@@ -163,9 +163,10 @@ menuBtn.addEventListener('click',function(){
     items.forEach(function(li){
       var t=li.dataset.orig;
       if(f===1){li.textContent=t;return;}
-      t=t.replace(/^نصف\s/,fmt(0.5*f)+" ");
-      t=t.replace(/^ربع\s/,fmt(0.25*f)+" ");
-      t=t.replace(/\d+(?:\.\d+)?/g,function(m){return fmt(parseFloat(m)*f)});
+      t=t.replace(/نصف|ربع|\\d+(?:\\.\\d+)?/g,function(m){
+        var n=m==="نصف"?0.5:(m==="ربع"?0.25:parseFloat(m));
+        return fmt(n*f);
+      });
       li.textContent=t;
     });
   }
@@ -179,7 +180,7 @@ menuBtn.addEventListener('click',function(){
   var h=document.querySelector("h1");
   if(h){
     var badge=document.createElement("p");badge.className="tested-badge";
-    badge.textContent="✓ اتجربت في مطبخ وصفه وتكه";
+    badge.textContent="وصفة من أرشيف وصفه وتكه";
     h.parentNode.insertBefore(badge,h.nextSibling);
   }
   var comments=document.querySelector(".comments-section");
