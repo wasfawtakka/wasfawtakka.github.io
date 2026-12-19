@@ -262,3 +262,56 @@ menuBtn.addEventListener('click',function(){
  window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:"ar",includedLanguages:"en,fr,de,es,it,tr,ur,hi,id,ms,fil,zh-CN,ru",layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:false},"google_translate_element");};
  var s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";document.body.appendChild(s);
 })();
+
+/* تحديثات المطبخ: تشيك مقادير + وضع طبخ + مؤقتات */
+(function(){
+ if(location.pathname.indexOf('/recipes/')===-1)return;
+ var style=document.createElement('style');
+ style.textContent='.ing-check{cursor:pointer}.ing-done{opacity:.45;text-decoration:line-through}.cook-btn{display:block;margin:14px auto;padding:12px 22px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;font-size:17px;cursor:pointer}.timer-btn{margin-inline-start:8px;padding:2px 10px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;cursor:pointer;font-size:14px}#cook-mode{position:fixed;inset:0;background:#0d0a05;color:#fff8e6;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}#cook-mode.open{display:flex}#cook-step{font-size:30px;line-height:1.7;max-width:700px}#cook-count{color:#c9a227;margin-bottom:18px;font-size:18px}.cook-nav{display:flex;gap:14px;margin-top:28px}.cook-nav button{padding:14px 30px;font-size:19px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;cursor:pointer}';
+ document.head.appendChild(style);
+ document.querySelectorAll('ul li').forEach(function(li){
+   li.classList.add('ing-check');
+   li.title='دوس لما تحط المكوّن';
+   li.addEventListener('click',function(){li.classList.toggle('ing-done');});
+ });
+ var steps=[].slice.call(document.querySelectorAll('ol li'));
+ steps.forEach(function(li){
+   var m=li.textContent.match(/(\d+)\s*(دقيقة|دقائق|دقيقه)/);
+   if(!m)return;
+   var mins=parseInt(m[1],10); if(!mins||mins>240)return;
+   var b=document.createElement('button');b.className='timer-btn';b.textContent='⏱ مؤقت '+mins+' دقيقة';
+   b.addEventListener('click',function(){
+     var end=Date.now()+mins*60000;b.disabled=true;
+     var iv=setInterval(function(){
+       var left=Math.max(0,end-Date.now());
+       var s=Math.ceil(left/1000);
+       b.textContent='⏱ '+Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);
+       if(left<=0){clearInterval(iv);b.textContent='🔔 خلص الوقت!';b.disabled=false;
+         try{var ctx=new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator();o.frequency.value=880;o.connect(ctx.destination);o.start();setTimeout(function(){o.stop();},1200);}catch(e){}
+         if(navigator.vibrate)navigator.vibrate([300,150,300]);}
+     },500);
+   });
+   li.appendChild(b);
+ });
+ if(!steps.length)return;
+ var btn=document.createElement('button');btn.className='cook-btn';btn.textContent='👨‍🍳 وضع الطبخ خطوة خطوة';
+ var h=document.querySelector('h1');
+ if(h&&h.parentNode)h.parentNode.insertBefore(btn,h.nextSibling);else document.body.appendChild(btn);
+ var overlay=document.createElement('div');overlay.id='cook-mode';
+ overlay.innerHTML='<div id="cook-count"></div><div id="cook-step"></div><div class="cook-nav"><button id="cook-prev">اللي قبلها</button><button id="cook-next">اللي بعدها</button><button id="cook-close">خروج</button></div>';
+ document.body.appendChild(overlay);
+ var i=0,wake=null;
+ function show(){
+   overlay.querySelector('#cook-count').textContent='خطوة '+(i+1)+' من '+steps.length;
+   overlay.querySelector('#cook-step').textContent=steps[i].textContent.replace(/⏱.*$/,'').trim();
+ }
+ btn.addEventListener('click',function(){
+   i=0;show();overlay.classList.add('open');
+   if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){wake=w;}).catch(function(){});
+ });
+ overlay.querySelector('#cook-next').addEventListener('click',function(){if(i<steps.length-1){i++;show();}});
+ overlay.querySelector('#cook-prev').addEventListener('click',function(){if(i>0){i--;show();}});
+ overlay.querySelector('#cook-close').addEventListener('click',function(){
+   overlay.classList.remove('open');if(wake){wake.release();wake=null;}
+ });
+})();
