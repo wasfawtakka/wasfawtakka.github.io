@@ -1,4 +1,4 @@
-/* وصفه وتكه — ريمكس التكة + قراءة صوتية + منيو */
+/* وصفة وتكة — ريمكس التكة + قراءة صوتية + منيو */
 (function(){
 "use strict";
 var CATALOG=[{"slug": "saleeg-taifi", "title": "السليق الطائفي"}, {"slug": "jareesh-najdi", "title": "الجريش النجدي"}, {"slug": "moroccan-pastilla", "title": "البسطيلة المغربية"}, {"slug": "kibbeh-bil-laban", "title": "الكبة باللبن"}, {"slug": "chicken-biryani", "title": "برياني الدجاج"}, {"slug": "salted-caramel-cheesecake", "title": "تشيز كيك الكراميل المملح"}, {"slug": "lentil-soup", "title": "شوربة العدس الأصفر"}, {"slug": "beef-onion-tagine", "title": "طاجن لحمة بالبصل"}, {"slug": "talbina", "title": "التلبينة النبوية"}, {"slug": "buffalo-wings", "title": "أجنحة البافلو"}, {"slug": "asian-beef-noodles", "title": "نودلز اللحم الآسيوية"}, {"slug": "chicken-maqluba", "title": "المقلوبة الملكية"}, {"slug": "chicken-quesadilla", "title": "كاساديا الدجاج"}, {"slug": "smash-burger", "title": "سماش برجر البيت"}, {"slug": "grilled-chicken-burger", "title": "برجر الدجاج المشوي"}, {"slug": "kofta-skewer", "title": "كفتة لا تفك من السيخ"}, {"slug": "spinach-pasta", "title": "مكرونة بصوص السبانخ"}, {"slug": "crispy-chicken-burger", "title": "البرجر الكرسبي"}, {"slug": "philly-cheesesteak", "title": "فيلي تشيز ستيك"}, {"slug":"chicken-tandoori","title":"دجاج تندوري"},{"slug":"garlic-sauce","title":"صوص الثوم"},{"slug":"mango-sauce","title":"صوص المانجو"},{"slug":"bbq-garlic-sauce","title":"صوص باربكيو بالثوم"},{"slug":"coriander-mint-sauce","title":"صوص الكزبرة والنعناع"},{"slug":"sumac-sauce","title":"صوص السماق"},{"slug":"cheese-sauce","title":"صوص الجبنة"},{"slug":"shish-tawook","title":"شيش طاووق"},{"slug":"rotisserie-chicken","title":"دجاج مشوي"},{"slug":"shish-kebab","title":"شيش كباب"}];
@@ -180,7 +180,7 @@ menuBtn.addEventListener('click',function(){
   var h=document.querySelector("h1");
   if(h){
     var badge=document.createElement("p");badge.className="tested-badge";
-    badge.textContent="وصفة من أرشيف وصفه وتكه";
+    badge.textContent="وصفة من أرشيف وصفة وتكة";
     h.parentNode.insertBefore(badge,h.nextSibling);
   }
   var comments=document.querySelector(".comments-section");
@@ -392,7 +392,7 @@ menuBtn.addEventListener('click',function(){
  if(location.pathname.indexOf('/recipes/')!==-1)return;
  var main=document.querySelector('main')||document.body;
  var sec=document.createElement('section');
- sec.innerHTML='<h2>📩 عندك مكونات ومش عارف تعمل بيها إيه؟</h2><p>اكتب اللي عندك في التلاجة وابعت لنا، وهنرد عليك بوصفة من مطبخ وصفه وتكه، وأحلى طلب كل أسبوع ممكن يبقى فيديو.</p><textarea id="fridge-request" rows="3" style="width:100%;max-width:560px;padding:12px;border-radius:12px" placeholder="مثال: عندي دجاج وبطاطس وجبنة..."></textarea><br><button id="fridge-send" class="jump-btn">ابعت الطلب</button>';
+ sec.innerHTML='<h2>📩 عندك مكونات ومش عارف تعمل بيها إيه؟</h2><p>اكتب اللي عندك في التلاجة وابعت لنا، وهنرد عليك بوصفة من مطبخ وصفة وتكة، وأحلى طلب كل أسبوع ممكن يبقى فيديو.</p><textarea id="fridge-request" rows="3" style="width:100%;max-width:560px;padding:12px;border-radius:12px" placeholder="مثال: عندي دجاج وبطاطس وجبنة..."></textarea><br><button id="fridge-send" class="jump-btn">ابعت الطلب</button>';
  sec.style.cssText='max-width:1100px;margin:2rem auto;padding:0 1rem';var fol2=document.getElementById('follow');if(fol2)main.insertBefore(sec,fol2);else main.appendChild(sec);
  sec.querySelector('#fridge-send').addEventListener('click',function(){
    var txt=sec.querySelector('#fridge-request').value.trim();
@@ -419,7 +419,7 @@ menuBtn.addEventListener('click',function(){
  var link=document.createElement('link');link.rel='manifest';link.href=(location.pathname.indexOf('/recipes/')!==-1?'../':'')+'manifest.json';document.head.appendChild(link);
  var deferred=null;
  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;
-   var b=document.createElement('button');b.textContent='📱 ثبّت تطبيق وصفه وتكه';b.className='jump-btn';
+   var b=document.createElement('button');b.textContent='📱 ثبّت تطبيق وصفة وتكة';b.className='jump-btn';
    b.style.cssText='position:fixed;bottom:76px;left:12px;z-index:9999';
    b.addEventListener('click',function(){deferred.prompt();});
    document.body.appendChild(b);
