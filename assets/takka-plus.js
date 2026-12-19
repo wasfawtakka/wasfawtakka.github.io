@@ -226,7 +226,16 @@ menuBtn.addEventListener('click',function(){
 "lentil-soup":"69c38d1b-c9a5-4b8c-b8b1-52532e118fd0",
 "mango-sauce":"772b3173-a39d-42a0-9454-cb3f80c970e0",
 "moroccan-pastilla":"b30c1c89-482f-4dc1-9a1c-95bb12559fb6",
-"philly-cheesesteak":"095d65ae-bad4-4399-9ec4-c6a5b23fc34c"};
+"philly-cheesesteak":"095d65ae-bad4-4399-9ec4-c6a5b23fc34c",
+"rotisserie-chicken":"3009b302-46a9-4ab1-89f6-5dd13f0eef92",
+"saleeg-taifi":"cb34e6de-80d7-4edd-aa28-263378e22ffb",
+"salted-caramel-cheesecake":"a4a73724-73f2-44f4-8be1-b3008cc57a6a",
+"shish-kebab":"37c5fcfe-0844-40ed-88e3-02d934d51c09",
+"shish-tawook":"011b879b-1a49-4374-a0b8-af99251a7b15",
+"smash-burger":"e0497b39-ef35-402b-9d4a-0fe72db8b769",
+"spinach-pasta":"12660488-702e-41c0-a22f-1e2faf4302c5",
+"sumac-sauce":"adbae434-34a6-4faf-acda-4e0895ee11fd",
+"talbina":"25abb9dc-1f81-4a50-ae5f-8c6b76cfaff9"};
  var slug=(location.pathname.split("/").pop()||"").replace(".html","");
  if(!keys[slug])return;
  var comments=document.getElementById("disqus_thread"); if(comments){var sec=comments.closest("section"); comments=sec||comments;}
