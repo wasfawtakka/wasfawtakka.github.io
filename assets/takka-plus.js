@@ -325,19 +325,20 @@ menuBtn.addEventListener('click',function(){
  var style=document.createElement('style');
  style.textContent='.fav-btn{display:block;margin:10px auto;padding:10px 20px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;font-size:16px;cursor:pointer}.jump-btn{display:block;margin:10px auto;padding:10px 20px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;font-size:16px;cursor:pointer}.fridge-chip{margin:4px;padding:8px 14px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:inherit;cursor:pointer}.fridge-chip.on{background:#c9a227;color:#1a1408}';
  document.head.appendChild(style);
- function favs(){try{return JSON.parse(localStorage.getItem('wasfa-favs')||'[]');}catch(e){return[];}}
+ function favs(){try{var v=JSON.parse(localStorage.getItem('wt-favs')||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
  if(location.pathname.indexOf('/recipes/')!==-1){
-   var slug=(location.pathname.split('/').pop()||'').replace('.html','');
-   var title=(document.querySelector('h1')||{}).textContent||slug;
+   var path=location.pathname;
+   var slug=(path.split('/').pop()||'').replace('.html','');
    var h=document.querySelector('h1');
    var fb=document.createElement('button');fb.className='fav-btn';
-   function label(){fb.textContent=favs().some(function(f){return f.slug===slug;})?'❤️ محفوظة في مفضلتي':'🤍 احفظها في المفضلة';}
+   function label(){fb.textContent=favs().indexOf(path)>-1?'❤️ محفوظة في مفضلتي':'🤍 احفظها في المفضلة';}
    label();
    fb.addEventListener('click',function(){
      var list=favs();
-     if(list.some(function(f){return f.slug===slug;}))list=list.filter(function(f){return f.slug!==slug;});
-     else list.unshift({slug:slug,title:title.trim()});
-     localStorage.setItem('wasfa-favs',JSON.stringify(list));label();
+     if(list.indexOf(path)>-1)list=list.filter(function(f){return f!==path;});
+     else list.unshift(path);
+     try{localStorage.setItem('wt-favs',JSON.stringify(list));}catch(e){}
+     label();
    });
    var jb=document.createElement('button');jb.className='jump-btn';jb.textContent='⬇️ انزل للمقادير على طول';
    jb.addEventListener('click',function(){
@@ -347,7 +348,21 @@ menuBtn.addEventListener('click',function(){
    if(h&&h.parentNode){h.parentNode.insertBefore(jb,h.nextSibling);h.parentNode.insertBefore(fb,jb.nextSibling);}
    return;
  }
- /* الصفحة الرئيسية: مفضلة + تلاجة */
+ /* الصفحة الرئيسية: المفضلة تُقرأ من نفس مفتاح التخزين الذي تستخدمه صفحات الوصفات */
+ var main=document.querySelector('main')||document.body;
+ var list=favs();
+ if(list.length){
+   var sec=document.createElement('section');
+   sec.innerHTML='<h2>❤️ وصفاتي المحفوظة</h2>'+list.map(function(path){var slug=path.split('/').pop().replace('.html','');var title=(document.querySelector('[data-slug="'+slug+'"] h3')||{}).textContent||slug;return '<p><a href="'+path+'">'+title+'</a></p>';}).join('');
+   main.insertBefore(sec,main.firstChild);
+ }
+ var MAP={'دجاج':['chicken-biryani','chicken-maqluba','buffalo-wings','crispy-chicken-burger','grilled-chicken-burger','chicken-tandoori','rotisserie-chicken','shish-tawook'],'لحمة':['beef-onion-tagine','asian-beef-noodles','smash-burger','philly-cheesesteak','shish-kebab','kofta-skewer'],'خضار':['spinach-pasta','lentil-soup','jareesh-najdi'],'صوص':['garlic-sauce','mango-sauce','bbq-garlic-sauce','coriander-mint-sauce','sumac-sauce','cheese-sauce']};
+ var fridge=document.getElementById('fridge');
+ if(fridge){
+   Object.keys(MAP).forEach(function(k){var b=document.createElement('button');b.className='fridge-chip';b.textContent=k;b.addEventListener('click',function(){document.querySelectorAll('.fridge-chip').forEach(function(x){x.classList.remove('on');});b.classList.add('on');var grid=document.getElementById('grid');if(grid){grid.querySelectorAll('.card').forEach(function(card){var slug=card.getAttribute('data-slug');card.hidden=MAP[k].indexOf(slug)===-1;});}});fridge.appendChild(b);});
+ }
+})();
+/* الصفحة الرئيسية: مفضلة + تلاجة */
  var main=document.querySelector('main')||document.body;
  var list=favs();
  if(list.length){
