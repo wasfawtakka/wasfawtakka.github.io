@@ -243,3 +243,13 @@ menuBtn.addEventListener('click',function(){
    if(tries>40)clearInterval(iv);
  },500);
 })();
+
+(function(){
+ if(document.getElementById("wasfa-translate"))return;
+ var bar=document.createElement("div");bar.id="wasfa-translate";
+ bar.style.cssText="position:fixed;top:10px;left:10px;z-index:9999;background:rgba(20,16,8,.92);border:1px solid #c9a227;border-radius:999px;padding:4px 10px;font-size:14px;color:#f5e6b8";
+ bar.innerHTML="🌐 <span id='google_translate_element'></span>";
+ document.body.appendChild(bar);
+ window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:"ar",includedLanguages:"en,fr,de,es,it,tr,ur,hi,id,ms,fil,zh-CN,ru",layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:false},"google_translate_element");};
+ var s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";document.body.appendChild(s);
+})();
