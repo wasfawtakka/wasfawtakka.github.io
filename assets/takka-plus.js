@@ -413,3 +413,6 @@ menuBtn.addEventListener('click',function(){
    document.body.appendChild(b);
  });
 })();
+
+/* marquee fix */
+(function(){var t=document.getElementById('marqueeTrack');if(t){t.innerHTML=t.innerHTML+t.innerHTML;t.style.animationDuration='60s';}})();
