@@ -385,3 +385,16 @@ menuBtn.addEventListener('click',function(){
    location.href='mailto:mbese321@gmail.com?subject='+encodeURIComponent('طلب وصفة من التلاجة')+'&body='+encodeURIComponent('عندي في التلاجة: '+txt);
  });
 })();
+
+
+/* وصفة اليوم */
+(function(){
+ if(location.pathname.indexOf('/recipes/')!==-1)return;
+ var RECIPES=[['lentil-soup','شوربة العدس الأصفر'],['beef-onion-tagine','طاجن لحمة بالبصل'],['chicken-biryani','برياني الدجاج'],['saleeg-taifi','السليق الطائفي'],['jareesh-najdi','الجريش النجدي'],['kibbeh-bil-laban','الكبة باللبن'],['buffalo-wings','أجنحة البافلو'],['kofta-skewer','كفتة لا تفك من السيخ'],['chicken-maqluba','المقلوبة الملكية'],['salted-caramel-cheesecake','تشيز كيك الكراميل المملح']];
+ var day=Math.floor(Date.now()/86400000);
+ var r=RECIPES[day%RECIPES.length];
+ var main=document.querySelector('main')||document.body;
+ var sec=document.createElement('section');
+ sec.innerHTML='<h2>🌟 وصفة اليوم</h2><p><a href="recipes/'+r[0]+'.html">'+r[1]+'</a> — جربها النهاردة وقولنا رأيك في التعليقات.</p>';
+ main.insertBefore(sec,main.firstChild);
+})();
