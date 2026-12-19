@@ -415,4 +415,4 @@ menuBtn.addEventListener('click',function(){
 })();
 
 /* marquee fix */
-(function(){var t=document.getElementById('marqueeTrack');if(t){t.innerHTML=t.innerHTML+t.innerHTML;var st=document.createElement('style');st.textContent='@keyframes slide4{to{transform:translateX(-25%)}}';document.head.appendChild(st);t.style.animation='slide4 60s linear infinite';}})();
+(function(){var t=document.getElementById('marqueeTrack');if(t){var seen={},out=[];t.querySelectorAll('span').forEach(function(sp){var k=sp.textContent.trim();if(!seen[k]){seen[k]=1;out.push(sp.outerHTML);}});var half=out.join('');t.innerHTML=half+half;var st=document.createElement('style');st.textContent='@keyframes marqueeRtl{from{transform:translateX(0)}to{transform:translateX(50%)}}';document.head.appendChild(st);t.style.direction='rtl';t.style.width='max-content';t.style.flexWrap='nowrap';t.style.animation='marqueeRtl 30s linear infinite';}})();
