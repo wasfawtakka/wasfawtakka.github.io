@@ -476,34 +476,8 @@ menuBtn.addEventListener('click',function(){
  },500);
 })();
 
-/* External translation is clearly disclosed: Google Translate */
-(function(){
- var id="wasfa-translate";if(document.getElementById(id))return;
- var st=document.createElement("style");
- st.textContent="#"+id+"{position:relative;display:block;width:100%;max-width:100%;margin:10px 0;z-index:50;direction:rtl;box-sizing:border-box}"+
- "#"+id+" .wt-globe{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;border:1px solid #c9a227;border-radius:999px;background:#171008;color:#f5e6b8;padding:9px 15px;font:inherit;font-size:15px;cursor:pointer}"+
- "#"+id+" .wt-panel{position:static;width:100%;max-width:100%;max-height:none;overflow:visible;margin-top:8px;padding:14px 14px 18px;border:1px solid #c9a227;border-radius:16px;background:#1a1408;color:#f5e6b8;box-sizing:border-box}"+
- "#"+id+" .wt-heading{margin:0 0 8px;font-weight:800;font-size:15px;line-height:1.7}"+
- "#"+id+" .wt-hint{display:block;margin:0 0 12px;font-size:13px;line-height:1.9;color:#ead9ad;white-space:normal;overflow-wrap:anywhere}"+
- "#"+id+" .wt-languages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:8px}"+
- "#"+id+" .wt-language{display:flex;align-items:center;justify-content:center;min-width:0;min-height:42px;border:1px solid rgba(201,162,39,.65);border-radius:10px;background:transparent;color:#f5e6b8;padding:9px 8px;font:inherit;font-size:13px;text-align:center;white-space:normal;overflow-wrap:anywhere;cursor:pointer}"+
- "#"+id+" .wt-language:hover{background:#30240d}"+
- "#"+id+" .wt-status{display:block;min-height:2.8em;margin:12px 0 0;padding-bottom:2px;font-size:12px;line-height:1.9;color:#f5d97e;overflow-wrap:anywhere}"+
- "#"+id+" [hidden]{display:none!important}"+
- "@media(max-width:420px){#"+id+" .wt-languages{grid-template-columns:repeat(2,minmax(0,1fr))}#"+id+" .wt-hint,#"+id+" .wt-status{font-size:12px}}";
- document.head.appendChild(st);
- var langs=[["English","en"],["Français","fr"],["Deutsch","de"],["Español","es"],["Italiano","it"],["Türkçe","tr"],["اردو","ur"],["हिन्दी","hi"],["Bahasa Indonesia","id"],["Bahasa Melayu","ms"],["Filipino","fil"],["中文","zh-CN"],["Русский","ru"]];
- var wrap=document.createElement("div");wrap.id=id;
- wrap.innerHTML='<button type="button" class="wt-globe" aria-label="الترجمة عبر Google Translate، خدمة خارجية" aria-expanded="false" aria-controls="wasfa-language-panel"><span aria-hidden="true">🌐</span><span>الترجمة عبر Google</span></button><section class="wt-panel" id="wasfa-language-panel" hidden><p class="wt-heading">الترجمة عبر Google Translate (خدمة خارجية)</p><p class="wt-hint">اختيار لغة يفتح موقع Google Translate ويعرض نسخة مترجمة من الصفحة. الترجمة وتنسيق النصوص واتجاه الصفحة من مسؤولية الخدمة الخارجية، وقد تختلف دقتها.</p><div class="wt-languages" aria-label="اختيار لغة الترجمة"></div><p class="wt-status" aria-live="polite">لن تتم ترجمة الصفحة داخل الموقع؛ سيتم الانتقال إلى خدمة Google Translate الخارجية.</p></section>';
- var host=document.querySelector("header")||document.body;host.appendChild(wrap);
- var toggle=wrap.querySelector(".wt-globe"),panel=wrap.querySelector(".wt-panel"),list=wrap.querySelector(".wt-languages");
- function setOpen(open){panel.hidden=!open;toggle.setAttribute("aria-expanded",open?"true":"false");}
- langs.forEach(function(item){var btn=document.createElement("button");btn.type="button";btn.className="wt-language";btn.textContent=item[0];btn.addEventListener("click",function(){location.assign("https://translate.google.com/translate?sl=auto&tl="+encodeURIComponent(item[1])+"&u="+encodeURIComponent(location.href));});list.appendChild(btn);});
- toggle.addEventListener("click",function(){setOpen(panel.hidden);});
- document.addEventListener("click",function(e){if(!wrap.contains(e.target))setOpen(false);});
- document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){setOpen(false);toggle.focus();}});
- document.querySelectorAll(".brand,.foot-brand,[data-brand]").forEach(function(el){el.setAttribute("translate","no");});
-})();
+/* Legacy external Google Translate redirect removed; in-site translator is initialized below. */
+
  
 /* تحديثات المطبخ: تشيك مقادير + وضع طبخ + مؤقتات */
 (function(){
