@@ -34,7 +34,7 @@ function remix(kind){
   reset();
   panel.querySelectorAll('[data-remix]').forEach(function(b){b.classList.toggle('on',b.dataset.remix===kind);});
   var changed=0;
-  if(kind==='reset'){note.textContent='رجعنا للوصفة الأصلية زي ما هي.';return;}
+  if(kind==='reset'){lis.forEach(function(li){li.dataset.orig=li.textContent;});note.textContent='رجعنا للوصفة الأصلية زي ما هي.';return;}
   if(kind==='noegg'){
     lis.forEach(function(li,i){
       if(/بيض/.test(li.textContent)){mark(li,li.textContent.replace(/بيض[ةه]?/g,'بديل البيضة: ربع كوب زبادي أو نص موزة مهروسة'));changed++;}
@@ -53,6 +53,7 @@ function remix(kind){
     steps.forEach(function(li){if(/فرن|قلي|اقلي|تحمير|حمّر/.test(li.textContent)){li.style.outline='2px solid #e8b84b';changed++;}});
     note.textContent=changed?'القلاية الهوائية مش بديل مطابق للفرن أو القلي في كل وصفة. ابدأ بحرارة أقل قليلًا وراقب النضج مبكرًا، وقلّب أو رجّ السلة عند الحاجة. الوقت والحرارة بيعتمدوا على نوع الأكل وسمكه وحجم الجهاز؛ ما تعتمدش على تحويل ثابت. الخطوات المحتاجة مراجعة متعلّمة بإطار أصفر.':'الوصفة دي مش محتاجة فرن ولا قلي، القلاية مش هتفرق فيها.';
   }
+  lis.forEach(function(li){li.dataset.orig=li.textContent;});
   if(typeof gtag==='function')gtag('event','remix_takka',{kind:kind,recipe:slug});
 }
 panel.querySelectorAll('[data-remix]').forEach(function(b){b.addEventListener('click',function(){remix(b.dataset.remix);});});
