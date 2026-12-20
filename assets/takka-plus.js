@@ -297,6 +297,7 @@ menuBtn.addEventListener('click',function(){
     if(yieldEl)yieldEl.textContent=scaleServingsText(yieldBase);var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),servingNodes=[];while(walker.nextNode())servingNodes.push(walker.currentNode);servingNodes.forEach(function(n){if(!/(تكفي|يكفي)/.test(n.nodeValue))return;var el=n.parentElement;if(!el||/^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName)||el===yieldEl||el.closest(".ing-sec li,main ol li,.sim,a,[class*=similar],[class*=related]"))return;if(n.__wtServingsBase==null)n.__wtServingsBase=n.nodeValue;n.nodeValue=scaleServingsText(n.__wtServingsBase);});
     items.forEach(function(li){paintIngredient(li,scaleText(li.dataset.wtScaleBase||li.textContent,factor,false));});
     steps.forEach(function(li,i){li.textContent=scaleText(stepBases[i],factor,true);});
+    window.dispatchEvent(new CustomEvent("wt:recipe-scale-updated"));
   }
   window.addEventListener("wt:recipe-content-updated",function(){
     items.forEach(function(li){li.dataset.wtScaleBase=li.textContent.trim();});
@@ -662,7 +663,7 @@ menuBtn.addEventListener('click',function(){
 (function(){
  "use strict";
  var translations={
-  "المقادير":"Ingredients","طريقة التحضير":"Instructions","ليه تنجح؟ التكه":"Chef's tip","وصفات مشابهة":"You may also like",
+  "المعلومات الغذائية التقديرية":"Estimated nutrition information","للحصة الواحدة تقريباً:":"Per serving, approximately:","سعرة":"calories","بروتين":"Protein","كربوهيدرات":"Carbohydrates","دهون":"Fat","قيم تقديرية للاسترشاد، وتختلف حسب المكونات وحجم الحصة.":"These are estimates for guidance and vary with ingredients and serving size.","وصفة من أرشيف وصفة وتكة":"From the Wasfa w Takka recipe archive","قيّم الوصفة ⭐":"Rate this recipe ⭐","جربتها؟ اديها نجوم وقولنا رأيك في التعليقات تحت.":"Tried it? Give it a star rating and share your thoughts in the comments below.","تعليقاتكم وأسئلتكم 💬":"Your comments and questions 💬","جربتوها قبل كده ولا أول مرة؟ اكتبوا رأيكم أو سؤالكم عن الوصفة هنا.":"Have you tried it before? Share your thoughts or ask a question about this recipe.","صلوا على النبي ﷺ":"Peace and blessings be upon the Prophet ﷺ","تواصل وتابعنا:":"Contact and follow us:","قناة تيليجرام":"Telegram channel","قناة واتساب":"WhatsApp channel","كل الحقوق محفوظة":"All rights reserved","من نحن":"About us","تواصل معنا":"Contact us","سياسة الخصوصية":"Privacy policy","شوربات شتوية":"Winter soups","عشاء سريع":"Quick dinners","وصفات اقتصادية":"Budget recipes","الرئيسية":"Home","الوصفات":"Recipes","بحث":"Search","مشترياتي":"My shopping list","التنقل السريع":"Quick navigation","المقادير":"Ingredients","طريقة التحضير":"Instructions","ليه تنجح؟ التكه":"Chef's tip","وصفات مشابهة":"You may also like",
   "▶ شاهد الفيديو":"▶ Watch video","اشترك في القناة":"Subscribe to the channel","كل الوصفات المكتوبة":"All written recipes",
   "وصفة جديدة كل يوم، اشترك عشان توصلك":"Subscribe for a new recipe every day","نسخ المقادير":"Copy ingredients",
   "مشاركة واتساب":"Share on WhatsApp","طباعة الوصفة":"Print recipe","تابع وصفة وتكة على كل المنصات":"Follow Wasfa w Takka on all platforms",
@@ -776,9 +777,26 @@ menuBtn.addEventListener('click',function(){
   while(walker.nextNode()){var n=walker.currentNode,p=n.parentElement;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|OPTION)$/i.test(p.tagName)||p.closest("[translate='no'],#wasfa-translate"))continue;nodes.push(n);}
   nodes.forEach(function(n){translateTextNode(n,toEnglish);});translateAttributes(root,toEnglish);
  }
+ function scaleEnglishIngredient(source,factor){
+  if(factor===1)return source;
+  function fmt(n){if(Math.abs(n-Math.round(n))<0.001)return String(Math.round(n));var fr=[[0.25,"¼"],[0.5,"½"],[0.75,"¾"]];for(var i=0;i<fr.length;i++)if(Math.abs(n-fr[i][0])<0.001)return fr[i][1];return String(Math.round(n*100)/100);}
+  return String(source).replace(/(^|[^\\w.])((?:\\d+(?:\\.\\d+)?|½|¼|¾))(\\s*)(g|kg|ml|l|tbsp|tsp|cups?|cloves?|eggs?|slices?|pieces?|onions?|lemons?|servings?)(?=$|[^\\w])/gi,function(all,prefix,num,space,unit){var n=num==="½"?0.5:(num==="¼"?0.25:(num==="¾"?0.75:parseFloat(num)));return prefix+fmt(n*factor)+space+unit;});
+ }
+ function translateScaledIngredients(){
+  if(!english)return;
+  var factor=Number(window.__wtScaleFactor)||1;
+  document.querySelectorAll(".ing-sec li").forEach(function(li){
+   var base=(li.dataset.wtScaleBase||"").trim(),translated=translations[base];
+   if(!translated)return;
+   var target=li.querySelector(".wt-ingredient-label")||li,arabic=target.textContent,output=scaleEnglishIngredient(translated,factor);
+   target.textContent=output;
+   var node=target.firstChild;
+   if(node&&node.nodeType===3)originals.set(node,{source:arabic,last:output});
+  });
+ }
  function setLanguage(toEnglish){
   english=!!toEnglish;document.documentElement.lang=english?"en":"ar";document.documentElement.dir=english?"ltr":"rtl";
-  document.body.classList.toggle("wt-english",english);translateTree(document.body,english);
+  document.body.classList.toggle("wt-english",english);translateTree(document.body,english);if(english)translateScaledIngredients();
   var btn=document.querySelector("#wasfa-translate .wt-globe");
   if(btn){btn.textContent=english?"🌐 العربية":"🌐 English";btn.setAttribute("aria-label",english?"Switch to Arabic":"Switch to English");}
   var status=document.querySelector("#wasfa-translate .wt-status");
@@ -798,7 +816,8 @@ menuBtn.addEventListener('click',function(){
   document.addEventListener("click",function(e){if(!old.contains(e.target))panel.hidden=true;});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){panel.hidden=true;toggle.focus();}});
   try{if(sessionStorage.getItem("wt-language")==="en"&&supportedPage)setLanguage(true);}catch(e){}
-  new MutationObserver(function(records){if(!english)return;records.forEach(function(rec){if(rec.type==="characterData"){translateTextNode(rec.target,true);return;}rec.addedNodes.forEach(function(n){if(n.nodeType===1||n.nodeType===3)translateTree(n,true);});});}).observe(document.body,{childList:true,characterData:true,subtree:true});
+  window.addEventListener("wt:recipe-scale-updated",function(){if(english)translateScaledIngredients();});
+   new MutationObserver(function(records){if(!english)return;records.forEach(function(rec){if(rec.type==="characterData"){translateTextNode(rec.target,true);return;}rec.addedNodes.forEach(function(n){if(n.nodeType===1||n.nodeType===3)translateTree(n,true);});});}).observe(document.body,{childList:true,characterData:true,subtree:true});
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
