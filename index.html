@@ -594,114 +594,57 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
 <link rel="stylesheet" href="assets/takka-plus.css">
-  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261220b">\n<style id="preview-mobile-readability-fix">
-#recent-recipes{background:#211609;color:#f5ead2;border-radius:20px;box-shadow:0 10px 28px rgba(0,0,0,.12)}
-#recent-recipes h2{color:#fff0d2}
-#recent-recipes p{color:#ead9b8!important;opacity:1;line-height:1.85}
-#recent-recipes .recent-card span{color:#fff0d2}
-#recipes .card-body h3{color:var(--ink)}
-#recipes .card-body p,.sec-head p,.note,.result-count{color:var(--muted);opacity:1}
-.wt-quick-start .wt-quick-heading p,.wt-quick-copy small{color:#e3d0ae}
-@media(max-width:760px){
-  html,body{max-width:100%;overflow-x:clip}
-  .hero-inner,.hero-grid,.hero-copy,.hero-visual,.hero-arch,.wrap,.sec-head,.grid,.card,.card-body,.recent-grid,.recent-card,.wt-quick-start,.wt-quick-card{min-width:0;max-width:100%}
-  .hero-grid{grid-template-columns:minmax(0,1fr);gap:1.4rem}
-  .hero h1{font-size:clamp(2.6rem,11vw,4.2rem)}
-  .hero-cta{max-width:100%;flex-wrap:wrap}
-  .hero-cta .btn{max-width:100%;white-space:normal;justify-content:center}
-  .hero p.lead,.sec-head p,.card-body h3,.card-body p,.recent-card span{overflow-wrap:anywhere}
-  #recent-recipes{margin-inline:1rem!important;width:auto;max-width:none;padding:1rem!important}
-  .wt-quick-start{padding-inline:1rem}
+  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261220b">
+<style id="homepage-mobile-layout-repair">
+@media (max-width:760px) {
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  .hero{overflow:hidden}
+  .hero-inner.wrap,main>section.wrap,.wt-quick-start,#recipes{box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin-inline:auto}
+  .hero-inner.wrap{padding:2.25rem 16px 2rem}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.35rem;min-width:0}
+  .hero-copy,.hero-visual,.hero-arch{width:100%;min-width:0;max-width:100%}
+  .hero-copy{text-align:center;padding:0}
+  .hero .latin{letter-spacing:.16em;text-indent:.16em}
+  .hero h1{display:block;width:100%;max-width:100%;margin:.45rem auto .35rem;padding:0;font-size:clamp(2.15rem,9vw,3rem);line-height:1.35;white-space:normal;overflow:visible;overflow-wrap:normal;word-break:normal}
+  .hero h1 .w{white-space:normal}
+  .hero .hook,.hero p.lead,.hero-note{box-sizing:border-box;width:100%;max-width:100%;margin-inline:auto;padding-inline:0;text-align:center;line-height:1.8;white-space:normal;overflow-wrap:anywhere}
+  .hero .hook{font-size:clamp(1.15rem,4.8vw,1.5rem)}
+  .hero p.lead{font-size:1rem}
+  .hero-note{font-size:.86rem}
+  .hero-note bdi{white-space:normal}
+  .hero-cta{width:100%;max-width:100%;justify-content:center;gap:.55rem}
+  .hero-cta .btn{flex:1 1 9rem;min-width:0;max-width:100%;padding-inline:.9rem;white-space:normal;text-align:center;justify-content:center}
+  .features{width:100%;min-width:0;margin-top:1.5rem}
+  .feature{min-width:0;width:100%;padding:.9rem 1rem}
+  .feature>div{min-width:0;flex:1}
+  .feature strong,.feature span{white-space:normal;overflow-wrap:anywhere;color:#f4e3c7}
+  .feature strong{color:#fff3df}
+  .wt-quick-start{padding:0 16px;margin:1rem auto 1.5rem}
+  .wt-quick-heading{text-align:center;padding-inline:0}
+  .wt-quick-heading h2{color:#fff0d2;line-height:1.45;overflow-wrap:anywhere}
+  .wt-quick-heading p{color:#e3d0ae}
+  .wt-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;min-width:0}
+  .wt-quick-card{box-sizing:border-box;display:flex;width:100%;min-width:0;max-width:100%;gap:.5rem;padding:.8rem .6rem;opacity:1;background:#2b1b0b;border:1px solid #b98b35;color:#fff3dc}
+  .wt-quick-primary{background:#49300e;border-color:#e8b84b}
+  .wt-quick-copy{flex:1 1 auto;min-width:0}
+  .wt-quick-copy strong{color:#fff3dc;font-size:.86rem;line-height:1.5;overflow-wrap:anywhere}
+  .wt-quick-copy small{color:#f0dfbf;font-size:.73rem;line-height:1.5;overflow-wrap:anywhere}
+  .wt-quick-arrow{flex:0 0 auto}
+  #recent-recipes{box-sizing:border-box;width:calc(100% - 32px);max-width:100%;margin:1.5rem auto;padding:1rem}
+  #recent-recipes h2,#recent-recipes p,#recent-recipes .recent-card span{color:#fff0d2;overflow-wrap:anywhere}
+  #recipes{padding:2.5rem 16px 1rem}
+  #recipes .sec-head{width:100%;max-width:100%;margin:0 auto 1.4rem;padding-inline:0}
+  #recipes .sec-head h2,#recipes .sec-head p,#recipes .orn{max-width:100%;overflow-wrap:anywhere}
+  #recipes .sec-head p{color:#e3d0ae}
+  #recipes .toolbar{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;gap:.8rem}
+  #recipes #searchBox.search{position:relative;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:auto;min-height:0;overflow:visible;margin:0;padding:0}
+  #recipes #searchBox input#searchInput{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:56px;min-height:56px;margin:0;padding:10px 3rem;border-radius:16px;font-size:16px;line-height:1.5;-webkit-appearance:none;appearance:none}
+  #recipes #searchBox>svg,#recipes #searchBox .clear{top:50%;transform:translateY(-50%);translate:none}
+  #recipes .sec-head p,#recipes .result-count,#recipes .card-body p{opacity:1}
+  #recipes .result-count{color:#e3d0ae;line-height:1.8}
+  #recipes .card-body h3{overflow-wrap:anywhere}
 }
-</style>
-
-<style id="homepage-mobile-overflow-final">
-@media (max-width: 760px) {
-  html, body { width:100%; max-width:100%; overflow-x:hidden; }
-  header.hero { width:100%; overflow:visible; }
-  header.hero .hero-inner.wrap {
-    box-sizing:border-box !important; width:100% !important; max-width:100% !important;
-    padding:2.4rem 18px 2rem !important; margin:0 auto !important;
-  }
-  header.hero .hero-grid, header.hero .hero-copy {
-    display:grid; grid-template-columns:minmax(0,1fr); width:100% !important;
-    min-width:0 !important; max-width:100% !important; justify-items:stretch;
-  }
-  header.hero .hero-copy { display:block; text-align:center !important; }
-  header.hero .latin { letter-spacing:.18em; text-indent:.18em; max-width:100%; }
-  header.hero h1 {
-    display:block; width:100%; max-width:100%; box-sizing:border-box;
-    margin:.55rem auto .35rem !important; padding:0 .1rem;
-    font-size:clamp(2.15rem,9.2vw,3.35rem) !important;
-    line-height:1.42 !important; letter-spacing:0;
-    white-space:normal !important; overflow:visible !important;
-    overflow-wrap:normal !important; word-break:normal !important;
-    text-align:center;
-  }
-  header.hero h1 .w { display:inline !important; white-space:nowrap; }
-  header.hero .hook, header.hero p.lead, header.hero .hero-note {
-    box-sizing:border-box; width:100% !important; max-width:100% !important;
-    margin-inline:auto !important; padding-inline:0 !important;
-    text-align:center !important; line-height:1.85 !important;
-    overflow-wrap:break-word !important; word-break:normal !important;
-  }
-  header.hero .hero-note { font-size:.88rem !important; }
-  header.hero .hero-note bdi { white-space:normal !important; }
-  header.hero .hero-cta { width:100%; max-width:100%; justify-content:center; }
-  header.hero .hero-cta .btn { min-width:0; flex:1 1 9rem; }
-  header.hero .features { width:100%; max-width:100%; }
-  header.hero .feature { box-sizing:border-box; width:100%; min-width:0; }
-  header.hero .feature > div { min-width:0; }
-  header.hero .feature strong, header.hero .feature span {
-    white-space:normal !important; overflow-wrap:break-word !important;
-  }
-
-  .wt-quick-start {
-    box-sizing:border-box !important; width:100% !important; max-width:100% !important;
-    margin:1rem auto 1.5rem !important; padding:0 18px !important;
-  }
-  .wt-quick-grid { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:.65rem !important; }
-  .wt-quick-card {
-    box-sizing:border-box; width:100%; min-width:0; max-width:100%;
-    padding:.85rem .7rem !important; gap:.55rem !important;
-    background:#2b1b0b !important; border:1px solid #b98b35 !important;
-    color:#fff3dc !important; opacity:1 !important;
-  }
-  .wt-quick-primary { background:#49300e !important; border-color:#e8b84b !important; }
-  .wt-quick-icon { flex:0 0 34px; width:34px; height:34px; }
-  .wt-quick-copy { flex:1 1 auto; min-width:0; }
-  .wt-quick-copy strong { color:#fff3dc !important; font-size:.88rem !important; line-height:1.55 !important; }
-  .wt-quick-copy small { color:#f0dfbf !important; font-size:.74rem !important; line-height:1.55 !important; }
-  .wt-quick-arrow { flex:0 0 auto; }
-
-  section#recipes.wrap {
-    box-sizing:border-box; width:100% !important; max-width:100% !important;
-    margin-inline:auto !important; padding-inline:18px !important;
-  }
-  #recipes .toolbar { display:grid !important; grid-template-columns:minmax(0,1fr) !important; width:100%; min-width:0; gap:.8rem; }
-  #recipes #searchBox.search {
-    position:relative !important; display:block !important;
-    box-sizing:border-box !important; width:100% !important; min-width:0 !important;
-    min-height:60px !important; height:auto !important; overflow:visible !important;
-    padding:0 !important; margin:0 !important;
-  }
-  #recipes #searchBox input#searchInput {
-    display:block !important; box-sizing:border-box !important;
-    width:100% !important; min-width:0 !important; max-width:100% !important;
-    height:60px !important; min-height:60px !important;
-    padding:12px 3rem !important; margin:0 !important;
-    border-radius:16px !important; font-size:16px !important; line-height:1.5 !important;
-    -webkit-appearance:none; appearance:none;
-  }
-  #recipes #searchBox > svg { top:30px !important; transform:translateY(-50%) !important; translate:none !important; }
-  #recipes #searchBox .clear { top:30px !important; transform:translateY(-50%) !important; }
-}
-@media (max-width:380px) {
-  header.hero h1 { font-size:2.1rem !important; }
-  .wt-quick-card { padding:.7rem .55rem !important; }
-  .wt-quick-copy strong { font-size:.82rem !important; }
-  .wt-quick-copy small { font-size:.7rem !important; }
-}
+@media(max-width:380px){.hero-inner.wrap{padding-inline:14px}.hero h1{font-size:2.1rem}.wt-quick-start,#recipes{padding-inline:14px}.wt-quick-card{padding:.7rem .5rem;gap:.4rem}.wt-quick-copy strong{font-size:.82rem}.wt-quick-copy small{font-size:.69rem}}
 </style>
 </head>
 <body>
@@ -728,7 +671,9 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
       </div>
 
       <div class="hero-visual">
-        <div class="hero-arch">\n          <img src="assets/hero-spinach.jpg" alt="صورة من وصفات وصفة وتكة" width="720" height="540" fetchpriority="high" decoding="async" />\n        </div>
+        <div class="hero-arch">
+          <img src="assets/hero-spinach.jpg" alt="صورة من وصفات وصفة وتكة" width="720" height="540" fetchpriority="high" decoding="async" />
+        </div>
       </div>
     </div>
 
@@ -753,7 +698,8 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
   <div class="marquee-track" id="marqueeTrack"></div>
 </div>
 
-<main>\n  <section class="wt-quick-start wrap" aria-label="ابدأ التصفح">
+<main>
+  <section class="wt-quick-start wrap" aria-label="ابدأ التصفح">
   <div class="wt-quick-heading">
     <span class="wt-quick-kicker">اختار اللي يناسبك</span>
     <h2>محتاج إيه النهارده؟</h2>
@@ -2050,5 +1996,6 @@ document.addEventListener("click",function(e){
 })();
 </script>
 <script src="assets/takka-plus.js?v=20261220n" defer></script>
-  <script src="assets/takka-mobile-nav.js?v=20261220a" defer></script>\n</body>
+  <script src="assets/takka-mobile-nav.js?v=20261220a" defer></script>
+</body>
 </html>
