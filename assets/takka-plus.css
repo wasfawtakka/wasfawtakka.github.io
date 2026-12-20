@@ -207,3 +207,6 @@
   .ing-sec li{gap:.5rem;padding:.55rem!important}
   .tools button,.tools a{font-size:.84rem!important}
 }
+
+/* نص المقادير بعد تحديث الكمية: يحافظ على الالتفاف بجوار مربع الاختيار */
+@media(max-width:600px){.ing-sec li .wt-ingredient-label{flex:1;min-width:0}}
