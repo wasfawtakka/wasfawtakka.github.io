@@ -161,6 +161,7 @@ menuBtn.addEventListener('click',function(){
 /* تغيير كمية الوصفة: حساب المقادير بوحدات القياس والعدد */
 (function(){
   if(location.pathname.indexOf("/recipes/")===-1)return;
+  var slug=location.pathname.split("/").pop().replace(".html","");
   var items=[].slice.call(document.querySelectorAll(".ing-sec li"));
   var steps=[].slice.call(document.querySelectorAll("main ol li"));
   if(!items.length)return;
@@ -285,7 +286,7 @@ menuBtn.addEventListener('click',function(){
       }
       document.querySelectorAll(".ing-sec li").forEach(function(li){
         var item=li.textContent.trim();
-        var cb=li.querySelector(".ing-check");if(!item||(cb&&cb.checked)||li.classList.contains("done")||/اختياري|حسب الرغبة|ملح(?:\\s|$)/.test(item)){skipped++;return;}
+        var cb=li.querySelector(".ing-check");if(!item||(cb&&cb.checked)||li.classList.contains("done")||/اختياري|حسب الرغبة|ملح(?:\s|$)/.test(item)){skipped++;return;}
         var key=keyOf(item);
         var existing=list.find(function(entry){return entry.recipe===recipeName&&keyOf(entry.item||"")===key;});
         if(existing){
