@@ -733,6 +733,29 @@ menuBtn.addEventListener('click',function(){
   "اسكب الشوربة الساخنة في الأطباق وزيّنها بالخبز المحمص والكزبرة وعصرة الليمون الطازجة.":"Ladle the hot soup into bowls and garnish with the toasted pita, fresh coriander and a squeeze of fresh lemon juice.",
   "تكة الشيف: تشويح الخضار قبل إضافة العدس هو سر النكهة الغنية من أول معلقة.":"Chef's tip: Sautéing the vegetables before adding the lentils builds a deeper flavour from the very first spoonful.",
   "نزلت 18 ديسمبر 2026":"Published December 18, 2026",
+  "طريقة عمل المقلوبة الملكية بالدجاج والباذنجان والمكسرات":"Royal Chicken Maqluba with Eggplant and Nuts",
+  "طريقة عمل المقلوبة بالدجاج والباذنجان متماسكة قالب واحد ما يقعش، السر في ترتيب الطبقات والراحة قبل القلب.":"A beautifully set chicken and eggplant maqluba that holds its shape when turned out. The secret is careful layering and resting before flipping.",
+  "المطبخ الشامي · أرز ودجاج · تحضير نحو 30 دقيقة · طهي نحو 1 ساعة · تكفي 4 أشخاص":"Levantine cuisine · Rice and chicken · Prep: about 30 min · Cook: about 1 hr · Serves 4",
+  "المطبخ الشامي · أرز ودجاج":"Levantine cuisine · Rice and chicken",
+  "أرز ودجاج":"Rice and chicken",
+  "670 جرام دجاج مقطع":"670 g chicken pieces",
+  "335 جرام باذنجان شرائح":"335 g eggplant, sliced",
+  "200 جرام بطاطس شرائح":"200 g potatoes, sliced",
+  "370 جرام أرز بسمتي منقوع":"370 g basmati rice, soaked",
+  "100 جرام بصل + 100 جرام شرائح طماطم":"100 g onion + 100 g sliced tomatoes",
+  "قرفة وهيل وورق غار وقرنفل":"Cinnamon, cardamom, bay leaves and cloves",
+  "بهارات مقلوبة وكركم وملح وبهارات مشكلة":"Maqluba spice mix, turmeric, salt and mixed spices",
+  "640 مل مرق دجاج ساخن":"640 ml hot chicken stock",
+  "20 جرام سمن لتحمير الدجاج":"20 g ghee, for browning the chicken",
+  "لوز وصنوبر محمص وكزبرة ورمان للتزيين":"Toasted almonds and pine nuts, coriander and pomegranate, for garnish",
+  "اقلي شرائح الباذنجان والبطاطس في زيت ساخن حتى تأخذ لوناً ذهبياً وصفّها على ورق المطبخ.":"Fry the eggplant and potato slices in hot oil until golden. Drain on paper towels.",
+  "حمّر قطع الدجاج في السمن حتى تأخذ لوناً ذهبياً، ثم اسلقها مع البصل والقرفة والهيل وورق الغار والملح حتى تنضج واحتفظ بالمرق الساخن.":"Brown the chicken pieces in the ghee. Simmer with the onion, cinnamon, cardamom, bay leaves and salt until cooked through. Reserve the hot stock.",
+  "جهّز الأرز صراحة: صفِّ 370 جرام الأرز البسمتي المنقوع من ماء النقع، وقلّبه مع بهارات المقلوبة والقرفة والكركم والملح حتى يتوزع التتبيل على كل حبة.":"Prepare the rice: drain the soaked basmati rice and toss it with the maqluba spices, cinnamon, turmeric and salt until every grain is coated.",
+  "في قدر غير لاصق رصّ شرائح الطماطم في القاع، ثم الدجاج المحمر، وغلّف الجوانب بشرائح الباذنجان والبطاطس، ثم ضع الأرز المتبّل فوقها وسوِّ سطحه.":"In a non-stick pot, arrange the tomato slices on the bottom, followed by the browned chicken. Line the sides with eggplant and potato, then add the seasoned rice and level the top.",
+  "اسكب مرق الدجاج الساخن بهدوء فوق الأرز، وغطِّ القدر على نار هادئة 20 دقيقة، ثم اتركه يرتاح 10 دقائق قبل القلب.":"Gently pour the hot chicken stock over the rice. Cover and cook over low heat for 20 minutes, then rest for 10 minutes before flipping.",
+  "اقلب القدر على طبق التقديم وارفعه بهدوء، وزيّنها باللوز والصنوبر المحمص والكزبرة والرمان.":"Invert the pot onto a serving platter and carefully lift it away. Garnish with toasted almonds, pine nuts, coriander and pomegranate.",
+  "تكة الشيف: الراحة 10 دقائق قبل القلب هي سر القالب المتماسك اللي يرفع الراس.":"Chef's tip: Resting the maqluba for 10 minutes before flipping is the secret to a neat, firm shape that holds together.",
+  "تنزل 23 ديسمبر 2026":"Coming December 23, 2026",
   "المقلوبة الملكية بالدجاج والباذنجان":"Royal Chicken and Eggplant Maqluba","كفتة لا تفك من السيخ":"Kofta That Stays on the Skewer",
   "الجريش النجدي بالدجاج والمسمنة":"Najdi Jareesh with Chicken and Onion Topping",
   "نودلز اللحم الآسيوية بصوص المطاعم اللامع":"Asian Beef Noodles with Glossy Restaurant-Style Sauce",
@@ -773,7 +796,7 @@ menuBtn.addEventListener('click',function(){
   "الجريش النجدي بالدجاج والمسمنة":"Najdi Jareesh with Chicken and Onion Topping",
   "▶ شاهد الفيديو على إنستجرام":"▶ Watch the video on Instagram"
  };
- var supported={"kibbeh-bil-laban.html":true,"spinach-pasta.html":true,"lentil-soup.html":true,"chicken-biryani.html":true};
+ var supported={"kibbeh-bil-laban.html":true,"spinach-pasta.html":true,"lentil-soup.html":true,"chicken-biryani.html":true,"chicken-maqluba.html":true};
  var originals=new WeakMap(),attrOriginals=new WeakMap(),english=false;
  function pageSupported(){var p=location.pathname.toLowerCase();return Object.keys(supported).some(function(k){return p.endsWith(k);});}
  function scaleEnglishIngredient(source,factor){
