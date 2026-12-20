@@ -164,4 +164,3 @@
 }
 
 
-@media(max-width:760px){#wasfa-translate{position:static!important;top:auto!important;left:auto!important;right:auto!important;z-index:auto!important;display:block;width:max-content;max-width:calc(100% - 24px);margin:1rem 12px 1rem auto}#wasfa-translate .wt-panel{position:relative;top:auto;left:auto;margin-top:8px;width:min(260px,calc(100vw - 24px));max-height:55vh}}
