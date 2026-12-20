@@ -392,10 +392,28 @@ menuBtn.addEventListener('click',function(){
  function refreshBox(items){
   var box=document.getElementById("shopBox");if(!box)return;
   var groups=[];try{groups=JSON.parse(localStorage.getItem("wt-shop")||"[]")}catch(e){}if(!Array.isArray(groups))groups=[];
-  var count=groups.reduce(function(n,g){return n+(Array.isArray(g.items)?g.items.length:0);},0),summary=box.querySelector("summary");
+  var count=groups.reduce(function(n,g){return n+(Array.isArray(g.items)?g.items.length:0);},0);
+  var summary=box.querySelector("summary");
   if(summary)summary.textContent="قائمة التسوق ("+count+" صنف) — اضغط للعرض أو الإخفاء";
-  var heading=Array.prototype.slice.call(box.querySelectorAll("h3")).find(function(el){var t=el.firstChild&&el.firstChild.nodeType===3?el.firstChild.textContent.trim():el.textContent.replace("احذف المجموعة","").trim();return titleKey(t)===titleKey(recipeName);});
-  if(heading){var ul=heading.nextElementSibling;if(ul&&ul.tagName==="UL"){ul.textContent="";items.forEach(function(item){var li=document.createElement("li");li.textContent=item;ul.appendChild(li);});}}
+  var group=groups.find(function(g){return g&&titleKey(g.title||"")===titleKey(recipeName);});
+  var heading=Array.prototype.slice.call(box.querySelectorAll("h3")).find(function(el){
+    var t=el.firstChild&&el.firstChild.nodeType===3?el.firstChild.textContent.trim():el.textContent.replace("احذف المجموعة","").trim();
+    return titleKey(t)===titleKey(recipeName);
+  });
+  if(!group){
+    if(heading){var oldList=heading.nextElementSibling;heading.remove();if(oldList&&oldList.tagName==="UL")oldList.remove();}
+    if(!box.querySelector("h3")&&!box.querySelector("p")){
+      var empty=document.createElement("p");empty.textContent="القائمة فاضية دلوقتي. اضغط «ضيف لقائمة التسوق» لإضافة المقادير هنا.";box.appendChild(empty);
+    }
+    return;
+  }
+  var empty=box.querySelector("p");if(empty)empty.remove();
+  if(!heading){heading=document.createElement("h3");heading.textContent=group.title;box.appendChild(heading);}
+  else {var titleNode=heading.firstChild;if(titleNode&&titleNode.nodeType===3)titleNode.textContent=group.title;}
+  var ul=heading.nextElementSibling;
+  if(!ul||ul.tagName!=="UL"){ul=document.createElement("ul");heading.after(ul);}
+  ul.textContent="";
+  group.items.forEach(function(item){var li=document.createElement("li");li.textContent=item;ul.appendChild(li);});
  }
  function addAll(e){
   if(e){e.preventDefault();e.stopPropagation();}
