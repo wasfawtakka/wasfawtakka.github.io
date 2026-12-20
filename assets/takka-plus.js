@@ -671,7 +671,11 @@ menuBtn.addEventListener('click',function(){
   "المطبخ الآسيوي":"Asian cuisine","المطبخ المكسيكي":"Mexican cuisine","مشويات":"Grilled dishes","أكلة تراثية":"Traditional dish",
   "→ كل الوصفات":"→ All recipes","كل الوصفات":"All recipes","يوتيوب":"YouTube","تيك توك":"TikTok","إنستجرام":"Instagram","فيسبوك":"Facebook","تيليجرام":"Telegram",
   "احذف المجموعة":"Remove group","انسخ القائمة":"Copy shopping list","اتنسخت ✓":"Copied ✓","ابعتها واتساب":"Send via WhatsApp","فضّي القائمة":"Clear list",
-  "ضيف لقائمة التسوق":"Add to shopping list","أضف لقائمة التسوق":"Add to shopping list","اتضافت للقائمة ✓":"Added to list ✓","قائمة التسوق":"Shopping list","صنف":"item","أصناف":"items",
+  "ضيف لقائمة التسوق":"Add to shopping list","أضف لقائمة التسوق":"Add to shopping list","ضيف المقادير لقائمة التسوق":"Add ingredients to shopping list","ضيف كل المقادير لقائمة التسوق":"Add all ingredients to shopping list","اتضافت للقائمة ✓":"Added to list ✓","قائمة التسوق":"Shopping list","صنف":"item","أصناف":"items",
+  "النصف":"Half","الأصلية":"Original","الضعف":"Double","3 أضعاف":"Triple","كمية الوصفة:":"Recipe quantity:","تغيير كمية المقادير":"Adjust ingredient quantities",
+  "ريمكس التكة":"Chef Remix","عدّل الوصفة على ظروفك، والتغيير هيتعلّم بالأصفر. الأصل دايماً موجود بزر الرجوع.":"Adapt the recipe to your needs. Changes are highlighted in yellow, and you can always restore the original recipe.",
+  "من غير بيض":"Egg-free","أرخص":"Budget-friendly","في القلاية الهوائية":"Air fryer","ارجع للأصل":"Restore original","اسمع الخطوات بصوت عربي":"Listen to the steps in Arabic","وقف الصوت":"Stop audio","ضيف الوصفة دي للمنيو":"Add this recipe to the menu","في المنيو بتاعك ✓ — افتح المنيو":"In your menu ✓ — Open menu",
+  "وضع الطبخ خطوة خطوة":"Step-by-step cooking mode","اللي قبلها":"Previous","اللي بعدها":"Next","خروج":"Close","مؤقت":"Timer","خلص الوقت!":"Time is up!",
   "القائمة فاضية دلوقتي. اضغط «ضيف لقائمة التسوق» وهنحفظ":"Your list is empty. Tap “Add to shopping list” and we’ll save",
   "قائمة تسوق — وصفة وتكة":"Shopping list — Wasfa w Takka",
   "تابع وصفة وتكة على كل المنصات":"Follow Wasfa w Takka on all platforms",
@@ -737,7 +741,11 @@ menuBtn.addEventListener('click',function(){
   var translated=translations[key];
   if(toEnglish&&!translated){
    var summary=key.match(/^قائمة التسوق \\((\\d+) صنف\\) — اضغط للعرض أو الإخفاء$/);
+   var timer=key.match(/^⏱ مؤقت (\\d+) دقيقة$/);
+   var step=key.match(/^خطوة (\\d+) من (\\d+)$/);
    if(summary)translated="Shopping list ("+summary[1]+" items) — tap to show or hide";
+   else if(timer)translated="⏱ "+timer[1]+"-minute timer";
+   else if(step)translated="Step "+step[1]+" of "+step[2];
    else if(key.indexOf("القائمة فاضية دلوقتي. اضغط")===0)translated="Your list is empty. Tap “Add to shopping list” and the ingredients will be saved here under this recipe name.";
   }
   node.nodeValue=toEnglish&&translated?leading+translated+trailing:source;
