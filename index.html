@@ -614,6 +614,95 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
   .wt-quick-start{padding-inline:1rem}
 }
 </style>
+
+<style id="homepage-mobile-overflow-final">
+@media (max-width: 760px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  header.hero { width:100%; overflow:visible; }
+  header.hero .hero-inner.wrap {
+    box-sizing:border-box !important; width:100% !important; max-width:100% !important;
+    padding:2.4rem 18px 2rem !important; margin:0 auto !important;
+  }
+  header.hero .hero-grid, header.hero .hero-copy {
+    display:grid; grid-template-columns:minmax(0,1fr); width:100% !important;
+    min-width:0 !important; max-width:100% !important; justify-items:stretch;
+  }
+  header.hero .hero-copy { display:block; text-align:center !important; }
+  header.hero .latin { letter-spacing:.18em; text-indent:.18em; max-width:100%; }
+  header.hero h1 {
+    display:block; width:100%; max-width:100%; box-sizing:border-box;
+    margin:.55rem auto .35rem !important; padding:0 .1rem;
+    font-size:clamp(2.15rem,9.2vw,3.35rem) !important;
+    line-height:1.42 !important; letter-spacing:0;
+    white-space:normal !important; overflow:visible !important;
+    overflow-wrap:normal !important; word-break:normal !important;
+    text-align:center;
+  }
+  header.hero h1 .w { display:inline !important; white-space:nowrap; }
+  header.hero .hook, header.hero p.lead, header.hero .hero-note {
+    box-sizing:border-box; width:100% !important; max-width:100% !important;
+    margin-inline:auto !important; padding-inline:0 !important;
+    text-align:center !important; line-height:1.85 !important;
+    overflow-wrap:break-word !important; word-break:normal !important;
+  }
+  header.hero .hero-note { font-size:.88rem !important; }
+  header.hero .hero-note bdi { white-space:normal !important; }
+  header.hero .hero-cta { width:100%; max-width:100%; justify-content:center; }
+  header.hero .hero-cta .btn { min-width:0; flex:1 1 9rem; }
+  header.hero .features { width:100%; max-width:100%; }
+  header.hero .feature { box-sizing:border-box; width:100%; min-width:0; }
+  header.hero .feature > div { min-width:0; }
+  header.hero .feature strong, header.hero .feature span {
+    white-space:normal !important; overflow-wrap:break-word !important;
+  }
+
+  .wt-quick-start {
+    box-sizing:border-box !important; width:100% !important; max-width:100% !important;
+    margin:1rem auto 1.5rem !important; padding:0 18px !important;
+  }
+  .wt-quick-grid { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:.65rem !important; }
+  .wt-quick-card {
+    box-sizing:border-box; width:100%; min-width:0; max-width:100%;
+    padding:.85rem .7rem !important; gap:.55rem !important;
+    background:#2b1b0b !important; border:1px solid #b98b35 !important;
+    color:#fff3dc !important; opacity:1 !important;
+  }
+  .wt-quick-primary { background:#49300e !important; border-color:#e8b84b !important; }
+  .wt-quick-icon { flex:0 0 34px; width:34px; height:34px; }
+  .wt-quick-copy { flex:1 1 auto; min-width:0; }
+  .wt-quick-copy strong { color:#fff3dc !important; font-size:.88rem !important; line-height:1.55 !important; }
+  .wt-quick-copy small { color:#f0dfbf !important; font-size:.74rem !important; line-height:1.55 !important; }
+  .wt-quick-arrow { flex:0 0 auto; }
+
+  section#recipes.wrap {
+    box-sizing:border-box; width:100% !important; max-width:100% !important;
+    margin-inline:auto !important; padding-inline:18px !important;
+  }
+  #recipes .toolbar { display:grid !important; grid-template-columns:minmax(0,1fr) !important; width:100%; min-width:0; gap:.8rem; }
+  #recipes #searchBox.search {
+    position:relative !important; display:block !important;
+    box-sizing:border-box !important; width:100% !important; min-width:0 !important;
+    min-height:60px !important; height:auto !important; overflow:visible !important;
+    padding:0 !important; margin:0 !important;
+  }
+  #recipes #searchBox input#searchInput {
+    display:block !important; box-sizing:border-box !important;
+    width:100% !important; min-width:0 !important; max-width:100% !important;
+    height:60px !important; min-height:60px !important;
+    padding:12px 3rem !important; margin:0 !important;
+    border-radius:16px !important; font-size:16px !important; line-height:1.5 !important;
+    -webkit-appearance:none; appearance:none;
+  }
+  #recipes #searchBox > svg { top:30px !important; transform:translateY(-50%) !important; translate:none !important; }
+  #recipes #searchBox .clear { top:30px !important; transform:translateY(-50%) !important; }
+}
+@media (max-width:380px) {
+  header.hero h1 { font-size:2.1rem !important; }
+  .wt-quick-card { padding:.7rem .55rem !important; }
+  .wt-quick-copy strong { font-size:.82rem !important; }
+  .wt-quick-copy small { font-size:.7rem !important; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#recipes">تخطَّ إلى الوصفات</a>
