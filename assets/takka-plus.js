@@ -196,11 +196,14 @@ menuBtn.addEventListener('click',function(){
     btn.textContent="🛒 ضيف المقادير لقائمة مشترياتي";
     btn.onclick=function(){
       var list=[];try{list=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]")}catch(e){}
+      var recipeName=h.textContent.trim(),added=0;
       document.querySelectorAll(".ing-sec li").forEach(function(li){
-        list.push({recipe:h.textContent.trim(),item:li.textContent.trim(),done:false});
+        var item=li.textContent.trim();
+        var exists=list.some(function(entry){return entry.recipe===recipeName&&entry.item===item;});
+        if(!exists){list.push({recipe:recipeName,item:item,done:false});added++;}
       });
       try{localStorage.setItem("wasfa-shopping",JSON.stringify(list))}catch(e){}
-      btn.textContent="✓ اتضافت لقائمة المشتريات — افتح القائمة من صفحة المشتريات";
+      btn.textContent=added?"✓ اتضافت المقادير الجديدة — افتح قائمة المشتريات":"✓ مقادير الوصفة دي موجودة بالفعل في القائمة";
     };
     first.parentNode.insertBefore(btn,first);
   }
