@@ -662,6 +662,9 @@ menuBtn.addEventListener('click',function(){
 (function(){
  "use strict";
  var translations={
+  "فيديو جديد كل يوم · وصفات مكتوبة بـالمقادير · تابعنا على 9 منصات":"A new video every day · Written recipes with exact quantities · Follow us on 9 platforms",
+  "فيديو جديد كل يوم · وصفات مكتوبة بالمقادير · تابعنا على 9 منصات":"A new video every day · Written recipes with exact quantities · Follow us on 9 platforms",
+  "فيديو جديد كل يوم · وصفات تراثية بخطوات واضحة · تابعنا على 9 منصات":"A new video every day · Heritage recipes with clear steps · Follow us on 9 platforms",
   "📱 ثبّت تطبيق وصفة وتكة":"📱 Download the Wasfa w Takka App","المعلومات الغذائية التقديرية":"Estimated nutrition information","للحصة الواحدة تقريباً:":"Per serving, approximately:","سعرة":"calories","بروتين":"Protein","كربوهيدرات":"Carbohydrates","دهون":"Fat","قيم تقديرية للاسترشاد، وتختلف حسب المكونات وحجم الحصة.":"These are estimates for guidance and vary with ingredients and serving size.","وصفة من أرشيف وصفة وتكة":"From the Wasfa w Takka recipe archive","قيّم الوصفة ⭐":"Rate this recipe ⭐","جربتها؟ اديها نجوم وقولنا رأيك في التعليقات تحت.":"Tried it? Give it a star rating and share your thoughts in the comments below.","تعليقاتكم وأسئلتكم 💬":"Your comments and questions 💬","جربتوها قبل كده ولا أول مرة؟ اكتبوا رأيكم أو سؤالكم عن الوصفة هنا.":"Have you tried it before? Share your thoughts or ask a question about this recipe.","صلوا على النبي ﷺ":"Peace and blessings be upon the Prophet ﷺ","تواصل وتابعنا:":"Contact and follow us:","قناة تيليجرام":"Telegram channel","قناة واتساب":"WhatsApp channel","كل الحقوق محفوظة":"All rights reserved","من نحن":"About us","تواصل معنا":"Contact us","سياسة الخصوصية":"Privacy policy","شوربات شتوية":"Winter soups","عشاء سريع":"Quick dinners","وصفات اقتصادية":"Budget recipes","الرئيسية":"Home","الوصفات":"Recipes","بحث":"Search","مشترياتي":"My shopping list","التنقل السريع":"Quick navigation","ابحث عن وصفة":"Search for a recipe","قائمة مشترياتي":"My shopping list","وصفات مكتوبة بالمقادير وخطوات واضحة، وفيديو جديد كل يوم.":"Written recipes with clear ingredients and steps, plus a new video every day.","© 2026 وصفة وتكة — كل الحقوق محفوظة":"© 2026 Wasfa w Takka — All rights reserved","وصفة":"Wasfa","وتكة":"w Takka","تواصل وتابعنا:":"Contact and follow us:","المقادير":"Ingredients","طريقة التحضير":"Instructions","ليه تنجح؟ التكه":"Chef's tip","وصفات مشابهة":"You may also like",
   "▶ شاهد الفيديو":"▶ Watch video","اشترك في القناة":"Subscribe to the channel","كل الوصفات المكتوبة":"All written recipes",
   "وصفة جديدة كل يوم، اشترك عشان توصلك":"Subscribe for a new recipe every day","نسخ المقادير":"Copy ingredients",
@@ -856,9 +859,6 @@ menuBtn.addEventListener('click',function(){
 /*wt-fix*/
 (function(){
 var M={
-"فيديو جديد كل يوم · وصفات مكتوبة بـالمقادير · تابعنا على 9 منصات":"A new video every day · Written recipes with exact quantities · Follow us on 9 platforms",
-"فيديو جديد كل يوم · وصفات مكتوبة بالمقادير · تابعنا على 9 منصات":"A new video every day · Written recipes with exact quantities · Follow us on 9 platforms",
-"فيديو جديد كل يوم · وصفات مكتوبة بـالمقادير · تابعنا على 10 منصات":"A new video every day · Written recipes with exact quantities · Follow us on 10 platforms",
 "▶ شاهد أحدث وصفة":"▶ Watch the latest recipe",
 "شاهد أحدث وصفة":"Watch the latest recipe",
 "✉ اشترك في القناة":"✉ Subscribe to the channel",
