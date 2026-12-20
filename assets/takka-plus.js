@@ -757,6 +757,20 @@ menuBtn.addEventListener('click',function(){
    var ingredientBase=(ingredientLi.dataset.wtScaleBase||"").trim();
    if(translations[ingredientBase])translated=scaleEnglishIngredient(translations[ingredientBase],Number(window.__wtScaleFactor)||1);
   }
+  if(toEnglish&&!translated&&node.parentElement&&node.parentElement.classList.contains("meta")&&key.indexOf("·")!==-1){
+   var metaParts=key.split(/\s*·\s*/).map(function(part){
+    if(translations[part])return translations[part];
+    var prep=part.match(/^تحضير\s+نحو\s+(\d+)\s+دقيقة$/);
+    var cook=part.match(/^طهي\s+نحو\s+(\d+)\s+دقيقة$/);
+    var serves=part.match(/^تكفي\s+(\d+)\s+أشخاص?$/);
+    if(prep)return "Prep: about "+prep[1]+" min";
+    if(cook)return "Cook: about "+cook[1]+" min";
+    if(serves)return "Serves "+serves[1]+" people";
+    return part;
+   });
+   var metaEnglish=metaParts.join(" · ");
+   if(metaEnglish!==key)translated=metaEnglish;
+  }
   if(toEnglish&&!translated&&/تكفي\s+[\d٠-٩]+\s+أشخاص?/.test(key)){
    translated=key.replace(/تكفي\s+([\d٠-٩]+)\s+أشخاص?/g,"Serves $1 people");
   }
