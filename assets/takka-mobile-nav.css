@@ -84,3 +84,81 @@
   .wt-mobile-dock{bottom:calc(5.55rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .toast{bottom:calc(10.8rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
+
+
+/* إصلاحات عرض الصفحة الرئيسية على الهواتف — ديسمبر 2026 */
+@media(max-width:760px){
+  .hero-inner.wrap,
+  main > section.wrap{
+    width:calc(100% - 2rem);
+    max-width:100%;
+  }
+  .hero-copy{width:100%;min-width:0;padding-inline:.15rem}
+  .hero h1{
+    width:100%;max-width:100%;
+    font-size:clamp(2.25rem,9.5vw,3.25rem);
+    line-height:1.3;
+    white-space:normal;
+    overflow-wrap:normal;
+    word-break:keep-all;
+    padding-inline:.1rem;
+  }
+  .hero h1 .w{display:inline}
+  .hero .hook{max-width:100%;overflow-wrap:normal;word-break:normal}
+  .hero-note{
+    width:100%;max-width:36rem;
+    margin-inline:auto;padding-inline:.25rem;
+    line-height:1.9;text-align:center;
+    overflow-wrap:anywhere;word-break:normal;
+  }
+  .hero-note bdi{unicode-bidi:isolate;white-space:nowrap}
+  .features{width:100%;min-width:0}
+  .feature>div{min-width:0;flex:1}
+  .feature strong,.feature span{overflow-wrap:break-word;word-break:normal}
+  .wt-quick-start{
+    width:calc(100% - 2rem);
+    max-width:100%;
+    margin-inline:auto;
+    padding-inline:0!important;
+  }
+  .wt-quick-heading{
+    padding-inline:.15rem;
+    text-align:center;
+  }
+  .wt-quick-heading h2{line-height:1.45;overflow-wrap:normal}
+  .wt-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+  .wt-quick-card{
+    min-width:0;max-width:100%;
+    gap:.55rem;padding:.85rem .7rem;
+    background:linear-gradient(145deg,rgba(38,25,11,.98),rgba(24,12,4,.96));
+    border-color:rgba(232,184,75,.58);
+  }
+  .wt-quick-primary{
+    background:linear-gradient(135deg,rgba(92,57,10,.98),rgba(35,21,7,.98));
+    border-color:#e8b84b;
+  }
+  .wt-quick-copy{min-width:0;flex:1}
+  .wt-quick-copy strong{color:#fff4df;font-size:.9rem;line-height:1.55;overflow-wrap:break-word}
+  .wt-quick-copy small{color:#f0dfbf!important;font-size:.76rem;line-height:1.55;overflow-wrap:break-word}
+  .wt-quick-arrow{flex:0 0 auto}
+  #recipes{width:calc(100% - 2rem);max-width:100%;min-width:0}
+  #recipes .toolbar,#recipes .search{width:100%;max-width:100%;min-width:0;overflow:visible}
+  #recipes .search input{
+    display:block;width:100%;max-width:100%;min-width:0;
+    box-sizing:border-box;height:auto;min-height:3.65rem;
+    padding:.85rem 3rem;
+    font-size:16px;line-height:1.65;
+    border-radius:1rem;
+    -webkit-appearance:none;appearance:none;
+  }
+  #recipes .search svg{top:50%;transform:translateY(-50%);translate:none}
+  #recipes .search .clear{top:50%;transform:translateY(-50%);translate:none}
+}
+@media(max-width:380px){
+  .hero h1{font-size:clamp(2.1rem,9vw,2.65rem)}
+  .wt-quick-card{gap:.45rem;padding:.75rem .55rem}
+  .wt-quick-icon{width:34px;height:34px;flex-basis:34px}
+  .wt-quick-copy strong{font-size:.84rem}
+  .wt-quick-copy small{font-size:.72rem}
+  #recipes .search input{padding-inline:2.8rem}
+}
