@@ -1808,6 +1808,12 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     var q=normalize(input.value);
     var visible=0, writtenVisible=0;
     function okSearch(c){return !q||q.split(" ").every(function(w){return c._hay.indexOf(w)>-1||(SYN[w]&&c._hay.indexOf(SYN[w])>-1);});}
+    document.querySelectorAll("[data-count]").forEach(function(el){
+      var key=el.getAttribute("data-count");
+      var n=cards.filter(function(c){return matches(c,key)&&okSearch(c);}).length+
+        written.filter(function(c){return matches(c,key)&&okSearch(c);}).length;
+      el.textContent=String(n);
+    });
     cards.forEach(function(c){
       var show=matches(c,activeFilter)&&okSearch(c);
       c.hidden=!show;
