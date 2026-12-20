@@ -128,13 +128,32 @@ menuBtn.addEventListener('click',function(){
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fixWhatsApp);}else{fixWhatsApp();}
 })();
 
-/* أكمل من حيث وقفت: آخر الوصفات المشاهدة على نفس الجهاز */
+/* أكمل من حيث وقفت: إزالة التكرار وحصر الروابط داخل نسخة الموقع الحالية */
 (function(){
   var KEY="wasfa-recent";
+  function basePath(){
+    var p=location.pathname,at=p.indexOf("/recipes/");
+    if(at>=0)return p.slice(0,at+1);
+    if(p.charAt(p.length-1)==="/")return p;
+    return p.slice(0,p.lastIndexOf("/")+1);
+  }
   function slugOf(value){
     var path=String(value||"").split("?")[0].split("#")[0];
     var m=path.match(/(?:^|\/)recipes\/([^/]+)\.html$/i);
     return m?decodeURIComponent(m[1]).toLowerCase():"";
+  }
+  function localRecipeUrl(value){
+    var slug=slugOf(value);
+    return slug?basePath()+"recipes/"+slug+".html":String(value||"");
+  }
+  function localImageUrl(value){
+    if(!value)return "";
+    try{
+      var path=new URL(value,location.href).pathname;
+      var m=path.match(/(?:^|\/)recipes\/images\/(.+)$/i);
+      if(m)return basePath()+"recipes/images/"+m[1];
+    }catch(e){}
+    return value;
   }
   function clean(raw){
     var seen={},out=[];
@@ -164,8 +183,8 @@ menuBtn.addEventListener('click',function(){
       box.hidden=false;
       var grid=box.querySelector(".recent-grid");
       items.forEach(function(x){
-        var a=document.createElement("a");a.className="recent-card";a.href=x.url;
-        var im=document.createElement("img");im.src=x.img;im.alt=x.title;im.loading="lazy";
+        var a=document.createElement("a");a.className="recent-card";a.href=localRecipeUrl(x.url);
+        var im=document.createElement("img");im.src=localImageUrl(x.img);im.alt=x.title;im.loading="lazy";
         var sp=document.createElement("span");sp.textContent=x.title;
         a.appendChild(im);a.appendChild(sp);grid.appendChild(a);
       });
