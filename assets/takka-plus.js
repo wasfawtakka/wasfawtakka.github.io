@@ -742,7 +742,7 @@ menuBtn.addEventListener('click',function(){
  function scaleEnglishIngredient(source,factor){
   if(factor===1)return source;
   function fmt(n){if(Math.abs(n-Math.round(n))<0.001)return String(Math.round(n));var fr=[[0.25,"¼"],[0.5,"½"],[0.75,"¾"]];for(var i=0;i<fr.length;i++)if(Math.abs(n-fr[i][0])<0.001)return fr[i][1];return String(Math.round(n*100)/100);}
-  return String(source).replace(/(^|[^\\w.])((?:\\d+(?:\\.\\d+)?|½|¼|¾))(\\s*(?:(?:small|medium|large|fresh|dried|ripe)\\s+)?)((?:g|kg|ml|l|tbsp|tsp|cups?|cloves?|eggs?|egg|slices?|pieces?|onions?|onion|lemons?|lemon|servings?|triangles?|pinches?|bunches?|heads?|stalks?|tomatoes?|carrots?|potatoes?))(?=$|[^\\w])/gi,function(all,prefix,num,space,unit){var n=num==="½"?0.5:(num==="¼"?0.25:(num==="¾"?0.75:parseFloat(num)));return prefix+fmt(n*factor)+space+unit;});
+  return String(source).replace(/(^|[^\w.])((?:\d+(?:\.\d+)?|½|¼|¾))(\s*(?:(?:small|medium|large|fresh|dried|ripe)\s+)?)((?:g|kg|ml|l|tbsp|tsp|cups?|cloves?|eggs?|egg|slices?|pieces?|onions?|onion|lemons?|lemon|servings?|triangles?|pinches?|bunches?|heads?|stalks?|tomatoes?|carrots?|potatoes?))(?=$|[^\w])/gi,function(all,prefix,num,space,unit){var n=num==="½"?0.5:(num==="¼"?0.25:(num==="¾"?0.75:parseFloat(num)));return prefix+fmt(n*factor)+space+unit;});
  }
  function translateTextNode(node,toEnglish){
   if(!node||!node.nodeValue)return;var raw=node.nodeValue,key,translated,state=originals.get(node);
@@ -756,6 +756,12 @@ menuBtn.addEventListener('click',function(){
   if(toEnglish&&ingredientLi){
    var ingredientBase=(ingredientLi.dataset.wtScaleBase||"").trim();
    if(translations[ingredientBase])translated=scaleEnglishIngredient(translations[ingredientBase],Number(window.__wtScaleFactor)||1);
+  }
+  if(toEnglish&&!translated){
+   var calories=key.match(/^(\d+)\s*سعرة$/);
+   var macros=key.match(/^·\s*بروتين\s+(\d+)\s*جم\s*·\s*كربوهيدرات\s+(\d+)\s*جم\s*·\s*دهون\s+(\d+)\s*جم$/);
+   if(calories)translated=calories[1]+" calories";
+   else if(macros)translated="· Protein "+macros[1]+" g · Carbohydrates "+macros[2]+" g · Fat "+macros[3]+" g";
   }
   if(toEnglish&&!translated){
    var summary=key.match(/^قائمة التسوق \((\d+) صنف\) — اضغط للعرض أو الإخفاء$/);
