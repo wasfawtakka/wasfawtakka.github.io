@@ -758,6 +758,10 @@ menuBtn.addEventListener('click',function(){
    if(translations[ingredientBase])translated=scaleEnglishIngredient(translations[ingredientBase],Number(window.__wtScaleFactor)||1);
   }
   if(toEnglish&&!translated){
+   var serving=key.match(/تكفي\s+(\d+(?:[.,]\d+)?)\s+أشخاص?/);
+   if(serving)translated=key.replace(/تكفي\s+(\d+(?:[.,]\d+)?)\s+أشخاص?/g,"Serves $1 people");
+  }
+  if(toEnglish&&!translated){
    var calories=key.match(/^(\d+)\s*سعرة$/);
    var macros=key.match(/^·\s*بروتين\s+(\d+)\s*جم\s*·\s*كربوهيدرات\s+(\d+)\s*جم\s*·\s*دهون\s+(\d+)\s*جم$/);
    if(calories)translated=calories[1]+" calories";
@@ -800,6 +804,14 @@ menuBtn.addEventListener('click',function(){
   var status=document.querySelector("#wasfa-translate .wt-status");
   if(status)status.textContent=english?"English is active on this page. Choose Arabic to switch back.":"English is available here as an in-site translation. Your recipe quantities and shopping tools remain unchanged.";
   try{sessionStorage.setItem("wt-language",english?"en":"ar");}catch(e){}
+   if(window.DISQUS&&typeof window.DISQUS.reset==="function"){
+    var disqusSlug=location.pathname.split("/").pop().replace(/\.html?$/i,"");
+    window.DISQUS.reset({reload:true,config:function(){
+     this.page.url=location.origin+location.pathname;
+     this.page.identifier="recipe-"+disqusSlug;
+     this.language=english?"en":"ar";
+    }});
+   }
  }
  function init(){
   var old=document.getElementById("wasfa-translate");if(!old){old=document.createElement("div");old.id="wasfa-translate";(document.querySelector("header")||document.body).appendChild(old);}var supportedPage=pageSupported();old.dataset.previewEnhanced="1";
