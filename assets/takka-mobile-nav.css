@@ -206,7 +206,8 @@
  body:has(main .ing-sec) main>.btns,body:has(main .ing-sec) main>.recipe-actions{order:4;margin:.5rem 0;gap:8px}
  body:has(main .ing-sec) main>.ing-sec{order:5}
  body:has(main .ing-sec) main>section:not(.ing-sec){order:6}
- body:has(main .ing-sec) .jump-btn,body:has(main .ing-sec) .fav-btn{display:none!important}
+ body:has(main .ing-sec) .fav-btn{display:none!important}
+ body:has(main .ing-sec) .jump-btn{display:block!important;order:3;margin:.35rem auto;padding:8px 14px;font-size:.9rem;line-height:1.4}
  body:has(main .ing-sec) .top>a:last-child{white-space:nowrap;font-size:.88rem;unicode-bidi:isolate}
 }
 
