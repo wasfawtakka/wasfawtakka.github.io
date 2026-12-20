@@ -163,12 +163,17 @@ menuBtn.addEventListener('click',function(){
   function scale(f){
     items.forEach(function(li){
       var t=li.dataset.orig;
-      if(f===1){li.textContent=t;return;}
-      t=t.replace(/نصف|ربع|\d+(?:\.\d+)?/g,function(m){
-        var n=m==="نصف"?0.5:(m==="ربع"?0.25:parseFloat(m));
-        return fmt(n*f);
-      });
+      if(f!==1){
+        t=t.replace(/نصف|ربع|\d+(?:\.\d+)?/g,function(m){
+          var n=m==="نصف"?0.5:(m==="ربع"?0.25:parseFloat(m));
+          return fmt(n*f);
+        });
+      }
+      /* حافظ على مربع الاختيار وحالته عند تغيير الكمية */
+      var checkbox=li.querySelector(".ing-check");
+      if(checkbox)li.removeChild(checkbox);
       li.textContent=t;
+      if(checkbox)li.insertBefore(checkbox,li.firstChild);
     });
   }
 })();
