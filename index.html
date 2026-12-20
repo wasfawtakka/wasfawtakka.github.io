@@ -1974,6 +1974,26 @@ footer .handles{max-width:100%;overflow-wrap:anywhere}
         written.filter(function(c){return matches(c,key)&&okSearch(c);}).length;
       el.textContent=String(n);
     });
+    /* Rank search results: recipe titles before ingredient-only matches. */
+    var grid=document.getElementById("grid");
+    if(grid&&q){
+      var terms=q.split(" ");
+      cards.slice().sort(function(a,b){
+        function score(card){
+          var title=normalize((card.querySelector("h3")||{}).textContent||"");
+          var hay=card._hay||"";
+          var exactTitle=title===q?100:0;
+          var startsTitle=title.indexOf(q)===0?70:0;
+          var containsTitle=title.indexOf(q)>-1?45:0;
+          var titleWords=terms.reduce(function(n,w){return n+(title.indexOf(w)>-1?12:0);},0);
+          var hayWords=terms.reduce(function(n,w){return n+(hay.indexOf(w)>-1?1:0);},0);
+          return exactTitle+startsTitle+containsTitle+titleWords+hayWords;
+        }
+        return score(b)-score(a)||cards.indexOf(a)-cards.indexOf(b);
+      }).forEach(function(card){grid.appendChild(card);});
+    }else if(grid){
+      cards.forEach(function(card){grid.appendChild(card);});
+    }
     cards.forEach(function(c){
       var show=matches(c,activeFilter)&&okSearch(c);
       c.hidden=!show;
