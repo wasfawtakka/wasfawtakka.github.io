@@ -41,3 +41,38 @@
 @media(max-width:900px){.wt-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.wt-quick-start{margin:1rem auto 1.6rem;padding:0 1rem}.wt-quick-grid{gap:.6rem}.wt-quick-card{padding:.8rem .7rem;gap:.55rem;border-radius:14px}.wt-quick-icon{width:36px;height:36px;flex-basis:36px}.wt-quick-copy strong{font-size:.84rem}.wt-quick-copy small{font-size:.7rem}.wt-quick-arrow{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.wt-quick-card{transition:none}.wt-quick-card:hover{transform:none}}
+
+/* تحسين تجربة البحث وبطاقات الوصفات على الهاتف */
+@media(max-width:760px){
+  #recipes .toolbar{gap:.85rem;margin-bottom:1.15rem}
+  #recipes .search input{min-height:3.5rem;font-size:16px;border-radius:1rem}
+  #recipes .filters{
+    flex-wrap:nowrap;justify-content:flex-start;gap:.55rem;
+    overflow-x:auto;overflow-y:hidden;padding:2px 2px 9px;
+    scroll-snap-type:x proximity;overscroll-behavior-inline:contain;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  #recipes .filters::-webkit-scrollbar{display:none}
+  #recipes .filters button{
+    flex:0 0 auto;min-height:2.8rem;padding-inline:1rem;
+    white-space:nowrap;scroll-snap-align:start;
+  }
+  #recipes .result-count{margin-bottom:.85rem;line-height:1.8}
+  #recipes .grid{gap:.9rem}
+  #recipes .card{border-radius:1.1rem}
+  #recipes .thumb{aspect-ratio:16/10}
+  #recipes .card-body{gap:.45rem;padding:1rem}
+  #recipes .card-body h3{font-size:1.22rem}
+  #recipes .card-foot{flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:.55rem}
+  #recipes .card-foot .watch{flex:1 1 auto;justify-content:center;min-height:2.8rem;padding-inline:.85rem}
+  #recipes .platform-tag{font-size:.82rem}
+}
+@media(max-width:420px){
+  #recipes .filters button{padding-inline:.85rem;font-size:.94rem}
+  #recipes .grid{grid-template-columns:minmax(0,1fr)}
+  #recipes .card-foot .watch{flex:1 1 calc(50% - .55rem);font-size:.9rem}
+  #recipes .platform-tag{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  #recipes .filters{scroll-behavior:auto}
+}
