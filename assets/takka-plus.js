@@ -287,7 +287,7 @@ menuBtn.addEventListener('click',function(){
     btn.textContent="🛒 ضيف المقادير لقائمة مشترياتي";
     btn.onclick=function(){
       var list=[];try{list=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]")}catch(e){}
-      list=list.filter(function(entry){return entry&&typeof entry==="object"&&!/(?:^|[\s،])ملح(?=$|[\s،,:؛])|اختياري|حسب الرغبة/.test(String(entry.item||""));});
+      list=list.filter(function(entry){var item=String(entry&&entry.item||"");return entry&&typeof entry==="object"&&item.indexOf("ملح")===-1&&item.indexOf("اختياري")===-1&&item.indexOf("حسب الرغبة")===-1;});
       var recipeName=h.textContent.trim(),added=0,updated=0,skipped=0;
       function keyOf(value){
         return value.toLowerCase()
