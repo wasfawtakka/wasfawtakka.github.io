@@ -671,7 +671,7 @@ menuBtn.addEventListener('click',function(){
   "المطبخ الآسيوي":"Asian cuisine","المطبخ المكسيكي":"Mexican cuisine","مشويات":"Grilled dishes","أكلة تراثية":"Traditional dish",
   "→ كل الوصفات":"→ All recipes","كل الوصفات":"All recipes","يوتيوب":"YouTube","تيك توك":"TikTok","إنستجرام":"Instagram","فيسبوك":"Facebook","تيليجرام":"Telegram",
   "احذف المجموعة":"Remove group","انسخ القائمة":"Copy shopping list","اتنسخت ✓":"Copied ✓","ابعتها واتساب":"Send via WhatsApp","فضّي القائمة":"Clear list",
-  "ضيف لقائمة التسوق":"Add to shopping list","أضف لقائمة التسوق":"Add to shopping list","قائمة التسوق":"Shopping list","صنف":"item","أصناف":"items",
+  "ضيف لقائمة التسوق":"Add to shopping list","أضف لقائمة التسوق":"Add to shopping list","اتضافت للقائمة ✓":"Added to list ✓","قائمة التسوق":"Shopping list","صنف":"item","أصناف":"items",
   "القائمة فاضية دلوقتي. اضغط «ضيف لقائمة التسوق» وهنحفظ":"Your list is empty. Tap “Add to shopping list” and we’ll save",
   "قائمة تسوق — وصفة وتكة":"Shopping list — Wasfa w Takka",
   "تابع وصفة وتكة على كل المنصات":"Follow Wasfa w Takka on all platforms",
@@ -734,7 +734,13 @@ menuBtn.addEventListener('click',function(){
   if(!node||!node.nodeValue)return;var raw=node.nodeValue,trim=raw.trim();if(!trim)return;
   if(!originals.has(node))originals.set(node,raw);
   var source=originals.get(node),key=source.trim(),leading=source.match(/^\s*/)[0],trailing=source.match(/\s*$/)[0];
-  node.nodeValue=toEnglish&&translations[key]?leading+translations[key]+trailing:source;
+  var translated=translations[key];
+  if(toEnglish&&!translated){
+   var summary=key.match(/^قائمة التسوق \\((\\d+) صنف\\) — اضغط للعرض أو الإخفاء$/);
+   if(summary)translated="Shopping list ("+summary[1]+" items) — tap to show or hide";
+   else if(key.indexOf("القائمة فاضية دلوقتي. اضغط")===0)translated="Your list is empty. Tap “Add to shopping list” and the ingredients will be saved here under this recipe name.";
+  }
+  node.nodeValue=toEnglish&&translated?leading+translated+trailing:source;
  }
  function translateAttributes(root,toEnglish){
   var attrs=["alt","aria-label","title","placeholder"],nodes=[];
