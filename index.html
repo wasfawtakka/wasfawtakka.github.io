@@ -594,7 +594,27 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
 <link rel="stylesheet" href="assets/takka-plus.css">
-  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261220a">\n</head>
+  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261220a">\n<style id="preview-mobile-readability-fix">
+#recent-recipes{background:#211609;color:#f5ead2;border-radius:20px;box-shadow:0 10px 28px rgba(0,0,0,.12)}
+#recent-recipes h2{color:#fff0d2}
+#recent-recipes p{color:#ead9b8!important;opacity:1;line-height:1.85}
+#recent-recipes .recent-card span{color:#fff0d2}
+#recipes .card-body h3{color:var(--ink)}
+#recipes .card-body p,.sec-head p,.note,.result-count{color:var(--muted);opacity:1}
+.wt-quick-start .wt-quick-heading p,.wt-quick-copy small{color:#e3d0ae}
+@media(max-width:760px){
+  html,body{max-width:100%;overflow-x:clip}
+  .hero-inner,.hero-grid,.hero-copy,.hero-visual,.hero-arch,.wrap,.sec-head,.grid,.card,.card-body,.recent-grid,.recent-card,.wt-quick-start,.wt-quick-card{min-width:0;max-width:100%}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:1.4rem}
+  .hero h1{font-size:clamp(2.6rem,11vw,4.2rem)}
+  .hero-cta{max-width:100%;flex-wrap:wrap}
+  .hero-cta .btn{max-width:100%;white-space:normal;justify-content:center}
+  .hero p.lead,.sec-head p,.card-body h3,.card-body p,.recent-card span{overflow-wrap:anywhere}
+  #recent-recipes{margin-inline:1rem!important;width:auto;max-width:none;padding:1rem!important}
+  .wt-quick-start{padding-inline:1rem}
+}
+</style>
+</head>
 <body>
 <a class="skip" href="#recipes">تخطَّ إلى الوصفات</a>
 
@@ -619,16 +639,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
       </div>
 
       <div class="hero-visual">
-        <a class="hero-latest" href="https://www.youtube.com/watch?v=gjaVvXAdlaI" target="_top" rel="noopener" aria-label="شاهد أحدث وصفة: شوربة العدس الأصفر">
-          <div class="hero-arch">
-            <img src="recipes/images/lentil-soup.jpg" alt="شوربة العدس الأصفر — وصفة وتكة" width="720" height="540" fetchpriority="high" decoding="async" />
-          </div>
-          <span class="hero-chip">أحدث وصفة</span>
-          <span class="hero-badge">
-            <strong>شوربة العدس الأصفر</strong>
-            <span>شوربة عدس أصفر بالخضار والكمون</span>
-          </span>
-        </a>
+        <div class="hero-arch">\n          <img src="assets/hero-spinach.jpg" alt="صورة من وصفات وصفة وتكة" width="720" height="540" fetchpriority="high" decoding="async" />\n        </div>
       </div>
     </div>
 
@@ -1934,20 +1945,7 @@ if(latest){
     a.setAttribute("aria-label","شاهد أحدث وصفة: "+latest.name);
     var lbl=a.querySelector(".mb-label"); if(lbl)lbl.textContent="شاهد أحدث وصفة: "+latest.name;
   });
-  var chip=document.querySelector(".hero-chip");
-  var badge=document.querySelector(".hero-badge");
-  var heroImg=document.querySelector(".hero-arch img");
-  var heroLink=document.querySelector(".hero-latest");
-  if(chip&&badge&&heroImg){
-    chip.textContent="أحدث وصفة";
-    badge.querySelector("strong").textContent=latest.name;
-    badge.querySelector("span").textContent=latest.desc;
-    heroImg.src="assets/hero-spinach.jpg"; heroImg.alt=latest.name+" — وصفة وتكة";
-  }
-  if(heroLink){
-    heroLink.href="https://www.youtube.com/watch?v="+latest.video;
-    heroLink.setAttribute("aria-label","شاهد أحدث وصفة: "+latest.name);
-  }
+
 }
 /* GA4 conversion events */
 var PLAT={"youtube.com":"youtube","tiktok.com":"tiktok","instagram.com":"instagram","facebook.com":"facebook","threads.com":"threads","t.me":"telegram","x.com":"x","pinterest.com":"pinterest",".com":""};
@@ -1962,6 +1960,6 @@ document.addEventListener("click",function(e){
 });
 })();
 </script>
-<script src="assets/takka-plus.js?v=20261220j" defer></script>
+<script src="assets/takka-plus.js?v=20261220k" defer></script>
   <script src="assets/takka-mobile-nav.js?v=20261220a" defer></script>\n</body>
 </html>

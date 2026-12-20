@@ -131,14 +131,29 @@ menuBtn.addEventListener('click',function(){
 /* أكمل من حيث وقفت: آخر الوصفات المشاهدة على نفس الجهاز */
 (function(){
   var KEY="wasfa-recent";
-  function read(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
+  function slugOf(value){
+    var path=String(value||"").split("?")[0].split("#")[0];
+    var m=path.match(/(?:^|\/)recipes\/([^/]+)\.html$/i);
+    return m?decodeURIComponent(m[1]).toLowerCase():"";
+  }
+  function clean(raw){
+    var seen={},out=[];
+    (Array.isArray(raw)?raw:[]).forEach(function(x){
+      if(!x||typeof x!=="object"||!x.url)return;
+      var slug=slugOf(x.url);if(!slug||seen[slug])return;
+      seen[slug]=1;out.push(x);
+    });
+    return out;
+  }
+  function read(){try{return clean(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){return[]}}
   if(/\/recipes\/[^\/]+\.html$/.test(location.pathname)){
     var h=document.querySelector("h1");
     var og=document.querySelector('meta[property="og:image"]');
     if(h){
       var item={url:location.pathname,title:h.textContent.trim(),img:og?og.getAttribute("content"):""};
-      var list=read().filter(function(x){return x.url!==item.url});
-      list.unshift(item); list=list.slice(0,8);
+      var slug=slugOf(item.url);
+      var list=read().filter(function(x){return slugOf(x.url)!==slug});
+      list.unshift(item);list=clean(list).slice(0,8);
       try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}
     }
   }
@@ -311,6 +326,92 @@ menuBtn.addEventListener('click',function(){
       if(skipped)btn.title="تم استبعاد الملح والمكونات الاختيارية";
     };
     first.parentNode.insertBefore(btn,first);
+  }
+})();
+
+/* توحيد تحديث قائمة المشتريات بين الزرين ومنع بقاء الكمية القديمة */
+(function(){
+  if(location.pathname.indexOf("/recipes/")===-1)return;
+  var slug=location.pathname.split("/").pop().replace(/\.html$/i,"").toLowerCase();
+  var h=document.querySelector("h1"),recipeName=h?h.textContent.trim():"";
+  if(!recipeName)return;
+  var toolsBox=document.querySelector(".tools");
+  var topBtn=toolsBox?Array.prototype.slice.call(toolsBox.querySelectorAll("button")).find(function(b){return /ضيف لقائمة التسوق/.test(b.textContent);}):null;
+  var bottomBtn=document.querySelector(".shop-add");
+  if(!topBtn)return;
+  var lastSyncOk=false;
+  function ascii(s){return String(s||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);});}
+  function cleanText(s){return ascii(s).toLowerCase().replace(/[\u064B-\u065F\u0670ـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/\s+/g," ").trim();}
+  function titleKey(s){return cleanText(s).replace(/^طريقة عمل\s*/,"").replace(/^وصفة\s*/,"");}
+  function ingredientKey(value){
+    var s=cleanText(value);
+    s=s.replace(/^(?:نصف|ربع|ثلاثة ارباع|\d+(?:[.,]\d+)?(?:\s*(?:إلى|–|-)\s*\d+(?:[.,]\d+)?)?)(?:\s*(?:كيلو(?:\s*جرام|جرام)?|كجم|جرام|جم|ملليلتر|مل|لتر|ملعقة(?:\s+(?:كبيرة|صغيرة|طعام|شاي))?|ملاعق(?:\s+(?:كبيرة|صغيرة))?|كوب|أكواب|فص|فصوص|بصلة|بصلات|ورقة|ورقات|بيضة|بيضات|شريحة|شرائح|قطعة|قطع|حبة|حبات))?\s*/,"");
+    return s.replace(/(^|\s)بصلات?(?=\s|$)/g,"$1بصلة").replace(/(^|\s)ورقات?(?=\s|$)/g,"$1ورقة").replace(/(^|\s)فصوص(?=\s|$)/g,"$1فص").replace(/[،,:؛]/g," ").replace(/\s+/g," ").trim();
+  }
+  function excluded(s){return /ملح|اختياري|حسب الرغبة/.test(String(s||""));}
+  function collect(){
+    var out=[],seen={};
+    document.querySelectorAll(".ing-sec li").forEach(function(li){
+      var item=li.textContent.trim(),key=ingredientKey(item);
+      if(!item||!key||excluded(item)||seen[key])return;
+      seen[key]=1;out.push(item);
+    });
+    return out;
+  }
+  function sameRecipe(entry){
+    return entry&&(entry.recipeKey===slug||titleKey(entry.recipe||"")===titleKey(recipeName));
+  }
+  function syncCanonical(items){
+    var list=[];try{list=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]")}catch(e){}
+    if(!Array.isArray(list))list=[];
+    list=list.filter(function(x){return x&&typeof x==="object"&&!excluded(x.item);});
+    items.forEach(function(item){
+      var key=ingredientKey(item);
+      var existing=list.find(function(entry){return sameRecipe(entry)&&ingredientKey(entry.item||"")===key;});
+      if(existing){
+        if(existing.item!==item){existing.item=item;existing.done=false;}
+        existing.recipe=recipeName;existing.recipeKey=slug;
+      }else{list.push({recipe:recipeName,recipeKey:slug,item:item,done:false});}
+    });
+    var seen={};
+    list=list.filter(function(entry){
+      var r=entry.recipeKey||titleKey(entry.recipe||"");
+      var k=ingredientKey(entry.item||"");
+      if(!k)return false;
+      var id=r+"::"+k;if(seen[id])return false;seen[id]=1;return true;
+    });
+    try{
+      localStorage.setItem("wasfa-shopping",JSON.stringify(list));
+      var check=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]");
+      return Array.isArray(check)&&items.every(function(item){return check.some(function(entry){return sameRecipe(entry)&&ingredientKey(entry.item||"")===ingredientKey(item);});});
+    }catch(e){return false;}
+  }
+  function prepareRecipeCounter(items){
+    var groups=[];try{groups=JSON.parse(localStorage.getItem("wt-shop")||"[]")}catch(e){}
+    if(!Array.isArray(groups))groups=[];
+    groups=groups.filter(function(g){return g&&typeof g==="object"&&Array.isArray(g.items);});
+    var group=groups.find(function(g){return titleKey(g.title||"")===titleKey(recipeName);});
+    if(!group){group={title:recipeName,items:[]};groups.push(group);}
+    group.title=recipeName;group.items=items.slice();
+    try{
+      localStorage.setItem("wt-shop",JSON.stringify(groups));
+      var check=JSON.parse(localStorage.getItem("wt-shop")||"[]");
+      return Array.isArray(check)&&check.some(function(g){return titleKey(g.title||"")===titleKey(recipeName)&&items.every(function(item){return g.items.indexOf(item)!==-1;});});
+    }catch(e){return false;}
+  }
+  topBtn.addEventListener("click",function(e){
+    var items=collect();
+    lastSyncOk=syncCanonical(items)&&prepareRecipeCounter(items);
+    if(!lastSyncOk){
+      e.stopImmediatePropagation();
+      topBtn.textContent="تعذر حفظ القائمة — حاول مرة تانية";
+    }
+  },true);
+  if(bottomBtn){
+    bottomBtn.onclick=function(){
+      topBtn.click();
+      bottomBtn.textContent=lastSyncOk?"✓ اتحدثت قائمة مشترياتي بالمقادير الحالية":"تعذر تحديث القائمة — حاول مرة تانية";
+    };
   }
 })();
 
@@ -560,10 +661,13 @@ menuBtn.addEventListener('click',function(){
  var link=document.createElement('link');link.rel='manifest';link.href=(location.pathname.indexOf('/recipes/')!==-1?'../':'')+'manifest.json';document.head.appendChild(link);
  var deferred=null;
  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;
-   var b=document.createElement('button');b.textContent='📱 ثبّت تطبيق وصفة وتكة';b.className='jump-btn';
-   b.style.cssText='position:fixed;bottom:76px;left:12px;z-index:9999';
-   b.addEventListener('click',function(){deferred.prompt();});
-   document.body.appendChild(b);
+   if(document.querySelector('.wt-install-btn'))return;
+   var b=document.createElement('button');b.type='button';b.textContent='📱 ثبّت تطبيق وصفة وتكة';b.className='jump-btn wt-install-btn';
+   b.style.cssText='display:inline-flex;align-items:center;justify-content:center;max-width:100%;white-space:normal;line-height:1.5;margin:10px 0;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,#f0a500,#c96a04);color:#241605;border:0;font:inherit;font-weight:800;cursor:pointer';
+   b.addEventListener('click',function(){if(deferred)deferred.prompt();});
+   var host=document.querySelector('.hero-cta');
+   if(host){host.appendChild(b);}
+   else{var h=document.querySelector('h1');if(h&&h.parentNode)h.parentNode.insertBefore(b,h.nextSibling);else document.body.insertBefore(b,document.body.firstChild);}
  });
 })();
 
