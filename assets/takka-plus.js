@@ -324,7 +324,8 @@ menuBtn.addEventListener('click',function(){
  }
  function openTranslate(code){
   var target="https://translate.google.com/?sl=ar&tl="+encodeURIComponent(code)+"&op=websites";
-  var tab=window.open(target,"_blank","noopener,noreferrer");
+  var tab=window.open(target,"_blank");
+  if(tab)tab.opener=null;
   copyPageUrl().then(function(copied){
    status.textContent=copied?
     "تم نسخ رابط الصفحة. الصقه في خانة Website داخل Google Translate ثم اضغط Go.":
