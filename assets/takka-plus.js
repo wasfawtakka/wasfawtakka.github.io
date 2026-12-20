@@ -444,7 +444,7 @@ menuBtn.addEventListener('click',function(){
   }
   topBtn.addEventListener("click",function(e){
     var items=collect();lastSyncOk=syncCanonical(items);
-    if(!lastSyncOk){e.stopImmediatePropagation();topBtn.textContent="تعذر حفظ القائمة — حاول مرة تانية";}
+    if(!lastSyncOk){topBtn.textContent="تعذر حفظ النسخة الموحدة؛ هنحاول حفظ قائمة الوصفة كمان";}
   },true);
   topBtn.addEventListener("click",function(){
     var items=collect();lastSyncOk=prepareRecipeCounter(items)&&lastSyncOk;refreshRecipeShopUI(items);
