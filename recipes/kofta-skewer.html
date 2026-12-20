@@ -248,7 +248,7 @@ if(h1){h1.after(tools);tools.after(shopBox);}
 function ingredientItems(){
   var items=[];
   ingSecs.forEach(function(s){
-    s.querySelectorAll("li").forEach(function(li){var t=li.textContent.trim();if(t&&items.indexOf(t)===-1)items.push(t);});
+    s.querySelectorAll("li").forEach(function(li){var t=li.textContent.trim();if(t&&!/(?:^|\s)ملح(?=\s|[،,:؛]|$)|اختياري|حسب الرغبة/.test(t)&&items.indexOf(t)===-1)items.push(t);});
   });
   return items;
 }
@@ -372,6 +372,6 @@ exitBtn.addEventListener("click",function(){setCook(false);});
 try{localStorage.setItem("wt-last",JSON.stringify({path:path,title:title}));}catch(e){}
 })();
 </script>
-<script src="../assets/takka-plus.js?v=20261220g" defer></script>
+<script src="../assets/takka-plus.js?v=20261220h" defer></script>
 </body>
 </html>
