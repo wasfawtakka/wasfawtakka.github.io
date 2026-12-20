@@ -737,9 +737,40 @@ menuBtn.addEventListener('click',function(){
   "الجريش النجدي بالدجاج والمسمنة":"Najdi Jareesh with Chicken and Onion Topping",
   "نودلز اللحم الآسيوية بصوص المطاعم اللامع":"Asian Beef Noodles with Glossy Restaurant-Style Sauce",
   "شوربة العدس الأصفر الكريمية":"Creamy Yellow Lentil Soup","كاساديا الدجاج المكسيكية بالجبنة":"Cheesy Mexican Chicken Quesadillas",
-  "طاجن لحمة بالبصل":"Beef and Onion Tagine","التلبينة النبوية":"Traditional Talbina"
+  "طاجن لحمة بالبصل":"Beef and Onion Tagine","التلبينة النبوية":"Traditional Talbina",
+  "طريقة عمل برياني الدجاج":"Chicken Biryani",
+  "طريقة عمل برياني الدجاج: طبقات رز بسمتي متعطرة بالزعفران والبهارات، وكل حبة رز لوحدها، بالمقادير والخطوات.":"Fragrant layers of basmati rice, saffron and spices with tender chicken, with beautifully separate grains. Includes ingredients and step-by-step instructions.",
+  "المطبخ الهندي · أرز ودجاج · تحضير نحو 2 ساعة و30 دقيقة · طهي نحو 46 دقيقة":"Indian cuisine · Rice and chicken · Prep: about 2 hr 30 min · Cook: about 46 min",
+  "الأرز والطبقات":"Rice and layers",
+  "1000 جرام دجاج بالعظم مقطع":"1,000 g bone-in chicken, cut into pieces",
+  "250 جرام زبادي كامل الدسم":"250 g full-fat yogurt",
+  "30 جرام معجون زنجبيل وثوم":"30 g ginger-garlic paste",
+  "5 جرام شطة كشميري":"5 g Kashmiri chili powder",
+  "2 جرام كركم":"2 g turmeric",
+  "5 جرام جارام ماسالا":"5 g garam masala",
+  "30 مل عصير ليمون":"30 ml lemon juice",
+  "500 جرام بصل شرائح رفيعة":"500 g onions, thinly sliced",
+  "30 جرام نعناع وكزبرة خضراء":"30 g fresh mint and coriander",
+  "زيت لتحمير البصل":"Oil, for frying the onions",
+  "500 جرام أرز بسمتي":"500 g basmati rice",
+  "هيل وقرفة وقرنفل وورق غار لسلق الأرز":"Cardamom, cinnamon, cloves and bay leaves, for cooking the rice",
+  "56 جرام سمن":"56 g ghee",
+  "رشة زعفران":"A pinch of saffron",
+  "60 مل حليب دافئ لنقع الزعفران":"60 ml warm milk, for soaking the saffron",
+  "تبّل الدجاج بالزبادي ومعجون الزنجبيل والثوم والشطة الكشميري والكركم والجارام ماسالا والملح وعصير الليمون، وسيبه يتتبل ساعتين على الأقل.":"Marinate the chicken with the yogurt, ginger-garlic paste, Kashmiri chili, turmeric, garam masala, salt and lemon juice. Leave for at least 2 hours.",
+  "حمّر شرائح البصل في الزيت لحد ما تبقى ذهبية.":"Fry the sliced onions in oil until golden.",
+  "انقع الأرز البسمتي 30 دقيقة، واسلقه في ماء كثير مملح مع الهيل والقرفة والقرنفل وورق الغار لحد 70٪ نضج، ثم صفّيه.":"Soak the basmati rice for 30 minutes. Boil it in plenty of salted water with the cardamom, cinnamon, cloves and bay leaves until 70% cooked, then drain.",
+  "انقع الزعفران في الحليب الدافئ.":"Soak the saffron in the warm milk.",
+  "في الحلة حط طبقة الدجاج، وفوقها نصف الأرز والبصل المحمر والنعناع والكزبرة، ثم باقي الأرز والسمن وحليب الزعفران.":"Layer the chicken in the pot, then add half the rice, the fried onions, mint and coriander. Top with the remaining rice, ghee and saffron milk.",
+  "اقفل الغطاء كويس، وخليها على نار متوسطة 6 دقائق عشان البخار يتكون، وبعدها على نار هادئة جداً فوق صاج 30 دقيقة؛ كده تستوي على البخار والحلة مقفولة.":"Cover tightly. Cook over medium heat for 6 minutes to build steam, then place the pot on a heat diffuser and cook over very low heat for 30 minutes, keeping it covered so the biryani steams.",
+  "سيبها ترتاح وهي مقفولة 10 دقائق، وبعدين قلّب من الجوانب من غير خلط.":"Let it rest, covered, for 10 minutes. Then gently lift and turn the rice from the sides without mixing the layers.",
+  "تكة الشيف: الأرز يتسلق 70٪ بس، والبرياني يفضل طبقات وما يتخلطش؛ التقليب يكون من الجوانب بعد الراحة.":"Chef's tip: Cook the rice only 70% before layering. Keep the biryani in distinct layers; after resting, gently lift from the sides instead of mixing.",
+  "المقلوبة الملكية بالدجاج والباذنجان":"Royal Chicken and Eggplant Maqluba",
+  "السليق الطائفي بالدجاج المحمّر":"Taif-style rice with roasted chicken",
+  "الجريش النجدي بالدجاج والمسمنة":"Najdi Jareesh with Chicken and Onion Topping",
+  "▶ شاهد الفيديو على إنستجرام":"▶ Watch the video on Instagram"
  };
- var supported={"kibbeh-bil-laban.html":true,"spinach-pasta.html":true,"lentil-soup.html":true};
+ var supported={"kibbeh-bil-laban.html":true,"spinach-pasta.html":true,"lentil-soup.html":true,"chicken-biryani.html":true};
  var originals=new WeakMap(),attrOriginals=new WeakMap(),english=false;
  function pageSupported(){var p=location.pathname.toLowerCase();return Object.keys(supported).some(function(k){return p.endsWith(k);});}
  function scaleEnglishIngredient(source,factor){
