@@ -195,14 +195,14 @@ menuBtn.addEventListener('click',function(){
   function scaleText(source,f,stepMode){
     if(f===1)return source;
     var t=source;
-    t=t.replace(/(^|[\s،])ورقتا(?=[\s،]|$)/g,"$12 ورقة");
-    t=t.replace(/(^|[\s،])ورقتان(?=[\s،]|$)/g,"$12 ورقة");
-    t=t.replace(/(^|[\s،])بصلتان(?=[\s،]|$)/g,"$12 بصلة");
-    t=t.replace(/(^|[\s،])ملعقتان(?=[\s،]|$)/g,"$12 ملعقة");
-    t=t.replace(/(^|[\s،])ملعقتين(?=[\s،]|$)/g,"$12 ملعقة");
-    t=t.replace(/(^|[\s،])فصان(?=[\s،]|$)/g,"$12 فص");
-    t=t.replace(/(^|[\s،])بصلة(?=[\s،]|$)/g,"$11 بصلة");
-    t=t.replace(/(^|[\s،])كيلو(?=[\s،]|$)/g,"$11 كيلو");
+    t=t.replace(/(^|[\s،])ورقتا(?=[\s،]|$)/g,function(_,p){return p+"2 ورقة";});
+    t=t.replace(/(^|[\s،])ورقتان(?=[\s،]|$)/g,function(_,p){return p+"2 ورقة";});
+    t=t.replace(/(^|[\s،])بصلتان(?=[\s،]|$)/g,function(_,p){return p+"2 بصلة";});
+    t=t.replace(/(^|[\s،])ملعقتان(?=[\s،]|$)/g,function(_,p){return p+"2 ملعقة";});
+    t=t.replace(/(^|[\s،])ملعقتين(?=[\s،]|$)/g,function(_,p){return p+"2 ملعقة";});
+    t=t.replace(/(^|[\s،])فصان(?=[\s،]|$)/g,function(_,p){return p+"2 فص";});
+    t=t.replace(/(^|[\s،])بصلة(?=[\s،]|$)/g,function(_,p){return p+"1 بصلة";});
+    t=t.replace(/(^|[\s،])كيلو(?=[\s،]|$)/g,function(match,p,offset,whole){return /\d\s*$/.test(whole.slice(0,offset))?match:p+"1 كيلو";});
     var unit="(?:كيلو(?:جرام)?|جرام|جم|ملليلتر|مل|لتر|ملعقة(?:\s+(?:كبيرة|صغيرة))?|ملاعق|بصلة|بصلات|ورقة|ورقات|فص|فصوص|بيضة|بيضات|قطعة|قطع|صدر|صدور|كوب|أكواب|حزمة|حزم|عود|أعواد)";
     var re=new RegExp("(نصف|ربع|ثلاثة أرباع|\\d+(?:\\.\\d+)?)\\s*("+unit+")","g");
     return t.replace(re,function(all,num,u){
