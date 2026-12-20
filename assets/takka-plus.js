@@ -780,3 +780,10 @@ menuBtn.addEventListener('click',function(){
  else{enhance();removeCookpad();}
  new MutationObserver(function(){enhance();removeCookpad();}).observe(document.documentElement,{childList:true,subtree:true});
 })();
+
+/* Emergency mobile recipe width guard */
+(function(){
+ var css='@media(max-width:760px){body:has(main .ing-sec) main{display:flex;flex-direction:column;width:100%!important;max-width:860px!important;min-width:0!important;margin-inline:auto!important;padding-inline:16px!important;box-sizing:border-box!important;overflow-x:clip!important}body:has(main .ing-sec) main>*{box-sizing:border-box!important;min-width:0!important;max-width:100%!important}body:has(main .ing-sec) main>.hero,body:has(main .ing-sec) main>.ing-sec,body:has(main .ing-sec) main>section,body:has(main .ing-sec) main>.btns,body:has(main .ing-sec) main>.recipe-actions{width:100%!important;min-width:0!important;max-width:100%!important}body:has(main .ing-sec) main .ing-sec *,body:has(main .ing-sec) main section *{min-width:0;max-width:100%;overflow-wrap:anywhere}body:has(main .ing-sec) main img{height:auto;max-width:100%;object-fit:cover}}';
+ var style=document.createElement('style');style.id='wt-recipe-width-hotfix';style.textContent=css;
+ (document.head||document.documentElement).appendChild(style);
+})();
