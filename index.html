@@ -1630,7 +1630,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
   function normalize(s){
     return (s||"").toLowerCase()
-      .replace(/[ً-ٰٟ]/g,"")          /* diacritics */
+      .replace(/[ً-ٰٟـ]/g,"")          /* diacritics */
       .replace(/[إأآا]/g,"ا")
       .replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
       .replace(/\s+/g," ").trim();
