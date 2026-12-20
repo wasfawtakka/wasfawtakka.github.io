@@ -844,7 +844,7 @@ var M={
 "شاهد أحدث وصفة":"Watch the latest recipe",
 "✉ اشترك في القناة":"✉ Subscribe to the channel",
 "اشترك في القناة":"Subscribe to the channel",
-"اشترك الآن":"Subscribe now",
+"اشترك الآن":"Subscribe now","شاهد أحدث وصفة واشترك في يوتيوب":"Watch the latest recipe and subscribe on YouTube","شاهد أحدث وصفة: الكبة باللبن":"Watch the latest recipe: Kibbeh bil Laban","الكبة باللبن":"Kibbeh bil Laban",
 "صلوا على النبي ﷺ واشتركوا ليصلكم جديد الوصفات":"Subscribe to get every new recipe"
 };
 function fix(){
