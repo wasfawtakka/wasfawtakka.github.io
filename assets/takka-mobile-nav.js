@@ -14,9 +14,9 @@
     '<a href="'+root+'shopping.html" aria-label="قائمة مشترياتي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l1 17H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M8 12h8"/></svg><span>مشترياتي</span></a>';
   document.body.appendChild(dock);
   var links=dock.querySelectorAll('a');
-  if(!inRecipes&&location.pathname==='/'||(!inRecipes&&location.pathname.endsWith('/index.html'))){
+  if(!inRecipes&&(location.pathname==='/'||location.pathname.endsWith('/')||location.pathname.endsWith('/index.html'))){
     links[0].setAttribute('aria-current','page');
-  }else if(inRecipes&&location.pathname.endsWith('/index.html')){
+  }else if(inRecipes&&(location.pathname.endsWith('/recipes/')||location.pathname.endsWith('/recipes/index.html'))){
     links[1].setAttribute('aria-current','page');
   }
   links[2].addEventListener('click',function(e){
