@@ -747,3 +747,39 @@ menuBtn.addEventListener('click',function(){
  document.addEventListener('input',function(e){if(e.target&&e.target.id==='searchInput')setTimeout(counts,0);});
  document.addEventListener('click',function(e){if(e.target.closest('#clearSearch'))setTimeout(counts,0);});
 })();
+
+
+/* Language panel: anchored in the page header, explicit close, and Arabic return */
+(function(){
+ function enhance(){
+  var wrap=document.getElementById('wasfa-translate');if(!wrap||wrap.dataset.previewEnhanced)return;
+  wrap.dataset.previewEnhanced='1';
+  var header=document.querySelector('header');
+  if(header){header.style.position='relative';header.appendChild(wrap);}
+  var panel=wrap.querySelector('.wt-panel'),toggle=wrap.querySelector('.wt-globe');
+  if(!panel||!toggle)return;
+  var actions=document.createElement('div');actions.className='wt-panel-actions';
+  var close=document.createElement('button');close.type='button';close.className='wt-close';close.textContent='إغلاق ×';
+  close.addEventListener('click',function(){panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();});
+  var arabic=document.createElement('button');arabic.type='button';arabic.className='wt-arabic';arabic.textContent='العربية';
+  arabic.addEventListener('click',function(){
+   var path=location.pathname,base=path.indexOf('/wasfa-takka-preview/')===0?'/wasfa-takka-preview/':'/';
+   var target='https://wasfawtakka.github.io'+path+location.search.replace(/([?&])_x_tr_(sl|tl|hl|pto)=[^&]*/g,'$1').replace(/[?&]$/,'')+location.hash;
+   if(path.indexOf('.translate.goog')>=0)target='https://wasfawtakka.github.io'+base;
+   location.assign(target);
+  });
+  actions.appendChild(arabic);actions.appendChild(close);panel.insertBefore(actions,panel.firstChild);
+  var st=document.createElement('style');
+  st.textContent='#wasfa-translate{position:absolute!important;top:10px!important;left:10px!important;right:auto!important;z-index:10001!important}#wasfa-translate .wt-panel{position:absolute!important;top:calc(100% + 8px)!important;left:0!important;right:auto!important;width:min(300px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:min(72vh,520px)!important;overflow:auto!important;box-sizing:border-box!important}#wasfa-translate .wt-panel-actions{display:flex;gap:8px;margin-bottom:10px}#wasfa-translate .wt-close,#wasfa-translate .wt-arabic{flex:1;min-height:38px;border:1px solid #c9a227;border-radius:9px;background:#2b1c0b;color:#fff0cf;font:inherit;font-weight:800;cursor:pointer}#wasfa-translate .wt-close{background:#4a2810}';
+  document.head.appendChild(st);
+ }
+ function removeCookpad(){
+  document.querySelectorAll('a[href*="cookpad.com" i]').forEach(function(a){a.remove();});
+  document.querySelectorAll('nav').forEach(function(nav){
+   if(/cookpad/i.test(nav.textContent))nav.querySelectorAll('a').forEach(function(a){if(/cookpad/i.test(a.textContent)||/cookpad\.com/i.test(a.href))a.remove();});
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){enhance();removeCookpad();});
+ else{enhance();removeCookpad();}
+ new MutationObserver(function(){enhance();removeCookpad();}).observe(document.documentElement,{childList:true,subtree:true});
+})();
