@@ -834,3 +834,26 @@ menuBtn.addEventListener('click',function(){
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+/*wt-fix*/
+(function(){
+var M={
+"فيديو جديد كل يوم · وصفات مكتوبة بـالمقادير · تابعنا على 9 منصات":"A new video every day · Written recipes with exact quantities · Follow us on 9 platforms",
+"فيديو جديد كل يوم · وصفات مكتوبة بالمقادير · تابعنا على 9 منصات":"A new video every day · Written recipes with exact quantities · Follow us on 9 platforms",
+"فيديو جديد كل يوم · وصفات مكتوبة بـالمقادير · تابعنا على 10 منصات":"A new video every day · Written recipes with exact quantities · Follow us on 10 platforms",
+"▶ شاهد أحدث وصفة":"▶ Watch the latest recipe",
+"شاهد أحدث وصفة":"Watch the latest recipe",
+"✉ اشترك في القناة":"✉ Subscribe to the channel",
+"اشترك في القناة":"Subscribe to the channel",
+"اشترك الآن":"Subscribe now",
+"صلوا على النبي ﷺ واشتركوا ليصلكم جديد الوصفات":"Subscribe to get every new recipe"
+};
+function fix(){
+if(!document.getElementById("wt-phone-fix")){var s=document.createElement("style");s.id="wt-phone-fix";s.textContent="#wasfa-translate{position:relative!important;z-index:10050!important;pointer-events:auto!important;touch-action:manipulation}#wasfa-translate button,#wasfa-translate .wt-panel{pointer-events:auto!important;touch-action:manipulation;position:relative;z-index:10051!important}";document.head.appendChild(s);}
+if(document.documentElement.lang!=="en"&&!document.body.classList.contains("wt-english"))return;
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){var t=n.nodeValue.trim();if(M[t])n.nodeValue=n.nodeValue.replace(t,M[t]);}
+document.querySelectorAll("[aria-label]").forEach(function(el){var a=el.getAttribute("aria-label");if(M[a])el.setAttribute("aria-label",M[a]);});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();
+new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["lang","class"]});
+})();
