@@ -20,3 +20,24 @@
   .wt-mobile-dock a:active{background:rgba(232,184,75,.25)}
 }
 @media(prefers-reduced-motion:reduce){.wt-mobile-dock a{transition:none}}
+
+/* الصفحة الرئيسية: اختصارات عملية واضحة */
+.wt-quick-start{max-width:1160px;margin:1.35rem auto 2.2rem;padding:0 1.1rem}
+.wt-quick-heading{margin:0 0 .9rem}
+.wt-quick-kicker{display:inline-block;color:var(--tp-gold-bright,#ffd35c);font-size:.82rem;font-weight:800;letter-spacing:.02em}
+.wt-quick-heading h2{margin:.2rem 0;font-size:clamp(1.25rem,2.4vw,1.65rem);color:#fff0d2}
+.wt-quick-heading p{margin:0;color:#c9b38d;font-size:.93rem}
+.wt-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.wt-quick-card{display:flex;align-items:center;gap:.75rem;min-width:0;padding:1rem .9rem;border:1px solid rgba(232,184,75,.32);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));color:#f5ead2;text-decoration:none;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.wt-quick-card:hover{transform:translateY(-2px);border-color:#e8b84b;background:rgba(232,184,75,.09)}
+.wt-quick-card:focus-visible{outline:3px solid #ffd35c;outline-offset:3px}
+.wt-quick-primary{border-color:rgba(232,184,75,.7);background:linear-gradient(130deg,rgba(232,184,75,.16),rgba(201,106,4,.08))}
+.wt-quick-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:rgba(232,184,75,.12);color:#ffd35c}
+.wt-quick-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wt-quick-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:.18rem}
+.wt-quick-copy strong{font-size:.94rem;line-height:1.5}
+.wt-quick-copy small{color:#c9b38d;font-size:.76rem;line-height:1.5}
+.wt-quick-arrow{color:#ffd35c;font-size:1.2rem}
+@media(max-width:900px){.wt-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.wt-quick-start{margin:1rem auto 1.6rem;padding:0 1rem}.wt-quick-grid{gap:.6rem}.wt-quick-card{padding:.8rem .7rem;gap:.55rem;border-radius:14px}.wt-quick-icon{width:36px;height:36px;flex-basis:36px}.wt-quick-copy strong{font-size:.84rem}.wt-quick-copy small{font-size:.7rem}.wt-quick-arrow{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.wt-quick-card{transition:none}.wt-quick-card:hover{transform:none}}
