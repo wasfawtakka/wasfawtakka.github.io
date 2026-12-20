@@ -254,18 +254,99 @@ menuBtn.addEventListener('click',function(){
  },500);
 })();
 
+/* قائمة اللغات: تستخدم واجهة Google Translate الرسمية بدل أداة الموقع القديمة غير المدعومة */
 (function(){
- var fix=document.createElement('style');
- fix.textContent='html,body{overflow-x:hidden!important;max-width:100vw}img,video{max-width:100%}#wasfa-translate .goog-te-gadget-icon,#wasfa-translate .goog-te-gadget span{display:none!important}#wasfa-translate .goog-te-gadget{font-size:0!important;color:transparent!important}#wasfa-translate select{background:#1a1408!important;color:#f5e6b8!important;border:1px solid #c9a227!important;border-radius:999px!important;padding:4px 8px!important;font-size:16px!important;max-width:140px!important;opacity:1!important;visibility:visible!important}.goog-te-banner-frame{display:none!important}body{top:0!important}.mobile-bar{flex-wrap:wrap!important}.mobile-bar a{flex:1 1 140px;text-align:center;white-space:normal!important}ul li{max-width:100%}#ingredients ul,#ingredients li{width:auto!important;min-width:0!important}.ing-sec ul{display:block!important;width:100%!important}.ing-sec li{display:list-item!important;float:none!important;position:static!important;width:auto!important;max-width:100%!important;white-space:normal!important}.mobile-bar{box-sizing:border-box!important;width:100%!important}.mobile-bar a{min-width:0!important;flex:1 1 0!important}#wasfa-translate{top:64px!important}.ing-sec li{line-height:1.9!important;height:auto!important;overflow:visible!important}.group-name{display:block!important;margin-bottom:6px!important}.group-count{display:block!important;line-height:1.7!important}';
- document.head.appendChild(fix);
- if(document.getElementById("wasfa-translate"))return;
- var bar=document.createElement("div");bar.id="wasfa-translate";
- bar.style.cssText="position:fixed;top:10px;left:10px;z-index:9999;background:rgba(20,16,8,.92);border:1px solid #c9a227;border-radius:999px;padding:6px 12px;font-size:20px;display:flex;align-items:center;gap:6px;color:#f5e6b8";
- bar.innerHTML="🌐 <select id='wasfa-lang' aria-label='اختر اللغة' style='background:#1a1408;color:#f5e6b8;border:1px solid #c9a227;border-radius:999px;padding:4px 8px;font-size:16px'><option value=''>اختر اللغة</option><option value='ar'>العربية</option><option value='en'>English</option><option value='fr'>Français</option><option value='de'>Deutsch</option><option value='es'>Español</option><option value='it'>Italiano</option><option value='tr'>Türkçe</option><option value='ur'>اردو</option><option value='hi'>हिन्दी</option><option value='id'>Indonesia</option><option value='ms'>Melayu</option><option value='fil'>Filipino</option><option value='zh-CN'>中文</option><option value='ru'>Русский</option></select><span id='google_translate_element' style='display:none'></span>";bar.querySelector("#wasfa-lang").addEventListener("change",function(){if(this.value){document.cookie="googtrans=/ar/"+this.value+";path=/";if(this.value==="ar")document.cookie="googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT";location.reload();}});
- document.body.appendChild(bar);
- window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:"ar",includedLanguages:"en,fr,de,es,it,tr,ur,hi,id,ms,fil,zh-CN,ru",layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:false},"google_translate_element");};
- var s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";document.body.appendChild(s);
-})();
+ var id="wasfa-translate";
+ if(document.getElementById(id))return;
+
+ var style=document.createElement("style");
+ style.textContent=
+  "#"+id+"{position:fixed;top:64px;left:10px;z-index:9998;font-family:inherit;color:#f5e6b8;direction:rtl}"+
+  "#"+id+" .wt-globe{display:flex;align-items:center;gap:7px;border:1px solid #c9a227;border-radius:999px;background:rgba(20,16,8,.96);color:#f5e6b8;padding:9px 13px;font:inherit;font-size:15px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.18)}"+
+  "#"+id+" .wt-globe:focus-visible,#"+id+" .wt-language:focus-visible,#"+id+" .wt-copy:focus-visible{outline:3px solid #e8b84b;outline-offset:3px}"+
+  "#"+id+" .wt-panel{position:absolute;top:calc(100% + 8px);left:0;width:min(260px,calc(100vw - 32px));max-height:min(70vh,480px);overflow:auto;padding:12px;border:1px solid #c9a227;border-radius:16px;background:#1a1408;color:#f5e6b8;box-shadow:0 8px 28px rgba(0,0,0,.28)}"+
+  "#"+id+" .wt-heading{margin:0 0 8px;font-weight:800;font-size:15px}"+
+  "#"+id+" .wt-hint{margin:0 0 10px;font-size:12px;line-height:1.7;color:#ead9ad}"+
+  "#"+id+" .wt-languages{display:grid;grid-template-columns:1fr 1fr;gap:6px}"+
+  "#"+id+" .wt-language,#"+id+" .wt-copy{border:1px solid rgba(201,162,39,.65);border-radius:10px;background:transparent;color:#f5e6b8;padding:9px 7px;font:inherit;font-size:13px;text-align:center;cursor:pointer}"+
+  "#"+id+" .wt-language:hover,#"+id+" .wt-copy:hover{background:#30240d}"+
+  "#"+id+" .wt-copy{width:100%;margin-top:9px;background:#30240d}"+
+  "#"+id+" .wt-status{min-height:2.8em;margin:8px 0 0;font-size:12px;line-height:1.6;color:#f5d97e}"+
+  "#"+id+" [hidden]{display:none!important}"+
+  "@media(max-width:480px){#"+id+"{top:64px;left:8px}#"+id+" .wt-globe{padding:8px 11px}}";
+ document.head.appendChild(style);
+
+ var langs=[
+  ["English","en"],["Français","fr"],["Deutsch","de"],["Español","es"],
+  ["Italiano","it"],["Türkçe","tr"],["اردو","ur"],["हिन्दी","hi"],
+  ["Bahasa Indonesia","id"],["Bahasa Melayu","ms"],["Filipino","fil"],
+  ["中文","zh-CN"],["Русский","ru"]
+ ];
+ var wrap=document.createElement("div");
+ wrap.id=id;
+ wrap.innerHTML=
+  '<button type="button" class="wt-globe" aria-expanded="false" aria-controls="wasfa-language-panel" aria-label="اختيار لغة الترجمة"><span aria-hidden="true">🌐</span><span>اللغة</span></button>'+
+  '<section class="wt-panel" id="wasfa-language-panel" hidden>'+
+   '<p class="wt-heading">ترجمة وصفة وتكة</p>'+
+   '<p class="wt-hint">اختار اللغة. هنفتح Google Translate وننسخ رابط الصفحة؛ الصقه في خانة Website لعرض ترجمتها.</p>'+
+   '<div class="wt-languages" aria-label="اللغات المتاحة"></div>'+
+   '<button type="button" class="wt-copy">نسخ رابط الصفحة</button>'+
+   '<p class="wt-status" aria-live="polite">الترجمة بتتم على Google Translate، وقد لا تتوفر في كل المناطق.</p>'+
+  '</section>';
+ document.body.appendChild(wrap);
+
+ var toggle=wrap.querySelector(".wt-globe");
+ var panel=wrap.querySelector(".wt-panel");
+ var list=wrap.querySelector(".wt-languages");
+ var status=wrap.querySelector(".wt-status");
+ var copyButton=wrap.querySelector(".wt-copy");
+
+ function setOpen(open){
+  panel.hidden=!open;
+  toggle.setAttribute("aria-expanded",open?"true":"false");
+ }
+ function copyPageUrl(){
+  var url=window.location.href;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   return navigator.clipboard.writeText(url).then(function(){return true;}).catch(function(){return fallbackCopy(url);});
+  }
+  return Promise.resolve(fallbackCopy(url));
+ }
+ function fallbackCopy(value){
+  var field=document.createElement("textarea");
+  field.value=value;field.setAttribute("readonly","");
+  field.style.position="fixed";field.style.opacity="0";
+  document.body.appendChild(field);field.select();
+  var ok=false;
+  try{ok=document.execCommand("copy");}catch(e){}
+  document.body.removeChild(field);
+  return ok;
+ }
+ function openTranslate(code){
+  var target="https://translate.google.com/?sl=ar&tl="+encodeURIComponent(code)+"&op=websites";
+  var tab=window.open(target,"_blank","noopener,noreferrer");
+  copyPageUrl().then(function(copied){
+   status.textContent=copied?
+    "تم نسخ رابط الصفحة. الصقه في خانة Website داخل Google Translate ثم اضغط Go.":
+    "افتحنا Google Translate. انسخ رابط الصفحة من شريط العنوان والصقه في خانة Website.";
+   if(!tab)status.textContent+=" لو لم تفتح نافذة جديدة، اسمح بفتح النوافذ المنبثقة للموقع.";
+  });
+ }
+ langs.forEach(function(item){
+  var b=document.createElement("button");
+  b.type="button";b.className="wt-language";b.textContent=item[0];
+  b.addEventListener("click",function(){openTranslate(item[1]);});
+  list.appendChild(b);
+ });
+ toggle.addEventListener("click",function(){setOpen(panel.hidden);});
+ copyButton.addEventListener("click",function(){
+  copyPageUrl().then(function(ok){
+   status.textContent=ok?"تم نسخ رابط الصفحة.":"تعذر النسخ تلقائيًا؛ انسخ الرابط من شريط العنوان.";
+  });
+ });
+ document.addEventListener("click",function(e){if(!wrap.contains(e.target))setOpen(false);});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){setOpen(false);toggle.focus();}});
+})();})();
 
 /* تحديثات المطبخ: تشيك مقادير + وضع طبخ + مؤقتات */
 (function(){
