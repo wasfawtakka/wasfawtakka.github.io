@@ -594,7 +594,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
 <link rel="stylesheet" href="assets/takka-plus.css">
-  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261220b">
+  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261220c">
 <style id="homepage-mobile-layout-repair">
 @media (max-width:760px) {
   html,body{width:100%;max-width:100%;overflow-x:clip}
@@ -645,6 +645,43 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
   #recipes .card-body h3{overflow-wrap:anywhere}
 }
 @media(max-width:380px){.hero-inner.wrap{padding-inline:14px}.hero h1{font-size:2.1rem}.wt-quick-start,#recipes{padding-inline:14px}.wt-quick-card{padding:.7rem .5rem;gap:.4rem}.wt-quick-copy strong{font-size:.82rem}.wt-quick-copy small{font-size:.69rem}}
+
+/* Mobile acceptance pass: readable cards, centered recipe callout, and safe bottom controls */
+@media(max-width:760px){
+ html,body{width:100%;max-width:100%;overflow-x:hidden}
+ .hero-inner.wrap{box-sizing:border-box;width:100%;max-width:100%;padding-inline:18px}
+ .hero-copy{width:100%;min-width:0}
+ .hero h1{font-size:clamp(2.2rem,8vw,3.1rem);line-height:1.32;overflow-wrap:anywhere}
+ .hero-note{padding-inline:0;overflow-wrap:anywhere}
+ .wt-quick-start{box-sizing:border-box;width:calc(100% - 32px);max-width:100%;padding:0;margin-inline:auto}
+ .wt-quick-heading h2{color:#2a1708!important;line-height:1.5}
+ .wt-quick-heading p{color:#70420b!important}
+ .wt-quick-kicker{color:#80500a!important}
+ .wt-quick-grid{grid-template-columns:minmax(0,1fr);gap:.7rem}
+ .wt-quick-card{background:#fff8eb!important;color:#2a1708!important;border:1px solid #c48a20}
+ .wt-quick-primary{background:#f7e7c5!important;border-color:#a86b08}
+ .wt-quick-copy strong{color:#2a1708!important;font-size:.96rem}
+ .wt-quick-copy small{color:#70420b!important;font-size:.82rem}
+ .wt-quick-arrow{color:#80500a}
+ #recent-recipes{box-sizing:border-box;width:calc(100% - 32px)!important;max-width:100%!important;margin:1.25rem auto!important;padding:1rem!important;background:#211609;border:1px solid #b98b35;border-radius:16px;color:#fff3df}
+ #recent-recipes h2{color:#ffd35c!important;line-height:1.5}
+ #recent-recipes p{color:#e7d4b2!important;opacity:1}
+ #recent-recipes .recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+ #recent-recipes .recent-card{background:#2a1b0b;border-color:#b98b35;color:#fff3df}
+ #recent-recipes .recent-card span{color:#fff3df!important;line-height:1.65}
+ .wt-recipe-of-day{box-sizing:border-box;width:calc(100% - 32px);max-width:100%;min-width:0;margin:1rem auto;padding:1rem 1.1rem;background:#211609;border:1px solid rgba(232,184,75,.6);border-radius:16px;color:#fff3df;overflow-wrap:anywhere}
+ .wt-recipe-of-day h2{margin:.1rem 0 .5rem;color:#ffd35c!important;line-height:1.5}
+ .wt-recipe-of-day p{margin:0;color:#f5ead2;line-height:1.8}
+ .wt-recipe-of-day a{color:#ffd35c;font-weight:800}
+ .mobile-bar{inset-inline:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:8px;background:rgba(24,12,4,.97);border:1px solid rgba(240,165,0,.55);border-radius:18px;gap:0}
+ .mobile-bar .mb-sub{display:none!important}
+ .mobile-bar .mb-watch{display:flex;flex:1 1 100%;width:100%;min-width:0;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4;padding:.55rem .85rem}
+ .mobile-bar .mb-watch .mb-label{display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+ .wt-mobile-dock{bottom:calc(5.7rem + env(safe-area-inset-bottom,0px))!important}
+ body{padding-bottom:calc(12rem + env(safe-area-inset-bottom,0px))!important}
+ .marquee{box-sizing:border-box;width:100%;max-width:100vw;overflow:hidden;padding-inline:8px}
+ .marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}.marquee-track{width:max-content;max-width:none;gap:.9rem;padding-inline:12px}
+}
 </style>
 
 </head>
@@ -673,7 +710,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <div class="hero-visual">
         <div class="hero-arch">
-          <img src="assets/hero-spinach.jpg" alt="صورة من وصفات وصفة وتكة" width="720" height="540" fetchpriority="high" decoding="async" />
+          <img src="recipes/images/talbina.jpg" alt="التلبينة النبوية — أحدث وصفة من وصفة وتكة" width="720" height="540" fetchpriority="high" decoding="async" />
         </div>
       </div>
     </div>
@@ -1835,7 +1872,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
       }
     });
     lines.push("https://wasfawtakka.github.io/#"+card.id);
-    return lines.join("\n").replace(/\n{3,}/g,"\n\n").trim();
+    var nl=String.fromCharCode(10);return lines.join(nl).replace(new RegExp(nl+"{3,}","g"),nl+nl).trim();
   }
   function copyText(text,done){
     function fallback(){
@@ -1878,7 +1915,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
     var wa=document.createElement("a");
     wa.className="ra-btn ra-wa";wa.target="_top";wa.rel="noopener";
-    wa.href="https://wa.me/?text="+encodeURIComponent(title+" — وصفة وتكة\nhttps://wasfawtakka.github.io/#"+card.id);
+    wa.href="https://wa.me/?text="+encodeURIComponent(title+" — وصفة وتكة"+String.fromCharCode(10)+"https://wasfawtakka.github.io/#"+card.id);
     wa.innerHTML=iconShare+"<span>مشاركة واتساب</span>";
     wa.setAttribute("aria-label","مشاركة "+title+" على واتساب");
 
@@ -1976,6 +2013,8 @@ document.querySelectorAll("[data-publish]").forEach(function(el){
 var latest=null;
 SCHED.forEach(function(s){if(now>=s.t)latest=s;});
 if(latest){
+  var heroImage=document.querySelector(".hero-arch img");
+  if(heroImage){heroImage.src=latest.img;heroImage.alt=latest.name+" — أحدث وصفة من وصفة وتكة";}
   document.querySelectorAll(".mb-watch").forEach(function(a){
     a.href="https://www.youtube.com/watch?v="+latest.video;
     a.setAttribute("aria-label","شاهد أحدث وصفة: "+latest.name);
@@ -1996,7 +2035,7 @@ document.addEventListener("click",function(e){
 });
 })();
 </script>
-<script src="assets/takka-plus.js?v=20261220n" defer></script>
+<script src="assets/takka-plus.js?v=20261220p" defer></script>
   <script src="assets/takka-mobile-nav.js?v=20261220a" defer></script>
 </body>
 </html>
