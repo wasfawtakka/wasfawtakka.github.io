@@ -682,3 +682,114 @@ menuBtn.addEventListener('click',function(){
  new MutationObserver(function(){enhance();removeCookpad();}).observe(document.documentElement,{childList:true,subtree:true});/* Preview layout fixes: subscribe label, floating buttons, recipe of the day */(function(){var st=document.createElement('style');st.id='wt-preview-layout-fixes';st.textContent='.mobile-bar .mb-sub{box-sizing:border-box!important;min-width:0!important;flex:1.3 1 0!important;padding-inline:.65rem!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.3!important;text-align:center!important;align-items:center!important;justify-content:center!important}.mobile-bar .mb-watch{box-sizing:border-box!important;min-width:0!important;flex:1.4 1 0!important;padding-inline:.65rem!important;white-space:normal!important;line-height:1.3!important;text-align:center!important}.wt-dock a,.wt-dock button{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;padding-inline:.55rem!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.3!important;text-align:center!important}.wt-recipe-of-day{box-sizing:border-box!important;padding-inline:1.5rem!important}.wt-recipe-of-day>*{box-sizing:border-box!important;max-width:100%!important}@media(max-width:760px){.wt-recipe-of-day{padding-inline:1.5rem!important}body{padding-top:4.75rem!important}#wasfa-translate{top:.65rem!important;inset-inline-start:.65rem!important;z-index:60!important}.wt-install-btn{position:relative!important;z-index:1!important;max-width:calc(100vw - 7rem)!important;white-space:normal!important;line-height:1.35!important}}';document.head.appendChild(st);})();
 })();
 
+
+
+/* Wasfa w Takka: built-in Arabic/English translation (preview phase 1) */
+(function(){
+ "use strict";
+ var translations={
+  "المقادير":"Ingredients","طريقة التحضير":"Instructions","ليه تنجح؟ التكه":"Chef's tip","وصفات مشابهة":"You may also like",
+  "▶ شاهد الفيديو":"▶ Watch video","اشترك في القناة":"Subscribe to the channel","كل الوصفات المكتوبة":"All written recipes",
+  "وصفة جديدة كل يوم، اشترك عشان توصلك":"Subscribe for a new recipe every day","نسخ المقادير":"Copy ingredients",
+  "مشاركة واتساب":"Share on WhatsApp","طباعة الوصفة":"Print recipe","تابع وصفة وتكة على كل المنصات":"Follow Wasfa w Takka on all platforms",
+  "شاهد أحدث وصفة":"Watch the latest recipe","اشترك في يوتيوب":"Subscribe on YouTube",
+  "المطبخ المصري":"Egyptian cuisine","المطبخ الشامي":"Levantine cuisine","المطبخ السعودي":"Saudi cuisine",
+  "المطبخ الآسيوي":"Asian cuisine","المطبخ المكسيكي":"Mexican cuisine","مشويات":"Grilled dishes","أكلة تراثية":"Traditional dish",
+  "طريقة عمل الكبة باللبن الشامية بالصنوبر والنعناع":"Syrian Kibbeh in Yogurt Sauce with Pine Nuts and Mint",
+  "طريقة عمل الكبة باللبن الشامية الأصلية: كبة مقرمشة من الخارج غرقانة في صوص لبن مطبوخ كريمي، مع تقلية الثوم والنعناع والصنوبر المحمص.":"Traditional Syrian kibbeh in a creamy cooked yogurt sauce, topped with garlic, mint and toasted pine nuts. The kibbeh is crisp on the outside and tender inside.",
+  "187 جرام برغل ناعم منقوع":"187 g fine bulgur, soaked","200 جرام لحم هبرة":"200 g lean beef","نصف بصلة متوسطة":"½ medium onion",
+  "بهارات وكمون":"Mixed spices and cumin","لحم مفروم معصج مع بصل وصنوبر للحشوة":"Cooked minced beef with onion and pine nuts, for the filling",
+  "670 جرام لبن زبادي":"670 g plain yogurt","20 جرام بياض بيضة تقريباً":"About 20 g egg white",
+  "11 جرام نشا مذاب في 20 مل ماء بارد":"11 g starch dissolved in 20 ml cold water","ملح":"Salt",
+  "ثوم مهروس ونعناع ناشف وسمن للتقلية":"Crushed garlic, dried mint and ghee for the tempering",
+  "زيت غزير لقلي الكبة":"Oil for deep-frying the kibbeh","صنوبر محمص للتقديم":"Toasted pine nuts, to serve",
+  "اطحن البرغل الناعم المنقوع مع اللحم الهبرة والبصل والكمون والبهارات حتى تتكون عجينة ناعمة، وجهّز حشوة اللحم المعصج بالبصل والصنوبر.":"Process the soaked fine bulgur with the lean beef, onion, cumin and spices until a smooth dough forms. Prepare the cooked minced-meat filling with onion and pine nuts.",
+  "شكّل أقراص الكبة واحشها باللحم والصنوبر، ثم اقلها في زيت غزير ساخن حتى تأخذ لوناً ذهبياً مقرمشاً وارفعها جانباً.":"Shape the kibbeh into shells and fill them with the meat and pine nuts. Deep-fry in hot oil until crisp and golden, then set aside.",
+  "اخفق اللبن الزبادي على البارد مع بياض البيضة والنشا والملح، ثم ارفعه على النار مع التقليب المستمر حتى يغلي ويثقل قوامه دون أن يفرط.":"Whisk the yogurt while cold with the egg white, starch and salt. Heat, stirring continuously, until it comes to a boil and thickens without curdling.",
+  "أنزل بأقراص الكبة في صوص اللبن الساخن 5 دقائق.":"Add the kibbeh to the hot yogurt sauce and simmer for 5 minutes.",
+  "قلِّ الثوم المهروس مع النعناع الناشف في السمن.":"Sauté the crushed garlic and dried mint in ghee.",
+  "اسكب الكبة باللبن في طبق التقديم وزيّن الوجه بتقلية الثوم والنعناع والصنوبر المحمص.":"Transfer the kibbeh and yogurt sauce to a serving dish. Top with the garlic-mint ghee and toasted pine nuts.",
+  "تكة الشيف: اخفق اللبن على البارد وقلّب باستمرار عشان ما يفرطش.":"Chef's tip: Start whisking the yogurt while it is cold, then stir continuously as it heats to prevent curdling.",
+  "طريقة عمل 300 جرام مكرونة جافة بصوص السبانخ":"Spinach Pasta with Chicken in a Creamy Spinach Sauce",
+  "8 جرام دقيق":"8 g all-purpose flour","14 جرام زبدة":"14 g butter","500 مل حليب":"500 ml milk",
+  "30 مل كريمة طبخ أو 3 مثلثات جبنة نيستو (نحو 45 جراماً)":"30 ml cooking cream or 3 Nesto cheese triangles (about 45 g)",
+  "200 جرام سبانخ مغسولة ومصفاة ومفرومة ناعماً جداً":"200 g spinach, washed, drained and finely chopped",
+  "300 جرام مكرونة جافة":"300 g dried pasta","300 جرام قطع دجاج":"300 g chicken pieces",
+  "15 مل زيت ورشة زعتر وملح وفلفل أسود حسب الرغبة":"15 ml oil, a pinch of thyme, salt and black pepper to taste",
+  "اطهِ الدقيق والزبدة على نار هادئة دقيقتين، ثم أضف الحليب مع التقليب.":"Cook the flour and butter over low heat for 2 minutes, then gradually add the milk while stirring.",
+  "أضف الكريمة أو الجبنة وقلّب حتى يثقل الصوص.":"Add the cooking cream or cheese and stir until the sauce thickens.",
+  "أضف السبانخ المفرومة 5 دقائق فقط، ثم افرم الخليط بالخلاط اليدوي وتبّله بالملح والفلفل.":"Add the chopped spinach and cook for just 5 minutes. Blend with a hand blender, then season with salt and pepper.",
+  "اسلق ال300 جرام مكرونة جافة وصفّيها.":"Cook the 300 g dried pasta according to the package instructions, then drain.",
+  "شوّح قطع الدجاج في 14 جرام زيت مع رشة زعتر ورشة ملح خمس دقائق، ثم أضف كمية مناسبة من الصوص، وبعد دقيقتين ال300 جرام مكرونة جافة.":"Sauté the chicken in 14 g oil with a pinch of thyme and salt for 5 minutes. Add enough sauce to coat, then stir in the cooked pasta after 2 minutes.",
+  "السبانخ 5 دقائق بس: أكتر من كده لونها يسودّ ويضيع الأخضر الحلو. خمس دقائق تحفظ اللون والطعم.":"Cook the spinach for only 5 minutes. Any longer and it may lose its vibrant green colour and fresh flavour.",
+  "طريقة عمل شوربة العدس الأصفر الكريمية بالخضار والخبز المحمص":"Creamy Yellow Lentil Soup with Vegetables and Toasted Pita",
+  "طريقة عمل شوربة العدس الأصفر الكريمية بالخضار والخبز المحمص، قوام مخملي ناعم سرّه قوام المطاعم، شوربة شتوية تدفّي واقتصادية.":"A comforting, budget-friendly winter soup with yellow lentils, vegetables and toasted pita. Its secret is a smooth, velvety, restaurant-style texture.",
+  "المطبخ المصري · شوربة اقتصادية · تحضير نحو 10 دقيقة · طهي نحو 30 دقيقة":"Egyptian cuisine · Budget-friendly soup · Prep: about 10 min · Cook: about 30 min",
+  "الأوقات تقديرية وقد تختلف حسب حجم المكونات ودرجة الحرارة.":"Times are estimates and may vary depending on ingredient size and temperature.",
+  "380 جرام عدس أصفر مغسول":"380 g yellow lentils, rinsed","150 جرام بصل":"150 g onion","160 جرام جزر":"160 g carrots",
+  "180 جرام بطاطس":"180 g potatoes","120 جرام طماطم":"120 g tomatoes","9 جرام ثوم":"9 g garlic",
+  "30 مل زيت زيتون و14 جرام زبدة":"30 ml olive oil and 14 g butter","7 جرام كمون":"7 g ground cumin",
+  "4 جرام كركم":"4 g turmeric","ملح وفلفل أسود":"Salt and black pepper",
+  "1440 مل مرق أو ماء مغلي":"1440 ml hot stock or boiling water",
+  "مكعبات خبز عربي بزيت الزيتون والكمون والبابريكا للتحميص":"Pita bread cubes tossed with olive oil, cumin and paprika, for toasting",
+  "15 جرام كزبرة خضراء و30 مل عصير ليمون للتقديم":"15 g fresh coriander and 30 ml lemon juice, to serve",
+  "شوّح البصل والثوم والجزر والبطاطس والطماطم المقطعة في زيت الزيتون والزبدة دقائق حتى تظهر نكهتها.":"Sauté the onion, garlic, carrots, potatoes and chopped tomatoes in the olive oil and butter for a few minutes until fragrant.",
+  "أضف 380 جرام العدس الأصفر المغسول مع الكمون والكركم والملح والفلفل الأسود، واغمرها بالمرق الساخن واتركها تغلي 25 دقيقة حتى تنضج تماماً.":"Add the rinsed yellow lentils, cumin, turmeric, salt and black pepper. Pour in the hot stock and simmer for 25 minutes, until the lentils and vegetables are completely tender.",
+  "اطحن الشوربة جيداً بالخلاط اليدوي حتى تصبح ناعمة ومخملية بدون أي تكتلات.":"Blend the soup thoroughly with a hand blender until completely smooth and velvety.",
+  "حمّص مكعبات الخبز العربي المدهونة بزيت الزيتون والكمون والبابريكا حتى تأخذ قرمشة ذهبية.":"Toast the pita cubes with olive oil, cumin and paprika until crisp and golden.",
+  "اسكب الشوربة الساخنة في الأطباق وزيّنها بالخبز المحمص والكزبرة وعصرة الليمون الطازجة.":"Ladle the hot soup into bowls and garnish with the toasted pita, fresh coriander and a squeeze of fresh lemon juice.",
+  "تكة الشيف: تشويح الخضار قبل إضافة العدس هو سر النكهة الغنية من أول معلقة.":"Chef's tip: Sautéing the vegetables before adding the lentils builds a deeper flavour from the very first spoonful.",
+  "نزلت 18 ديسمبر 2026":"Published December 18, 2026",
+  "المقلوبة الملكية بالدجاج والباذنجان":"Royal Chicken and Eggplant Maqluba","كفتة لا تفك من السيخ":"Kofta That Stays on the Skewer",
+  "الجريش النجدي بالدجاج والمسمنة":"Najdi Jareesh with Chicken and Onion Topping",
+  "نودلز اللحم الآسيوية بصوص المطاعم اللامع":"Asian Beef Noodles with Glossy Restaurant-Style Sauce",
+  "شوربة العدس الأصفر الكريمية":"Creamy Yellow Lentil Soup","كاساديا الدجاج المكسيكية بالجبنة":"Cheesy Mexican Chicken Quesadillas",
+  "طاجن لحمة بالبصل":"Beef and Onion Tagine","التلبينة النبوية":"Traditional Talbina"
+ };
+ var supported={"kibbeh-bil-laban.html":true,"spinach-pasta.html":true,"lentil-soup.html":true};
+ var originals=new WeakMap(),attrOriginals=new WeakMap(),english=false;
+ function pageSupported(){var p=location.pathname.toLowerCase();return Object.keys(supported).some(function(k){return p.endsWith(k);});}
+ function translateTextNode(node,toEnglish){
+  if(!node||!node.nodeValue)return;var raw=node.nodeValue,trim=raw.trim();if(!trim)return;
+  if(!originals.has(node))originals.set(node,raw);
+  var source=originals.get(node),key=source.trim(),leading=source.match(/^\s*/)[0],trailing=source.match(/\s*$/)[0];
+  node.nodeValue=toEnglish&&translations[key]?leading+translations[key]+trailing:source;
+ }
+ function translateAttributes(root,toEnglish){
+  var attrs=["alt","aria-label","title","placeholder"],nodes=[];
+  if(root.nodeType===1)nodes.push(root);
+  if(root.querySelectorAll)nodes=nodes.concat(Array.prototype.slice.call(root.querySelectorAll("[alt],[aria-label],[title],[placeholder]")));
+  nodes.forEach(function(el){attrs.forEach(function(a){if(!el.hasAttribute(a))return;var v=el.getAttribute(a);if(!attrOriginals.has(el))attrOriginals.set(el,{});var store=attrOriginals.get(el);if(!(a in store))store[a]=v;var original=store[a];el.setAttribute(a,toEnglish&&translations[original]?translations[original]:original);});});
+ }
+ function translateTree(root,toEnglish){
+  if(root.nodeType===3){translateTextNode(root,toEnglish);return;}
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+  while(walker.nextNode()){var n=walker.currentNode,p=n.parentElement;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|OPTION)$/i.test(p.tagName)||p.closest("[translate='no'],#wasfa-translate"))continue;nodes.push(n);}
+  nodes.forEach(function(n){translateTextNode(n,toEnglish);});translateAttributes(root,toEnglish);
+ }
+ function setLanguage(toEnglish){
+  english=!!toEnglish;document.documentElement.lang=english?"en":"ar";document.documentElement.dir=english?"ltr":"rtl";
+  document.body.classList.toggle("wt-english",english);translateTree(document.body,english);
+  var btn=document.querySelector("#wasfa-translate .wt-globe");
+  if(btn){btn.textContent=english?"🌐 العربية":"🌐 English";btn.setAttribute("aria-label",english?"Switch to Arabic":"Switch to English");}
+  var status=document.querySelector("#wasfa-translate .wt-status");
+  if(status)status.textContent=english?"English is active on this page. Choose Arabic to switch back.":"English is available here as an in-site translation. Your recipe quantities and shopping tools remain unchanged.";
+  try{sessionStorage.setItem("wt-language",english?"en":"ar");}catch(e){}
+ }
+ function init(){
+  var old=document.getElementById("wasfa-translate");if(!old)return;var supportedPage=pageSupported();old.dataset.previewEnhanced="1";
+  old.innerHTML='<button type="button" class="wt-globe" aria-label="Switch to English">🌐 English</button><section class="wt-panel" id="wasfa-language-panel" hidden><p class="wt-heading">لغة الموقع / Site language</p><p class="wt-hint">الترجمة الإنجليزية داخل الموقع، بدون مغادرة الصفحة. الترجمة متاحة حاليًا لثلاث وصفات ضمن المرحلة الأولى، وسيتم توسيعها تدريجيًا.</p><div class="wt-languages"><button type="button" class="wt-language wt-en" '+(supportedPage?'':'disabled')+'>English</button><button type="button" class="wt-language wt-ar">العربية</button></div><p class="wt-status" aria-live="polite">'+(supportedPage?'اختَر English لعرض الوصفة بالإنجليزية.':'الترجمة الإنجليزية لهذه الوصفة قيد الإعداد؛ ستظل الصفحة بالعربية.')+'</p></section>';
+  var style=document.createElement("style");
+  style.textContent='#wasfa-translate{direction:rtl}#wasfa-translate .wt-globe{min-height:42px;border:1px solid #c9a227;border-radius:999px;background:#171008;color:#f5e6b8;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer}#wasfa-translate .wt-panel{position:absolute;top:calc(100% + 8px);inset-inline-start:0;width:min(320px,calc(100vw - 24px));padding:14px;border:1px solid #c9a227;border-radius:14px;background:#1a1408;color:#f5e6b8;box-sizing:border-box;z-index:10030;box-shadow:0 12px 32px #0005}#wasfa-translate .wt-heading{font-weight:800;margin:0 0 8px}#wasfa-translate .wt-hint,#wasfa-translate .wt-status{font-size:13px;line-height:1.7;margin:8px 0;overflow-wrap:anywhere}#wasfa-translate .wt-languages{display:flex;gap:8px}#wasfa-translate .wt-language{flex:1;min-height:40px;border:1px solid #c9a227;border-radius:9px;background:#2b1c0b;color:#fff0cf;font:inherit;font-weight:800;cursor:pointer}#wasfa-translate .wt-language:disabled{opacity:.45;cursor:not-allowed}html[lang="en"] body,html[lang="en"] main,html[lang="en"] header,html[lang="en"] footer{direction:ltr!important;text-align:left!important}html[lang="en"] .meta,html[lang="en"] .tip,html[lang="en"] .ing-sec,html[lang="en"] main section{direction:ltr!important;text-align:left!important}html[lang="en"] .btns,html[lang="en"] .recipe-actions,html[lang="en"] .plat-nav{direction:ltr!important}html[lang="en"] #wasfa-translate{direction:ltr!important}html[lang="en"] #wasfa-translate .wt-panel{text-align:left;inset-inline-start:0}html[lang="en"] ul,html[lang="en"] ol{padding-inline-start:1.5rem!important;padding-inline-end:0!important}';
+  document.head.appendChild(style);
+  var panel=old.querySelector(".wt-panel"),toggle=old.querySelector(".wt-globe");
+  toggle.addEventListener("click",function(){panel.hidden=!panel.hidden;toggle.setAttribute("aria-expanded",panel.hidden?"false":"true");});
+  old.querySelector(".wt-en").addEventListener("click",function(){if(!supportedPage)return;panel.hidden=true;setLanguage(true);});
+  old.querySelector(".wt-ar").addEventListener("click",function(){panel.hidden=true;setLanguage(false);});
+  document.addEventListener("click",function(e){if(!old.contains(e.target))panel.hidden=true;});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){panel.hidden=true;toggle.focus();}});
+  try{if(sessionStorage.getItem("wt-language")==="en"&&supportedPage)setLanguage(true);}catch(e){}
+  new MutationObserver(function(records){if(!english)return;records.forEach(function(rec){rec.addedNodes.forEach(function(n){if(n.nodeType===1||n.nodeType===3)translateTree(n,true);});});}).observe(document.body,{childList:true,subtree:true});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
