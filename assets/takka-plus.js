@@ -288,9 +288,8 @@ menuBtn.addEventListener('click',function(){
   '<button type="button" class="wt-globe" aria-expanded="false" aria-controls="wasfa-language-panel" aria-label="اختيار لغة الترجمة"><span aria-hidden="true">🌐</span><span>اللغة</span></button>'+
   '<section class="wt-panel" id="wasfa-language-panel" hidden>'+
    '<p class="wt-heading">ترجمة وصفة وتكة</p>'+
-   '<p class="wt-hint">اختار اللغة. هنفتح Google Translate وننسخ رابط الصفحة؛ الصقه في خانة Website لعرض ترجمتها.</p>'+
+   '<p class="wt-hint">اختار اللغة لعرض نسخة مترجمة من الصفحة في المتصفح. للعودة للعربية استخدم زر الرجوع.</p>'+
    '<div class="wt-languages" aria-label="اللغات المتاحة"></div>'+
-   '<button type="button" class="wt-copy">نسخ رابط الصفحة</button>'+
    '<p class="wt-status" aria-live="polite">الترجمة بتتم على Google Translate، وقد لا تتوفر في كل المناطق.</p>'+
   '</section>';
  document.body.appendChild(wrap);
@@ -305,33 +304,17 @@ menuBtn.addEventListener('click',function(){
   panel.hidden=!open;
   toggle.setAttribute("aria-expanded",open?"true":"false");
  }
- function copyPageUrl(){
-  var url=window.location.href;
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-   return navigator.clipboard.writeText(url).then(function(){return true;}).catch(function(){return fallbackCopy(url);});
-  }
-  return Promise.resolve(fallbackCopy(url));
- }
- function fallbackCopy(value){
-  var field=document.createElement("textarea");
-  field.value=value;field.setAttribute("readonly","");
-  field.style.position="fixed";field.style.opacity="0";
-  document.body.appendChild(field);field.select();
-  var ok=false;
-  try{ok=document.execCommand("copy");}catch(e){}
-  document.body.removeChild(field);
-  return ok;
- }
  function openTranslate(code){
-  var target="https://translate.google.com/?sl=ar&tl="+encodeURIComponent(code)+"&op=websites";
-  var tab=window.open(target,"_blank");
-  if(tab)tab.opener=null;
-  copyPageUrl().then(function(copied){
-   status.textContent=copied?
-    "تم نسخ رابط الصفحة. الصقه في خانة Website داخل Google Translate ثم اضغط Go.":
-    "افتحنا Google Translate. انسخ رابط الصفحة من شريط العنوان والصقه في خانة Website.";
-   if(!tab)status.textContent+=" لو لم تفتح نافذة جديدة، اسمح بفتح النوافذ المنبثقة للموقع.";
-  });
+  var host=window.location.hostname.replace(/\./g,"-")+".translate.goog";
+  var translated=new URL("https://"+host+window.location.pathname);
+  var params=new URLSearchParams(window.location.search);
+  params.set("_x_tr_sl","ar");
+  params.set("_x_tr_tl",code);
+  params.set("_x_tr_hl",code);
+  params.set("_x_tr_pto","wapp");
+  translated.search=params.toString();
+  translated.hash=window.location.hash;
+  window.location.assign(translated.toString());
  }
  langs.forEach(function(item){
   var b=document.createElement("button");
@@ -340,11 +323,6 @@ menuBtn.addEventListener('click',function(){
   list.appendChild(b);
  });
  toggle.addEventListener("click",function(){setOpen(panel.hidden);});
- copyButton.addEventListener("click",function(){
-  copyPageUrl().then(function(ok){
-   status.textContent=ok?"تم نسخ رابط الصفحة.":"تعذر النسخ تلقائيًا؛ انسخ الرابط من شريط العنوان.";
-  });
- });
  document.addEventListener("click",function(e){if(!wrap.contains(e.target))setOpen(false);});
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){setOpen(false);toggle.focus();}});
 })();
