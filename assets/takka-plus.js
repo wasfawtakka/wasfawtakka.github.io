@@ -286,6 +286,7 @@ menuBtn.addEventListener('click',function(){
         li.appendChild(label);
       }
       label.textContent=text;
+      check.setAttribute("aria-label","عندي "+text);
     }else{
       li.textContent=text;
     }
