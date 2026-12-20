@@ -676,7 +676,7 @@ menuBtn.addEventListener('click',function(){
   "المطبخ الآسيوي":"Asian cuisine","المطبخ المكسيكي":"Mexican cuisine","مشويات":"Grilled dishes","أكلة تراثية":"Traditional dish",
   "→ كل الوصفات":"→ All recipes","كل الوصفات":"All recipes","يوتيوب":"YouTube","تيك توك":"TikTok","إنستجرام":"Instagram","فيسبوك":"Facebook","تيليجرام":"Telegram",
   "احذف المجموعة":"Remove group","انسخ القائمة":"Copy shopping list","اتنسخت ✓":"Copied ✓","ابعتها واتساب":"Send via WhatsApp","فضّي القائمة":"Clear list",
-  "ضيف لقائمة التسوق":"Add to shopping list","أضف لقائمة التسوق":"Add to shopping list","ضيف المقادير لقائمة التسوق":"Add ingredients to shopping list","ضيف كل المقادير لقائمة التسوق":"Add all ingredients to shopping list","اتضافت للقائمة ✓":"Added to list ✓","قائمة التسوق":"Shopping list","صنف":"item","أصناف":"items",
+  "ضيف لقائمة التسوق":"Add to shopping list","أضف لقائمة التسوق":"Add to shopping list","ضيف المقادير لقائمة التسوق":"Add ingredients to shopping list","🛒 ضيف المقادير لقائمة مشترياتي":"🛒 Add ingredients to my shopping list","✓ اتضافت كل المقادير لقائمة مشترياتي":"✓ All ingredients added to my shopping list","✓ اتحدثت قائمة المشتريات بالمقادير الحالية":"✓ Shopping list updated with current ingredients","✓ مقادير الوصفة دي موجودة بالفعل في القائمة":"✓ This recipe is already in your list","تعذر حفظ القائمة؛ حاول مرة أخرى":"Could not save the list; please try again","اتضافت للقائمة ✓":"Added to list ✓","قائمة التسوق":"Shopping list","صنف":"item","أصناف":"items",
   "النصف":"Half","الأصلية":"Original","الضعف":"Double","3 أضعاف":"Triple","كمية الوصفة:":"Recipe quantity:","تغيير كمية المقادير":"Adjust ingredient quantities",
   "ريمكس التكة":"Chef Remix","عدّل الوصفة على ظروفك، والتغيير هيتعلّم بالأصفر. الأصل دايماً موجود بزر الرجوع.":"Adapt the recipe to your needs. Changes are highlighted in yellow, and you can always restore the original recipe.",
   "من غير بيض":"Egg-free","أرخص":"Budget-friendly","في القلاية الهوائية":"Air fryer","ارجع للأصل":"Restore original","اسمع الخطوات بصوت عربي":"Listen to the steps in Arabic","وقف الصوت":"Stop audio","ضيف الوصفة دي للمنيو":"Add this recipe to the menu","في المنيو بتاعك ✓ — افتح المنيو":"In your menu ✓ — Open menu",
@@ -757,9 +757,8 @@ menuBtn.addEventListener('click',function(){
    var ingredientBase=(ingredientLi.dataset.wtScaleBase||"").trim();
    if(translations[ingredientBase])translated=scaleEnglishIngredient(translations[ingredientBase],Number(window.__wtScaleFactor)||1);
   }
-  if(toEnglish&&!translated){
-   var serving=key.match(/تكفي\s+(\d+(?:[.,]\d+)?)\s+أشخاص?/);
-   if(serving)translated=key.replace(/تكفي\s+(\d+(?:[.,]\d+)?)\s+أشخاص?/g,"Serves $1 people");
+  if(toEnglish&&!translated&&/تكفي\s+[\d٠-٩]+\s+أشخاص?/.test(key)){
+   translated=key.replace(/تكفي\s+([\d٠-٩]+)\s+أشخاص?/g,"Serves $1 people");
   }
   if(toEnglish&&!translated){
    var calories=key.match(/^(\d+)\s*سعرة$/);
@@ -796,8 +795,13 @@ menuBtn.addEventListener('click',function(){
   while(walker.nextNode()){var n=walker.currentNode,p=n.parentElement;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|OPTION)$/i.test(p.tagName)||p.closest("[translate='no'],#wasfa-translate"))continue;nodes.push(n);}
   nodes.forEach(function(n){translateTextNode(n,toEnglish);});translateAttributes(root,toEnglish);
  }
- function setLanguage(toEnglish){
-  english=!!toEnglish;document.documentElement.lang=english?"en":"ar";document.documentElement.dir=english?"ltr":"rtl";
+ function setLanguage(toEnglish,userInitiated){
+  var nextLanguage=!!toEnglish;
+  if(userInitiated&&(document.documentElement.lang==="en")!==nextLanguage&&document.querySelector("#disqus_thread")){
+   try{sessionStorage.setItem("wt-language",nextLanguage?"en":"ar");}catch(e){}
+   location.reload();return;
+  }
+  english=nextLanguage;document.documentElement.lang=english?"en":"ar";document.documentElement.dir=english?"ltr":"rtl";
   document.body.classList.toggle("wt-english",english);translateTree(document.body,english);
   var btn=document.querySelector("#wasfa-translate .wt-globe");
   if(btn){btn.textContent=english?"🌐 العربية":"🌐 English";btn.setAttribute("aria-label",english?"Switch to Arabic":"Switch to English");}
@@ -821,8 +825,8 @@ menuBtn.addEventListener('click',function(){
   document.head.appendChild(style);
   var panel=old.querySelector(".wt-panel"),toggle=old.querySelector(".wt-globe");
   toggle.addEventListener("click",function(){panel.hidden=!panel.hidden;toggle.setAttribute("aria-expanded",panel.hidden?"false":"true");});
-  old.querySelector(".wt-en").addEventListener("click",function(){if(!supportedPage)return;panel.hidden=true;setLanguage(true);});
-  old.querySelector(".wt-ar").addEventListener("click",function(){panel.hidden=true;setLanguage(false);});
+  old.querySelector(".wt-en").addEventListener("click",function(){if(!supportedPage)return;panel.hidden=true;setLanguage(true,true);});
+  old.querySelector(".wt-ar").addEventListener("click",function(){panel.hidden=true;setLanguage(false,true);});
   document.addEventListener("click",function(e){if(!old.contains(e.target))panel.hidden=true;});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){panel.hidden=true;toggle.focus();}});
   try{if(sessionStorage.getItem("wt-language")==="en"&&supportedPage)setLanguage(true);}catch(e){}
