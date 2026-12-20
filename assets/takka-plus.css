@@ -36,3 +36,100 @@
 
 #remix .tp-btns{display:flex;gap:10px;flex-wrap:wrap}
 #remix button{min-height:44px}
+
+
+/* المرحلة الأولى: صقل مكونات الوصفات مع الحفاظ على الهوية */
+:root{
+  --tp-gold:#e8b84b;
+  --tp-gold-bright:#ffd35c;
+  --tp-bg:#171008;
+  --tp-panel:#211609;
+  --tp-panel-soft:#2a1b0b;
+  --tp-text:#f5ead2;
+  --tp-muted:#c9a86a;
+}
+.takka-plus{
+  color:var(--tp-text);
+  background:linear-gradient(145deg,var(--tp-panel-soft),var(--tp-bg));
+  border-color:rgba(232,184,75,.72);
+  box-shadow:0 10px 28px rgba(0,0,0,.2);
+}
+.takka-plus h2{color:var(--tp-gold-bright);line-height:1.4}
+.takka-plus .tp-note{
+  color:var(--tp-text);
+  border-inline-start-color:var(--tp-gold-bright);
+  line-height:1.85;
+}
+.takka-plus button,
+.scale-bar button,
+.shop-add{
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.takka-plus button:hover,
+.scale-bar button:hover{
+  border-color:var(--tp-gold-bright);
+  box-shadow:0 4px 14px rgba(232,184,75,.16);
+  transform:translateY(-1px);
+}
+.takka-plus button:active,
+.scale-bar button:active,
+.shop-add:active{transform:translateY(0)}
+.scale-bar{
+  color:inherit;
+  row-gap:.65rem;
+}
+.scale-bar button{
+  min-width:44px;
+  background:var(--tp-panel);
+  color:var(--tp-gold-bright);
+  border-color:rgba(232,184,75,.65);
+}
+.scale-bar button.on,
+.scale-bar button[aria-pressed="true"]{
+  background:var(--tp-gold);
+  color:var(--tp-bg);
+  border-color:var(--tp-gold);
+}
+.shop-add{
+  min-height:46px;
+  padding:.7rem 1.35rem;
+  box-shadow:0 6px 18px rgba(201,106,4,.2);
+}
+.shop-add:hover{
+  filter:brightness(1.08);
+  box-shadow:0 8px 22px rgba(201,106,4,.28);
+}
+.recent-grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));
+  align-items:stretch;
+}
+.recent-card{
+  height:100%;
+  border-color:rgba(232,184,75,.4);
+  background:linear-gradient(155deg,rgba(255,243,223,.08),rgba(255,243,223,.025));
+  transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.recent-card:hover{
+  border-color:var(--tp-gold);
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+.recent-card img{aspect-ratio:16/10;height:auto}
+.recent-card span{color:var(--tp-text);line-height:1.7}
+.tested-badge{
+  color:var(--tp-gold-bright);
+  border-color:rgba(232,184,75,.65);
+  background:rgba(232,184,75,.12);
+}
+@media(max-width:480px){
+  .takka-plus{padding:16px;margin:16px 0}
+  .takka-plus .tp-btns{gap:8px}
+  .takka-plus button{padding:10px 14px;font-size:.96rem}
+  .scale-bar{gap:.45rem}
+  .scale-bar button{padding:.45rem .8rem}
+  .recent-grid{gap:.75rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .takka-plus button,.scale-bar button,.shop-add,.recent-card{transition:none}
+  .takka-plus button:hover,.scale-bar button:hover,.recent-card:hover{transform:none}
+}
