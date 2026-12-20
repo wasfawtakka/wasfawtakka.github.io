@@ -543,7 +543,7 @@ menuBtn.addEventListener('click',function(){
   "#"+id+" .wt-status{min-height:2.8em;margin:8px 0 0;font-size:12px;line-height:1.6;color:#f5d97e}"+
   "#"+id+" [hidden]{display:none!important}"+
   "@media(max-width:480px){#"+id+"{top:64px;left:8px}#"+id+" .wt-globe{padding:8px 11px}}"+
-   "@media(max-width:760px){#"+id+"{position:static!important;top:auto!important;left:auto!important;right:auto!important;z-index:auto!important;display:block;width:max-content;max-width:calc(100% - 24px);margin:1rem 12px 1rem auto}#"+id+" .wt-panel{position:relative;top:auto;left:auto;margin-top:8px;width:min(260px,calc(100vw - 24px));max-height:55vh}}";
+
  document.head.appendChild(style);
 
  var langs=[
