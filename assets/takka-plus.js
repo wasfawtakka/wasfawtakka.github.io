@@ -28,8 +28,8 @@ panel.innerHTML='<h2>ريمكس التكة</h2><p>عدّل الوصفة على �
 ingSec.parentNode.insertBefore(panel,ingSec.nextSibling);
 var note=panel.querySelector('#tpNote');
 var stepOriginals=steps.map(function(li){return li.innerHTML;});
-function reset(){lis.forEach(function(li,i){li.innerHTML=originals[i];});steps.forEach(function(li,i){li.innerHTML=stepOriginals[i];li.style.outline='';});}
-function mark(li,text){li.innerHTML='<mark>'+esc(text)+'</mark>';}
+function reset(){lis.forEach(function(li,i){var cb=li.querySelector('.ing-check');li.innerHTML=originals[i];if(cb)li.insertBefore(cb,li.firstChild);});steps.forEach(function(li,i){li.innerHTML=stepOriginals[i];li.style.outline='';});}
+function mark(li,text){var cb=li.querySelector('.ing-check');li.innerHTML='<mark>'+esc(text)+'</mark>';if(cb)li.insertBefore(cb,li.firstChild);}
 function syncRecipeState(){lis.forEach(function(li){li.dataset.orig=li.textContent.trim();});window.dispatchEvent(new CustomEvent('wt:recipe-content-updated'));}
 var CHEAP=[[/زبدة/g,'سمن أو زيت نباتي (أرخص، والطعم أخف شوية)'],[/سمن بلدي/g,'سمن عادي أو زيت (أرخص)'],[/صنوبر/g,'لوز شرائح أو سوداني محمص (أرخص)'],[/بيكان/g,'جوز أو سوداني محمص (أرخص)'],[/كريمة خفق|كريمة طبخ|كريمة/g,'حليب مع ملعقة نشا (أرخص، والقوام أخف)'],[/جبن كريمي/g,'جبن مثلثات أو قشطة (أرخص، والقوام أنعم)'],[/زعفران/g,'كركم للون (أرخص، من غير ريحة الزعفران)']];
 function remix(kind){
@@ -62,6 +62,7 @@ function remix(kind){
       CHEAP.forEach(function(p){nt=nt.replace(p[0],p[1]);});
       if(nt!==t){mark(li,nt);changed++;}
     });
+    steps.forEach(function(li){var t=li.textContent,nt=t;CHEAP.forEach(function(p){nt=nt.replace(p[0],p[1]);});if(nt!==t){li.textContent=nt;changed++;}});
     note.textContent=changed?'دي بدائل أرخص متعلّمة بالأصفر، وكل بديل مكتوب جنبه تأثيره على الطعم والقوام.':'الوصفة دي أصلاً اقتصادية، مفيش فيها مكون غالي يتبدّل.';
   }
   if(kind==='airfryer'){
@@ -195,6 +196,10 @@ menuBtn.addEventListener('click',function(){
   function scaleText(source,f,stepMode){
     if(f===1)return source;
     var t=source;
+    var ranges=[];
+    function protect(x){ranges.push(x);return "\u0001"+(ranges.length-1)+"\u0002";}
+    t=t.replace(/(فصان|ورقتا|ورقتان|بصلتان|ملعقتان|ملعقتين)\s+إلى\s+(\d+)\s*(فصوص|ورقات|بصلات|ملاعق)?/g,function(_,a,b,u){return protect(fmt(2*f)+" إلى "+fmt(parseFloat(b)*f)+(u?" "+u:""));});
+    t=t.replace(/(\d+(?:\.\d+)?)\s*(?:إلى|–|-)\s*(\d+(?:\.\d+)?)\s*(كيلو(?:جرام)?|جرام|جم|مل|لتر|فصوص|ورقات|بصلات|بيضات|أشخاص)/g,function(_,a,b,u){return protect(fmt(parseFloat(a)*f)+"–"+fmt(parseFloat(b)*f)+" "+u);});
     t=t.replace(/(^|[\s،])ورقتا(?=[\s،]|$)/g,function(_,p){return p+"2 ورقة";});
     t=t.replace(/(^|[\s،])ورقتان(?=[\s،]|$)/g,function(_,p){return p+"2 ورقة";});
     t=t.replace(/(^|[\s،])بصلتان(?=[\s،]|$)/g,function(_,p){return p+"2 بصلة";});
@@ -205,17 +210,21 @@ menuBtn.addEventListener('click',function(){
     t=t.replace(/(^|[\s،])كيلو(?=[\s،]|$)/g,function(match,p,offset,whole){return /\d\s*$/.test(whole.slice(0,offset))?match:p+"1 كيلو";});
     var unit="(?:كيلو(?:جرام)?|جرام|جم|ملليلتر|مل|لتر|ملعقة(?:\s+(?:كبيرة|صغيرة))?|ملاعق|بصلة|بصلات|ورقة|ورقات|فص|فصوص|بيضة|بيضات|قطعة|قطع|صدر|صدور|كوب|أكواب|حزمة|حزم|عود|أعواد)";
     var re=new RegExp("(نصف|ربع|ثلاثة أرباع|\\d+(?:\\.\\d+)?)\\s*("+unit+")","g");
-    return t.replace(re,function(all,num,u){
+    t=t.replace(re,function(all,num,u){
       var n=num==="نصف"?0.5:(num==="ربع"?0.25:(num==="ثلاثة أرباع"?0.75:parseFloat(num)));
       return fmt(n*f)+" "+u;
     });
+    return t.replace(/\u0001(\d+)\u0002/g,function(_,i){return ranges[parseInt(i,10)];});
   }
   function paintIngredient(li,text){
     var check=li.querySelector(".ing-check");
     li.textContent=text;
     if(check)li.insertBefore(check,li.firstChild);
   }
+  var yieldEl=document.querySelector(".ing-sec p");
+  var yieldBase=yieldEl?yieldEl.textContent.trim():"";
   function applyScale(){
+    if(yieldEl&&/يكفي/.test(yieldBase))yieldEl.textContent=scaleText(yieldBase,factor,false);
     items.forEach(function(li){paintIngredient(li,scaleText(li.dataset.wtScaleBase||li.textContent,factor,false));});
     steps.forEach(function(li,i){li.textContent=scaleText(stepBases[i],factor,true);});
   }
@@ -260,7 +269,7 @@ menuBtn.addEventListener('click',function(){
       }
       document.querySelectorAll(".ing-sec li").forEach(function(li){
         var item=li.textContent.trim();
-        if(!item||/اختياري|حسب الرغبة|ملح(?:\\s|$)/.test(item)){skipped++;return;}
+        var cb=li.querySelector(".ing-check");if(!item||(cb&&cb.checked)||li.classList.contains("done")||/اختياري|حسب الرغبة|ملح(?:\\s|$)/.test(item)){skipped++;return;}
         var key=keyOf(item);
         var existing=list.find(function(entry){return entry.recipe===recipeName&&keyOf(entry.item||"")===key;});
         if(existing){
