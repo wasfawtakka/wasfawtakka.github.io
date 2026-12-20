@@ -252,11 +252,11 @@ menuBtn.addEventListener('click',function(){
       var recipeName=h.textContent.trim(),added=0,updated=0,skipped=0;
       function keyOf(value){
         return value.toLowerCase()
-          .replace(/^(?:نصف|ربع|ثلاثة أرباع|\\d+(?:\\.\\d+)?)(?:\\s*(?:كيلو(?:جرام)?|جرام|جم|مل|لتر|ملعقة(?:\\s+(?:كبيرة|صغيرة))?|ملاعق|كوب|أكواب))?\\s*/,"")
-          .replace(/(^|\\s)بصلات?(?=\\s|$)/g,"$1بصلة")
-          .replace(/(^|\\s)ورقات?(?=\\s|$)/g,"$1ورقة")
-          .replace(/(^|\\s)فصوص(?=\\s|$)/g,"$1فص")
-          .replace(/[،,:؛]/g," ").replace(/\\s+/g," ").trim();
+          .replace(/^(?:نصف|ربع|ثلاثة أرباع|\d+(?:\.\d+)?)(?:\s*(?:كيلو(?:جرام)?|جرام|جم|مل|لتر|ملعقة(?:\s+(?:كبيرة|صغيرة))?|ملاعق|كوب|أكواب))?\s*/,"")
+          .replace(/(^|\s)بصلات?(?=\s|$)/g,"$1بصلة")
+          .replace(/(^|\s)ورقات?(?=\s|$)/g,"$1ورقة")
+          .replace(/(^|\s)فصوص(?=\s|$)/g,"$1فص")
+          .replace(/[،,:؛]/g," ").replace(/\s+/g," ").trim();
       }
       document.querySelectorAll(".ing-sec li").forEach(function(li){
         var item=li.textContent.trim();
