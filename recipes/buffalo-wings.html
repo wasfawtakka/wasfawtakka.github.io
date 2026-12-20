@@ -332,6 +332,7 @@ function renderShop(){
     });
   }
 }
+window.addEventListener("wt:shopping-updated",renderShop);
 shopBtn.addEventListener("click",function(){
   var groups=loadShop(),found=null;
   groups.forEach(function(g){if(g.title===title)found=g;});
