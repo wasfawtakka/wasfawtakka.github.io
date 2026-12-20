@@ -209,3 +209,9 @@
  body:has(main .ing-sec) .jump-btn,body:has(main .ing-sec) .fav-btn{display:none!important}
  body:has(main .ing-sec) .top>a:last-child{white-space:nowrap;font-size:.88rem;unicode-bidi:isolate}
 }
+
+@media(max-width:760px){
+ header.hero{overflow:visible!important}
+ body:has(main .ing-sec) main>*{order:6}
+ body:has(main .ing-sec) .top>a:last-child{display:inline-flex;align-items:center;gap:.35rem;direction:rtl}
+}
