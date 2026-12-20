@@ -67,7 +67,7 @@ CAT.forEach(function(c){
  label.appendChild(cb);label.appendChild(document.createTextNode(' '+c.title));
  pick.appendChild(label);
 });
-function menuUrl(){return 'https://wasfawtakka.github.io/menu.html'+(chosen.length?'?menu='+chosen.join(','):'');}
+function menuUrl(){return location.origin+location.pathname+(chosen.length?'?menu='+chosen.join(','):'');}
 function render(){
  localStorage.setItem('wt-menu',JSON.stringify(chosen));
  var ul=document.getElementById('menuList');ul.innerHTML='';
