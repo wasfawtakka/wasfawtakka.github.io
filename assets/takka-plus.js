@@ -820,10 +820,6 @@ menuBtn.addEventListener('click',function(){
  }
  function setLanguage(toEnglish,userInitiated){
   var nextLanguage=!!toEnglish;
-  if(userInitiated&&(document.documentElement.lang==="en")!==nextLanguage&&document.querySelector("#disqus_thread")){
-   saveLanguagePreference(nextLanguage?"en":"ar");
-   location.reload();return;
-  }
   english=nextLanguage;document.documentElement.lang=english?"en":"ar";document.documentElement.dir=english?"ltr":"rtl";
   document.body.classList.toggle("wt-english",english);translateTree(document.body,english);
   var btn=document.querySelector("#wasfa-translate .wt-globe");
