@@ -133,3 +133,6 @@
   .takka-plus button,.scale-bar button,.shop-add,.recent-card{transition:none}
   .takka-plus button:hover,.scale-bar button:hover,.recent-card:hover{transform:none}
 }
+
+/* ملاحظات خطوات الريمكس */
+.tp-step-note{display:block;margin:.65rem 0;padding:.55rem .75rem;border-inline-start:3px solid var(--tp-gold-bright,#ffd35c);background:rgba(232,184,75,.10);color:#fff0c7;border-radius:8px;line-height:1.8;font-size:.92em}
