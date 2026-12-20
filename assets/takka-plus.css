@@ -33,3 +33,6 @@
 .ing-sec li{display:list-item;line-height:2;margin-block:.65rem;padding-block:.1rem;white-space:normal;overflow-wrap:break-word;word-break:normal;writing-mode:horizontal-tb;text-orientation:mixed;min-width:0}
 .ing-sec li .ing-check{display:inline-block;width:1.05rem;height:1.05rem;vertical-align:middle;margin-inline-end:.55rem}
 @media(max-width:600px){.ing-sec{padding:16px!important}.ing-sec li{line-height:2.1;margin-block:.8rem}}
+
+#remix .tp-btns{display:flex;gap:10px;flex-wrap:wrap}
+#remix button{min-height:44px}
