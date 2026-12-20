@@ -732,3 +732,18 @@ menuBtn.addEventListener('click',function(){
 
 /* marquee fix */
 (function(){var t=document.getElementById('marqueeTrack');if(t){var words=['مطبخ سعودي','مطبخ مغربي','مطبخ شامي','مطبخ مصري','مطبخ هندي','أكلات عالمية','وصفات سريعة','أكلات تراثية','تكة في كل وصفة','وصفات اقتصادية','أكلات شتوية','صوصات المطاعم','مشويات على أصولها','حلويات سهلة','شوربات تدفي','أسرار الشيف'];var half=words.map(function(w){return '<span>'+w+' <i>✦</i></span>';}).join('');t.innerHTML=half+half;var st=document.createElement('style');st.textContent='@keyframes marqueeRtl{from{transform:translateX(0)}to{transform:translateX(-50%)}}';document.head.appendChild(st);t.style.direction='ltr';t.style.margin='0';t.style.position='relative';t.style.left='0';if(t.parentElement)t.parentElement.style.direction='ltr';t.style.width='max-content';t.style.flexWrap='nowrap';t.style.animation='marqueeRtl 45s linear infinite';}})();
+
+
+/* Preview mobile interaction fixes */
+(function(){
+ function syncCook(){var o=document.getElementById('cook-mode');document.body.classList.toggle('wt-cooking-open',!!(o&&o.classList.contains('open')));}
+ var mo=new MutationObserver(syncCook);
+ function watch(){var o=document.getElementById('cook-mode');if(o)mo.observe(o,{attributes:true,attributeFilter:['class']});syncCook();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
+ function dedupeRecent(){var g=document.querySelector('#recent-recipes .recent-grid');if(!g)return;var seen=Object.create(null);Array.prototype.slice.call(g.children).forEach(function(c){var a=c.querySelector('a[href]');if(!a)return;var m=a.getAttribute('href').match(/(?:^|\/)recipes\/([^/?#]+)\.html/i);if(!m)return;var slug=m[1].toLowerCase();if(seen[slug])c.remove();else seen[slug]=true;});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dedupeRecent);else dedupeRecent();
+ var recent=document.querySelector('#recent-recipes .recent-grid');if(recent)new MutationObserver(dedupeRecent).observe(recent,{childList:true});
+ function counts(){var input=document.getElementById('searchInput'),out=document.querySelector('.result-count');if(!input||!out||!input.value.trim())return;var n=Array.prototype.filter.call(document.querySelectorAll('#recipes .card'),function(c){return !c.hidden;}).length;out.textContent=n?'نتائج البحث: '+n+' وصفة':'مفيش وصفات مطابقة للبحث';}
+ document.addEventListener('input',function(e){if(e.target&&e.target.id==='searchInput')setTimeout(counts,0);});
+ document.addEventListener('click',function(e){if(e.target.closest('#clearSearch'))setTimeout(counts,0);});
+})();

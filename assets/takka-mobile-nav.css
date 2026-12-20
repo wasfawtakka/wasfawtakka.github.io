@@ -164,3 +164,48 @@
 }
 
 
+
+
+/* Preview-only mobile polish */
+@media(max-width:820px){
+ body{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))!important}
+ .mobile-bar{display:none!important}
+ .wt-mobile-dock{bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
+ body.wt-cooking-open{padding-bottom:0!important}
+ body.wt-cooking-open .wt-mobile-dock,body.wt-cooking-open .mobile-bar{display:none!important}
+ .toast{bottom:calc(5.8rem + env(safe-area-inset-bottom,0px))!important}
+ .wt-quick-start,#recipes,.hero-inner.wrap,main>section.wrap{width:calc(100% - 2rem)!important;margin-inline:auto!important}
+ .marquee{position:relative;overflow:hidden}
+ .marquee:after{content:"";position:absolute;inset-block:0;inset-inline-end:0;width:28px;pointer-events:none;background:linear-gradient(270deg,var(--bg),transparent)}
+ #recipes .filters{position:relative;scrollbar-width:thin;scrollbar-color:rgba(240,165,0,.7) transparent}
+ #recipes .filters::-webkit-scrollbar{display:block;height:3px}
+ #recipes .filters::-webkit-scrollbar-thumb{background:rgba(240,165,0,.7);border-radius:4px}
+ .wt-quick-start{padding-inline:0!important;margin-block:1rem 1.5rem!important}
+ .wt-quick-grid{margin-inline:0;gap:.7rem!important}
+ .hero-inner.wrap{padding:1.25rem 16px 1.1rem!important}
+ .hero h1{font-size:clamp(2rem,7vw,2.8rem)!important;line-height:1.18!important;margin:.15rem 0!important}
+ .hero .hook{font-size:clamp(1.05rem,4vw,1.4rem)!important;margin-top:.35rem!important}
+ .hero p.lead{font-size:.94rem!important;line-height:1.6!important;margin-top:.35rem!important}
+ .hero-cta{display:grid!important;grid-template-columns:1fr 1fr;gap:.5rem!important;margin-top:.75rem!important}
+ .hero-cta .btn{min-width:0;min-height:2.8rem;padding:.5rem .7rem!important;font-size:.88rem!important;line-height:1.35!important;white-space:normal;text-align:center;justify-content:center}
+ .hero-cta .btn:first-child{grid-column:1/-1}
+ .hero-visual{max-width:440px;margin-inline:auto}
+ .hero-arch img{max-height:250px;object-fit:cover}
+ #recipes .result-count{font-size:.88rem}
+ #cook-mode .cook-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:560px;gap:10px}
+ #cook-mode .cook-nav button{min-width:0;min-height:50px;padding:10px 8px;font-size:1rem;line-height:1.35;border-radius:14px;white-space:normal}
+}
+@media(max-width:420px){.hero-inner.wrap{padding-inline:12px!important}.wt-quick-start,#recipes{width:calc(100% - 1.5rem)!important}.hero-cta .btn{font-size:.82rem!important}}
+/* Recipe pages: image first and avoid duplicated utility pills */
+@media(max-width:760px){
+ body:has(main .ing-sec) main{display:flex;flex-direction:column}
+ body:has(main .ing-sec) main>.hero{order:0;margin:8px 0 12px;max-height:260px;object-fit:cover}
+ body:has(main .ing-sec) main>p.meta{order:1}
+ body:has(main .ing-sec) main>h1{order:2;font-size:clamp(1.35rem,5.5vw,1.75rem);line-height:1.3;margin:.25rem 0}
+ body:has(main .ing-sec) main>p:not(.meta){order:3;margin:.35rem 0 .6rem}
+ body:has(main .ing-sec) main>.btns,body:has(main .ing-sec) main>.recipe-actions{order:4;margin:.5rem 0;gap:8px}
+ body:has(main .ing-sec) main>.ing-sec{order:5}
+ body:has(main .ing-sec) main>section:not(.ing-sec){order:6}
+ body:has(main .ing-sec) .jump-btn,body:has(main .ing-sec) .fav-btn{display:none!important}
+ body:has(main .ing-sec) .top>a:last-child{white-space:nowrap;font-size:.88rem;unicode-bidi:isolate}
+}
