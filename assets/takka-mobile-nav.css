@@ -76,3 +76,11 @@
 @media(prefers-reduced-motion:reduce){
   #recipes .filters{scroll-behavior:auto}
 }
+
+
+/* منع تداخل شريط التنقل مع شريط مشاهدة الفيديو على الهاتف */
+@media(max-width:760px){
+  body{padding-bottom:calc(10.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+  .wt-mobile-dock{bottom:calc(5.55rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .toast{bottom:calc(10.8rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
