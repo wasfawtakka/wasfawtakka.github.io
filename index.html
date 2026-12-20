@@ -549,6 +549,47 @@ footer .contact-note{margin-top:1rem}
 footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 .mobile-bar .mb-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media print{.favs,.groups-sec{display:none!important}}
+
+/* المرحلة الثانية: ضبط تجربة الصفحة الرئيسية على الهواتف */
+@media(max-width:600px){
+  .hero-inner{padding:2.8rem 0 2.4rem}
+  .hero-grid{gap:1.8rem}
+  .hero h1{font-size:clamp(2.8rem,12vw,3.7rem);overflow-wrap:anywhere}
+  .hero .hook{line-height:1.45}
+  .hero-cta{gap:.65rem}
+  .hero-cta .btn{min-height:3.1rem;justify-content:center;flex:1 1 9rem;padding:.65rem 1rem}
+  .features{margin-top:2rem}
+  .feature{padding: .9rem 1rem}
+  .toolbar{gap:.8rem}
+  .filters{gap:.45rem}
+  .filters button{min-height:2.85rem;padding:.42rem .9rem}
+  .grid{gap:1rem}
+  .card-body{padding:1rem 1.05rem 1.15rem}
+  .card-body h3{font-size:1.25rem;line-height:1.45}
+  .card-foot{align-items:flex-start}
+  .platform-tag{white-space:normal}
+  .recipe-card summary{padding:1.05rem 1rem;gap:.75rem}
+  .recipe-card .rhead h3{font-size:1.12rem;line-height:1.5}
+  .recipe-body{padding:0 1rem 1.25rem}
+  .groups-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  .group-card{padding:1rem;overflow-wrap:anywhere}
+  .group-card strong{font-size:1.02rem}
+  .plat-card{padding:1.5rem 1rem}
+}
+@media(max-width:380px){
+  .wrap{width:calc(100% - 2rem)}
+  .hero h1{font-size:clamp(2.55rem,11.5vw,3rem)}
+  .hero .lead{font-size:1rem}
+  .hero-cta .btn{flex-basis:100%}
+  .groups-grid{grid-template-columns:1fr}
+  .filters button{padding-inline:.78rem;font-size:.94rem}
+  .recipe-card .rnum{width:2.5rem;height:2.5rem}
+  .recipe-card .toggle{width:2.25rem;height:2.25rem}
+}
+@media(hover:none){
+  .card:hover,.tip:hover,.plat-card:hover,.group-card:hover{transform:none}
+  .card:hover .thumb img{transform:none}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/", "https://cookpad.com/sa/مستخدمين/117649430"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
