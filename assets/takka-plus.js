@@ -666,6 +666,11 @@ menuBtn.addEventListener('click',function(){
   "▶ شاهد الفيديو":"▶ Watch video","اشترك في القناة":"Subscribe to the channel","كل الوصفات المكتوبة":"All written recipes",
   "وصفة جديدة كل يوم، اشترك عشان توصلك":"Subscribe for a new recipe every day","نسخ المقادير":"Copy ingredients",
   "مشاركة واتساب":"Share on WhatsApp","طباعة الوصفة":"Print recipe","تابع وصفة وتكة على كل المنصات":"Follow Wasfa w Takka on all platforms",
+  "احفظ الوصفة ♡":"Save recipe ♡","محفوظة في مفضلتي ♥":"Saved to favorites ♥",
+  "وضع الطبخ":"Cooking mode","اخرج من وضع الطبخ":"Exit cooking mode","⬇️ انزل للمقادير على طول":"⬇️ Jump to ingredients",
+  "اتخطى لـالمقادير ↓":"Skip to ingredients ↓","اتخطى لـالمكونات ↓":"Skip to ingredients ↓",
+  "→ الخطوة اللي قبلها":"→ Previous step","الخطوة اللي بعدها ←":"Next step ←",
+  "شاهد أحدث وصفة واشترك في يوتيوب":"Watch the latest recipe and subscribe on YouTube","اشترك في يوتيوب":"Subscribe on YouTube",
   "شاهد أحدث وصفة":"Watch the latest recipe","اشترك في يوتيوب":"Subscribe on YouTube",
   "المطبخ المصري":"Egyptian cuisine","المطبخ الشامي":"Levantine cuisine","المطبخ السعودي":"Saudi cuisine",
   "المطبخ الآسيوي":"Asian cuisine","المطبخ المكسيكي":"Mexican cuisine","مشويات":"Grilled dishes","أكلة تراثية":"Traditional dish",
@@ -735,20 +740,29 @@ menuBtn.addEventListener('click',function(){
  var originals=new WeakMap(),attrOriginals=new WeakMap(),english=false;
  function pageSupported(){var p=location.pathname.toLowerCase();return Object.keys(supported).some(function(k){return p.endsWith(k);});}
  function translateTextNode(node,toEnglish){
-  if(!node||!node.nodeValue)return;var raw=node.nodeValue,trim=raw.trim();if(!trim)return;
-  if(!originals.has(node))originals.set(node,raw);
-  var source=originals.get(node),key=source.trim(),leading=source.match(/^\s*/)[0],trailing=source.match(/\s*$/)[0];
-  var translated=translations[key];
+  if(!node||!node.nodeValue)return;var raw=node.nodeValue,key,translated,state=originals.get(node);
+  if(!raw.trim())return;
+  if(!state){state={source:raw,last:raw};originals.set(node,state);}
+  else if(raw!==state.last){state.source=raw;}
+  var source=state.source;key=source.trim();
+  var leading=source.match(/^\s*/)[0],trailing=source.match(/\s*$/)[0];
+  translated=translations[key];
   if(toEnglish&&!translated){
-   var summary=key.match(/^قائمة التسوق \\((\\d+) صنف\\) — اضغط للعرض أو الإخفاء$/);
-   var timer=key.match(/^⏱ مؤقت (\\d+) دقيقة$/);
-   var step=key.match(/^خطوة (\\d+) من (\\d+)$/);
+   var summary=key.match(/^قائمة التسوق \((\d+) صنف\) — اضغط للعرض أو الإخفاء$/);
+   var timer=key.match(/^⏱ مؤقت (\d+) دقيقة$/);
+   var step=key.match(/^خطوة (\d+) من (\d+)$/);
+   var skip=key.match(/^اتخطى لـ(?:المقادير|المكونات) ↓$/);
+   var latest=key.match(/^شاهد أحدث وصفة:\s*(.*)$/);
    if(summary)translated="Shopping list ("+summary[1]+" items) — tap to show or hide";
    else if(timer)translated="⏱ "+timer[1]+"-minute timer";
    else if(step)translated="Step "+step[1]+" of "+step[2];
+   else if(skip)translated="Skip to ingredients ↓";
+   else if(latest)translated="Watch the latest recipe"+(latest[1]?": "+(translations[latest[1]]||latest[1]):"");
    else if(key.indexOf("القائمة فاضية دلوقتي. اضغط")===0)translated="Your list is empty. Tap “Add to shopping list” and the ingredients will be saved here under this recipe name.";
   }
-  node.nodeValue=toEnglish&&translated?leading+translated+trailing:source;
+  var output=toEnglish&&translated?leading+translated+trailing:source;
+  state.last=output;
+  if(node.nodeValue!==output)node.nodeValue=output;
  }
  function translateAttributes(root,toEnglish){
   var attrs=["alt","aria-label","title","placeholder"],nodes=[];
@@ -784,7 +798,7 @@ menuBtn.addEventListener('click',function(){
   document.addEventListener("click",function(e){if(!old.contains(e.target))panel.hidden=true;});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){panel.hidden=true;toggle.focus();}});
   try{if(sessionStorage.getItem("wt-language")==="en"&&supportedPage)setLanguage(true);}catch(e){}
-  new MutationObserver(function(records){if(!english)return;records.forEach(function(rec){rec.addedNodes.forEach(function(n){if(n.nodeType===1||n.nodeType===3)translateTree(n,true);});});}).observe(document.body,{childList:true,subtree:true});
+  new MutationObserver(function(records){if(!english)return;records.forEach(function(rec){if(rec.type==="characterData"){translateTextNode(rec.target,true);return;}rec.addedNodes.forEach(function(n){if(n.nodeType===1||n.nodeType===3)translateTree(n,true);});});}).observe(document.body,{childList:true,characterData:true,subtree:true});
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
