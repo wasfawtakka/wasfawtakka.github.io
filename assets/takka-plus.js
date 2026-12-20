@@ -159,7 +159,7 @@ menuBtn.addEventListener('click',function(){
 
 /* تغيير كمية الوصفة: حساب المقادير بوحدات القياس والعدد */
 (function(){
-  if(!/\\/recipes\\/[^\\/]+\\.html$/.test(location.pathname))return;
+  if(location.pathname.indexOf("/recipes/")===-1)return;
   var items=[].slice.call(document.querySelectorAll(".ing-sec li"));
   var steps=[].slice.call(document.querySelectorAll("main ol li"));
   if(!items.length)return;
