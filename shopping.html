@@ -60,6 +60,7 @@ footer p{margin:.35rem auto;max-width:36rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+@media(max-width:760px){.btn:disabled{opacity:.38;filter:grayscale(1);cursor:not-allowed;box-shadow:none}}
 </style>
 <link rel="stylesheet" href="assets/takka-plus.css">  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261220f">
   <script src="assets/takka-mobile-nav.js?v=20261220b" defer></script>
@@ -70,7 +71,7 @@ footer p{margin:.35rem auto;max-width:36rem}
 <div class="btns"><button class="btn" id="copyBtn" type="button">انسخ القائمة</button>
 <button class="btn alt" id="shareBtn" type="button">شارك القائمة</button>
 <button class="btn alt" id="clearBtn" type="button">امسح القائمة</button></div>
-<p id="shopMsg"></p></section>
+<p id="shopMsg" aria-live="polite"></p></section>
 <nav class="plat-nav" aria-label="تابع وصفة وتكة على كل المنصات"><a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">قناة تيليجرام</a>
     <a href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24" rel="noopener">قناة واتساب</a><a href="https://x.com/wasfawtakka" target="_top" rel="noopener"><bdi>X</bdi></a><a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener"><bdi>Pinterest</bdi></a></nav></main><footer><div class="brandline"><span>وصفة</span><b>وتكة</b></div><p>صلوا على النبي ﷺ</p><p>للتواصل مع البراند، تابعنا عبر منصات «وصفة وتكة» الرسمية في الروابط اللي فوق، وانضم لقناة تيليجرام.</p><p>© <span class="year-now">2026</span> وصفة وتكة <bdi>Wasfa w Takka</bdi> — جميع الحقوق محفوظة.</p><p class="foot-links"><a href="about.html">من نحن</a> · <a href="contact.html">تواصل معنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="winter-soups.html">شوربات شتوية</a> · <a href="quick-dinner.html">عشاء سريع</a> · <a href="budget-recipes.html">وصفات اقتصادية</a></p>
 </footer>
@@ -88,16 +89,16 @@ function load(){
 function save(l){try{localStorage.setItem(KEY,JSON.stringify(l))}catch(e){}}
 function render(){
  var l=load(),box=document.getElementById("shopList");box.innerHTML="";
- if(!l.length){box.innerHTML="<p>القائمة فاضية. افتح أي وصفة ودوس «ضيف المقادير لقائمة مشترياتي».</p>";return;}
+ ["copyBtn","shareBtn","clearBtn"].forEach(function(id){var btn=document.getElementById(id);if(btn){btn.disabled=!l.length;btn.setAttribute("aria-disabled",l.length?"false":"true");}});
+ if(!l.length){box.innerHTML="<p>القائمة فاضية. افتح أي وصفة واضغط «ضيف المقادير لقائمة مشترياتي».</p>";return;}
  var last="";
  l.forEach(function(it,i){
-   if(it.recipe!==last){var h=document.createElement("h3");h.textContent=it.recipe;box.appendChild(h);last=it.recipe;}
-   var label=document.createElement("label");label.style.display="block";
-   var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!it.done;
-   cb.onchange=function(){l[i].done=cb.checked;save(l);render();};
-   var sp=document.createElement("span");sp.textContent=" "+it.item;
-   if(it.done)sp.style.textDecoration="line-through";
-   label.appendChild(cb);label.appendChild(sp);box.appendChild(label);
+  if(it.recipe!==last){var h=document.createElement("h3");h.textContent=it.recipe;box.appendChild(h);last=it.recipe;}
+  var label=document.createElement("label");label.style.display="block";
+  var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!it.done;
+  cb.onchange=function(){l[i].done=cb.checked;save(l);render();};
+  var sp=document.createElement("span");sp.textContent=" "+it.item;if(it.done)sp.style.textDecoration="line-through";
+  label.appendChild(cb);label.appendChild(sp);box.appendChild(label);
  });
 }
 render();

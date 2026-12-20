@@ -699,6 +699,14 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
   .hero-note,.feature span,.wt-quick-copy small,.card-body p{color:#f0dfbf}
 }
 </style>
+<style id="preview-game-cards-mobile-fix">
+#new-features .groups-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:14px;min-width:0}
+#new-features .group-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-width:0;max-width:100%;padding:16px 14px;line-height:1.75;overflow-wrap:anywhere;word-break:normal}
+#new-features .group-card .group-name,#new-features .group-card .group-count{display:block;width:100%;min-width:0;max-width:100%;white-space:normal;line-height:1.75;overflow-wrap:anywhere;word-break:normal}
+#new-features .group-card .group-name{font-family:"Cairo",sans-serif;font-size:1.05rem;font-weight:900;color:var(--saffron)}
+#new-features .group-card .group-count{font-size:.9rem;color:var(--muted)}
+@media(max-width:420px){#new-features .groups-grid{grid-template-columns:minmax(0,1fr);gap:10px}#new-features .group-card{padding:14px 15px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#recipes">تخطَّ إلى الوصفات</a>
