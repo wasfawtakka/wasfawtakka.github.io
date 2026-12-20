@@ -211,8 +211,27 @@
  body:has(main .ing-sec) .top>a:last-child{white-space:nowrap;font-size:.88rem;unicode-bidi:isolate}
 }
 
+/* Critical preview hotfix: constrain recipe flex layout to the viewport */
 @media(max-width:760px){
- header.hero{overflow:visible!important}
- body:has(main .ing-sec) main>*{order:6}
- body:has(main .ing-sec) .top>a:last-child{display:inline-flex;align-items:center;gap:.35rem;direction:rtl}
+ body:has(main .ing-sec) main{
+  display:flex;flex-direction:column;
+  width:100%!important;max-width:860px!important;min-width:0!important;
+  margin-inline:auto!important;padding-inline:16px!important;
+  box-sizing:border-box!important;overflow-x:clip!important;
+ }
+ body:has(main .ing-sec) main>*{
+  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
+ }
+ body:has(main .ing-sec) main>.hero,
+ body:has(main .ing-sec) main>.ing-sec,
+ body:has(main .ing-sec) main>section,
+ body:has(main .ing-sec) main>.btns,
+ body:has(main .ing-sec) main>.recipe-actions{
+  width:100%!important;min-width:0!important;max-width:100%!important;
+ }
+ body:has(main .ing-sec) main .ing-sec *,
+ body:has(main .ing-sec) main section *{
+  min-width:0;max-width:100%;overflow-wrap:anywhere;
+ }
+ body:has(main .ing-sec) main img{height:auto;max-width:100%;object-fit:cover}
 }
