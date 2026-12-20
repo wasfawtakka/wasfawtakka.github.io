@@ -936,3 +936,7 @@ document.querySelectorAll("[aria-label]").forEach(function(el){var a=el.getAttri
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();
 new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["lang","class"]});
 })();
+
+
+/* Garlic sauce title translation */
+Object.assign(translations,{"طريقة عمل صوص الثوم":"Creamy Garlic Sauce","صوص الثوم":"Creamy Garlic Sauce"});
