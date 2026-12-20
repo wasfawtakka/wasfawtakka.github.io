@@ -418,7 +418,7 @@ menuBtn.addEventListener('click',function(){
  function addAll(e){
   if(e){e.preventDefault();e.stopPropagation();}
   var items=collect();if(!items.length){if(oldTop)oldTop.textContent="لا توجد مقادير قابلة للإضافة";if(bottomBtn)bottomBtn.textContent="لا توجد مقادير قابلة للإضافة";return;}
-  var ok=saveCanonical(items)&&saveGrouped(items);refreshBox(items);
+  var ok=saveCanonical(items)&&saveGrouped(items);window.dispatchEvent(new CustomEvent("wt:shopping-updated"));refreshBox(items);
   var msg=ok?"✓ اتضافت كل المقادير لقائمة مشترياتي":"تعذر حفظ القائمة؛ حاول مرة أخرى";
   if(oldTop)oldTop.textContent=msg;if(bottomBtn)bottomBtn.textContent=msg;
   if(typeof gtag==="function")gtag("event","shopping_list_add",{page_path:location.pathname,items_count:items.length});
