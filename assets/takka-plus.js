@@ -807,7 +807,9 @@ menuBtn.addEventListener('click',function(){
   function fmt(n){if(Math.abs(n-Math.round(n))<0.001)return String(Math.round(n));var fr=[[0.25,"¼"],[0.5,"½"],[0.75,"¾"]];for(var i=0;i<fr.length;i++)if(Math.abs(n-fr[i][0])<0.001)return fr[i][1];return String(Math.round(n*100)/100);}
   return String(source).replace(/(^|[^\w.])((?:\d+(?:\.\d+)?|½|¼|¾))(\s*(?:(?:small|medium|large|fresh|dried|ripe)\s+)?)((?:g|kg|ml|l|tbsp|tsp|cups?|cloves?|eggs?|egg|slices?|pieces?|onions?|onion|lemons?|lemon|servings?|triangles?|pinches?|bunches?|heads?|stalks?|tomatoes?|carrots?|potatoes?))(?=$|[^\w])/gi,function(all,prefix,num,space,unit){var n=num==="½"?0.5:(num==="¼"?0.25:(num==="¾"?0.75:parseFloat(num)));return prefix+fmt(n*factor)+space+unit;});
  }
- function translateTextNode(node,toEnglish){
+ /* Garlic sauce title translation: keep this inside the translation dictionary scope. */
+  Object.assign(translations,{"طريقة عمل صوص الثوم":"Creamy Garlic Sauce","صوص الثوم":"Creamy Garlic Sauce"});
+  function translateTextNode(node,toEnglish){
   if(!node||!node.nodeValue)return;var raw=node.nodeValue,key,translated,state=originals.get(node);
   if(!raw.trim())return;
   if(!state){state={source:raw,last:raw};originals.set(node,state);}
@@ -936,7 +938,3 @@ document.querySelectorAll("[aria-label]").forEach(function(el){var a=el.getAttri
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();
 new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["lang","class"]});
 })();
-
-
-/* Garlic sauce title translation */
-Object.assign(translations,{"طريقة عمل صوص الثوم":"Creamy Garlic Sauce","صوص الثوم":"Creamy Garlic Sauce"});
