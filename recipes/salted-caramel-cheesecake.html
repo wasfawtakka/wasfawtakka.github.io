@@ -270,6 +270,7 @@ ingSecs.forEach(function(s){
 /* shopping list: grouped {title,items}; old flat "title: item" strings migrated */
 function normalize(raw){
   var groups=[];
+  function keepIngredient(it){return !!it&&!/(?:^|[\s،])ملح(?=$|[\s،,:؛])|اختياري|حسب الرغبة/.test(String(it));}
   function groupFor(t){
     for(var i=0;i<groups.length;i++)if(groups[i].title===t)return groups[i];
     var g={title:t,items:[]};groups.push(g);return g;
@@ -277,11 +278,11 @@ function normalize(raw){
   (Array.isArray(raw)?raw:[]).forEach(function(x){
     if(typeof x==="string"){
       var idx=x.indexOf(": ");
-      if(idx>0){var g=groupFor(x.slice(0,idx).trim());var it=x.slice(idx+2).trim();if(it&&g.items.indexOf(it)===-1)g.items.push(it);}
-      else if(x.trim()){var g2=groupFor("أصناف أخرى");if(g2.items.indexOf(x.trim())===-1)g2.items.push(x.trim());}
+      if(idx>0){var g=groupFor(x.slice(0,idx).trim());var it=x.slice(idx+2).trim();if(keepIngredient(it)&&g.items.indexOf(it)===-1)g.items.push(it);}
+      else if(keepIngredient(x.trim())){var g2=groupFor("أصناف أخرى");if(g2.items.indexOf(x.trim())===-1)g2.items.push(x.trim());}
     }else if(x&&typeof x==="object"&&Array.isArray(x.items)){
       var g3=groupFor(String(x.title||"أصناف أخرى").trim()||"أصناف أخرى");
-      x.items.forEach(function(it){it=String(it).trim();if(it&&g3.items.indexOf(it)===-1)g3.items.push(it);});
+      x.items.forEach(function(it){it=String(it).trim();if(keepIngredient(it)&&g3.items.indexOf(it)===-1)g3.items.push(it);});
     }
   });
   return groups.filter(function(g){return g.items.length;});
