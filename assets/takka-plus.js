@@ -27,19 +27,34 @@ panel.innerHTML='<h2>ريمكس التكة</h2><p>عدّل الوصفة على �
 +'<a href="../glossary.html" style="align-self:center;font-weight:800">مكون مش فاهمه؟ شوف معجم اللهجات</a></div>';
 ingSec.parentNode.insertBefore(panel,ingSec.nextSibling);
 var note=panel.querySelector('#tpNote');
-function reset(){lis.forEach(function(li,i){li.innerHTML=originals[i];});steps.forEach(function(li){li.style.outline='';});}
+var stepOriginals=steps.map(function(li){return li.innerHTML;});
+function reset(){lis.forEach(function(li,i){li.innerHTML=originals[i];});steps.forEach(function(li,i){li.innerHTML=stepOriginals[i];li.style.outline='';});}
 function mark(li,text){li.innerHTML='<mark>'+esc(text)+'</mark>';}
+function syncRecipeState(){lis.forEach(function(li){li.dataset.orig=li.textContent.trim();});window.dispatchEvent(new CustomEvent('wt:recipe-content-updated'));}
 var CHEAP=[[/زبدة/g,'سمن أو زيت نباتي (أرخص، والطعم أخف شوية)'],[/سمن بلدي/g,'سمن عادي أو زيت (أرخص)'],[/صنوبر/g,'لوز شرائح أو سوداني محمص (أرخص)'],[/بيكان/g,'جوز أو سوداني محمص (أرخص)'],[/كريمة خفق|كريمة طبخ|كريمة/g,'حليب مع ملعقة نشا (أرخص، والقوام أخف)'],[/جبن كريمي/g,'جبن مثلثات أو قشطة (أرخص، والقوام أنعم)'],[/زعفران/g,'كركم للون (أرخص، من غير ريحة الزعفران)']];
 function remix(kind){
   reset();
   panel.querySelectorAll('[data-remix]').forEach(function(b){b.classList.toggle('on',b.dataset.remix===kind);});
   var changed=0;
-  if(kind==='reset'){lis.forEach(function(li){li.dataset.orig=li.textContent;});note.textContent='رجعنا للوصفة الأصلية زي ما هي.';return;}
+  if(kind==='reset'){syncRecipeState();note.textContent='رجعنا للوصفة الأصلية زي ما هي.';return;}
   if(kind==='noegg'){
-    lis.forEach(function(li,i){
-      if(/بيض/.test(li.textContent)){mark(li,li.textContent.replace(/بيض[ةه]?/g,'بديل البيضة: ربع كوب زبادي أو نص موزة مهروسة'));changed++;}
+    var eggSwap=slug==='kibbeh-bil-laban'
+      ?'ملعقة كبيرة نشا إضافية مذابة في ملعقتين ماء بارد (بديل بياض البيض لربط اللبن)'
+      :(slug==='moroccan-pastilla'
+        ?'ملعقتان كبيرتان نشا مذابتان في ربع كوب ماء بارد (بديل البيض لتكثيف الدغميرة)'
+        :'بديل بيض مناسب للوصفة؛ راجع القوام قبل الإضافة');
+    lis.forEach(function(li){
+      var t=li.textContent;
+      if(/بيض/.test(t)){mark(li,t.replace(/(?:بياض بيضة|بيضة|بيضتان|بيضتين|\d+\s*بيضات?)/g,eggSwap));changed++;}
     });
-    note.textContent=changed?'بدّلنا البيض ببديل يربط العجينة، والتغيير متعلّم بالأصفر. البديل ده للمخبوزات والكيك، مش للأومليت.':'الوصفة دي أصلاً من غير بيض، كمّل زي ما انت.';
+    steps.forEach(function(li){
+      var t=li.textContent;
+      if(/بيض/.test(t)){
+        li.textContent=t.replace(/(?:بياض البيض|البيض|بيضاً|بيضًا)/g,'بديل البيض المحدد في المقادير');
+        changed++;
+      }
+    });
+    note.textContent=changed?'اتبدّل البيض ببديل مرتبط بوظيفة البيض في الوصفة، والمقادير والخطوات اتحدثت. راجع القوام أثناء الإضافة.':'الوصفة دي لا يظهر فيها بيض ضمن المقادير أو الخطوات.';
   }
   if(kind==='cheap'){
     lis.forEach(function(li){
@@ -50,10 +65,19 @@ function remix(kind){
     note.textContent=changed?'دي بدائل أرخص متعلّمة بالأصفر، وكل بديل مكتوب جنبه تأثيره على الطعم والقوام.':'الوصفة دي أصلاً اقتصادية، مفيش فيها مكون غالي يتبدّل.';
   }
   if(kind==='airfryer'){
-    steps.forEach(function(li){if(/فرن|قلي|اقلي|تحمير|حمّر/.test(li.textContent)){li.style.outline='2px solid #e8b84b';changed++;}});
-    note.textContent=changed?'القلاية الهوائية مش بديل مطابق للفرن أو القلي في كل وصفة. ابدأ بحرارة أقل قليلًا وراقب النضج مبكرًا، وقلّب أو رجّ السلة عند الحاجة. الوقت والحرارة بيعتمدوا على نوع الأكل وسمكه وحجم الجهاز؛ ما تعتمدش على تحويل ثابت. الخطوات المحتاجة مراجعة متعلّمة بإطار أصفر.':'الوصفة دي مش محتاجة فرن ولا قلي، القلاية مش هتفرق فيها.';
+    steps.forEach(function(li){
+      if(/فرن|قلي|اقلي|تحمير|حمّر/.test(li.textContent)){
+        var tip=document.createElement('small');
+        tip.className='tp-step-note';
+        tip.textContent='تكة القلاية: استخدم طبقة خفيفة زيت عند الحاجة، وافحص النضج مبكراً وقلّب الطعام. لا تستخدم نفس وقت أو حرارة الفرن تلقائياً.';
+        li.appendChild(tip);
+        li.style.outline='2px solid #e8b84b';
+        changed++;
+      }
+    });
+    note.textContent=changed?'أضفنا ملاحظة للقلاية عند الخطوات المناسبة. راقب النضج مبكراً؛ الوقت والحرارة يتغيران حسب الطعام وحجم القطع والجهاز.':'الوصفة دي مش محتاجة فرن ولا قلي، القلاية مش هتفرق فيها.';
   }
-  lis.forEach(function(li){li.dataset.orig=li.textContent;});
+  syncRecipeState();
   if(typeof gtag==='function')gtag('event','remix_takka',{kind:kind,recipe:slug});
 }
 panel.querySelectorAll('[data-remix]').forEach(function(b){b.addEventListener('click',function(){remix(b.dataset.remix);});});
@@ -133,23 +157,31 @@ menuBtn.addEventListener('click',function(){
   }
 })();
 
-/* تغيير كمية الوصفة: نصف / الأصلية / الضعف / 3 أضعاف */
+/* تغيير كمية الوصفة: حساب المقادير بوحدات القياس والعدد */
 (function(){
-  if(!/\/recipes\/[^\/]+\.html$/.test(location.pathname))return;
-  var secs=document.querySelectorAll(".ing-sec ul, section ul");
-  var items=[];
-  document.querySelectorAll(".ing-sec li").forEach(function(li){items.push(li)});
+  if(!/\\/recipes\\/[^\\/]+\\.html$/.test(location.pathname))return;
+  var items=[].slice.call(document.querySelectorAll(".ing-sec li"));
+  var steps=[].slice.call(document.querySelectorAll("main ol li"));
   if(!items.length)return;
-  items.forEach(function(li){li.dataset.orig=li.textContent});
+  var factor=1;
+  window.__wtScaleFactor=1;
+  items.forEach(function(li){li.dataset.wtScaleBase=li.textContent.trim();});
+  var stepBases=steps.map(function(li){return li.textContent.trim();});
   var bar=document.createElement("div");bar.className="scale-bar";
+  bar.setAttribute("aria-label","تغيير كمية المقادير");
   bar.innerHTML='<span>كمية الوصفة:</span>';
   [[0.5,"النصف"],[1,"الأصلية"],[2,"الضعف"],[3,"3 أضعاف"]].forEach(function(p){
     var b=document.createElement("button");b.type="button";b.textContent=p[1];
+    b.setAttribute("aria-pressed",p[0]===1?"true":"false");
     if(p[0]===1)b.className="on";
-    b.onclick=function(){
-      bar.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
-      b.classList.add("on");scale(p[0]);
-    };
+    b.addEventListener("click",function(){
+      factor=p[0];window.__wtScaleFactor=factor;
+      bar.querySelectorAll("button").forEach(function(x){
+        x.classList.remove("on");x.setAttribute("aria-pressed","false");
+      });
+      b.classList.add("on");b.setAttribute("aria-pressed","true");
+      applyScale();
+    });
     bar.appendChild(b);
   });
   var first=document.querySelector(".ing-sec");
@@ -160,24 +192,36 @@ menuBtn.addEventListener('click',function(){
     for(var i=0;i<fr.length;i++)if(Math.abs(n-fr[i][0])<0.01)return fr[i][1];
     return String(Math.round(n*100)/100);
   }
-  function scale(f){
-    items.forEach(function(li){
-      var t=li.dataset.orig;
-      if(f!==1){
-        t=t.replace(/نصف|ربع|\d+(?:\.\d+)?/g,function(m){
-          var n=m==="نصف"?0.5:(m==="ربع"?0.25:parseFloat(m));
-          return fmt(n*f);
-        });
-      }
-      /* حافظ على مربع الاختيار وحالته عند تغيير الكمية */
-      var checkbox=li.querySelector(".ing-check");
-      if(checkbox)li.removeChild(checkbox);
-      li.textContent=t;
-      if(checkbox)li.insertBefore(checkbox,li.firstChild);
+  function scaleText(source,f,stepMode){
+    if(f===1)return source;
+    var t=source;
+    t=t.replace(/(^|[\\s،])ورقتا(?=[\\s،]|$)/g,"$1٢ ورقة");
+    t=t.replace(/(^|[\\s،])بصلة(?=[\\s،]|$)/g,"$1١ بصلة");
+    var unit=stepMode
+      ?"(?:كيلو(?:جرام)?|جرام|جم|ملليلتر|مل|لتر|ملعقة(?:\\s+(?:كبيرة|صغيرة))?|ملاعق|بصلة|بصلات|ورقة|ورقات|فص|فصوص|بيضة|بيضات|قطعة|قطع|صدر|صدور|كوب|أكواب|حزمة|حزم|عود|أعواد)"
+      :"(?:كيلو(?:جرام)?|جرام|جم|ملليلتر|مل|لتر|ملعقة(?:\\s+(?:كبيرة|صغيرة))?|ملاعق|بصلة|بصلات|ورقة|ورقات|فص|فصوص|بيضة|بيضات|قطعة|قطع|صدر|صدور|كوب|أكواب|حزمة|حزم|عود|أعواد)";
+    var re=new RegExp("(نصف|ربع|ثلاثة أرباع|\\\\d+(?:\\\\.\\\\d+)?)\\\\s*("+unit+")","g");
+    return t.replace(re,function(all,num,u){
+      var n=num==="نصف"?0.5:(num==="ربع"?0.25:(num==="ثلاثة أرباع"?0.75:parseFloat(num)));
+      return fmt(n*f)+" "+u;
     });
   }
+  function paintIngredient(li,text){
+    var check=li.querySelector(".ing-check");
+    li.textContent=text;
+    if(check)li.insertBefore(check,li.firstChild);
+  }
+  function applyScale(){
+    items.forEach(function(li){paintIngredient(li,scaleText(li.dataset.wtScaleBase||li.textContent,factor,false));});
+    steps.forEach(function(li,i){li.textContent=scaleText(stepBases[i],factor,true);});
+  }
+  window.addEventListener("wt:recipe-content-updated",function(){
+    items.forEach(function(li){li.dataset.wtScaleBase=li.textContent.trim();});
+    stepBases=steps.map(function(li){return li.textContent.trim();});
+    applyScale();
+  });
+  applyScale();
 })();
-
 /* شارة مجربة + معلومات غذائية تقديرية + قائمة مشتريات */
 (function(){
   if(!/\/recipes\/[^\/]+\.html$/.test(location.pathname))return;
@@ -201,14 +245,22 @@ menuBtn.addEventListener('click',function(){
     btn.textContent="🛒 ضيف المقادير لقائمة مشترياتي";
     btn.onclick=function(){
       var list=[];try{list=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]")}catch(e){}
-      var recipeName=h.textContent.trim(),added=0;
+      var recipeName=h.textContent.trim(),added=0,updated=0,skipped=0;
+      function keyOf(value){
+        return value.toLowerCase().replace(/^(?:نصف|ربع|ثلاثة أرباع|\\d+(?:\\.\\d+)?)(?:\\s*(?:كيلو(?:جرام)?|جرام|جم|مل|لتر|ملعقة(?:\\s+(?:كبيرة|صغيرة))?|ملاعق|كوب|أكواب|بصلة|بصلات|ورقة|ورقات|فص|فصوص|بيضة|بيضات|قطعة|قطع))?\\s*/,"").replace(/[،,:؛]/g," ").replace(/\\s+/g," ").trim();
+      }
       document.querySelectorAll(".ing-sec li").forEach(function(li){
         var item=li.textContent.trim();
-        var exists=list.some(function(entry){return entry.recipe===recipeName&&entry.item===item;});
-        if(!exists){list.push({recipe:recipeName,item:item,done:false});added++;}
+        if(!item||/اختياري|حسب الرغبة|ملح(?:\\s|$)/.test(item)){skipped++;return;}
+        var key=keyOf(item);
+        var existing=list.find(function(entry){return entry.recipe===recipeName&&keyOf(entry.item||"")===key;});
+        if(existing){
+          if(existing.item!==item){existing.item=item;updated++;}
+        }else{list.push({recipe:recipeName,item:item,done:false});added++;}
       });
       try{localStorage.setItem("wasfa-shopping",JSON.stringify(list))}catch(e){}
-      btn.textContent=added?"✓ اتضافت المقادير الجديدة — افتح قائمة المشتريات":"✓ مقادير الوصفة دي موجودة بالفعل في القائمة";
+      btn.textContent=(added||updated)?"✓ اتحدثت قائمة المشتريات بالمقادير الحالية":"✓ مقادير الوصفة دي موجودة بالفعل في القائمة";
+      if(skipped)btn.title="تم استبعاد الملح والمكونات الاختيارية";
     };
     first.parentNode.insertBefore(btn,first);
   }
