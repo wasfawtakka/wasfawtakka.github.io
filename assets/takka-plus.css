@@ -30,6 +30,6 @@
 
 /* فصل المقادير وتحسين التفاف النص على الشاشات الصغيرة */
 .ing-sec ul{padding-inline-start:1.5rem;padding-inline-end:0;margin-block:.65rem}
-.ing-sec li{display:list-item;line-height:2;margin-block:.65rem;padding-block:.1rem;white-space:normal;overflow-wrap:break-word;word-break:normal;writing-mode:horizontal-tb;text-orientation:mixed;width:100%;min-width:0}
+.ing-sec li{display:list-item;line-height:2;margin-block:.65rem;padding-block:.1rem;white-space:normal;overflow-wrap:break-word;word-break:normal;writing-mode:horizontal-tb;text-orientation:mixed;min-width:0}
 .ing-sec li .ing-check{display:inline-block;width:1.05rem;height:1.05rem;vertical-align:middle;margin-inline-end:.55rem}
 @media(max-width:600px){.ing-sec{padding:16px!important}.ing-sec li{line-height:2.1;margin-block:.8rem}}
