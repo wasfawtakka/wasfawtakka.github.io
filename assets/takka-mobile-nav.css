@@ -267,3 +267,18 @@
  display:block!important;white-space:normal!important;overflow:visible!important;
  overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.9!important
 }
+
+
+/* Preview tap-target pass-through: floating language UI must not block page links */
+@media(max-width:900px){
+  #wasfa-translate{pointer-events:none!important}
+  #wasfa-translate .wt-globe,
+  #wasfa-translate .wt-panel,
+  #wasfa-translate .wt-panel *{pointer-events:auto!important}
+  main a,main button,header a,header button,footer a,.wt-mobile-dock a{
+    pointer-events:auto!important;touch-action:manipulation
+  }
+  .group-card,.plat-card,.wt-quick-card,.card a,.hero-cta a{
+    position:relative;z-index:2;pointer-events:auto!important
+  }
+}
