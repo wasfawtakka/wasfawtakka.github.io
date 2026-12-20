@@ -739,6 +739,11 @@ menuBtn.addEventListener('click',function(){
  var supported={"kibbeh-bil-laban.html":true,"spinach-pasta.html":true,"lentil-soup.html":true};
  var originals=new WeakMap(),attrOriginals=new WeakMap(),english=false;
  function pageSupported(){var p=location.pathname.toLowerCase();return Object.keys(supported).some(function(k){return p.endsWith(k);});}
+ function scaleEnglishIngredient(source,factor){
+  if(factor===1)return source;
+  function fmt(n){if(Math.abs(n-Math.round(n))<0.001)return String(Math.round(n));var fr=[[0.25,"¼"],[0.5,"½"],[0.75,"¾"]];for(var i=0;i<fr.length;i++)if(Math.abs(n-fr[i][0])<0.001)return fr[i][1];return String(Math.round(n*100)/100);}
+  return String(source).replace(/(^|[^\\w.])((?:\\d+(?:\\.\\d+)?|½|¼|¾))(\\s*(?:(?:small|medium|large|fresh|dried|ripe)\\s+)?)((?:g|kg|ml|l|tbsp|tsp|cups?|cloves?|eggs?|egg|slices?|pieces?|onions?|onion|lemons?|lemon|servings?|triangles?|pinches?|bunches?|heads?|stalks?|tomatoes?|carrots?|potatoes?))(?=$|[^\\w])/gi,function(all,prefix,num,space,unit){var n=num==="½"?0.5:(num==="¼"?0.25:(num==="¾"?0.75:parseFloat(num)));return prefix+fmt(n*factor)+space+unit;});
+ }
  function translateTextNode(node,toEnglish){
   if(!node||!node.nodeValue)return;var raw=node.nodeValue,key,translated,state=originals.get(node);
   if(!raw.trim())return;
