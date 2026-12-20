@@ -346,7 +346,7 @@ menuBtn.addEventListener('click',function(){
  });
  document.addEventListener("click",function(e){if(!wrap.contains(e.target))setOpen(false);});
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){setOpen(false);toggle.focus();}});
-})();})();
+})();
 
 /* تحديثات المطبخ: تشيك مقادير + وضع طبخ + مؤقتات */
 (function(){
