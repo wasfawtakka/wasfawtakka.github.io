@@ -250,3 +250,20 @@
  body:has(main .ing-sec) h1{font-size:clamp(1.25rem,6vw,1.6rem);overflow-wrap:anywhere}
  body:has(main .ing-sec) .top{align-items:flex-start}
 }
+
+
+/* Keep the language picker in normal header flow: no link overlap or clipped help text */
+#wasfa-translate{
+ position:relative!important;display:block!important;top:auto!important;bottom:auto!important;
+ left:auto!important;right:auto!important;width:100%!important;max-width:100%!important;
+ margin:10px 0!important;box-sizing:border-box!important;z-index:50!important
+}
+#wasfa-translate .wt-panel{
+ position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;
+ width:100%!important;max-width:100%!important;max-height:none!important;overflow:visible!important;
+ margin-top:8px!important;padding:14px 14px 20px!important;box-sizing:border-box!important
+}
+#wasfa-translate .wt-hint,#wasfa-translate .wt-status{
+ display:block!important;white-space:normal!important;overflow:visible!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.9!important
+}
