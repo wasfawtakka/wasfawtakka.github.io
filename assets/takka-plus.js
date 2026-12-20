@@ -523,80 +523,34 @@ menuBtn.addEventListener('click',function(){
  },500);
 })();
 
-/* قائمة اللغات: تستخدم واجهة Google Translate الرسمية بدل أداة الموقع القديمة غير المدعومة */
+/* قائمة اللغات: لا نوجّه الزائر إلى Google أو أي خدمة ترجمة خارجية */
 (function(){
- var id="wasfa-translate";
- if(document.getElementById(id))return;
-
+ var id="wasfa-translate";if(document.getElementById(id))return;
  var style=document.createElement("style");
- style.textContent=
-  "#"+id+"{position:fixed;top:64px;left:10px;z-index:9998;font-family:inherit;color:#f5e6b8;direction:rtl}"+
-  "#"+id+" .wt-globe{display:flex;align-items:center;gap:7px;border:1px solid #c9a227;border-radius:999px;background:rgba(20,16,8,.96);color:#f5e6b8;padding:9px 13px;font:inherit;font-size:15px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.18)}"+
-  "#"+id+" .wt-globe:focus-visible,#"+id+" .wt-language:focus-visible,#"+id+" .wt-copy:focus-visible{outline:3px solid #e8b84b;outline-offset:3px}"+
-  "#"+id+" .wt-panel{position:absolute;top:calc(100% + 8px);left:0;width:min(260px,calc(100vw - 32px));max-height:min(70vh,480px);overflow:auto;padding:12px;border:1px solid #c9a227;border-radius:16px;background:#1a1408;color:#f5e6b8;box-shadow:0 8px 28px rgba(0,0,0,.28)}"+
-  "#"+id+" .wt-heading{margin:0 0 8px;font-weight:800;font-size:15px}"+
-  "#"+id+" .wt-hint{margin:0 0 10px;font-size:12px;line-height:1.7;color:#ead9ad}"+
-  "#"+id+" .wt-languages{display:grid;grid-template-columns:1fr 1fr;gap:6px}"+
-  "#"+id+" .wt-language,#"+id+" .wt-copy{border:1px solid rgba(201,162,39,.65);border-radius:10px;background:transparent;color:#f5e6b8;padding:9px 7px;font:inherit;font-size:13px;text-align:center;cursor:pointer}"+
-  "#"+id+" .wt-language:hover,#"+id+" .wt-copy:hover{background:#30240d}"+
-  "#"+id+" .wt-copy{width:100%;margin-top:9px;background:#30240d}"+
-  "#"+id+" .wt-status{min-height:2.8em;margin:8px 0 0;font-size:12px;line-height:1.6;color:#f5d97e}"+
-  "#"+id+" [hidden]{display:none!important}"+
-  "@media(max-width:480px){#"+id+"{top:64px;left:8px}#"+id+" .wt-globe{padding:8px 11px}}"+
-
+ style.textContent="#"+id+"{position:fixed;top:12px;left:12px;z-index:10020;font-family:inherit;color:#f5e6b8;direction:rtl}"+
+ "#"+id+" .wt-globe{display:flex;align-items:center;gap:7px;min-height:44px;border:1px solid #c9a227;border-radius:999px;background:rgba(20,16,8,.98);color:#f5e6b8;padding:9px 13px;font:inherit;font-size:15px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.28)}"+
+ "#"+id+" .wt-panel{position:absolute;top:calc(100% + 8px);left:0;width:min(300px,calc(100vw - 24px));max-height:min(65vh,440px);overflow:auto;padding:12px;border:1px solid #c9a227;border-radius:16px;background:#1a1408;color:#f5e6b8;box-shadow:0 8px 28px rgba(0,0,0,.35);box-sizing:border-box}"+
+ "#"+id+" .wt-heading{margin:0 0 8px;font-weight:800;font-size:15px}"+
+ "#"+id+" .wt-hint{margin:0 0 10px;font-size:12px;line-height:1.8;color:#ead9ad;white-space:normal;overflow-wrap:anywhere}"+
+ "#"+id+" .wt-languages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}"+
+ "#"+id+" .wt-language{min-width:0;border:1px solid rgba(201,162,39,.65);border-radius:10px;background:transparent;color:#f5e6b8;padding:10px 7px;font:inherit;font-size:13px;text-align:center;white-space:normal;overflow-wrap:anywhere;cursor:pointer}"+
+ "#"+id+" .wt-language:hover{background:#30240d}"+
+ "#"+id+" .wt-status{min-height:2.8em;margin:8px 0 0;font-size:12px;line-height:1.7;color:#f5d97e;overflow-wrap:anywhere}"+
+ "#"+id+" [hidden]{display:none!important}"+
+ "@media(max-width:760px){#"+id+"{top:auto;bottom:calc(7.25rem + env(safe-area-inset-bottom,0px));left:10px;right:auto}#"+id+" .wt-panel{top:auto;bottom:calc(100% + 8px);left:0;max-height:55vh}}";
  document.head.appendChild(style);
-
- var langs=[
-  ["English","en"],["Français","fr"],["Deutsch","de"],["Español","es"],
-  ["Italiano","it"],["Türkçe","tr"],["اردو","ur"],["हिन्दी","hi"],
-  ["Bahasa Indonesia","id"],["Bahasa Melayu","ms"],["Filipino","fil"],
-  ["中文","zh-CN"],["Русский","ru"]
- ];
- var wrap=document.createElement("div");
- wrap.id=id;
- wrap.innerHTML=
-  '<button type="button" class="wt-globe" aria-expanded="false" aria-controls="wasfa-language-panel" aria-label="اختيار لغة الترجمة"><span aria-hidden="true">🌐</span><span>اللغة</span></button>'+
-  '<section class="wt-panel" id="wasfa-language-panel" hidden>'+
-   '<p class="wt-heading">ترجمة وصفة وتكة</p>'+
-   '<p class="wt-hint">اختار اللغة لعرض نسخة مترجمة من الصفحة في المتصفح. للعودة للعربية استخدم زر الرجوع.</p>'+
-   '<div class="wt-languages" aria-label="اللغات المتاحة"></div>'+
-   '<p class="wt-status" aria-live="polite">الترجمة بتتم على Google Translate، وقد لا تتوفر في كل المناطق.</p>'+
-  '</section>';
+ var langs=[["English","en"],["Français","fr"],["Deutsch","de"],["Español","es"],["Italiano","it"],["Türkçe","tr"],["اردو","ur"],["हिन्दी","hi"],["Bahasa Indonesia","id"],["Bahasa Melayu","ms"],["Filipino","fil"],["中文","zh-CN"],["Русский","ru"]];
+ var wrap=document.createElement("div");wrap.id=id;
+ wrap.innerHTML='<button type="button" class="wt-globe" aria-expanded="false" aria-controls="wasfa-language-panel" aria-label="اختيار لغة الترجمة"><span aria-hidden="true">🌐</span><span>اللغة</span></button><section class="wt-panel" id="wasfa-language-panel" hidden><p class="wt-heading">لغات وصفة وتكة</p><p class="wt-hint">اختار اللغة المطلوبة. الترجمة التلقائية الداخلية غير متاحة حالياً؛ استخدم ميزة الترجمة المدمجة في متصفحك. لن يتم تحويلك إلى Google Translate.</p><div class="wt-languages" aria-label="اللغات المتاحة"></div><p class="wt-status" aria-live="polite">الموقع لا يرسل الصفحة إلى خدمة ترجمة خارجية.</p></section>';
  document.body.appendChild(wrap);
-
- var toggle=wrap.querySelector(".wt-globe");
- var panel=wrap.querySelector(".wt-panel");
- var list=wrap.querySelector(".wt-languages");
- var status=wrap.querySelector(".wt-status");
- var copyButton=wrap.querySelector(".wt-copy");
-
- function setOpen(open){
-  panel.hidden=!open;
-  toggle.setAttribute("aria-expanded",open?"true":"false");
- }
- function openTranslate(code){
-  var host=window.location.hostname.replace(/\./g,"-")+".translate.goog";
-  var translated=new URL("https://"+host+window.location.pathname);
-  var params=new URLSearchParams(window.location.search);
-  params.set("_x_tr_sl","ar");
-  params.set("_x_tr_tl",code);
-  params.set("_x_tr_hl",code);
-  params.set("_x_tr_pto","wapp");
-  translated.search=params.toString();
-  translated.hash=window.location.hash;
-  window.location.assign(translated.toString());
- }
- langs.forEach(function(item){
-  var b=document.createElement("button");
-  b.type="button";b.className="wt-language";b.textContent=item[0];
-  b.addEventListener("click",function(){openTranslate(item[1]);});
-  list.appendChild(b);
- });
+ var toggle=wrap.querySelector(".wt-globe"),panel=wrap.querySelector(".wt-panel"),list=wrap.querySelector(".wt-languages"),status=wrap.querySelector(".wt-status");
+ function setOpen(open){panel.hidden=!open;toggle.setAttribute("aria-expanded",open?"true":"false");}
+ langs.forEach(function(item){var b=document.createElement("button");b.type="button";b.className="wt-language";b.textContent=item[0];b.addEventListener("click",function(){status.textContent="للعرض باللغة "+item[0]+": افتح قائمة المتصفح واختر «ترجمة» ثم "+item[0]+". لم نفتح أي موقع خارجي.";});list.appendChild(b);});
  toggle.addEventListener("click",function(){setOpen(panel.hidden);});
  document.addEventListener("click",function(e){if(!wrap.contains(e.target))setOpen(false);});
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){setOpen(false);toggle.focus();}});
 })();
-
+ 
 /* تحديثات المطبخ: تشيك مقادير + وضع طبخ + مؤقتات */
 (function(){
  if(location.pathname.indexOf('/recipes/')===-1)return;
@@ -781,9 +735,10 @@ menuBtn.addEventListener('click',function(){
  new MutationObserver(function(){enhance();removeCookpad();}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 
-/* Emergency mobile recipe width guard */
+
+/* Preview recipe layout guard v2 */
 (function(){
- var css='@media(max-width:760px){body:has(main .ing-sec) main{display:flex;flex-direction:column;width:100%!important;max-width:860px!important;min-width:0!important;margin-inline:auto!important;padding-inline:16px!important;box-sizing:border-box!important;overflow-x:clip!important}body:has(main .ing-sec) main>*{box-sizing:border-box!important;min-width:0!important;max-width:100%!important}body:has(main .ing-sec) main>.hero,body:has(main .ing-sec) main>.ing-sec,body:has(main .ing-sec) main>section,body:has(main .ing-sec) main>.btns,body:has(main .ing-sec) main>.recipe-actions{width:100%!important;min-width:0!important;max-width:100%!important}body:has(main .ing-sec) main .ing-sec *,body:has(main .ing-sec) main section *{min-width:0;max-width:100%;overflow-wrap:anywhere}body:has(main .ing-sec) main img{height:auto;max-width:100%;object-fit:cover}}';
- var style=document.createElement('style');style.id='wt-recipe-width-hotfix';style.textContent=css;
- (document.head||document.documentElement).appendChild(style);
+ var style=document.createElement("style");style.id="wt-recipe-width-hotfix-v2";
+ style.textContent="@media(max-width:760px){body:has(main .ing-sec) main{display:flex;flex-direction:column;direction:rtl;width:100%;max-width:860px;min-width:0;margin-inline:auto;padding-inline:16px;box-sizing:border-box;overflow-x:clip}body:has(main .ing-sec) main>*{box-sizing:border-box;min-width:0;max-width:100%;flex-shrink:1}body:has(main .ing-sec) main>.hero,body:has(main .ing-sec) main>.ing-sec,body:has(main .ing-sec) main>section,body:has(main .ing-sec) main>.btns,body:has(main .ing-sec) main>.recipe-actions,body:has(main .ing-sec) main>.tools,body:has(main .ing-sec) main>#shopBox{width:100%;min-width:0;max-width:100%}body:has(main .ing-sec) main .ing-sec *,body:has(main .ing-sec) main section *{min-width:0;max-width:100%;overflow-wrap:anywhere}body:has(main .ing-sec) main img{height:auto;max-width:100%;object-fit:cover}}";
+ document.head.appendChild(style);
 })();
