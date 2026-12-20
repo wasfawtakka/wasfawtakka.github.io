@@ -743,9 +743,6 @@ menuBtn.addEventListener('click',function(){
  function dedupeRecent(){var g=document.querySelector('#recent-recipes .recent-grid');if(!g)return;var seen=Object.create(null);Array.prototype.slice.call(g.children).forEach(function(c){var a=c.querySelector('a[href]');if(!a)return;var m=a.getAttribute('href').match(/(?:^|\/)recipes\/([^/?#]+)\.html/i);if(!m)return;var slug=m[1].toLowerCase();if(seen[slug])c.remove();else seen[slug]=true;});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dedupeRecent);else dedupeRecent();
  var recent=document.querySelector('#recent-recipes .recent-grid');if(recent)new MutationObserver(dedupeRecent).observe(recent,{childList:true});
- function counts(){var input=document.getElementById('searchInput'),out=document.querySelector('.result-count');if(!input||!out||!input.value.trim())return;var n=Array.prototype.filter.call(document.querySelectorAll('#recipes .card'),function(c){return !c.hidden;}).length;out.textContent=n?'نتائج البحث: '+n+' وصفة':'مفيش وصفات مطابقة للبحث';}
- document.addEventListener('input',function(e){if(e.target&&e.target.id==='searchInput')setTimeout(counts,0);});
- document.addEventListener('click',function(e){if(e.target.closest('#clearSearch')||e.target.closest('#recipes .filters button'))setTimeout(counts,0);});
 })();
 
 
