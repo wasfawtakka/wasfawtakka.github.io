@@ -628,7 +628,7 @@ menuBtn.addEventListener('click',function(){
    li.appendChild(b);
  });
  if(!steps.length)return;
- var btn=document.createElement('button');btn.className='cook-btn';btn.textContent='👨‍🍳 وضع الطبخ خطوة خطوة';
+ var btn=document.createElement('button');btn.className='cook-btn';btn.textContent='وضع الطبخ خطوة خطوة';
  var h=document.querySelector('h1');
  if(h&&h.parentNode)h.parentNode.insertBefore(btn,h.nextSibling);else document.body.appendChild(btn);
  var overlay=document.createElement('div');overlay.id='cook-mode';
@@ -745,7 +745,7 @@ menuBtn.addEventListener('click',function(){
  var recent=document.querySelector('#recent-recipes .recent-grid');if(recent)new MutationObserver(dedupeRecent).observe(recent,{childList:true});
  function counts(){var input=document.getElementById('searchInput'),out=document.querySelector('.result-count');if(!input||!out||!input.value.trim())return;var n=Array.prototype.filter.call(document.querySelectorAll('#recipes .card'),function(c){return !c.hidden;}).length;out.textContent=n?'نتائج البحث: '+n+' وصفة':'مفيش وصفات مطابقة للبحث';}
  document.addEventListener('input',function(e){if(e.target&&e.target.id==='searchInput')setTimeout(counts,0);});
- document.addEventListener('click',function(e){if(e.target.closest('#clearSearch'))setTimeout(counts,0);});
+ document.addEventListener('click',function(e){if(e.target.closest('#clearSearch')||e.target.closest('#recipes .filters button'))setTimeout(counts,0);});
 })();
 
 
