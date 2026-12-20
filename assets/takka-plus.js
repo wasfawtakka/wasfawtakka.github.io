@@ -235,8 +235,20 @@ menuBtn.addEventListener('click',function(){
   }
   function paintIngredient(li,text){
     var check=li.querySelector(".ing-check");
-    li.textContent=text;
-    if(check)li.insertBefore(check,li.firstChild);
+    if(check){
+      var label=li.querySelector(".wt-ingredient-label");
+      if(!label){
+        label=document.createElement("span");
+        label.className="wt-ingredient-label";
+        Array.prototype.slice.call(li.childNodes).forEach(function(node){
+          if(node!==check)label.appendChild(node);
+        });
+        li.appendChild(label);
+      }
+      label.textContent=text;
+    }else{
+      li.textContent=text;
+    }
   }
   var yieldEl=document.querySelector(".ing-sec p");
   var yieldBase=yieldEl?yieldEl.textContent.trim():"";
@@ -275,6 +287,7 @@ menuBtn.addEventListener('click',function(){
     btn.textContent="🛒 ضيف المقادير لقائمة مشترياتي";
     btn.onclick=function(){
       var list=[];try{list=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]")}catch(e){}
+      list=list.filter(function(entry){return entry&&typeof entry==="object"&&!/(?:^|[\s،])ملح(?=$|[\s،,:؛])|اختياري|حسب الرغبة/.test(String(entry.item||""));});
       var recipeName=h.textContent.trim(),added=0,updated=0,skipped=0;
       function keyOf(value){
         return value.toLowerCase()
@@ -286,7 +299,7 @@ menuBtn.addEventListener('click',function(){
       }
       document.querySelectorAll(".ing-sec li").forEach(function(li){
         var item=li.textContent.trim();
-        var cb=li.querySelector(".ing-check");if(!item||(cb&&cb.checked)||li.classList.contains("done")||/اختياري|حسب الرغبة|ملح(?:\s|$)/.test(item)){skipped++;return;}
+        var cb=li.querySelector(".ing-check");if(!item||(cb&&cb.checked)||li.classList.contains("done")||/(?:^|[\s،])ملح(?=$|[\s،,:؛])|اختياري|حسب الرغبة/.test(item)){skipped++;return;}
         var key=keyOf(item);
         var existing=list.find(function(entry){return entry.recipe===recipeName&&keyOf(entry.item||"")===key;});
         if(existing){
