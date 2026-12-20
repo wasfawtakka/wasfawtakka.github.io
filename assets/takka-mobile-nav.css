@@ -211,27 +211,14 @@
  body:has(main .ing-sec) .top>a:last-child{white-space:nowrap;font-size:.88rem;unicode-bidi:isolate}
 }
 
-/* Critical preview hotfix: constrain recipe flex layout to the viewport */
+
+/* Preview mobile fixes: keep recipe content in viewport and reserve clear language-control space */
 @media(max-width:760px){
- body:has(main .ing-sec) main{
-  display:flex;flex-direction:column;
-  width:100%!important;max-width:860px!important;min-width:0!important;
-  margin-inline:auto!important;padding-inline:16px!important;
-  box-sizing:border-box!important;overflow-x:clip!important;
- }
- body:has(main .ing-sec) main>*{
-  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
- }
- body:has(main .ing-sec) main>.hero,
- body:has(main .ing-sec) main>.ing-sec,
- body:has(main .ing-sec) main>section,
- body:has(main .ing-sec) main>.btns,
- body:has(main .ing-sec) main>.recipe-actions{
-  width:100%!important;min-width:0!important;max-width:100%!important;
- }
- body:has(main .ing-sec) main .ing-sec *,
- body:has(main .ing-sec) main section *{
-  min-width:0;max-width:100%;overflow-wrap:anywhere;
- }
- body:has(main .ing-sec) main img{height:auto;max-width:100%;object-fit:cover}
+ body:has(main .ing-sec) main{width:100%;max-width:860px;min-width:0;margin-inline:auto;padding-inline:16px;box-sizing:border-box;overflow-x:clip}
+ body:has(main .ing-sec) main>*{min-width:0;max-width:100%;box-sizing:border-box;flex-shrink:1}
+ body:has(main .ing-sec) main .ing-sec,body:has(main .ing-sec) main #shopBox,body:has(main .ing-sec) main .tools{width:100%;max-width:100%;min-width:0}
+ #wasfa-translate{top:auto!important;bottom:calc(7.25rem + env(safe-area-inset-bottom,0px))!important;left:10px!important;right:auto!important;z-index:10020!important}
+ #wasfa-translate .wt-panel{top:auto!important;bottom:calc(100% + 8px)!important;left:0!important;right:auto!important;width:min(300px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:55vh!important;overflow:auto!important;box-sizing:border-box!important}
+ #wasfa-translate .wt-languages{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #wasfa-translate .wt-language{min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
 }
