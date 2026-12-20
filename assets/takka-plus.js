@@ -375,7 +375,7 @@ menuBtn.addEventListener('click',function(){
     });
     var seen={};
     list=list.filter(function(entry){
-      var r=entry.recipeKey||titleKey(entry.recipe||"");
+      var r=sameRecipe(entry)?slug:(entry.recipeKey||titleKey(entry.recipe||""));
       var k=ingredientKey(entry.item||"");
       if(!k)return false;
       var id=r+"::"+k;if(seen[id])return false;seen[id]=1;return true;
