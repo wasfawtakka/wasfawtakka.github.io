@@ -87,12 +87,14 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);pad
 var en=document.documentElement.classList.contains('en'),btn=document.getElementById('langToggle');
 function meta(sel,value){var el=document.querySelector(sel);if(el)el.setAttribute('content',value);}
 function setLanguage(value){
+en=value;
 document.documentElement.classList.toggle('en',value);document.documentElement.lang=value?'en':'ar';document.documentElement.dir=value?'ltr':'rtl';
 document.title=value?'Garlic-Lemon Yogurt Grilled Chicken | Wasfa w Takka':'الدجاج المشوي بالزبادي والثوم والليمون | وصفة وتكة';
 meta('meta[name="description"]',value?'Juicy yogurt-marinated grilled chicken with garlic, lemon and warm spices. Cook over indirect charcoal heat or roast in the oven; cook to 74°C.':'طريقة عمل دجاج مشوي بالزبادي والثوم والليمون والبهارات، على الفحم أو في الفرن. تتبيلة سهلة وخطوات واضحة مع التأكد من نضج الدجاج إلى 74°م.');
 meta('meta[property="og:title"]',document.title);
 meta('meta[property="og:description"]',value?'Yogurt, garlic, lemon and spice-marinated chicken, grilled over charcoal or roasted in the oven.':'دجاج مشوي بتتبيلة الزبادي والثوم والليمون والبهارات، مع خيار الفحم أو الفرن ونصائح للنضج المتساوي.');
 meta('meta[name="twitter:title"]',document.title);
+meta('meta[name="twitter:description"]',value?'Yogurt, garlic, lemon and spice-marinated chicken, grilled over charcoal or roasted in the oven.':'دجاج مشوي بتتبيلة الزبادي والثوم والليمون والبهارات، مع خيار الفحم أو الفرن ونصائح للنضج المتساوي.');
 var hero=document.querySelector('.hero-art img');if(hero)hero.alt=value?'Whole grilled chicken with golden browned skin':'دجاج مشوي كامل بجلد ذهبي محمر';
 btn.textContent=value?'العربية':'English';
 document.getElementById('printBtn').textContent=value?'Print recipe':'طباعة الوصفة';
