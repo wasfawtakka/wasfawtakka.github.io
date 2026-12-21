@@ -45,9 +45,9 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);pad
 <img src="images/qursan-najdi.jpg" alt="القرصان النجدي" width="720" height="540">
 </figure>
 <div class="grid">
-<div class="metric"><b class="lang-ar">تكفي</b><b class="lang-en">Serves</b><span>4–5 أشخاص / 4–5 people</span></div>
-<div class="metric"><b class="lang-ar">التحضير</b><b class="lang-en">Prep</b><span>20 دقيقة / 20 min</span></div>
-<div class="metric"><b class="lang-ar">الطهي</b><b class="lang-en">Cook</b><span>نحو 75 دقيقة / about 75 min</span></div>
+<div class="metric"><b class="lang-ar">تكفي</b><b class="lang-en">Serves</b><span class="lang-ar">4–5 أشخاص</span><span class="lang-en">4–5 people</span></div>
+<div class="metric"><b class="lang-ar">التحضير</b><b class="lang-en">Prep</b><span class="lang-ar">20 دقيقة</span><span class="lang-en">20 min</span></div>
+<div class="metric"><b class="lang-ar">الطهي</b><b class="lang-en">Cook</b><span class="lang-ar">نحو 75 دقيقة</span><span class="lang-en">About 75 min</span></div>
 </div>
 <section class="lang-ar"><h2>المقادير</h2>
 <h3>للمرق واللحم</h3><ul><li>500 جم لحم غنم بالعظم أو بدونه، مكعبات متوسطة</li><li>250 جم خبز قرصان جاف</li><li>2 بصلة متوسطة مفرومة</li><li>2 حبة طماطم متوسطة، مكعبات</li><li>1 ملعقة كبيرة معجون طماطم</li><li>1 حبة كوسة متوسطة، مكعبات كبيرة</li><li>200 جم قرع أو يقطين، مكعبات</li><li>100 جم فاصوليا خضراء مقطعة</li><li>1 حبة باذنجان صغيرة، مكعبات كبيرة</li><li>1.5 لتر ماء ساخن أو مرق، ويُزاد عند الحاجة</li><li>2 ملعقة كبيرة زيت</li><li>1 ملعقة صغيرة بهارات مشكلة</li><li>½ ملعقة صغيرة كمون، وملح وفلفل أسود حسب الذوق</li></ul>
@@ -80,7 +80,8 @@ if(foot[0])foot[0].textContent=en?'Wasfa w Takka · Clear recipes, simple steps'
 if(foot[1]){var links=foot[1].querySelectorAll('a');if(links[0])links[0].textContent=en?'All recipes':'كل الوصفات';if(links[1])links[1].textContent=en?'Home':'الرئيسية';if(links[2])links[2].textContent=en?'Privacy policy':'سياسة الخصوصية';}
 if(foot[2])foot[2].textContent=en?'© 2026 Wasfa w Takka':'© 2026 وصفة وتكة';
 }
-btn.addEventListener('click',function(){setLanguage(!document.body.classList.contains('en'));});
+function reflectLanguageInUrl(en){try{var u=new URL(location.href);if(en)u.searchParams.set('lang','en');else u.searchParams.set('lang','ar');history.replaceState(history.state,'',u.toString());}catch(e){}}
+btn.addEventListener('click',function(){var en=!document.body.classList.contains('en');setLanguage(en);reflectLanguageInUrl(en);});
 var requestedLanguage='';try{requestedLanguage=new URLSearchParams(location.search).get('lang')||'';}catch(e){}
 setLanguage(requestedLanguage==='en');
 document.getElementById('printBtn').addEventListener('click',function(){window.print();});
