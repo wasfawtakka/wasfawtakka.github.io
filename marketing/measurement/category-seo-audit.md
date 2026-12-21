@@ -30,3 +30,17 @@ Scope: read-only inspection of the development branch `design/phase-1-home-refre
 ## Verification boundary
 
 The checks above are source/markup checks on the development branch. They do not establish how Google currently indexes the pages or how each social platform renders its preview.
+
+
+## Follow-up review — 22 December 2026
+
+A deeper card-to-ItemList comparison on `chicken.html` confirmed 12 visible cards and 12 ItemList entries, but two cards are not currently useful recipe landing pages:
+
+- `الدجاج المشوي` links to the Instagram profile rather than a dedicated recipe page; its ItemList URL points to the homepage recipe anchor.
+- `دجاج البروست المقرمش` has no clickable destination; its ItemList URL also points to the homepage recipe anchor.
+
+This is a content/navigation gap, not a broken internal URL. Do not invent recipe pages or replace these cards with unrelated recipes. Resolve only after the owner approves and verifies dedicated recipe content or chooses an accurate video destination. Until then, keep the 12-card count as a count of displayed entries, not 12 independently accessible recipe pages.
+
+The Saudi and grills category pages were rechecked at markup level: their ItemList entries map to dedicated recipe pages, and their page-specific metadata remains coherent. The chicken category therefore has the clearest remaining category-level discovery opportunity.
+
+No production files or `main` branch were changed. This follow-up is documentation only.
