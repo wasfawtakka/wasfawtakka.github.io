@@ -52,3 +52,33 @@ No production files or `main` branch were changed. This follow-up is documentati
 - Build, deployment, and build-status reporting jobs all completed successfully.
 - This confirms the preview deployment pipeline, not visual browser rendering or Google indexing.
 - Follow-up inspection of the grill recipe pages confirmed contextual links among related grill recipes already exist; no duplicate links were added.
+
+
+## Follow-up growth audit — 2026-12-22
+
+### Chicken category: current branch recheck
+
+Re-read `chicken.html` on `design/phase-1-home-refresh` and parsed the visible cards and JSON-LD:
+
+- 12 visible cards and 12 `ItemList` entries remain aligned by count.
+- 10 cards link to dedicated recipe pages.
+- `الدجاج المشوي` currently links only to the Instagram profile; its JSON-LD URL points to the homepage recipe anchor.
+- `دجاج البروست المقرمش` is explicitly marked "قريباً", has no clickable destination, and its JSON-LD URL points to the homepage recipe anchor.
+- These are editorial/content gaps, not broken links to existing recipe pages. Do not redirect either card to an unrelated recipe or invent a recipe destination.
+- Recommended resolution when content is approved: publish a genuine grilled-chicken recipe page and a genuine broast recipe page (with tested ingredients, method, timings, and original/approved images), then point the cards and ItemList entries to those canonical recipe URLs. Until then, keep the cards clearly marked as social/coming-soon and avoid presenting homepage anchors as recipe destinations in structured data.
+
+### Recipe index social preview
+
+- `recipes/index.html` still has no `og:image` or `twitter:image`.
+- The current `assets/` directory contains recipe-specific food images and CSS/JS assets, but no clearly identifiable brand-wide landscape image suitable for a general recipe-index social preview.
+- Do not select an unrelated recipe image as a generic brand image. A dedicated approved brand/recipe-index landscape asset is needed before adding these tags.
+
+### Internal linking standard
+
+Google's current link guidance says links should be real crawlable `<a href>` elements with descriptive anchor text, and that pages worth indexing should be reachable from at least one other page. The existing cross-links among Saudi recipes and grilling recipes were already verified in earlier checks; avoid adding repetitive links without contextual value.
+
+Reference: Google Search Central, [Link best practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable).
+
+### Measurement limitation
+
+No live GA4 or Search Console report was available during this review. Do not infer traffic, query volume, impressions, or ranking changes from these technical checks. Once analytics access is connected, prioritize actual search queries, impressions, clicks, CTR, and landing-page engagement.
