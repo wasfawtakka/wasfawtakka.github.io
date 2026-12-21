@@ -24,7 +24,7 @@ main{padding:8px 0 34px}.meta{color:var(--muted);font-size:.95rem}.eyebrow{color
 h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.4;margin:.35em 0}h2{color:var(--gold);font-size:1.3rem;margin-top:0}
 section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:18px 0}
 .hero-art{margin:18px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#25190d}
-.hero-art svg{display:block;width:100%;height:auto}.hero-art figcaption{padding:8px 14px;color:var(--muted);text-align:center;font-size:.9rem}
+.hero-art img{display:block;width:100%;height:auto}.hero-art figcaption{padding:8px 14px;color:var(--muted);text-align:center;font-size:.9rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.metric{background:#160f08;border:1px solid var(--line);border-radius:12px;padding:12px}
 .metric b{display:block;color:var(--gold)}li{margin:.35em 0}.tip{border-inline-start:4px solid var(--gold);padding-inline-start:14px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.btn{border:1px solid var(--gold);border-radius:999px;background:var(--gold);color:#241605;padding:10px 18px;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}.btn.alt{background:transparent;color:var(--gold)}
@@ -41,21 +41,8 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);pad
 <h1 class="lang-ar">القرصان النجدي باللحم والخضار</h1><h1 class="lang-en">Saudi Najdi Qursan with Lamb & Vegetables</h1>
 <p class="lang-ar">طبق نجدي دافئ يجمع خبز القرصان الرقيق مع مرق اللحم والخضار المتسبّك، ثم يُترك الخبز ليتشرّب النكهة ويُقدّم مع كشنة البصل بالسمن.</p>
 <p class="lang-en">A comforting Najdi dish of thin whole-wheat qursan bread layered with tender lamb, vegetables and rich broth, finished with buttery caramelized onions.</p>
-<figure class="hero-art" aria-label="رسم توضيحي لطبق القرصان النجدي">
-<svg viewBox="0 0 900 500" role="img" aria-labelledby="artTitle artDesc" xmlns="http://www.w3.org/2000/svg">
-<title id="artTitle">القرصان النجدي باللحم والخضار</title><desc id="artDesc">رسم توضيحي لطبق عميق يحتوي على خبز القرصان ومرق اللحم والخضار مع البصل المحمر.</desc>
-<defs><linearGradient id="bgq" x2="0" y2="1"><stop stop-color="#392713"/><stop offset="1" stop-color="#1d140b"/></linearGradient><linearGradient id="bowlq" x2="0" y2="1"><stop stop-color="#f4dfb7"/><stop offset="1" stop-color="#b98b50"/></linearGradient><linearGradient id="stewq" x2="0" y2="1"><stop stop-color="#a95d26"/><stop offset="1" stop-color="#6b3519"/></linearGradient></defs>
-<rect width="900" height="500" fill="url(#bgq)"/><circle cx="120" cy="75" r="100" fill="#e8b84b" opacity=".06"/><circle cx="790" cy="400" r="150" fill="#e8b84b" opacity=".05"/>
-<ellipse cx="450" cy="390" rx="300" ry="48" fill="#100b06" opacity=".6"/><path d="M170 210 Q450 135 730 210 L680 365 Q450 455 220 365Z" fill="url(#bowlq)" stroke="#f5dfb5" stroke-width="9"/><ellipse cx="450" cy="212" rx="280" ry="88" fill="#e8c78e" stroke="#f8e8c9" stroke-width="12"/><ellipse cx="450" cy="214" rx="250" ry="68" fill="url(#stewq)"/>
-<path d="M235 213 Q300 155 380 203 Q430 248 500 195 Q590 151 665 218 Q615 285 535 258 Q445 300 350 258 Q275 274 235 213Z" fill="#d8b47a" stroke="#f0d7a8" stroke-width="7"/>
-<path d="M300 197 Q360 160 415 204 L390 240 Q335 249 300 197Z M475 205 Q535 163 600 207 L565 246 Q505 251 475 205Z" fill="#c99a59"/>
-<g fill="#77934c" stroke="#a8b96d" stroke-width="4"><circle cx="345" cy="205" r="19"/><circle cx="575" cy="230" r="17"/><path d="M425 180 l24 -18 22 20 -20 24Z"/></g>
-<g fill="#9c4b28" stroke="#d58a49" stroke-width="4"><path d="M375 215 l32 -24 30 26 -28 29Z"/><path d="M520 178 l30 -19 27 26 -30 23Z"/></g>
-<g fill="#e6bd69" stroke="#f4d995" stroke-width="3"><path d="M270 235 q35 -30 62 0 q-20 34 -62 0Z"/><path d="M610 192 q35 -28 58 2 q-20 32 -58 -2Z"/></g>
-<g fill="none" stroke="#e9b84b" stroke-width="8" stroke-linecap="round"><path d="M365 145 q30 -20 58 0"/><path d="M480 145 q28 -18 52 0"/><path d="M540 276 q24 -12 44 1"/></g>
-<text x="450" y="455" text-anchor="middle" fill="#f5ead2" font-size="24" font-family="Tahoma,Arial">وصفة وتكة · القرصان النجدي</text>
-</svg>
-<figcaption class="lang-ar">رسم توضيحي مؤقت للطبق — تُضاف الصورة الفوتوغرافية النهائية لاحقًا.</figcaption><figcaption class="lang-en">Temporary dish illustration — final food photography can be added later.</figcaption>
+<figure class="hero-art" aria-label="صورة طبق القرصان النجدي">
+<img src="images/qursan-najdi.jpg" alt="القرصان النجدي" width="720" height="540">
 </figure>
 <div class="grid">
 <div class="metric"><b class="lang-ar">تكفي</b><b class="lang-en">Serves</b><span>4–5 أشخاص / 4–5 people</span></div>
