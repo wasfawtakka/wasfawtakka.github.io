@@ -15,12 +15,12 @@ Scope: source-level audit of all 33 recipe HTML pages in `recipes/` on developme
 
 ## Findings to address
 
-### 1. Future publication date in recipe structured data — verify urgently
+### 1. Future publication date in recipe structured data — checked against schedule
 
 - File: `recipes/chicken-maqluba.html`
-- Current `datePublished`: `2026-12-23`
-- Audit date: `2026-12-22`
-- This is one day in the future. Confirm the actual publication date and correct it only to a verified date. Do not assume the date from the current commit.
+- `datePublished`: `2026-12-23`
+- The recipe page badge and the homepage recipe card both declare the same scheduled publication timestamp: `2026-12-23T12:00:00+03:00`.
+- This is therefore consistent with the site's explicit publishing schedule, not an unexplained accidental future date. Keep it unchanged until the scheduled release; after publication, verify the date reflects the actual first-publication date.
 
 ### 2. Quantity-led title is not a natural search title
 
