@@ -16,17 +16,17 @@
 
 ## الجريش: طبق سعودي عريق
 
-يُحضّر الجريش أساسًا من القمح المجروش، وتتنوع طرق إعداده وإضافاته بحسب المنطقة والعائلة. وقد اختارته هيئة فنون الطهي طبقًا وطنيًا للمملكة ضمن مبادرة «روايات الأطباق الوطنية والمناطقية».  
+يُحضّر الجريش أساسًا من القمح المجروش، وتتنوع طرق إعداده وإضافاته بحسب المنطقة والعائلة. وقد اختارته هيئة فنون الطهي طبقًا وطنيًا للمملكة ضمن مبادرة «روايات الأطباق الوطنية والمناطقية»، التي وثّقت أيضًا أطباقًا مناطقية مثل السليق في منطقة مكة المكرمة والحنيذ في عسير ([سعوديبيديا](https://saudipedia.com/%D9%82%D8%A7%D8%A6%D9%85%D8%A9-%D8%A7%D9%84%D8%A3%D8%B7%D8%A8%D8%A7%D9%82-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B7%D9%82%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9)).  
 للتعرّف على نسخة منزلية، انتقل إلى [وصفة الجريش النجدي بالدجاج](../recipes/jareesh-najdi.html).
 
 ## القرصان: خبز رقيق مع مرق الخضار
 
-يرتبط القرصان بمنطقة الرياض ووسط المملكة. ويعتمد في صورته المعروفة على خبز القمح الرقيق الذي يُقدّم مع مرق الخضار، وقد يضاف إليه اللحم.  
+يُعد القرصان من الأطباق المشهورة في منطقة الرياض ووسط المملكة، وتصفه سعوديبيديا ضمن الأكلات الشعبية في المنطقة ([المصدر](https://saudipedia.com/%D8%A7%D9%84%D8%A3%D9%83%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D9%81%D9%8A-%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6)). ويعتمد في صورته المعروفة على خبز القمح الرقيق الذي يُقدّم مع مرق الخضار، وقد يضاف إليه اللحم.  
 جرّب [وصفة القرصان النجدي باللحم والخضار](../recipes/qursan-najdi.html).
 
 ## المطازيز: عجين يُطهى داخل المرق
 
-المطازيز من أطباق وسط المملكة، وتُحضّر بقطع عجين مسطحة تُطهى في مرق غني بالخضار واللحم. وتختلف التفاصيل من بيت إلى آخر، خصوصًا سماكة العجين وتوقيت إضافته.  
+تُذكر المطازيز ضمن الأكلات التقليدية في منطقة القصيم، وهي من أطباق وسط المملكة، وتُحضّر بقطع عجين مسطحة تُطهى في مرق غني بالخضار واللحم. وتوضح سعوديبيديا مكوناتها الأساسية من عجين القمح والمرق، مع اختلاف تفاصيل التحضير بين البيوت ([المصدر](https://saudipedia.com/%D8%A7%D9%84%D8%A3%D9%83%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D9%81%D9%8A-%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D8%A7%D9%84%D9%82%D8%B5%D9%8A%D9%85)).  
 شاهد [طريقة المطازيز النجدية باللحم والخضار](../recipes/matazeez-najdi.html).
 
 ## السليق: أرز كريمي من منطقة مكة المكرمة
@@ -53,27 +53,27 @@ Saudi cuisine reflects the Kingdom’s regional diversity. Ingredients and cooki
 
 ## Jareesh: A celebrated wheat dish
 
-Jareesh is made primarily from coarsely ground wheat. Its ingredients and preparation vary across regions and households. The Culinary Arts Commission selected Jareesh as the Kingdom’s national dish through its National and Regional Dishes Narratives initiative.  
+Jareesh is made primarily from coarsely ground wheat. Its ingredients and preparation vary across regions and households. The Culinary Arts Commission selected Jareesh as the Kingdom’s national dish through its National and Regional Dishes Narratives initiative ([Saudipedia](https://saudipedia.com/en/jareesh)).  
 Explore our [Najdi Jareesh with Chicken](../recipes/jareesh-najdi.html).
 
 ## Qursan: Thin bread served with vegetable stew
 
-Qursan is closely associated with Riyadh and central Saudi Arabia. It is commonly described as thin wheat bread served with a vegetable-based stew, sometimes with meat.  
+Qursan is one of the well-known dishes of Riyadh Province and central Saudi Arabia, as documented by Saudipedia ([source](https://saudipedia.com/en/traditional-food-in-riyadh-province)). It is commonly described as thin wheat bread served with a vegetable-based stew, sometimes with meat.  
 Try our [Najdi Qursan with Lamb and Vegetables](../recipes/qursan-najdi.html).
 
 ## Matazeez: Flat pieces of dough simmered in stew
 
-Matazeez is a central Saudi dish made with flattened pieces of dough cooked in a stew with vegetables and meat. Dough thickness and cooking time can vary between household versions.  
+Matazeez is a traditional dish documented in Qassim Province, in central Saudi Arabia, made with pieces of wheat dough cooked in a meat-and-vegetable stew ([Saudipedia, Arabic source](https://saudipedia.com/%D8%A7%D9%84%D8%A3%D9%83%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D9%81%D9%8A-%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D8%A7%D9%84%D9%82%D8%B5%D9%8A%D9%85)). Dough thickness and cooking time can vary between household versions.  
 See our [Najdi Matazeez with Lamb and Vegetables](../recipes/matazeez-najdi.html).
 
 ## Saleeg: A creamy rice dish associated with Makkah Province
 
-Saleeg is associated with the Makkah region and is known for rice cooked with broth and milk. It can be served with chicken or meat.  
+Saleeg is the regional dish designated for Makkah Province in the Culinary Arts Commission’s initiative, and is known for rice cooked with broth and milk ([Saudipedia](https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom)). It can be served with chicken or meat.  
 Discover our [Taifi Saleeg with Chicken](../recipes/saleeg-taifi.html).
 
 ## Haneeth: A heritage dish from Aseer
 
-Haneeth is a traditional dish associated with Aseer. Heritage descriptions include traditional cooking methods using a pit or a dedicated vessel and controlled heat. Our website’s recipe is a home oven adaptation, not a claim to reproduce the traditional underground method.  
+Haneeth is the regional dish designated for Aseer Province and is described by Saudipedia as a traditional meat dish cooked in a dedicated vessel or pit ([Saudipedia](https://saudipedia.com/en/traditional-food-in-aseer-province)). Heritage descriptions include traditional cooking methods using a pit or a dedicated vessel and controlled heat. Our website’s recipe is a home oven adaptation, not a claim to reproduce the traditional underground method.  
 Try our [Aseeri Lamb Haneeth — Home Oven Version](../recipes/haneeth-aseeri.html).
 
 ## Explore more Saudi recipes
