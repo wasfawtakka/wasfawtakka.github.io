@@ -1346,6 +1346,16 @@ menuBtn.addEventListener('click',function(){
   document.title=english?(translatePhrase(originalTitle)||originalTitle):originalTitle;
   localizeRatingWidget();
   saveLanguagePreference(english?"en":"ar");reflectLanguageInUrl(english?"en":"ar");
+  if(location.pathname.toLowerCase().indexOf("/recipes/")!==-1&&!/\\/recipes\\/[^\\/]+\\.html$/i.test(location.pathname)){
+   document.querySelectorAll(".group li a[href$='.html'],.group li a[href*='.html?']").forEach(function(a){
+    if(!a.dataset.wtLanguageBase)a.dataset.wtLanguageBase=a.getAttribute("href");
+    try{
+     var link=new URL(a.dataset.wtLanguageBase,location.href);
+     if(english)link.searchParams.set("lang","en");else link.searchParams.delete("lang");
+     a.setAttribute("href",link.pathname.replace(location.pathname.replace(/[^/]*$/,""),"")+link.search+link.hash);
+    }catch(e){}
+   });
+  }
   var wa=document.getElementById("waShare");if(wa){var h1=document.querySelector("h1");var shareTitle=h1?h1.textContent.trim():document.title;wa.href="https://wa.me/?text="+encodeURIComponent(shareTitle+" — "+(english?"Wasfa w Takka":"وصفة وتكة")+"\n"+location.href);}
    if(window.DISQUS&&typeof window.DISQUS.reset==="function"){
     var disqusSlug=location.pathname.split("/").pop().replace(/\.html?$/i,"");
