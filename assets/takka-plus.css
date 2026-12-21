@@ -240,3 +240,5 @@ p{max-width:100%;padding-inline:1rem;box-sizing:border-box}
 a,button,span,strong,b{word-spacing:normal}
 .wt-quick-copy{display:flex;flex-direction:column;gap:.25rem}
 .wt-quick-copy strong,.wt-quick-copy small{display:block}
+section,.wt-quick,.platforms,.follow-grid{padding-inline:1rem;box-sizing:border-box}
+a[class*="card"],div[class*="card"]{max-width:100%;box-sizing:border-box}
