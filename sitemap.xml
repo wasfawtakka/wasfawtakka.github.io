@@ -53,4 +53,8 @@
 <url><loc>https://wasfawtakka.github.io/shopping.html</loc></url>
 <url><loc>https://wasfawtakka.github.io/weekly-menu.html</loc></url>
   <url><loc>https://wasfawtakka.github.io/recipes/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://wasfawtakka.github.io/recipes/qursan-najdi.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wasfawtakka.github.io/recipes/haneeth-aseeri.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wasfawtakka.github.io/recipes/matazeez-najdi.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wasfawtakka.github.io/recipes/potato-negresco.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
