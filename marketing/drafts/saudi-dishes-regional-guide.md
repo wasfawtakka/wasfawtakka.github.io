@@ -21,7 +21,7 @@
 
 ## القرصان: خبز رقيق مع مرق الخضار
 
-يُعد القرصان من الأطباق المشهورة في منطقة الرياض ووسط المملكة، وتصفه سعوديبيديا ضمن الأكلات الشعبية في المنطقة ([المصدر](https://saudipedia.com/%D8%A7%D9%84%D8%A3%D9%83%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D9%81%D9%8A-%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6)). ويعتمد في صورته المعروفة على خبز القمح الرقيق الذي يُقدّم مع مرق الخضار، وقد يضاف إليه اللحم.  
+يُعد القرصان من الأطباق المعروفة في نجد والمنطقة الوسطى، وتوثّق سعوديبيديا حضوره ضمن الأكلات التقليدية في منطقة القصيم، كما تصفه بأنه خبز من عجين القمح يُقدّم مع خليط الخضروات المطهوة والمرق ([المصدر](https://saudipedia.com/en/traditional-food-in-qassim-province)). وتختلف تفاصيل الإضافات والتحضير بين البيوت.  
 جرّب [وصفة القرصان النجدي باللحم والخضار](../recipes/qursan-najdi.html).
 
 ## المطازيز: عجين يُطهى داخل المرق
@@ -58,7 +58,7 @@ Explore our [Najdi Jareesh with Chicken](../recipes/jareesh-najdi.html).
 
 ## Qursan: Thin bread served with vegetable stew
 
-Qursan is one of the well-known dishes of Riyadh Province and central Saudi Arabia, as documented by Saudipedia ([source](https://saudipedia.com/en/traditional-food-in-riyadh-province)). It is commonly described as thin wheat bread served with a vegetable-based stew, sometimes with meat.  
+Qursan is a traditional dish associated with Najd and central Saudi Arabia. Saudipedia documents it among the traditional foods of Qassim Province, describing wheat flatbread served with cooked vegetables and broth ([source](https://saudipedia.com/en/traditional-food-in-qassim-province)). Household versions vary in their ingredients and preparation.  
 Try our [Najdi Qursan with Lamb and Vegetables](../recipes/qursan-najdi.html).
 
 ## Matazeez: Flat pieces of dough simmered in stew
@@ -86,9 +86,9 @@ Browse the [Wasfa w Takka recipe index](../recipes/index.html) to discover more 
 
 1. Saudipedia — [List of Regional Dishes in the Kingdom](https://saudipedia.com/en/list-of-regional-dishes-in-the-kingdom): تصنيف الجريش كطبق وطني، والسليق لمنطقة مكة، والحنيذ لعسير.
 2. Saudipedia — [Saudi Cuisine](https://saudipedia.com/en/saudi-cuisine): خلفية عن تنوع المطبخ السعودي، وأطباق المناطق الوسطى.
-3. Saudipedia — [Traditional Food in Qassim Province](https://saudipedia.com/en/traditional-food-in-qassim-province): وصف القرصان والجريش.
+3. Saudipedia — [Traditional Food in Qassim Province](https://saudipedia.com/en/traditional-food-in-qassim-province): وصف المطازيز والقرصان والجريش.
 4. Saudipedia — [Traditional Food in Aseer Province](https://saudipedia.com/en/traditional-food-in-aseer-province): خلفية عن الحنيذ وارتباطه بعسير.
-5. Saudipedia — [Traditional Food in Riyadh Province](https://saudipedia.com/en/traditional-food-in-riyadh-province): ارتباط القرصان بمنطقة الرياض.
+5. Saudipedia — [Traditional Food in Riyadh Province](https://saudipedia.com/en/traditional-food-in-riyadh-province): خلفية عامة عن المطبخ الشعبي في منطقة الرياض، دون استخدامه لإسناد نسبة القرصان للمنطقة.
 
 ## قائمة مراجعة ما قبل النشر
 
