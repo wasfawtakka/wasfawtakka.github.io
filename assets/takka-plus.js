@@ -1,5 +1,5 @@
 /* وصفة وتكة — ريمكس التكة + قراءة صوتية + منيو */
-window.__wtPlusVersion="20261221r";
+window.__wtPlusVersion="20261221s";
 (function(){
 "use strict";
 var CATALOG=[{"slug": "saleeg-taifi", "title": "السليق الطائفي"}, {"slug": "jareesh-najdi", "title": "الجريش النجدي"}, {"slug": "moroccan-pastilla", "title": "البسطيلة المغربية"}, {"slug": "kibbeh-bil-laban", "title": "الكبة باللبن"}, {"slug": "chicken-biryani", "title": "برياني الدجاج"}, {"slug": "salted-caramel-cheesecake", "title": "تشيز كيك الكراميل المملح"}, {"slug": "lentil-soup", "title": "شوربة العدس الأصفر"}, {"slug": "beef-onion-tagine", "title": "طاجن لحمة بالبصل"}, {"slug": "talbina", "title": "التلبينة النبوية"}, {"slug": "buffalo-wings", "title": "أجنحة البافلو"}, {"slug": "asian-beef-noodles", "title": "نودلز اللحم الآسيوية"}, {"slug": "chicken-maqluba", "title": "المقلوبة الملكية"}, {"slug": "chicken-quesadilla", "title": "كاساديا الدجاج"}, {"slug": "smash-burger", "title": "سماش برجر البيت"}, {"slug": "grilled-chicken-burger", "title": "برجر الدجاج المشوي"}, {"slug": "kofta-skewer", "title": "كفتة لا تفك من السيخ"}, {"slug": "spinach-pasta", "title": "مكرونة بصوص السبانخ"}, {"slug": "crispy-chicken-burger", "title": "البرجر الكرسبي"}, {"slug": "philly-cheesesteak", "title": "فيلي تشيز ستيك"}, {"slug":"chicken-tandoori","title":"دجاج تندوري"},{"slug":"garlic-sauce","title":"صوص الثوم"},{"slug":"mango-sauce","title":"صوص المانجو"},{"slug":"bbq-garlic-sauce","title":"صوص باربكيو بالثوم"},{"slug":"coriander-mint-sauce","title":"صوص الكزبرة والنعناع"},{"slug":"sumac-sauce","title":"صوص السماق"},{"slug":"cheese-sauce","title":"صوص الجبنة"},{"slug":"shish-tawook","title":"شيش طاووق"},{"slug":"rotisserie-chicken","title":"دجاج مشوي"},{"slug":"shish-kebab","title":"شيش كباب"}];
@@ -743,10 +743,10 @@ menuBtn.addEventListener('click',function(){
   "تكة الشيف: اخفق اللبن على البارد وقلّب باستمرار عشان ما يفرطش.":"Chef's tip: Start whisking the yogurt while it is cold, then stir continuously as it heats to prevent curdling.",
   "طريقة عمل 300 جرام مكرونة جافة بصوص السبانخ":"Spinach Pasta with Chicken in a Creamy Spinach Sauce",
   "8 جرام دقيق":"8 g all-purpose flour","14 جرام زبدة":"14 g butter","500 مل حليب":"500 ml milk",
-  "30 مل كريمة طبخ أو مثلثا جبنة نيستو (نحو 45 جراماً)":"30 ml cooking cream or 3 Nesto cheese triangles (about 45 g)",
+  "30 جرام كريمة طبخ أو مثلثا جبنة نيستو":"30 g cooking cream or 2 Nesto cheese triangles",
   "200 جرام سبانخ مغسولة ومصفاة ومفرومة ناعماً جداً":"200 g spinach, washed, drained and finely chopped",
   "300 جرام مكرونة جافة":"300 g dried pasta","300 جرام قطع دجاج":"300 g chicken pieces",
-  "14 جرام زيت ورشة زعتر وملح وفلفل أسود حسب الرغبة":"15 ml oil, a pinch of thyme, salt and black pepper to taste",
+  "14 جرام زيت ورشة زعتر وملح وفلفل أسود حسب الرغبة":"14 g oil, a pinch of thyme, salt and black pepper to taste",
   "اطهِ الدقيق والزبدة على نار هادئة دقيقتين، ثم أضف الحليب مع التقليب.":"Cook the flour and butter over low heat for 2 minutes, then gradually add the milk while stirring.",
   "أضف الكريمة أو الجبنة وقلّب حتى يثقل الصوص.":"Add the cooking cream or cheese and stir until the sauce thickens.",
   "أضف السبانخ المفرومة 5 دقائق فقط، ثم افرم الخليط بالخلاط اليدوي وتبّله بالملح والفلفل.":"Add the chopped spinach and cook for just 5 minutes. Blend with a hand blender, then season with salt and pepper.",
@@ -920,7 +920,7 @@ menuBtn.addEventListener('click',function(){
   "من مطبخنا لبيتك":"From our kitchen to your home","أحدث الوصفات والقادمة":"Latest and upcoming recipes",
   "المنشور الأحدث أولاً، وبعده القادم الأقرب في معاده بتوقيت السعودية. دوّر على أكلة بالاسم أو بالمكون، أو صفّي حسب المطبخ، ودوس على أي بطاقة عشان تشاهد الفيديو مباشرة، واللي عليه شارة «قريباً» جاي في معاده.":"The newest published recipe first, then the next one at its Saudi Arabia time. Search by dish name or ingredient, filter by cuisine, and tap any card to watch the video. Cards marked “Coming soon” will be available at their scheduled time.",
   "الكل":"All","سعودي":"Saudi","مغربي":"Moroccan","شامي":"Levantine","مصري":"Egyptian","هندي":"Indian","عالمي":"International","حلويات":"Desserts",
-  "بنعرض":"Showing","26 بطاقة فيديو":"26 video cards","من المنشور والمجدول واللي جاي قريباً، و":"from published, scheduled and upcoming recipes, plus","6 بطاقات مكتوبة مختارة":"6 selected written cards","تحت، والفهرس الكامل 29 وصفة":"below, and the full index has 29 recipes",
+  "بنعرض":"Showing","26 وصفة بطاقة فيديو":"26 video cards","من المنشور والمجدول واللي جاي قريباً، و":"from published, scheduled and upcoming recipes, plus","6 وصفات بطاقات مكتوبة مختارة":"6 selected written cards","تحت، والفهرس الكامل 29 وصفة":"below, and the full index has 29 recipes",
   "لقينا":"Found","مطابقة لبحثك":"matching your search","في التصنيف ده":"in this category",
   "ما لقيناش وصفات مطابقة — جرّب كلمة تانية أو امسح البحث.":"No matching recipes found — try another word or clear the search.",
   "بساطة وبركة في طبق دافي ومشبع، على الطريقة النبوية.":"Simple, wholesome and filling, served warm in the traditional Prophetic style.",
