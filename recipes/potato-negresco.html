@@ -26,7 +26,7 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
-<header><div class="top"><a class="brand" href="../index.html">وصفة <span style="color:var(--gold)">وتكة</span></a><a href="index.html">كل الوصفات</a></div></header>
+<header><div class="top"><a class="brand" href="../index.html"><span data-lang="ar">وصفة <span style="color:var(--gold)">وتكة</span></span><span data-lang="en" hidden>Wasfa <span style="color:var(--gold)">wa Takka</span></span></a><a href="index.html"><span data-lang="ar">كل الوصفات</span><span data-lang="en" hidden>All recipes</span></a></div></header>
 <main>
 <div class="actions"><button class="btn alt" id="langToggle" type="button">English</button></div>
 <article id="ar" lang="ar">
@@ -68,7 +68,7 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line)}
 <p class="tip"><strong>Chef’s tip:</strong> The fried onions are part of the dish, not just a garnish. Fry them with the potatoes and keep them visible between the layers.</p>
 </article>
 </main>
-<footer><p><a href="index.html">كل الوصفات</a> · <a href="../index.html">العودة إلى وصفة وتكة</a></p><p>© 2026 وصفة وتكة</p></footer>
+<footer><p><a href="index.html"><span data-lang="ar">كل الوصفات</span><span data-lang="en" hidden>All recipes</span></a> · <a href="../index.html"><span data-lang="ar">العودة إلى وصفة وتكة</span><span data-lang="en" hidden>Back to Wasfa wa Takka</span></a></p><p><span data-lang="ar">© 2026 وصفة وتكة</span><span data-lang="en" hidden>© 2026 Wasfa wa Takka</span></p></footer>
 <script>
 (function(){var ar=document.getElementById("ar"),en=document.getElementById("en"),btn=document.getElementById("langToggle");btn.addEventListener("click",function(){var showEnglish=en.hidden;en.hidden=!showEnglish;ar.hidden=showEnglish;document.documentElement.lang=showEnglish?"en":"ar";document.documentElement.dir=showEnglish?"ltr":"rtl";btn.textContent=showEnglish?"العربية":"English";});})();
 </script>
