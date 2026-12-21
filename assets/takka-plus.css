@@ -247,3 +247,9 @@ footer{text-align:center}
 input[type="search"]{text-overflow:ellipsis}
 html[lang="en"] a{ }
 .card p,.recipe-card p{color:#5a4632!important;opacity:1!important}
+
+/* consistency final dec21: english arrows + card text contrast */
+html[lang="en"] .arrow{display:inline-block;transform:scaleX(-1)}
+html[lang="en"] .card:hover .watch .arrow,html[lang="en"] .subscribe-link:hover .arrow,html[lang="en"] .plat-card:hover .go .arrow{transform:scaleX(-1) translateX(-4px)}
+.card-body p:not(.card-meta),.group-card .group-count,.plat-card .handle{color:#4a3421!important;opacity:1!important}
+@media (prefers-color-scheme:dark){.card-body p:not(.card-meta),.group-card .group-count,.plat-card .handle{color:#e8d2ae!important}}
