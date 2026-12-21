@@ -230,4 +230,4 @@
 #wasfa-translate .wt-languages{display:flex!important;gap:8px!important}
 #wasfa-translate .wt-language{flex:1 1 0!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
 
-.wt-brand-visual{display:inline-flex;align-items:baseline}
+.wt-brand-visual{display:inline-flex;align-items:baseline;gap:.38em}
