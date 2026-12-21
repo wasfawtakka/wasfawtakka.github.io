@@ -192,12 +192,9 @@ menuBtn.addEventListener('click',function(){
           return response.status===404?null:item;
         }).catch(function(){return item;});
       })).then(function(results){
-        var valid=results.filter(Boolean).slice(0,4);
-        if(valid.length!==items.length){
-          var validSlugs=Object.create(null);
-          valid.forEach(function(x){validSlugs[slugOf(x.url)]=true;});
-          save(valid.concat(read().filter(function(x){return !validSlugs[slugOf(x.url)];})).slice(0,8));
-        }
+        var validAll=results.filter(Boolean);
+        if(validAll.length!==items.length)save(validAll.slice(0,8));
+        var valid=validAll.slice(0,4);
         grid.textContent="";
         valid.forEach(function(x){
           var href=localRecipeUrl(x.url);
