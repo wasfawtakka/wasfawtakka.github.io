@@ -32,3 +32,10 @@
 ## الحالة
 
 لم تُعدّل أي صفحة وصفة في هذه الجولة بناءً على هذا التدقيق؛ لأن مطابقة الفيديو الفعلية تحتاج مشاهدة/تأكيد المحتوى. هذا يمنع إضافة أو إبقاء بيانات منظمة قد تصف فيديو غير متعلق بالوصفة.
+
+
+## Follow-up correction — 22 December 2026
+
+- **Chicken biryani:** removed the page's `VideoObject` node because both `contentUrl` and `embedUrl` pointed to the Instagram Reel page itself. Google's current guidance defines `contentUrl` as the actual video file bytes and `embedUrl` as the specific video player URL, not the page where the video lives. The visible Instagram link remains on the recipe page; only the unsupported video structured-data node was removed. The `Recipe` node and other page content remain.
+- **Kibbeh:** repository schedule data explicitly maps `w2XEgyMsX5c` to the kibbeh recipe (17 December 2026), so its repeated appearance in the site's mobile “latest recipe” links is intentional. This internal mapping supports the association but does not independently verify the video's actual visual content; retain the note to verify playback/content before treating it as externally confirmed.
+- **Maqluba:** `datePublished` and the visible scheduled date both remain 23 December 2026. The date is consistent with the site's declared schedule; no change was needed.
