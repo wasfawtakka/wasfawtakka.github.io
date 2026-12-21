@@ -199,7 +199,7 @@
   }
   #shopBox{padding:14px!important;overflow-wrap:anywhere}
   #shopBox h3{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
-  #shopBox .shop-del{min-height:40px;padding:.35rem .7rem}
+  #shopBox .shop-del{min-height:44px;padding:.35rem .7rem}
   body.cooking .wt-mobile-dock{display:none!important}
 }
 @media(max-width:360px){
