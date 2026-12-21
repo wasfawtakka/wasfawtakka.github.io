@@ -1424,7 +1424,7 @@ menuBtn.addEventListener('click',function(){
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
-/*wt-fix*/
+/*wt-fix: scoped incremental localization to avoid rescanning the full page on every DOM mutation */
 (function(){
 var M={
 "▶ شاهد أحدث وصفة":"▶ Watch the latest recipe",
@@ -1434,13 +1434,55 @@ var M={
 "اشترك الآن":"Subscribe now","شاهد أحدث وصفة واشترك في يوتيوب":"Watch the latest recipe and subscribe on YouTube","شاهد أحدث وصفة: الكبة باللبن":"Watch the latest recipe: Kibbeh bil Laban","الكبة باللبن":"Kibbeh bil Laban",
 "صلوا على النبي ﷺ واشتركوا ليصلكم جديد الوصفات":"Subscribe to get every new recipe"
 };
-function fix(){
-if(!document.getElementById("wt-phone-fix")){var s=document.createElement("style");s.id="wt-phone-fix";s.textContent="#wasfa-translate{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;inset-inline-start:auto!important;width:auto!important;max-width:calc(100vw - 20px)!important;margin:10px!important;z-index:50!important;pointer-events:auto!important;touch-action:manipulation}#wasfa-translate button{pointer-events:auto!important;touch-action:manipulation;position:relative;z-index:51!important}#wasfa-translate .wt-panel{pointer-events:auto!important;touch-action:manipulation;position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;inset-inline-start:auto!important;width:min(420px,100%)!important;max-width:100%!important;margin-top:8px!important;box-sizing:border-box!important;z-index:51!important}";document.head.appendChild(s);}
-if(document.documentElement.lang!=="en"&&!document.body.classList.contains("wt-english"))return;
-var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
-while(n=w.nextNode()){var t=n.nodeValue.trim();if(M[t])n.nodeValue=n.nodeValue.replace(t,M[t]);}
-document.querySelectorAll("[aria-label]").forEach(function(el){var a=el.getAttribute("aria-label");if(M[a])el.setAttribute("aria-label",M[a]);});
+function ensurePhoneFix(){
+if(!document.getElementById("wt-phone-fix")){
+var s=document.createElement("style");s.id="wt-phone-fix";
+s.textContent="#wasfa-translate{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;inset-inline-start:auto!important;width:auto!important;max-width:calc(100vw - 20px)!important;margin:10px!important;z-index:50!important;pointer-events:auto!important;touch-action:manipulation}#wasfa-translate button{pointer-events:auto!important;touch-action:manipulation;position:relative;z-index:51!important}#wasfa-translate .wt-panel{pointer-events:auto!important;touch-action:manipulation;position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;inset-inline-start:auto!important;width:min(420px,100%)!important;max-width:100%!important;margin-top:8px!important;box-sizing:border-box!important;z-index:51!important}";
+document.head.appendChild(s);
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();
-new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["lang","class"]});
+}
+function isEnglish(){return document.documentElement.lang==="en"||document.body.classList.contains("wt-english");}
+function translateText(node){
+if(!node||node.nodeType!==3)return;
+var value=node.nodeValue,trimmed=value.trim();
+if(M[trimmed])node.nodeValue=value.replace(trimmed,M[trimmed]);
+}
+function translateLabels(root){
+if(!root||root.nodeType!==1)return;
+if(root.hasAttribute("aria-label")){
+var own=root.getAttribute("aria-label");if(M[own])root.setAttribute("aria-label",M[own]);
+}
+root.querySelectorAll("[aria-label]").forEach(function(el){
+var value=el.getAttribute("aria-label");if(M[value])el.setAttribute("aria-label",M[value]);
+});
+}
+function translateAdded(root){
+if(!isEnglish()||!root)return;
+if(root.nodeType===3){translateText(root);return;}
+if(root.nodeType!==1)return;
+var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),node;
+while(node=walker.nextNode())translateText(node);
+translateLabels(root);
+}
+function fixInitial(){
+ensurePhoneFix();
+if(isEnglish())translateAdded(document.body);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fixInitial,{once:true});
+else fixInitial();
+new MutationObserver(function(records){
+var fullRefresh=false;
+records.forEach(function(record){
+if(record.type==="attributes"){
+if(record.target===document.documentElement||record.target===document.body)fullRefresh=true;
+return;
+}
+if(record.type==="characterData"){
+if(isEnglish())translateText(record.target);
+return;
+}
+record.addedNodes.forEach(function(node){translateAdded(node);});
+});
+if(fullRefresh)fixInitial();
+}).observe(document.documentElement,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["lang","class"]});
 })();
