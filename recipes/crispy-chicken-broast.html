@@ -83,12 +83,14 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);pad
 var en=document.documentElement.classList.contains('en'),btn=document.getElementById('langToggle');
 function meta(sel,value){var el=document.querySelector(sel);if(el)el.setAttribute('content',value);}
 function setLanguage(value){
+en=value;
 document.documentElement.classList.toggle('en',value);document.documentElement.lang=value?'en':'ar';document.documentElement.dir=value?'ltr':'rtl';
 document.title=value?'Crispy Homemade Broast-Style Chicken | Wasfa w Takka':'دجاج بروست مقرمش منزلي بتتبيلة اللبن والبهارات | وصفة وتكة';
 meta('meta[name="description"]',value?'Crispy homemade broast-style chicken with buttermilk, garlic and spices, coated in seasoned flour and cornstarch. Includes safe deep-frying steps.':'طريقة عمل دجاج بروست مقرمش في البيت بتتبيلة اللبن والثوم والبهارات وخلطة دقيق ونشا، مع خطوات التغليف والقلي ونصائح القرمشة.');
 meta('meta[property="og:title"]',document.title);
 meta('meta[property="og:description"]',value?'Buttermilk-marinated chicken with a crisp flour-and-cornstarch coating and practical deep-frying tips.':'دجاج مقرمش بتتبيلة اللبن والثوم والبهارات، وطبقة دقيق ونشا ذهبية مع خطوات القلي الآمن.');
 meta('meta[name="twitter:title"]',document.title);
+meta('meta[name="twitter:description"]',value?'Buttermilk-marinated chicken with a crisp flour-and-cornstarch coating and practical deep-frying tips.':'دجاج مقرمش بتتبيلة اللبن والثوم والبهارات، وطبقة دقيق ونشا ذهبية مع خطوات القلي الآمن.');
 var hero=document.querySelector('.hero-art img');if(hero)hero.alt=value?'Golden crispy broast-style chicken pieces with fries':'قطع دجاج بروست مقرمشة ذهبية مع البطاطس';
 btn.textContent=value?'العربية':'English';document.getElementById('printBtn').textContent=value?'Print recipe':'طباعة الوصفة';document.getElementById('shareBtn').textContent=value?'Share recipe':'مشاركة الوصفة';
 try{var u=new URL(location.href);u.searchParams.set('lang',value?'en':'ar');history.replaceState(history.state,'',u.toString());}catch(e){}
