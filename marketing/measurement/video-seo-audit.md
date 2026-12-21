@@ -39,3 +39,12 @@
 - **Chicken biryani:** removed the page's `VideoObject` node because both `contentUrl` and `embedUrl` pointed to the Instagram Reel page itself. Google's current guidance defines `contentUrl` as the actual video file bytes and `embedUrl` as the specific video player URL, not the page where the video lives. The visible Instagram link remains on the recipe page; only the unsupported video structured-data node was removed. The `Recipe` node and other page content remain.
 - **Kibbeh:** repository schedule data explicitly maps `w2XEgyMsX5c` to the kibbeh recipe (17 December 2026), so its repeated appearance in the site's mobile “latest recipe” links is intentional. This internal mapping supports the association but does not independently verify the video's actual visual content; retain the note to verify playback/content before treating it as externally confirmed.
 - **Maqluba:** `datePublished` and the visible scheduled date both remain 23 December 2026. The date is consistent with the site's declared schedule; no change was needed.
+
+
+## Follow-up structured-data cleanup — 22 December 2026
+
+- **Chicken biryani:** the Instagram Reel page URL had been used as both `contentUrl` and `embedUrl`. This does not match Google's definitions: `contentUrl` is the actual video-file URL, while `embedUrl` is the specific player URL. Removed only the `VideoObject` node; the visible Instagram link and the page's `Recipe` node remain.
+- **Jareesh and saleeg:** both YouTube video links and player IDs match their visible “watch video” links, but their `VideoObject` nodes had no `uploadDate`. Google currently lists `uploadDate` as required for Video structured data. Since the actual first-publication dates were not verified, removed those two incomplete `VideoObject` nodes rather than invent dates. The visible YouTube links and Recipe structured data remain.
+- **Kibbeh:** the site's schedule data explicitly assigns YouTube ID `w2XEgyMsX5c` to the kibbeh recipe (17 December 2026). Its reuse as the mobile “latest recipe” link across pages is intentional. The internal mapping supports the association but does not independently verify the video's visual content.
+- **Maqluba and buffalo wings:** the VideoObject `uploadDate` values match their respective scheduled page dates (23 December and 21 December 2026). Maqluba's future date also matches its homepage card and page badge.
+- No visible video links were removed. Only structured-data nodes that could not be supported by the required/accurate metadata were removed.
