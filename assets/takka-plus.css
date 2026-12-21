@@ -264,3 +264,14 @@ section{padding-inline:16px!important;box-sizing:border-box!important}
 html[lang="en"] .wt-quick-copy{align-items:flex-start!important;text-align:left!important}
 .recipe-day p,.wt-recipe-day p{color:#f5e6c8!important;opacity:1!important}
 [dir="rtl"] .wt-quick-copy{align-items:flex-end!important;text-align:right!important}
+
+/* final positive dec21: recipe-of-day contrast, quick-card RTL, footer */
+.wt-recipe-of-day p,section.wt-recipe-of-day p{color:#fff3df!important;opacity:1!important}
+.wt-recipe-of-day a{color:#ffd35c!important}
+[dir="rtl"] .wt-quick-copy,.wt-quick-copy{align-items:flex-start!important;text-align:right!important}
+html[lang="en"] .wt-quick-copy{align-items:flex-start!important;text-align:left!important}
+.wt-quick-copy strong,.wt-quick-copy small{width:100%;box-sizing:border-box;overflow-wrap:break-word}
+.wt-quick-card{min-width:0}
+footer,footer nav,footer p,footer .blessing{text-align:center!important}
+footer nav{justify-content:center!important}
+footer{margin-bottom:0!important}
