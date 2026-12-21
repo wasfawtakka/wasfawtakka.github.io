@@ -1,0 +1,58 @@
+# Recipe-page SEO audit — 22 December 2026
+
+Scope: source-level audit of all 33 recipe HTML pages in `recipes/` on development branch `design/phase-1-home-refresh`. Read-only inspection; no recipe page was modified, and `main` / the live site were not touched.
+
+## Coverage and baseline
+
+- 33 recipe HTML pages reviewed (excluding `recipes/index.html`).
+- All 33 have a page title and meta description.
+- All 33 canonical URLs match their expected public recipe URL.
+- All 33 expose an Open Graph image.
+- All 33 contain one Recipe JSON-LD node in the source.
+- The Arabic meta descriptions reviewed are distinct; no exact duplicate was identified in the collected set.
+- Meta-description lengths observed range from 82 to 167 characters. Length alone is not a quality or ranking guarantee.
+- Earlier Recipe structured-data audit found six pages without `recipeYield`: asian-beef-noodles, chicken-quesadilla, kofta-skewer, lentil-soup, moroccan-pastilla, smash-burger. `recipeYield` is optional; do not invent servings.
+
+## Findings to address
+
+### 1. Future publication date in recipe structured data — verify urgently
+
+- File: `recipes/chicken-maqluba.html`
+- Current `datePublished`: `2026-12-23`
+- Audit date: `2026-12-22`
+- This is one day in the future. Confirm the actual publication date and correct it only to a verified date. Do not assume the date from the current commit.
+
+### 2. Quantity-led title is not a natural search title
+
+- File: `recipes/spinach-pasta.html`
+- Current title: `طريقة عمل 300 جرام مكرونة جافة بصوص السبانخ | وصفة وتكة`
+- The recipe name in structured data also starts with the quantity.
+- Better editorial direction: lead with the dish name and main differentiator, e.g. `طريقة عمل مكرونة بصوص السبانخ الكريمي بالدجاج | وصفة وتكة`. Confirm the visible recipe heading and intended dish naming before applying.
+
+### 3. Matazeez social description differs from the page meta description
+
+- File: `recipes/matazeez-najdi.html`
+- Meta description: `طريقة عمل المطازيز النجدية باللحم والخضار: أقراص عجين القمح تُطهى في مرق غني بالطماطم والخضار، بمقادير بالجرام وخطوات واضحة.`
+- Open Graph description: `أقراص عجين قمح في مرق لحم غني بالطماطم والخضار، بمقادير بالغرام. وقت الطهي الكلي 90–105 دقائق تقديرًا.`
+- This is not a canonical/structured-data failure, but the social snippet differs from the search snippet. Align the wording if a single consistent description is desired; preserve the accurate cooking-time qualifier.
+
+## Pages with especially concise descriptions to consider improving
+
+These are editorial opportunities, not confirmed SEO errors:
+- `recipes/crispy-chicken-burger.html` — 82 characters.
+- `recipes/smash-burger.html` — 87 characters.
+- `recipes/asian-beef-noodles.html` — 90 characters.
+- `recipes/buffalo-wings.html` — 97 characters.
+
+Improve only when the added detail is genuinely useful and supported by the recipe content. Avoid padding descriptions just to reach a character target.
+
+## Good patterns observed
+
+- Titles generally lead with the dish or the phrase `طريقة عمل`, then the key dish qualifier.
+- Recipe-specific Open Graph images are present throughout the 33-page set.
+- Canonical paths match the corresponding recipe filenames.
+- Recipe JSON-LD is present once per page; six missing `recipeYield` values remain optional rather than fabricated data.
+
+## Verification boundary
+
+This was a repository markup audit, not a live-browser, Google Search Console, Rich Results Test, social-card preview, or indexing test. It does not prove current search visibility, click-through rate, or ranking. No files were changed beyond adding this report.
