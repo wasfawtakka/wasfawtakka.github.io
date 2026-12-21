@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بطاطس نجرسكو | Potato Negresco</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+<h1>وصفة وتكة</h1>
+<p>وصفات بيتية سهلة وسريعة</p>
+<nav><a href="../index.html">الرئيسية</a> <a href="../recipes.html">الوصفات</a> <a href="../about.html">من نحن</a> <a href="../contact.html">اتصل بنا</a></nav>
+</header>
+<main>
+<button class="lang-btn" onclick="toggleLang()">English</button>
+<div id="ar">
+<h2>بطاطس نجرسكو</h2>
+<img src="images/potato-negresco.jpg" alt="بطاطس نجرسكو" class="recipe-img">
+<h3>المقادير</h3>
+<ul>
+<li>٤ حبات بطاطس كبيرة مقطعة شرائح</li>
+<li>نصف كيلو صدور دجاج مقطعة مكعبات</li>
+<li>٢ كوب حليب</li>
+<li>٣ ملاعق كبيرة دقيق</li>
+<li>٢ ملعقة كبيرة زبدة</li>
+<li>كوب جبن موزاريلا مبشور</li>
+<li>ملح وفلفل أسود حسب الرغبة</li>
+<li>ملعقة صغيرة بابريكا</li>
+<li>زيت للقلي</li>
+</ul>
+<h3>طريقة التحضير</h3>
+<ol>
+<li>اقلي شرائح البطاطس في الزيت حتى تتحمر، ثم ضعيها على ورق مطبخ.</li>
+<li>شوحي الدجاج في مقلاة مع قليل من الزيت والملح والفلفل والبابريكا حتى ينضج.</li>
+<li>لتحضير البشاميل: ذوبي الزبدة، أضيفي الدقيق وقلبي، ثم أضيفي الحليب تدريجيًا مع التحريك حتى يثخن القوام.</li>
+<li>في صينية فرن، ضعي طبقة من البطاطس، ثم الدجاج، ثم صلصة البشاميل، وكرري الطبقات.</li>
+<li>رشي جبن الموزاريلا على الوجه.</li>
+<li>اخبزي في فرن مسخن على ١٨٠ درجة لمدة ٢٠ دقيقة حتى يذوب الجبن ويتحمر الوجه.</li>
+<li>قدميها ساخنة وبالهناء والشفاء.</li>
+</ol>
+</div>
+<div id="en" style="display:none">
+<h2>Potato Negresco</h2>
+<img src="images/potato-negresco.jpg" alt="Potato Negresco" class="recipe-img">
+<h3>Ingredients</h3>
+<ul>
+<li>4 large potatoes, sliced</li>
+<li>500g chicken breast, cubed</li>
+<li>2 cups milk</li>
+<li>3 tablespoons flour</li>
+<li>2 tablespoons butter</li>
+<li>1 cup shredded mozzarella cheese</li>
+<li>Salt and black pepper to taste</li>
+<li>1 teaspoon paprika</li>
+<li>Oil for frying</li>
+</ul>
+<h3>Method</h3>
+<ol>
+<li>Fry the potato slices in oil until golden, then drain on kitchen paper.</li>
+<li>Saute the chicken in a pan with a little oil, salt, pepper, and paprika until cooked.</li>
+<li>For the bechamel: melt the butter, add the flour and stir, then gradually add the milk while stirring until thickened.</li>
+<li>In a baking dish, layer the potatoes, then the chicken, then the bechamel sauce, and repeat the layers.</li>
+<li>Sprinkle the mozzarella cheese on top.</li>
+<li>Bake in a preheated oven at 180°C for 20 minutes until the cheese melts and the top is golden.</li>
+<li>Serve hot and enjoy.</li>
+</ol>
+</div>
+</main>
+<footer><p>© 2025 وصفة وتكة</p></footer>
+<script>
+function toggleLang(){
+var ar=document.getElementById('ar');
+var en=document.getElementById('en');
+var btn=document.querySelector('.lang-btn');
+if(ar.style.display==='none'){ar.style.display='block';en.style.display='none';btn.textContent='English';document.documentElement.lang='ar';document.documentElement.dir='rtl';}
+else{ar.style.display='none';en.style.display='block';btn.textContent='العربية';document.documentElement.lang='en';document.documentElement.dir='ltr';}
+}
+</script>
+</body>
+</html>
