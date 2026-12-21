@@ -156,7 +156,7 @@ menuBtn.addEventListener('click',function(){
     if(!value)return "";
     try{
       var path=new URL(value,location.href).pathname;
-      var m=path.match(/(?:^|\/)recipes\/images\/(.+)$/i);
+      var m=path.match(/(?:^|\/)recipes\/images\/(.+)$/i)||path.match(/(?:^|\/)images\/(.+)$/i);
       if(m)return basePath()+"recipes/images/"+m[1];
     }catch(e){}
     return value;
@@ -188,23 +188,36 @@ menuBtn.addEventListener('click',function(){
     if(grid){
       var items=read().slice(0,8);
       Promise.all(items.map(function(item){
-        var url=localRecipeUrl(item.url);
+        var url=localRecipeUrl(item.url),expectedSlug=slugOf(url);
         return fetch(url,{cache:"no-store",redirect:"follow"}).then(function(response){
           if(!response.ok)return null;
           return response.text().then(function(html){
-            return /"@type"\s*:\s*"Recipe"/.test(html)&&/<h1[\s>]/i.test(html)?item:null;
+            var canonicalTag=html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])([^>]*)>/i);
+            var canonicalHref=canonicalTag&&(canonicalTag[1].match(/\\bhref=["']([^"']+)["']/i)||[])[1];
+            var canonicalSlug=canonicalHref?slugOf(canonicalHref):"";
+            var heading=/<h1[\\s>]/i.test(html);
+            var recipeSchema=/"@type"\\s*:\\s*"Recipe"/.test(html);
+            if(!expectedSlug||canonicalSlug!==expectedSlug||!heading||!recipeSchema)return null;
+            var imageTag=html.match(/<meta\\b(?=[^>]*\\bproperty=["']og:image["'])([^>]*)>/i);
+            var pageImage=imageTag&&(imageTag[1].match(/\\bcontent=["']([^"']+)["']/i)||[])[1];
+            return {item:item,image:pageImage||item.img};
           });
         }).catch(function(){return null;});
       })).then(function(results){
         var validAll=results.filter(Boolean);
-        if(validAll.length!==items.length)save(validAll.slice(0,8));
+        var validItems=validAll.map(function(result){
+          var item=result.item;
+          if(result.image)item.img=result.image;
+          return item;
+        });
+        save(validItems.slice(0,8));
         var valid=validAll.slice(0,4);
         grid.textContent="";
-        valid.forEach(function(x){
-          var href=localRecipeUrl(x.url);
+        valid.forEach(function(result){
+          var x=result.item,href=localRecipeUrl(x.url);
           if(document.documentElement.lang==="en")href+=(href.indexOf("?")===-1?"?":"&")+"lang=en";
           var a=document.createElement("a");a.className="recent-card";a.href=href;
-          var imageUrl=localImageUrl(x.img);
+          var imageUrl=localImageUrl(result.image||x.img);
           if(imageUrl){
             var im=document.createElement("img");im.src=imageUrl;im.alt="";im.setAttribute("aria-hidden","true");im.loading="lazy";
             im.addEventListener("error",function(){im.remove();});
