@@ -44,3 +44,11 @@ This is a content/navigation gap, not a broken internal URL. Do not invent recip
 The Saudi and grills category pages were rechecked at markup level: their ItemList entries map to dedicated recipe pages, and their page-specific metadata remains coherent. The chicken category therefore has the clearest remaining category-level discovery opportunity.
 
 No production files or `main` branch were changed. This follow-up is documentation only.
+
+
+## Preview verification
+
+- Preview workflow `50924739785` completed with `success` for head commit `8aca33bac70945c567368847467080e45849a3c6`.
+- Build, deployment, and build-status reporting jobs all completed successfully.
+- This confirms the preview deployment pipeline, not visual browser rendering or Google indexing.
+- Follow-up inspection of the grill recipe pages confirmed contextual links among related grill recipes already exist; no duplicate links were added.
