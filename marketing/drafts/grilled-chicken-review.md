@@ -8,7 +8,7 @@
 ## بطاقة الوصفة المقترحة
 
 - **الكمية:** 4–5 أشخاص.
-- **الدجاج:** دجاجة كاملة 1.3–1.5 كجم، مفتوحة من الظهر ومفرودة (Spatchcock)، أو مقطعة 8 قطع.
+- **الدجاج:** دجاجة كاملة 1.3–1.5 كجم، مفتوحة من الظهر ومفرودة (Spatchcock)، أو الكمية نفسها من الدجاج مقطعة إلى 8 قطع.
 - **التحضير:** 15 دقيقة.
 - **التتبيل:** ساعتان على الأقل، والأفضل 6–12 ساعة في الثلاجة.
 - **الطهي:** للدجاجة المفرودة بوزن 1.4 كجم: ابدأ بفحص النضج بعد 45 دقيقة في فرن 200°م أو على الفحم غير المباشر؛ قد تحتاج قرابة 45–60 دقيقة أو أكثر حسب الجهاز وسُمك الدجاج. إذا استُخدمت 8 قطع بدل الدجاجة الكاملة، تختلف المدة حسب حجم كل قطعة ولا يُعتمد توقيت الدجاجة الكاملة.
@@ -17,7 +17,7 @@
 ## المقادير
 
 ### الدجاج والتتبيلة
-- دجاجة كاملة 1.4 كجم، مفتوحة ومفرودة، أو 8 قطع دجاج بالعظم.
+- دجاجة كاملة 1.4 كجم، مفتوحة ومفرودة، أو 1.4 كجم من قطع الدجاج بالعظم (نحو 8 قطع بحسب حجمها).
 - زبادي سادة 100 جم.
 - عصير ليمون طازج 30 مل.
 - زيت زيتون 25 مل.
@@ -79,13 +79,13 @@
 **Draft status:** Editorial test draft only — not approved for publication.
 
 **Serves:** 4–5  
-**Chicken:** 1.3–1.5 kg whole chicken, spatchcocked, or 8 bone-in pieces  
+**Chicken:** 1.3–1.5 kg whole chicken, spatchcocked, or the same weight cut into 8 bone-in pieces  
 **Prep:** 15 minutes  
 **Marinating:** At least 2 hours; ideally 6–12 hours, refrigerated  
 **Cook:** For a 1.4 kg spatchcocked chicken, begin checking at 45 minutes in a 200°C oven or over indirect charcoal; it may take about 45–60 minutes or longer depending on the equipment and bird thickness. If using 8 separate pieces, cooking time varies by piece size and should not be copied from the whole-bird estimate.
 
 **Ingredients**
-- 1 whole chicken (about 1.4 kg), spatchcocked, or 8 bone-in pieces
+- 1 whole chicken (about 1.4 kg), spatchcocked, or 1.4 kg bone-in chicken pieces (about 8 pieces, depending on size)
 - 100 g plain yogurt
 - 30 ml fresh lemon juice
 - 25 ml olive oil
@@ -124,3 +124,16 @@
 3. FoodSafety.gov — Safe minimum internal temperatures (poultry 74°C): https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures
 
 **تنبيه توثيقي:** هذه صياغة وصفة منزلية مقترحة جمعت مبادئ عامة من المراجع أعلاه؛ ليست نقلًا حرفيًا لوصفة مصدر واحد، وتحتاج تجربة مطبخية قبل الاعتماد.
+
+
+## نتيجة الاختبار المكتبي — 22 ديسمبر 2026
+
+**نوع الاختبار:** مراجعة حسابية وتحريرية للمقادير والخطوات والسلامة، وليست تجربة طهي أو تذوق فعلية.
+
+- نسبة الملح 14 جم لكل 1.4 كجم دجاج (نحو 1% من وزن الدجاج) نقطة بداية معقولة، وتحتاج ضبطًا حسيًا بعد الطهي.
+- يجب أن تكون كمية الدجاج واحدة في الحالتين: دجاجة 1.4 كجم مفرودة أو 1.4 كجم قطع؛ لا تُفهم المقادير على أنها 8 قطع إضافية.
+- وقت 45–60 دقيقة تقدير أولي للدجاجة المفرودة فقط، وليس وعدًا بالإنجاز. القطع تحتاج تقييمًا منفصلًا حسب الحجم.
+- معيار السلامة: 74°م في أسمك جزء من الصدر وداخل الفخذ بعيدًا عن العظم.
+- **ما لم يُختبر بعد:** العصارة، تحمير الجلد، توازن الحموضة والثوم والبهارات، والوقت الفعلي على شواية/فرن محدد.
+
+**الحكم:** اجتازت المراجعة المكتبية الأولية؛ لا تعتمد نهائيًا قبل تجربة مطبخية موثقة.
