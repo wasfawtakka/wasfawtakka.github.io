@@ -238,3 +238,5 @@ footer{padding-bottom:7rem!important}
 /* alignment spacing fix dec21 */
 p{max-width:100%;padding-inline:1rem;box-sizing:border-box}
 a,button,span,strong,b{word-spacing:normal}
+.wt-quick-copy{display:flex;flex-direction:column;gap:.25rem}
+.wt-quick-copy strong,.wt-quick-copy small{display:block}
