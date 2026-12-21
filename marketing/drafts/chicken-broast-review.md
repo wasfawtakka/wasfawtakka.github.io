@@ -12,7 +12,7 @@
 - **التحضير:** 20 دقيقة.
 - **التتبيل:** 4–8 ساعات في الثلاجة.
 - **القلي:** نحو 14–20 دقيقة للدفعة حسب حجم القطع والمقلاة وحرارة الزيت؛ لا يعتمد الوقت وحده لتأكيد النضج.
-- **الإجمالي:** نحو 4 ساعات و35 دقيقة كحد أدنى مع التتبيل.
+- **الإجمالي:** نحو 4 ساعات و45 دقيقة كحد أدنى تقريبًا، وقد يزيد حسب وقت تسخين الزيت وعدد الدفعات؛ التتبيل 4–8 ساعات يظل محسوبًا ضمن الزمن الكلي.
 
 ## المقادير
 
@@ -24,7 +24,7 @@
 - خل أبيض 15 مل.
 - عصير ليمون 15 مل.
 - بابريكا 6 جم.
-- ملح 12 جم.
+- ملح 8 جم.
 - فلفل أسود 2 جم.
 - فلفل أبيض 2 جم.
 - كمون مطحون 2 جم.
@@ -39,7 +39,7 @@
 - بودرة ثوم 3 جم.
 - فلفل أبيض 2 جم.
 - فلفل أسود 2 جم.
-- ملح 7 جم.
+- ملح 5 جم.
 - بيكنج باودر 4 جم.
 
 ### للقلي
@@ -53,10 +53,10 @@
 3. **التتبيل:** تُضاف قطع الدجاج وتُغلف جيدًا، ثم يُغطى الوعاء ويحفظ في الثلاجة 4–8 ساعات.
 4. **خلطة التغليف:** يُخلط الدقيق والنشا والبابريكا وبودرة الثوم والفلفل والملح والبيكنج باودر.
 5. **تكوين القشرة:** تُرفع قطعة من التتبيلة مع ترك طبقة رقيقة عليها، ثم تُقلب في خليط الدقيق مع الضغط الخفيف لتكوين طبقة متعرجة. لقرمشة أوضح، تُنثر قطرات قليلة من التتبيلة على الدقيق وتُفرك بالأصابع لتكوين تكتلات صغيرة قبل تغليف القطع. يمكن إعادة القطعة لطبقة رقيقة من اللبن ثم للدقيق مرة ثانية.
-6. **راحة التغليف:** توضع القطع المغلفة على شبكة 8–10 دقائق حتى تلتصق الطبقة، مع إبقائها باردة وعدم تركها طويلًا في حرارة الغرفة.
+6. **راحة التغليف:** توضع القطع المغلفة على شبكة 8–10 دقائق حتى تلتصق الطبقة. إذا لن تُقلى فورًا، تُحفظ في الثلاجة؛ ولا تُترك خارج التبريد أكثر من ساعتين إجمالًا (وساعة واحدة إذا تجاوز الجو 32°م).
 7. **القلي:** يسخن الزيت إلى نحو 165–170°م، وتُقلى القطع على دفعات دون تزاحم حتى يصبح الغلاف ذهبيًا وينضج الدجاج. تُعدّل الحرارة إذا هبطت كثيرًا أو اسمر الغلاف بسرعة.
 8. **التحقق من النضج:** يُقاس الجزء السميك من كل نوع قطعة بميزان حرارة؛ يجب أن يصل الدجاج إلى 74°م على الأقل داخليًا، مع تجنب ملامسة العظم.
-9. **التصفية:** تُرفع القطع إلى شبكة معدنية فوق صينية، لا إلى طبق مغطى، للحفاظ على القرمشة. تُترك دقائق قليلة ثم تقدم.
+9. **التصفية:** تُرفع القطع إلى شبكة معدنية فوق صينية، لا إلى طبق مغطى، للحفاظ على القرمشة. تُقلى القطع في قدر عميق ثابت وعلى دفعات صغيرة، مع مراقبة الزيت باستمرار وإبعاد الماء عنه؛ لا تضع غطاءً محكمًا ولا تترك الزيت دون مراقبة. تُترك دقائق قليلة ثم تقدم.
 
 ## تكة الشيف
 
@@ -74,7 +74,7 @@
 
 - لا تذكر الوصفة أنها نسخة مطابقة للبيك أو وصفته الأصلية.
 - أزمنة القلي تختلف باختلاف حجم القطع وحرارة الزيت وعمق القدر؛ ميزان الحرارة الداخلي هو معيار السلامة.
-- الدجاج النيئ والتتبيلة يجب أن يبقيا في الثلاجة. لا تعِد استخدام التتبيلة النيئة كصوص.
+- الدجاج النيئ والتتبيلة يجب أن يبقيا في الثلاجة. لا تعِد استخدام التتبيلة النيئة كصوص، وتخلّص من خليط الدقيق المتبقي بعد ملامسة الدجاج النيئ.
 - لا تملأ وعاء القلي بالزيت ولا تتركه دون مراقبة، وجفف أي ماء عن الأدوات قبل ملامسة الزيت الساخن.
 - درجة النضج الآمنة للدجاج 74°م داخليًا وفق FoodSafety.gov/USDA.
 
@@ -99,7 +99,7 @@
 **Chicken:** 1.2 kg bone-in, skin-on chicken, cut into 8 similar pieces  
 **Prep:** 20 minutes  
 **Marinating:** 4–8 hours, refrigerated  
-**Frying:** Approximately 14–20 minutes per batch, depending on piece size and oil temperature.
+**Frying:** About 14–20 minutes per batch is only a planning estimate; piece size, pot load, and oil temperature change the time. Fry in small batches and verify 74°C internally in the thickest part of every piece.
 
 **Marinade**
 - 1.2 kg chicken, cut into 8 pieces
@@ -109,7 +109,7 @@
 - 15 ml white vinegar
 - 15 ml lemon juice
 - 6 g paprika
-- 12 g salt
+- 8 g salt
 - 2 g black pepper
 - 2 g white pepper
 - 2 g ground cumin
@@ -124,7 +124,7 @@
 - 3 g garlic powder
 - 2 g white pepper
 - 2 g black pepper
-- 7 g salt
+- 5 g salt
 - 4 g baking powder
 
 **Method**
@@ -132,11 +132,11 @@
 2. Whisk the buttermilk, egg, garlic, vinegar, lemon juice, and seasonings together.
 3. Add the chicken, coat well, cover, and refrigerate for 4–8 hours.
 4. Mix all coating ingredients. Lift each chicken piece from the marinade, allowing excess to drip off, then press into the flour mixture.
-5. For a craggy crust, sprinkle a few drops of marinade into the flour and rub lightly to form small flakes. For a thicker coating, dip the chicken lightly back into the marinade and coat in flour once more.
-6. Rest the coated pieces on a rack for 8–10 minutes while keeping them chilled.
+5. For a craggy crust, reserve 1 tablespoon of the buttermilk-and-egg mixture before adding the chicken. Sprinkle a few drops of this clean reserved mixture into the flour and rub with a clean utensil to form small flakes. Never use marinade that has touched raw chicken for this step. For a thicker coating, dip the chicken lightly back into the marinade and coat in flour once more.
+6. Rest the coated pieces on a rack for 8–10 minutes. If they will not be fried immediately, refrigerate them; do not leave them at room temperature for an extended period.
 7. Heat oil to about 165–170°C. Fry in uncrowded batches until golden and cooked through, adjusting the heat as needed.
 8. Check the thickest part of each piece with a food thermometer. Chicken must reach at least 74°C internally.
-9. Drain on a wire rack rather than covering the chicken, then serve.
+9. Drain on a wire rack rather than covering the chicken, then serve. Use a stable, deep pot, fry in small batches, keep water away from hot oil, and never leave the oil unattended.
 
 **Chef’s tips**
 - Keep the pieces similar in size for more even cooking.
@@ -152,7 +152,7 @@
 
 1. Woman's World — Broasted Chicken Recipe: يشرح الفرق التقني بين البروست والقلي التقليدي، وأن البروست الحقيقي يستخدم قلاية ضغط مخصصة: https://www.womansworld.com/food-recipes/quick-easy-recipes/broasted-chicken-recipe
 2. Hinz Cooking — Al Baik Chicken Recipe: مرجع مقارن لتتبيلة اللبن/البهارات والتغليف المنزلي، وليس وصفة رسمية للعلامة: https://hinzcooking.com/al-baik-fried-chicken-recipe/
-3. Chocolates & Chai — Al-Baik Style Broast: مرجع حديث لفكرة نسخة منزلية مستوحاة من النكهة السعودية، وليس مصدرًا رسميًا: https://www.chocolatesandchai.com/al-baik-chicken-recipe-homemade-broast/
+3. USDA Food Safety and Inspection Service — Deep Fat Frying and Food Safety: مرجع لسلامة القلي العميق والتنبيه إلى مخاطر الزيت الساخن وأهمية قياس النضج: https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/deep-fat-frying
 4. FoodSafety.gov — Safe minimum internal temperatures (poultry 74°C): https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures
 
 **تنبيه توثيقي:** المقادير هنا صياغة تطويرية مقترحة وليست منقولة حرفيًا من مصدر واحد. يلزم اختبار فعلي للملوحة وسماكة التغليف وزمن القلي قبل اعتمادها للنشر.
