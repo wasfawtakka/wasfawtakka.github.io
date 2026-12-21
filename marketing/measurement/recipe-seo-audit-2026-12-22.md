@@ -36,15 +36,15 @@ Scope: source-level audit of all 33 recipe HTML pages in `recipes/` on developme
 - Open Graph description: `أقراص عجين قمح في مرق لحم غني بالطماطم والخضار، بمقادير بالغرام. وقت الطهي الكلي 90–105 دقائق تقديرًا.`
 - This is not a canonical/structured-data failure, but the social snippet differs from the search snippet. Align the wording if a single consistent description is desired; preserve the accurate cooking-time qualifier.
 
-## Pages with especially concise descriptions to consider improving
+## Concise descriptions — improved in follow-up on 22 December 2026
 
-These are editorial opportunities, not confirmed SEO errors:
-- `recipes/crispy-chicken-burger.html` — 82 characters.
-- `recipes/smash-burger.html` — 87 characters.
-- `recipes/asian-beef-noodles.html` — 90 characters.
-- `recipes/buffalo-wings.html` — 97 characters.
+The four descriptions flagged as editorial opportunities were rewritten with recipe-specific details, then aligned across meta description, Open Graph description, and Recipe JSON-LD:
+- `recipes/crispy-chicken-burger.html` — 121 characters.
+- `recipes/smash-burger.html` — 121 characters.
+- `recipes/asian-beef-noodles.html` — 124 characters.
+- `recipes/buffalo-wings.html` — 109 characters.
 
-Improve only when the added detail is genuinely useful and supported by the recipe content. Avoid padding descriptions just to reach a character target.
+The revisions describe ingredients and techniques already present in each recipe; they were not padded to meet a character target.
 
 ## Good patterns observed
 
