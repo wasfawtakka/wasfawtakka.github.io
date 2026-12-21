@@ -156,7 +156,7 @@ menuBtn.addEventListener('click',function(){
     if(!value)return "";
     try{
       var path=new URL(value,location.href).pathname;
-      var m=path.match(/(?:^|\/)recipes\/(.+)$/i);
+      var m=path.match(/(?:^|\/)recipes\/images\/(.+)$/i);
       if(m)return basePath()+"recipes/images/"+m[1];
     }catch(e){}
     return value;
