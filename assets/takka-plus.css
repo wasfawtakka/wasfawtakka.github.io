@@ -262,3 +262,5 @@ section{padding-inline:16px!important;box-sizing:border-box!important}
 .hero p,.hero .sub,footer p,.dark p{color:#f5e6c8!important;opacity:1!important}
 .wt-quick-copy{align-items:flex-end!important;text-align:right!important}
 html[lang="en"] .wt-quick-copy{align-items:flex-start!important;text-align:left!important}
+.recipe-day p,.wt-recipe-day p{color:#f5e6c8!important;opacity:1!important}
+[dir="rtl"] .wt-quick-copy{align-items:flex-end!important;text-align:right!important}
