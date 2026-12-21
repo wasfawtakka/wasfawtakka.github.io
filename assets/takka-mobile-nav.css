@@ -217,8 +217,6 @@
  body:has(main .ing-sec) main{width:100%;max-width:860px;min-width:0;margin-inline:auto;padding-inline:16px;box-sizing:border-box;overflow-x:clip}
  body:has(main .ing-sec) main>*{min-width:0;max-width:100%;box-sizing:border-box;flex-shrink:1}
  body:has(main .ing-sec) main .ing-sec,body:has(main .ing-sec) main #shopBox,body:has(main .ing-sec) main .tools{width:100%;max-width:100%;min-width:0}
- #wasfa-translate{top:auto!important;bottom:calc(7.25rem + env(safe-area-inset-bottom,0px))!important;left:10px!important;right:auto!important;z-index:10020!important}
- #wasfa-translate .wt-panel{top:auto!important;bottom:calc(100% + 8px)!important;left:0!important;right:auto!important;width:min(300px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:55vh!important;overflow:auto!important;box-sizing:border-box!important}
  #wasfa-translate .wt-languages{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  #wasfa-translate .wt-language{min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
 }
@@ -271,7 +269,7 @@
 
 /* Preview tap-target pass-through: floating language UI must not block page links */
 @media(max-width:900px){
-  #wasfa-translate{pointer-events:none!important}
+  #wasfa-translate{pointer-events:auto!important}
   #wasfa-translate .wt-globe,
   #wasfa-translate .wt-panel,
   #wasfa-translate .wt-panel *{pointer-events:auto!important}

@@ -1,4 +1,5 @@
 /* وصفة وتكة — ريمكس التكة + قراءة صوتية + منيو */
+window.__wtPlusVersion="20261221m";
 (function(){
 "use strict";
 var CATALOG=[{"slug": "saleeg-taifi", "title": "السليق الطائفي"}, {"slug": "jareesh-najdi", "title": "الجريش النجدي"}, {"slug": "moroccan-pastilla", "title": "البسطيلة المغربية"}, {"slug": "kibbeh-bil-laban", "title": "الكبة باللبن"}, {"slug": "chicken-biryani", "title": "برياني الدجاج"}, {"slug": "salted-caramel-cheesecake", "title": "تشيز كيك الكراميل المملح"}, {"slug": "lentil-soup", "title": "شوربة العدس الأصفر"}, {"slug": "beef-onion-tagine", "title": "طاجن لحمة بالبصل"}, {"slug": "talbina", "title": "التلبينة النبوية"}, {"slug": "buffalo-wings", "title": "أجنحة البافلو"}, {"slug": "asian-beef-noodles", "title": "نودلز اللحم الآسيوية"}, {"slug": "chicken-maqluba", "title": "المقلوبة الملكية"}, {"slug": "chicken-quesadilla", "title": "كاساديا الدجاج"}, {"slug": "smash-burger", "title": "سماش برجر البيت"}, {"slug": "grilled-chicken-burger", "title": "برجر الدجاج المشوي"}, {"slug": "kofta-skewer", "title": "كفتة لا تفك من السيخ"}, {"slug": "spinach-pasta", "title": "مكرونة بصوص السبانخ"}, {"slug": "crispy-chicken-burger", "title": "البرجر الكرسبي"}, {"slug": "philly-cheesesteak", "title": "فيلي تشيز ستيك"}, {"slug":"chicken-tandoori","title":"دجاج تندوري"},{"slug":"garlic-sauce","title":"صوص الثوم"},{"slug":"mango-sauce","title":"صوص المانجو"},{"slug":"bbq-garlic-sauce","title":"صوص باربكيو بالثوم"},{"slug":"coriander-mint-sauce","title":"صوص الكزبرة والنعناع"},{"slug":"sumac-sauce","title":"صوص السماق"},{"slug":"cheese-sauce","title":"صوص الجبنة"},{"slug":"shish-tawook","title":"شيش طاووق"},{"slug":"rotisserie-chicken","title":"دجاج مشوي"},{"slug":"shish-kebab","title":"شيش كباب"}];
@@ -50,7 +51,7 @@ function remix(kind){
     steps.forEach(function(li){
       var t=li.textContent;
       if(/بيض/.test(t)){
-        li.textContent=t.replace(/(?:بياض البيض|البيض|بيضاً|بيضًا)/g,'بديل البيض المحدد في المقادير');
+        li.textContent=t.replace(/(?:بياض البيضة|بياض البيض|البيض|بيضاً|بيضًا)/g,'بديل البيض المحدد في المقادير');
         changed++;
       }
     });
@@ -277,7 +278,7 @@ menuBtn.addEventListener('click',function(){
     t=t.replace(/(^|[\s،])ملعقتان(?=[\s،]|$)/g,function(_,p){return p+"2 ملعقة";});
     t=t.replace(/(^|[\s،])ملعقتين(?=[\s،]|$)/g,function(_,p){return p+"2 ملعقة";});
     t=t.replace(/(^|[\s،])فصان(?=[\s،]|$)/g,function(_,p){return p+"2 فص";});
-    t=t.replace(/(^|[\s،])بصلة(?=[\s،]|$)/g,function(_,p){return p+"1 بصلة";});
+    t=t.replace(/(^|[\s،])بصلة(?=[\s،]|$)/g,function(match,p,offset,whole){return /(?:نصف|ربع|ثلاثة أرباع)\s*$/.test(whole.slice(0,offset))?match:p+"1 بصلة";});
     t=t.replace(/(^|[\s،])كيلو(?=[\s،]|$)/g,function(match,p,offset,whole){return /(?:\d|نصف|ربع|ثلاثة أرباع)\s*$/.test(whole.slice(0,offset))?match:p+"1 كيلو";});
     var re=new RegExp("(نصف|ربع|ثلاثة أرباع|\\d+(?:[.,]\\d+)?)\\s*("+units+")","g");
     t=t.replace(re,function(all,num,u){
@@ -314,9 +315,11 @@ menuBtn.addEventListener('click',function(){
     t=t.replace(/(تصنع\s+)(\d+)(\s+شرائح)/g,function(m,p,a,u){return p+fmt(parseFloat(a)*factor)+u;});
     t=t.replace(/(\d+(?:[.,]\d+)?)(\s+كيلو)(?=\s|·|$)/g,function(m,a,u){return fmt(parseFloat(a.replace(",","."))*factor)+u;});
     t=t.replace(/(^|·\s*)كيلو(?=\s)/g,function(m,p){return p+fmt(factor)+" كيلو";});
-    t=t.replace(/(Serves\s+)(\d+(?:\.\d+)?)(\s*[–-]\s*)?(\d+(?:\.\d+)?)?/g,function(m,p,a,sep,b){var out=p+fmt(parseFloat(a)*factor);if(sep&&b)out+=sep+fmt(parseFloat(b)*factor);return out;});
-    t=t.replace(/(Makes(?:\s+about)?\s+)([\d,]+(?:\.\d+)?)(\s*(?:g|ml|kg|slices?))/g,function(m,p,a,u){return p+fmt(parseFloat(a.replace(/,/g,""))*factor)+u;});
-    t=t.replace(/(\d+(?:\.\d+)?)(\s+kg)(?=\s|·|$)/g,function(m,a,u){return fmt(parseFloat(a)*factor)+u;});
+    var fmtEn=function(n){if(Math.abs(n-Math.round(n))<0.01)return String(Math.round(n));var fr=[[0.25,"¼"],[0.5,"½"],[0.75,"¾"]];for(var i=0;i<fr.length;i++)if(Math.abs(n-fr[i][0])<0.01)return fr[i][1];return String(Math.round(n*100)/100);};
+    t=t.replace(/(Serves\s+)(\d+(?:\.\d+)?)(\s*[–-]\s*)?(\d+(?:\.\d+)?)?/g,function(m,p,a,sep,b){var out=p+fmtEn(parseFloat(a)*factor);if(sep&&b)out+=sep+fmtEn(parseFloat(b)*factor);return out;});
+    t=t.replace(/(Makes(?:\s+about)?\s+)([\d,]+(?:\.\d+)?)(\s*(?:g|ml|kg|slices?))/g,function(m,p,a,u){return p+fmtEn(parseFloat(a.replace(/,/g,""))*factor)+u;});
+    t=t.replace(/(\d+(?:\.\d+)?)(\s+kg)(?=\s|·|$)/g,function(m,a,u){return fmtEn(parseFloat(a)*factor)+u;});
+    t=t.replace(/(^|·\s*)½(\s+kg)/g,function(m,p,u){return p+fmtEn(0.5*factor)+u;});
     return t;
   }
   function applyScale(){
@@ -324,6 +327,7 @@ menuBtn.addEventListener('click',function(){
     items.forEach(function(li){paintIngredient(li,scaleText(li.dataset.wtScaleBase||li.textContent,factor,false));});
     steps.forEach(function(li,i){var timer=li.querySelector(".timer-btn");li.textContent=scaleText(stepBases[i],factor,true);if(timer)li.appendChild(timer);});
   }
+  window.addEventListener("wt:language-changed",function(){applyScale();});
   window.addEventListener("wt:recipe-content-updated",function(){
     items.forEach(function(li){li.dataset.wtScaleBase=li.textContent.trim();});
     stepBases=steps.map(function(li){var c=li.cloneNode(true);var tb=c.querySelector(".timer-btn");if(tb)tb.remove();return c.textContent.trim();});
@@ -823,7 +827,16 @@ menuBtn.addEventListener('click',function(){
  Object.assign(translations,{"طريقة عمل كفتة لا تفك من السيخ":"Grilled Kofta That Stays on the Skewer","طريقة عمل كفتة لا تفك من السيخ بالمقادير المضبوطة: ليه الكفتة بتفك من السيخ وتقع على الفحم، وازاي تثبت.":"A reliable grilled kofta recipe with precise measurements, plus the key reasons kofta falls off the skewer and how to keep it firmly in place.","مشويات · وصفة مكتوبة بالمقادير · تحضير وتتبيل نحو 2 ساعة و30 دقيقة · طهي نحو 15 دقيقة":"Grilled dishes · Written recipe with measured ingredients · Prep and marinating: about 2 hr 30 min · Cook: about 15 min","1000 جرام لحمة":"1,000 g ground meat","200 جرام دهون":"200 g fat","300 جرام بصل":"300 g onion","300 جرام فلفل أحمر بارد":"300 g red bell pepper","15 جرام فلفل أحمر حار و15 جرام بقدونس مفروم ناعم (حسب الرغبة)":"15 g hot red pepper and 15 g finely chopped parsley (optional)","10 جرامات ملح":"10 g salt","10 جرامات بهارات كفتة":"10 g kofta spice blend","افرم الخضروات وصفّيها من الماء كويس.":"Finely chop the vegetables and drain them very well.","اخلطها مع اللحم والدهون والتوابل وادعك الخليط جيداً جداً حتى يتجانس.":"Combine the vegetables with the meat, fat and spices. Knead thoroughly until evenly mixed.","سيب الكفتة في الثلاجة 2–3 ساعات.":"Refrigerate the kofta mixture for 2–3 hours.","سيّخها واشوِها على نار متوسطة.":"Shape the mixture around skewers and grill over medium heat.","الكفتة بتفك من السيخ لأربع أسباب: زيادة الدهن أو البصل، عدم الدعك الجيد مع التتبيلة، عدم تصفية التتبيلة من مائها، والنار الضعيفة. صفّي، وادعك، وريّحها في الثلاجة، واشوِ على نار متوسطة.":"Kofta can fall off the skewer for four main reasons: too much fat or onion, insufficient kneading, excess moisture in the mixture, or a fire that is too low. Drain the vegetables, knead thoroughly, chill the mixture, and grill over medium heat.","طريقة عمل التلبينة النبوية بدقيق الشعير والحليب والعسل":"Prophetic Talbina with Barley Flour, Milk and Honey","أكلة تراثية · تكفي شخصين · تحضير نحو دقيقتين · طهي نحو 5 دقائق":"Traditional dish · Serves 2 · Prep: about 2 min · Cook: about 5 min","الأوقات تقريبية، والقوام ووقت التسوية يختلفان حسب نوع دقيق الشعير ودرجة النار.":"Times are approximate. Texture and cooking time vary with the type of barley flour and heat level.","تنزل 20 ديسمبر 2026":"Published December 20, 2026","طريقة عمل التلبينة النبوية لشخصين بدقيق الشعير والحليب أو الماء والعسل، بمقادير واضحة وخطوات بسيطة في دقائق.":"A simple two-serving Prophetic talbina made with finely ground barley flour, milk or water, and honey, ready in minutes.","المكونات (تكفي شخصين)":"Ingredients (serves 2)","40 جرام دقيق شعير مطحون ناعماً":"40 g finely ground barley flour","350–500 مل حليب أو ماء حسب القوام":"350–500 ml milk or water, depending on the desired consistency","42 جرام عسل أو حسب الرغبة":"42 g honey, or to taste","اخلط دقيق الشعير مع الحليب أو الماء وهو بارد في حلة صغيرة، وقلّب حتى يذوب الدقيق من غير تكتلات.":"In a small saucepan, whisk the barley flour into the cold milk or water until fully dissolved and lump-free.","ارفع الحلة على نار هادئة إلى متوسطة مع التقليب المستمر لمدة نحو 5 دقائق، حتى يثقل القوام ويصبح ناعماً.":"Place the pan over low to medium heat. Stir continuously for about 5 minutes, until the mixture thickens and becomes smooth.","ارفع التلبينة من على النار، وأضف العسل حسب الرغبة، ثم قدّمها دافئة. زوّد قليلاً من السائل إذا فضّلت قواماً أخف.":"Remove the talbina from the heat, stir in honey to taste, and serve warm. Add a little more liquid if you prefer a thinner consistency.","ورد ذكر التلبينة في السنة النبوية؛ ففي صحيح البخاري وصحيح مسلم عن عائشة رضي الله عنها أنها كانت تقول إن التلبينة مُجِمَّةٌ لفؤاد المريض، تذهب ببعض الحزن. تختلف كثافة التلبينة حسب كمية السائل؛ ابدأ بالحد الأقل وزوّده تدريجياً. والتحلية بالعسل حسب الرغبة.":"Talbina is mentioned in the Prophetic tradition. In Sahih al-Bukhari and Sahih Muslim, Aisha (may Allah be pleased with her) reported that talbina comforts the heart of the sick and relieves some grief. Its thickness depends on the amount of liquid, so start with the lower amount and add more gradually. Sweeten with honey to taste.","طريقة عمل أجنحة البافلو الحارة المقرمشة":"Crispy Spicy Buffalo Wings","المطبخ الأمريكي · حارة · تحضير نحو 15 دقيقة · طهي نحو 20 دقيقة":"American cuisine · Spicy · Prep: about 15 min · Cook: about 20 min","تنزل 21 ديسمبر 2026":"Published December 21, 2026","طريقة عمل أجنحة البافلو الحارة المقرمشة بصوص أحمر لامع، زي المطاعم الأمريكية، بالمقادير والخطوات.":"Crispy American-style Buffalo wings coated in a glossy red hot sauce, with clear ingredients and steps.","يكفي 4 أشخاص.":"Serves 4 people.","الأجنحة":"The wings","1000 جرام أجنحة دجاج مفصولة":"1,000 g separated chicken wings","ملح وفلفل أسود وبابريكا وثوم بودرة":"Salt, black pepper, paprika and garlic powder","نحو 60 جرام دقيق لطبقة خفيفة":"About 60 g flour, for a light coating","زيت للقلي (كمية كافية)":"Oil for deep-frying (as needed)","الصوص":"The sauce","120 جرام صوص حار كايين":"120 g cayenne hot sauce","56 جرام  زبدة غير مملحة":"56 g unsalted butter","5 جرام خل أبيض":"5 g white vinegar","1 جرام ثوم بودرة":"1 g garlic powder","للتقديم":"To serve","عيدان كرفس":"Celery sticks","صوص رانش":"Ranch dressing","تبّل الأجنحة بالملح والفلفل الأسود والبابريكا والثوم البودرة، وغلّفها بطبقة خفيفة من الدقيق.":"Season the wings with salt, black pepper, paprika and garlic powder, then coat lightly with flour.","اقلي الأجنحة في زيت ساخن على 190 درجة لحد ما تبقى ذهبية ومقرمشة.":"Fry the wings in hot oil at 190°C until golden and crisp.","على نار هادئة ذوّب الزبدة، واخلط معها الصوص الحار والخل الأبيض والثوم البودرة من غير ما يغلي.":"Melt the butter over low heat. Stir in the hot sauce, white vinegar and garlic powder without bringing it to a boil.","قلّب الأجنحة وهي ساخنة في الصوص لحد ما تتغطى وتلمع.":"Toss the hot wings in the sauce until evenly coated and glossy.","قدّمها على طول مع عيدان الكرفس وصوص الرانش.":"Serve immediately with celery sticks and ranch dressing.","تكة الشيف: الصوص ما يغليش عشان ما ينفصلش، والأجنحة تتقلب فيه وهي ساخنة.":"Chef's tip: Do not boil the sauce, or it may split. Toss the wings in it while they are hot.","طريقة عمل صوص ثوم باربكيو":"Smoky BBQ Garlic Sauce","مطبخ عالمي · صوصات · نحو 482 جرام · تحضير نحو 5 دقيقة · طهي نحو 10 دقيقة":"International cuisine · Sauces · Makes about 482 g · Prep: about 5 min · Cook: about 10 min","طريقة عمل صوص ثوم باربكيو المدخن بالمقادير بالجرام: صوص حلو وحامض وصوص سموكي وكاتشب وعسل وثوم فريش، لمعة وطعم متوازن للمشويات والبرجر والدجاج.":"A smoky BBQ garlic sauce made with sweet-and-sour sauce, smoky sauce, ketchup, honey and fresh garlic. Glossy and balanced for grilled foods, burgers and chicken.","صوص حلو وحامض 160 مل":"160 ml sweet-and-sour sauce","كاتشب 50 مل":"50 ml ketchup","صوص سموكي 130 مل":"130 ml smoky sauce","خردل أصفر 12 مل":"12 ml yellow mustard","عسل 30 جرام":"30 g honey","فلفل أسود 1 جرام":"1 g black pepper","صوص سريراتشا 15 مل":"15 ml sriracha sauce","خل أبيض 25 مل":"25 ml white vinegar","زنجبيل بودرة 1 جرام":"1 g ground ginger","بصل فريش 10 جرام":"10 g fresh onion","ثوم فريش 8 جرام":"8 g fresh garlic","زبدة 15 جرام":"15 g butter","سيّح الزبدة في طاسة على نار هادية، وشوّح البصل الفريش حتى يدبل ويبقى شفافاً من غير ما يتحمر.":"Melt the butter in a pan over low heat. Sauté the fresh onion until softened and translucent, without browning.","ضيف الثوم الفريش وقلّب نص دقيقة حتى تطلع ريحته من غير ما يغمق.":"Add the fresh garlic and stir for 30 seconds, until fragrant but not browned.","ضيف الصوص الحلو والحامض والكاتشب والصوص السموكي وقلّب حتى يتجانسوا.":"Add the sweet-and-sour sauce, ketchup and smoky sauce. Stir until combined.","ضيف الخردل الأصفر والعسل وصوص السريراتشا والخل الأبيض وقلّب كويس.":"Add the yellow mustard, honey, sriracha and white vinegar. Mix well.","ضيف الفلفل الأسود والزنجبيل البودرة، وسيب الصوص يغلي على الهادي دقايق مع التقليب حتى يتقل شوية ويلمع.":"Add the black pepper and ground ginger. Simmer gently for a few minutes, stirring, until slightly thickened and glossy.","اضرب الصوص في الخلاط حتى يبقى ناعماً تماماً، وبعدين برّده قبل التقديم عشان الطعم يركب والقوام يظبط.":"Blend until completely smooth, then chill before serving so the flavours meld and the texture settles.","تكة الشيف: الثوم والبصل يتشوحوا على الهادي من غير تحمير عشان ما يمرروش، والغليان الهادي بيخلي الحلو والحامض والمدخن يركبوا على بعض، والصوص بيظبط أكتر بعد ما يبرد.":"Chef's tip: Gently sauté the onion and garlic without browning to avoid bitterness. A gentle simmer brings the sweet, sour and smoky flavours together; the sauce thickens further as it cools.","طريقة عمل صوص الجبنة":"Cheddar Cheese Sauce","مطبخ عالمي · صوصات · نحو 250 جرام · تحضير وتتبيل نحو 5 دقيقة · بدون طهي":"International cuisine · Sauces · Makes about 250 g · Prep: about 5 min · No cooking","طريقة عمل صوص الجبنة بالمقادير بالجرام: صوص جبنة شيدر ومايونيز، صوص ذهبي كريمي يمط للبرجر والبطاطس المقلية والسندويتشات.":"A creamy, golden cheddar and mayonnaise sauce with a stretchy texture, perfect for burgers, fries and sandwiches.","صوص جبنة شيدر 50 جرام":"50 g cheddar cheese sauce","مايونيز 200 جرام":"200 g mayonnaise","حط المايونيز في بولة نضيفة، وضيف صوص جبنة الشيدر.":"Place the mayonnaise in a clean bowl and add the cheddar cheese sauce.","قلّب كويس حتى اللون يبقى ذهبي متساوي والقوام كريمي ناعم.":"Stir until evenly golden and creamy smooth.","غطّي الصوص وبرّده في التلاجة قبل ما يطلع على السفرة عشان الطعم يركب والقوام يمسك.":"Cover and refrigerate before serving so the flavours meld and the texture firms up.","تكة الشيف: قلّب صوص الشيدر مع المايونيز على البارد بالملعقة حتى يبقى اللون ذهبي متساوي، ولو عايزه أخف زوّد مايونيز سنة، وبرّده قبل ما يطلع عشان القوام يمسك ويمط مع البرجر والبطاطس.":"Chef's tip: Stir the cheddar sauce into the mayonnaise while cold until evenly golden. Add a little more mayonnaise for a looser texture, then chill so it sets while staying stretchy.","طريقة عمل صوص مايونيز كزبرة ونعناع":"Coriander and Mint Mayonnaise Sauce","مطبخ عالمي · صوصات · نحو 340 جرام · تحضير نحو 10 دقيقة · بدون طهي":"International cuisine · Sauces · Makes about 340 g · Prep: about 10 min · No cooking","طريقة عمل صوص مايونيز كزبرة ونعناع بالمقادير بالجرام: مايونيز وكزبرة خضراء ونعناع أخضر وفلفل أخضر حار وليمون فريش، صوص أخضر كريمي منعش للمشويات والشاورما والسندويتشات.":"A fresh, creamy green mayonnaise sauce with coriander, mint, green chilli and lemon. Great with grilled foods, shawarma and sandwiches.","مايونيز 250 جرام":"250 g mayonnaise","كزبرة خضراء 15 جرام":"15 g fresh coriander","نعناع أخضر 7 جرام":"7 g fresh mint","فلفل أخضر حار 5 جرام":"5 g green chilli","عصير ليمون فريش 10 مل":"10 ml fresh lemon juice","ملح 1 جرام":"1 g salt","ماء 50 مل":"50 ml water","حط الكزبرة الخضراء والنعناع الأخضر والفلفل الأخضر الحار والليمون الفريش والماء في الخلاط، واضرب حتى يبقى الخليط ناعماً ولونه أخضر واضح.":"Blend the fresh coriander, mint, green chilli, lemon juice and water until smooth and vividly green.","ضيف المايونيز والملح واضرب ضربات قصيرة حتى يتجانس الصوص من غير ما يسخن أو يفصل.":"Add the mayonnaise and salt. Pulse briefly until combined, without warming or splitting the sauce.","حط الصوص في علبة نضيفة وبرّده في التلاجة قبل التقديم عشان الطعم يركب والقوام يمسك.":"Transfer to a clean container and refrigerate before serving so the flavours meld and the texture firms up.","تكة الشيف: الكزبرة والنعناع يكونوا فريش ومتصفيين كويس من ماء الغسيل عشان اللون يفضل أخضر والصوص ما يخفش، وضيف الماء بالتدريج واضرب المايونيز ضربات قصيرة عشان القوام يفضل كريمي وما يفصلش.":"Chef's tip: Use fresh coriander and mint, well drained after washing, to keep the sauce green and thick. Add the water gradually and pulse the mayonnaise briefly so it stays creamy and does not split.","طريقة عمل صوص المانجو":"Sweet and Spicy Mango Sauce","مطبخ عالمي · صوصات · نحو 630 جرام · تحضير نحو 10 دقيقة · طهي نحو 10 دقيقة":"International cuisine · Sauces · Makes about 630 g · Prep: about 10 min · Cook: about 10 min","طريقة عمل صوص المانجو الحلو والحار بالمقادير بالجرام: مانجو فريش وفلفل أحمر وخل تفاح وكاري، قوام لامع وطعم متوازن للمشويات والدجاج المقرمش.":"A glossy sweet-and-spicy mango sauce with fresh mango, red pepper, apple cider vinegar and curry. A balanced match for grilled foods and crispy chicken.","دقيق ذرة (نشا ذرة) 15 جرام":"15 g cornstarch","ماء 60 مل":"60 ml water","زيت زيتون 33 مل":"33 ml olive oil","بصل فريش 100 جرام":"100 g fresh onion","ثوم فريش 15 جرام":"15 g fresh garlic","فلفل أحمر فريش 50 جرام":"50 g fresh red pepper","مانجو فريش 200 جرام":"200 g fresh mango","كاري بودرة 2 جرام":"2 g curry powder","بابريكا مدخنة 2 جرام":"2 g smoked paprika","خل تفاح 45 مل":"45 ml apple cider vinegar","ملح 2 جرام":"2 g salt","سكر 10 جرام":"10 g sugar","مكعبات ثلج 100 جرام":"100 g ice cubes","فلفل حار بودرة 1 جرام":"1 g chilli powder","دوّب دقيق الذرة (نشا الذرة) في الماء على البارد وسيبه على جنب.":"Dissolve the cornstarch in the cold water and set aside.","سخّن زيت الزيتون في طاسة على نار هادية، وشوّح البصل الفريش حتى يدبل ويبقى شفافاً من غير ما يتحمر.":"Heat the olive oil in a pan over low heat. Sauté the fresh onion until softened and translucent, without browning.","ضيف الثوم الفريش والفلفل الأحمر الفريش وقلّب دقيقة حتى تطلع ريحتهم.":"Add the fresh garlic and red pepper. Stir for 1 minute until fragrant.","ضيف المانجو الفريش والكاري البودرة والبابريكا المدخنة والفلفل الحار البودرة، وقلّب حتى المانجو تطرى.":"Add the fresh mango, curry powder, smoked paprika and chilli powder. Cook until the mango softens.","ضيف خل التفاح والسكر والملح، وسيب الخليط يغلي على الهادي دقايق حتى النكهات تتجانس.":"Add the apple cider vinegar, sugar and salt. Simmer gently for a few minutes until the flavours combine.","اضرب الخليط في الخلاط حتى يبقى ناعماً، ورجّعه على النار.":"Blend the mixture until smooth, then return it to the pan.","نزّل خليط النشا بالتدريج مع التقليب المستمر حتى الصوص يتقل ويلمع.":"Gradually stir in the cornstarch mixture, stirring continuously until the sauce thickens and turns glossy.","ارفع الصوص من على النار وضيف مكعبات الثلج وقلّب حتى تدوب، عشان اللون يفضل زاهياً والقوام يظبط، وبعدين برّده قبل التقديم.":"Remove the sauce from the heat. Add the ice cubes and stir until melted to help preserve the bright colour and set the texture. Chill before serving.","تكة الشيف: النشا يتدوب في ماء بارد الأول وينزل بالتدريج مع التقليب عشان ما يكلكعش، ومكعبات الثلج في الآخر بتوقف التسوية وبتحافظ على لون المانجو الزاهي وطعمها الفريش.":"Chef's tip: Dissolve the cornstarch in cold water first and add it gradually while stirring to prevent lumps. The ice at the end stops the cooking and helps preserve the mango's bright colour and fresh flavour.","طريقة عمل صوص السماق":"Sumac Mayonnaise Sauce","مطبخ عالمي · صوصات · نحو 252.5 جرام · تحضير وتتبيل نحو 5 دقيقة · بدون طهي":"International cuisine · Sauces · Makes about 252.5 g · Prep: about 5 min · No cooking","طريقة عمل صوص السماق بالمقادير بالجرام: مايونيز وسماق ولون أحمر، صوص كريمي وردي خفيف وحبات السماق ظاهرة فيه، للمشويات والشاورما والسندويتشات.":"A light pink, creamy sumac mayonnaise with visible sumac flecks, ideal for grilled foods, shawarma and sandwiches.","سماق 2 جرام":"2 g sumac","لون أحمر 0.5 جرام":"0.5 g red food colouring","حط المايونيز في بولة نضيفة، وضيف السماق واللون الأحمر.":"Place the mayonnaise in a clean bowl and add the sumac and red food colouring.","قلّب كويس حتى اللون يبقى وردي خفيف ومتساوي، وحبات السماق تفضل باينة في الصوص.":"Stir until evenly pale pink, keeping the sumac flecks visible throughout the sauce.","تكة الشيف: قلّب السماق بالملعقة مش في الخلاط عشان حباته تفضل ظاهرة في الصوص، وضيف اللون الأحمر بالتدريج لحد ما توصل لوردي خفيف، وبرّد الصوص قبل ما يطلع عشان الطعم يركب والقوام يمسك.":"Chef's tip: Stir in the sumac by hand rather than blending so its flecks remain visible. Add the red colouring gradually for a pale pink shade, then chill before serving.","طريقة عمل صوص الثوم الكريمي زي المطاعم بالمقادير بالجرام: ثوم فريش ومايونيز وزبادي وليمون، قوام ناعم وطعم ثابت كل مرة، للشاورما والمشويات.":"A creamy, restaurant-style garlic sauce made with fresh garlic, mayonnaise, yoghurt and lemon. It has a smooth texture and a consistent flavour, perfect with shawarma and grilled dishes."});
  var supported={"index.html":true,"kibbeh-bil-laban.html":true,"spinach-pasta.html":true,"lentil-soup.html":true,"chicken-biryani.html":true,"chicken-maqluba.html":true,"asian-beef-noodles.html":true,"bbq-garlic-sauce.html":true,"beef-onion-tagine.html":true,"buffalo-wings.html":true,"cheese-sauce.html":true,"chicken-quesadilla.html":true,"chicken-tandoori.html":true,"coriander-mint-sauce.html":true,"crispy-chicken-burger.html":true,"garlic-sauce.html":true,"grilled-chicken-burger.html":true,"jareesh-najdi.html":true,"kofta-skewer.html":true,"mango-sauce.html":true,"moroccan-pastilla.html":true,"philly-cheesesteak.html":true,"rotisserie-chicken.html":true,"saleeg-taifi.html":true,"salted-caramel-cheesecake.html":true,"shish-kebab.html":true,"shish-tawook.html":true,"smash-burger.html":true,"sumac-sauce.html":true,"talbina.html":true};
  var originals=new WeakMap(),attrOriginals=new WeakMap(),english=false;
- function pageSupported(){var p=location.pathname.toLowerCase();if(p.endsWith("/wasfa-takka-preview/")||p.endsWith("/recipes/"))return true;return Object.keys(supported).some(function(k){return p.endsWith(k);});}
+ function pageSupported(){
+  var p=location.pathname.toLowerCase();
+  try{p=decodeURIComponent(p);}catch(e){}
+  p=p.replace(/\/+$/,"");
+  var file=p.split("/").pop()||"";
+  if(file===""||file==="index.html"||file==="recipes")return true;
+  if(supported[file])return true;
+  // Content-based fallback: never depend on base path / slug alone.
+  return !!(document.querySelector(".ing-sec,#recipes,.group li a[href$='.html']"));
+ }
  function scaleEnglishIngredient(source,factor){
   if(factor===1)return source;
   function fmt(n){if(Math.abs(n-Math.round(n))<0.001){var r=String(Math.round(n));return r.replace(/\B(?=(\d{3})+(?!\d))/g,",");}var fr=[[0.25,"¼"],[0.5,"½"],[0.75,"¾"]];for(var i=0;i<fr.length;i++)if(Math.abs(n-fr[i][0])<0.001)return fr[i][1];return String(Math.round(n*100)/100);}
@@ -834,7 +847,7 @@ menuBtn.addEventListener('click',function(){
   return t.replace(/(^|[^\w.])((?:\d[\d,]*(?:\.\d+)?|½|¼|¾))(\s*(?:(?:small|medium|large|fresh|dried|ripe)\s+)?)((?:g|kg|ml|l|tbsp|tsp|cups?|cloves?|eggs?|egg|slices?|pieces?|onions?|onion|lemons?|lemon|servings?|triangles?|pinches?|bunches?|heads?|stalks?|tomatoes?|carrots?|potatoes?))(?=$|[^\w])/gi,function(all,prefix,n,space,unit){return prefix+fmt(num(n)*factor)+space+unit;});
  }
  /* Garlic sauce title translation: keep this inside the translation dictionary scope. */
-  Object.assign(translations,{"طريقة عمل صوص الثوم":"Creamy Garlic Sauce","صوص الثوم":"Creamy Garlic Sauce"});
+  Object.assign(translations,{"لحم بقري":"beef","طريقة عمل صوص الثوم":"Creamy Garlic Sauce","صوص الثوم":"Creamy Garlic Sauce"});
   Object.assign(translations,{
   "وصفة وتكة":"Wasfa w Takka","وصفة وتكة | Wasfa w Takka":"Wasfa w Takka | Arabic & International Recipes",
   "كل الوصفات المكتوبة بالمقادير | وصفة وتكة":"All Written Recipes with Ingredients | Wasfa w Takka",
@@ -1075,6 +1088,15 @@ menuBtn.addEventListener('click',function(){
   if(m=key.match(/^(?:تكفي|يكفي)\s+([\d٠-٩]+(?:\s*[–-]\s*[\d٠-٩]+)?)(?:\s+أشخاص?)?$/))return "Serves "+m[1].replace(/\s+/g,"")+" people";
   if(m=key.match(/^تصنع\s+(\d+)\s+شرائح$/))return "Makes "+m[1]+" slices";
   if(m=key.match(/^(\d+(?:[.,]\d+)?)\s+كيلو\s+(.+)$/)){var kr=translatePhrase(m[2]);if(kr)return m[1]+" kg "+kr;}
+  if(m=key.match(/^(نصف|ربع|ثلاثة أرباع)\s+كيلو\s+(.+)$/)){var kr2=translatePhrase(m[2]);if(kr2)return (m[1]==="نصف"?"½":(m[1]==="ربع"?"¼":"¾"))+" kg "+kr2;}
+  var halfKilo=[["ثلاثة أرباع كيلو",0.75],["نصف كيلو",0.5],["ربع كيلو",0.25]];
+  for(var hk=0;hk<halfKilo.length;hk++){
+   if(key.indexOf(halfKilo[hk][0])!==-1){
+    var restoredKey=key.split(halfKilo[hk][0]).join("1 كيلو");
+    var baseTr=translations[restoredKey]||translatePhrase(restoredKey);
+    if(baseTr)return scaleEnglishIngredient(baseTr,halfKilo[hk][1]);
+   }
+  }
   if(m=key.match(/^قالب\s+(\d+)\s+سم$/))return m[1]+" cm pan";
   if(m=key.match(/^نحو\s+(\d+)\s+جرام$/))return "About "+m[1]+" g";
   if(m=key.match(/^(\d+)\s+دقيقة$/))return m[1]+" min";
@@ -1093,13 +1115,14 @@ menuBtn.addEventListener('click',function(){
   if(m=key.match(/^(.+?)\s*\|\s*وصفة وتكة$/)){var left=translatePhrase(m[1])||translatePhrase(m[1].replace(/^طريقة عمل\s+/,""));if(left)return left+" | Wasfa w Takka";}
 
   if(/[\u0600-\u06FF]/.test(key)&&/\d/.test(key)){
-   var skeleton=function(x){return String(x).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).replace(/\d+(?:[.,]\d+)?/g,"#");};
+   var skeleton=function(x){return String(x).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).replace(/\d+(?:[.,]\d+)?/g,"#").replace(/(كيلو(?:جرام)?|لتر|جرام|غرام|جم|ملليلتر|مل)/g,"U");};
    var sk=skeleton(key);
    if(!translatePhrase._skeletons){translatePhrase._skeletons={};Object.keys(translations).forEach(function(k){var s2=skeleton(k);if(s2.indexOf("#")!==-1&&!translatePhrase._skeletons[s2])translatePhrase._skeletons[s2]=k;});}
    var origKey=translatePhrase._skeletons[sk];
    if(origKey&&origKey!==key){
-    var origNums=origKey.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).match(/\d+(?:[.,]\d+)?/g)||[];
-    var newNums=key.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).match(/\d+(?:[.,]\d+)?/g)||[];
+    var numsWithUnits=function(x){var out=[],re=/(\d+(?:[.,]\d+)?)\s*(كيلو(?:جرام)?|لتر|جرام|غرام|جم|ملليلتر|مل)?/g,m;var y=x.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);});while(m=re.exec(y)){var v=parseFloat(m[1].replace(",","."));if(m[2]==="كيلو"||m[2]==="كيلوجرام"||m[2]==="لتر")v*=1000;out.push(String(v));}return out;};
+    var origNums=numsWithUnits(origKey);
+    var newNums=numsWithUnits(key);
     var ratio=null;
     for(var ni=0;ni<Math.min(origNums.length,newNums.length);ni++){var ov=parseFloat(origNums[ni].replace(",",".")),nv=parseFloat(newNums[ni].replace(",","."));if(ov&&Math.abs(nv/ov-1)>0.001){ratio=nv/ov;break;}}
     if(ratio)return scaleEnglishIngredient(translations[origKey],ratio);
@@ -1109,6 +1132,7 @@ menuBtn.addEventListener('click',function(){
   var remixFragments=[
    ["ملعقتان كبيرتان نشا مذابتان في ربع كوب ماء بارد (بديل البيض لتكثيف الدغميرة)","2 tbsp starch dissolved in ¼ cup cold water (egg substitute to thicken the daghmira)","البيض"],
    ["ملعقة كبيرة نشا إضافية مذابة في ملعقتين ماء بارد (بديل بياض البيض لربط اللبن)","1 tbsp extra starch dissolved in 2 tbsp cold water (egg-white substitute to bind the yogurt sauce)","بياض البيضة"],
+   ["بديل البيض المحدد في المقادير","the egg substitute listed in the ingredients","بياض البيضة"],
    ["بديل البيض المحدد في المقادير","the egg substitute listed in the ingredients","البيض"],
    ["بديل بيض مناسب للوصفة؛ راجع القوام قبل الإضافة","a suitable egg substitute for this recipe; check the texture before adding","بيض"],
    ["سمن أو زيت نباتي (أرخص، والطعم أخف شوية)","ghee or vegetable oil (cheaper, slightly lighter flavour)","زبدة"],
@@ -1124,9 +1148,11 @@ menuBtn.addEventListener('click',function(){
    if(key.indexOf(frag[0])!==-1){
     var restored=key.split(frag[0]).join(frag[2]);
     var base=translations[restored]||translatePhrase(restored);
+    if(!base&&restored.indexOf("كريمة")!==-1){var alt=restored.replace("كريمة","كريمة طبخ");base=translations[alt]||translatePhrase(alt);}
     if(!base){var factors=[2,0.5,3,1/3];for(var fj=0;fj<factors.length&&!base;fj++){var f=factors[fj];var variant=restored.replace(/\d+(?:\.\d+)?/g,function(num){var v=parseFloat(num)/f;return String(Math.round(v*100)/100);});var vb=translations[variant];if(vb)base=scaleEnglishIngredient(vb,f);}}
     if(base){
      var enWord={"البيض":"the egg","بياض البيضة":"the egg white","بيض":"egg","زبدة":"butter","سمن بلدي":"baladi ghee","صنوبر":"pine nuts","بيكان":"pecans","كريمة":"cream","جبن كريمي":"cream cheese","زعفران":"saffron"}[frag[2]];
+     if(frag[2]==="كريمة"&&base.toLowerCase().indexOf("cooking cream")!==-1)enWord="cooking cream";
      if(enWord&&base.toLowerCase().indexOf(enWord)!==-1){
       var idx=base.toLowerCase().indexOf(enWord);
       return base.slice(0,idx)+frag[1]+base.slice(idx+enWord.length);
@@ -1149,13 +1175,20 @@ menuBtn.addEventListener('click',function(){
   var map=english?{"كيف تقيّمنا؟":"How would you rate us?","شكراً لملاحظاتك!":"Thank you for your feedback!","المتوسط:":"Average:","تقييمات)":"votes)","مدعوم من":"Powered by"}:{"How would you rate us?":"كيف تقيّمنا؟","Thank you for your feedback!":"شكراً لملاحظاتك!","Average:":"المتوسط:","votes)":"تقييمات)","Powered by":"مدعوم من"};
   var walker=document.createTreeWalker(w,NodeFilter.SHOW_TEXT),nodes=[],n;
   while(n=walker.nextNode())nodes.push(n);
-  nodes.forEach(function(node){var raw=node.nodeValue,key=raw.trim();if(map[key]){var out=raw.replace(key,map[key]);if(node.nodeValue!==out)node.nodeValue=out;}});
+  nodes.forEach(function(node){var out=node.nodeValue;Object.keys(map).forEach(function(k){out=out.split(k).join(map[k]);});
+   if(!english){out=out.replace(/\bAverage\s*:/g,"المتوسط:").replace(/\bvotes\b/g,"تقييمات").replace(/Powered by/g,"مدعوم من").replace(/How would you rate us\?/g,"كيف تقيّمنا؟").replace(/Thank you for your feedback!/g,"شكراً لملاحظاتك!");}
+   else{out=out.replace(/المتوسط\s*:/g,"Average:").replace(/تقييمات/g,"votes").replace(/مدعوم من/g,"Powered by").replace(/كيف تقيّمنا؟/g,"How would you rate us?").replace(/شكراً لملاحظاتك!/g,"Thank you for your feedback!");}
+   if(node.nodeValue!==out)node.nodeValue=out;});
  }
   function translateTextNode(node,toEnglish){
   if(!node||!node.nodeValue)return;var raw=node.nodeValue,key,translated,state=originals.get(node);
   if(!raw.trim())return;
   if(!state){state={source:raw,last:raw};originals.set(node,state);}
-  else if(raw!==state.last){if(/[؀-ۿ]/.test(raw)||!/[؀-ۿ]/.test(state.source))state.source=raw;}
+  else if(raw!==state.last){
+   var skel=function(x){return String(x).replace(/[\d½¼¾]+(?:[.,]\d+)?/g,"#");};
+   if(toEnglish&&!/[\u0600-\u06FF]/.test(raw)&&!/[\u0600-\u06FF]/.test(state.last)&&skel(raw)===skel(state.last)){state.last=raw;return;}
+   if(/[\u0600-\u06FF]/.test(raw)||!/[\u0600-\u06FF]/.test(state.source))state.source=raw;
+  }
   var source=state.source;key=source.trim();
   var leading=source.match(/^\s*/)[0],trailing=source.match(/\s*$/)[0];
   translated=translatePhrase(key);
@@ -1208,7 +1241,11 @@ menuBtn.addEventListener('click',function(){
   var attrs=["alt","aria-label","title","placeholder"],nodes=[];
   if(root.nodeType===1)nodes.push(root);
   if(root.querySelectorAll)nodes=nodes.concat(Array.prototype.slice.call(root.querySelectorAll("[alt],[aria-label],[title],[placeholder]")));
-  nodes.forEach(function(el){attrs.forEach(function(a){if(!el.hasAttribute(a))return;var v=el.getAttribute(a);if(!attrOriginals.has(el))attrOriginals.set(el,{});var store=attrOriginals.get(el);if(!(a in store))store[a]=v;var original=store[a];var tr=translatePhrase(original);el.setAttribute(a,toEnglish&&tr?tr:original);});});
+  nodes.forEach(function(el){attrs.forEach(function(a){if(!el.hasAttribute(a))return;
+   if(a==="aria-label"&&el.classList&&el.classList.contains("ing-check")){
+    var li=el.closest("li");var liText=li?li.textContent.trim():"";
+    if(liText){var want=toEnglish?("I have: "+liText):("عندي "+liText);if(el.getAttribute(a)!==want)el.setAttribute(a,want);return;}
+   }var v=el.getAttribute(a);if(!attrOriginals.has(el))attrOriginals.set(el,{});var store=attrOriginals.get(el);if(!(a in store)||(/[\u0600-\u06FF]/.test(v)&&v!==store[a]))store[a]=v;var original=store[a];var tr=translatePhrase(original);var next=toEnglish&&tr?tr:original;if(el.getAttribute(a)!==next)el.setAttribute(a,next);});});
  }
  function translateTree(root,toEnglish){
   if(root.nodeType===3){translateTextNode(root,toEnglish);return;}
@@ -1221,9 +1258,16 @@ menuBtn.addEventListener('click',function(){
   try{sessionStorage.setItem("wt-language",language);}catch(e){}
  }
  function getLanguagePreference(){
+  try{var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ar")return q;}catch(e){}
   try{var saved=localStorage.getItem("wt-language");if(saved==="en"||saved==="ar")return saved;}catch(e){}
   try{var sessionSaved=sessionStorage.getItem("wt-language");if(sessionSaved==="en"||sessionSaved==="ar")return sessionSaved;}catch(e){}
   return "ar";
+ }
+ function reflectLanguageInUrl(language){
+  try{
+   var u=new URL(location.href);
+   if(u.searchParams.get("lang")!==language){u.searchParams.set("lang",language);history.replaceState(history.state,"",u.toString());}
+  }catch(e){}
  }
  function setLanguage(toEnglish,userInitiated){
   var nextLanguage=!!toEnglish;
@@ -1242,7 +1286,8 @@ menuBtn.addEventListener('click',function(){
   if(hint)hint.textContent=english?"English is translated inside the site, without leaving the page.":"الترجمة الإنجليزية داخل الموقع، بدون مغادرة الصفحة.";
   document.title=english?(translatePhrase(originalTitle)||originalTitle):originalTitle;
   localizeRatingWidget();
-  saveLanguagePreference(english?"en":"ar");
+  saveLanguagePreference(english?"en":"ar");reflectLanguageInUrl(english?"en":"ar");
+  var wa=document.getElementById("waShare");if(wa){var h1=document.querySelector("h1");var shareTitle=h1?h1.textContent.trim():document.title;wa.href="https://wa.me/?text="+encodeURIComponent(shareTitle+" — "+(english?"Wasfa w Takka":"وصفة وتكة")+"\n"+location.href);}
    if(window.DISQUS&&typeof window.DISQUS.reset==="function"){
     var disqusSlug=location.pathname.split("/").pop().replace(/\.html?$/i,"");
     window.DISQUS.reset({reload:true,config:function(){
@@ -1251,12 +1296,13 @@ menuBtn.addEventListener('click',function(){
      this.language=english?"en":"ar";
     }});
    }
+  if(userInitiated)window.dispatchEvent(new CustomEvent("wt:language-changed",{detail:{language:english?"en":"ar"}}));
  }
  function init(){
   var old=document.getElementById("wasfa-translate");if(!old){old=document.createElement("div");old.id="wasfa-translate";var host=document.querySelector("header")||document.body;host.insertBefore(old,host.firstChild);}var supportedPage=pageSupported();old.dataset.previewEnhanced="1";
   old.innerHTML='<button type="button" class="wt-globe" aria-label="Switch to English">🌐 English</button><section class="wt-panel" id="wasfa-language-panel" hidden><p class="wt-heading">لغة الموقع / Site language</p><p class="wt-hint">الترجمة الإنجليزية داخل الموقع، بدون مغادرة الصفحة.</p><div class="wt-languages"><button type="button" class="wt-language wt-en" '+(supportedPage?'':'disabled')+'>English</button><button type="button" class="wt-language wt-ar">العربية</button></div><p class="wt-status" aria-live="polite">'+(supportedPage?'اختَر English لعرض الصفحة بالإنجليزية.':'الترجمة الإنجليزية غير متاحة في الصفحة دي.')+'</p></section>';
   var style=document.createElement("style");
-  style.textContent='#wasfa-translate{position:relative;display:block;width:100%;max-width:100%;margin:10px 0;z-index:50;direction:rtl;box-sizing:border-box}#wasfa-translate .wt-globe{min-height:42px;border:1px solid #c9a227;border-radius:999px;background:#171008;color:#f5e6b8;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer}#wasfa-translate .wt-panel{position:absolute;top:calc(100% + 8px);inset-inline-start:0;width:min(320px,calc(100vw - 24px));padding:14px;border:1px solid #c9a227;border-radius:14px;background:#1a1408;color:#f5e6b8;box-sizing:border-box;z-index:10030;box-shadow:0 12px 32px #0005}#wasfa-translate .wt-heading{font-weight:800;margin:0 0 8px}#wasfa-translate .wt-hint,#wasfa-translate .wt-status{font-size:13px;line-height:1.7;margin:8px 0;overflow-wrap:anywhere}#wasfa-translate .wt-languages{display:flex;gap:8px}#wasfa-translate .wt-language{flex:1;min-height:40px;border:1px solid #c9a227;border-radius:9px;background:#2b1c0b;color:#fff0cf;font:inherit;font-weight:800;cursor:pointer}#wasfa-translate .wt-language:disabled{opacity:.45;cursor:not-allowed}html[lang="en"] body,html[lang="en"] main,html[lang="en"] header,html[lang="en"] footer{direction:ltr!important;text-align:left!important}html[lang="en"] .rating-box{direction:ltr!important;text-align:left!important}html[lang="ar"] .rating-box{direction:rtl!important;text-align:right!important}html[lang="en"] .meta,html[lang="en"] .tip,html[lang="en"] .ing-sec,html[lang="en"] main section{direction:ltr!important;text-align:left!important}html[lang="en"] .btns,html[lang="en"] .recipe-actions,html[lang="en"] .plat-nav{direction:ltr!important}html[lang="en"] #wasfa-translate{direction:ltr!important}html[lang="en"] #wasfa-translate .wt-panel{text-align:left;inset-inline-start:0}html[lang="en"] ul,html[lang="en"] ol{padding-inline-start:1.5rem!important;padding-inline-end:0!important}@media(max-width:760px){#wasfa-translate{position:relative;top:auto;left:auto;width:auto;margin:10px;z-index:50}}#wasfa-translate .wt-globe{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;padding:9px 17px;border:1px solid rgba(255,211,92,.85);background:linear-gradient(145deg,#2b1c0b,#171008);color:#ffe7a6;box-shadow:0 5px 18px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08);font-size:.94rem;letter-spacing:.01em;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}#wasfa-translate .wt-globe:hover{transform:translateY(-1px);border-color:#ffe08a;box-shadow:0 8px 22px rgba(0,0,0,.3),0 0 0 3px rgba(232,184,75,.12)}#wasfa-translate .wt-globe:active{transform:scale(.98)}#wasfa-translate .wt-globe:focus-visible,#wasfa-translate .wt-language:focus-visible{outline:3px solid #ffd35c;outline-offset:3px}#wasfa-translate .wt-panel{border-color:rgba(255,211,92,.72);border-radius:18px;background:linear-gradient(155deg,#2a1b0b,#171008);box-shadow:0 16px 38px rgba(0,0,0,.38);backdrop-filter:blur(12px)}#wasfa-translate .wt-heading{font-size:1rem;color:#ffe08a}#wasfa-translate .wt-language{min-height:44px;border-radius:12px;background:#211609;border-color:rgba(232,184,75,.5);transition:background .18s ease,border-color .18s ease,transform .18s ease}#wasfa-translate .wt-language:hover:not(:disabled){border-color:#ffd35c;transform:translateY(-1px)}html[lang="en"] #wasfa-translate .wt-en,html[lang="ar"] #wasfa-translate .wt-ar{background:linear-gradient(135deg,#f3c75d,#d99a27);border-color:#ffe08a;color:#241605;box-shadow:0 3px 10px rgba(232,184,75,.2)}@media(prefers-reduced-motion:reduce){#wasfa-translate .wt-globe,#wasfa-translate .wt-language{transition:none}#wasfa-translate .wt-globe:hover,#wasfa-translate .wt-language:hover{transform:none}}';
+  style.textContent='#wasfa-translate{position:relative;display:block;width:auto;max-width:100%;margin:10px;box-sizing:border-box;z-index:50;direction:rtl;box-sizing:border-box}#wasfa-translate .wt-globe{min-height:42px;border:1px solid #c9a227;border-radius:999px;background:#171008;color:#f5e6b8;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer}#wasfa-translate .wt-panel{position:static;width:min(420px,100%);margin-top:8px;padding:14px;border:1px solid #c9a227;border-radius:14px;background:#1a1408;color:#f5e6b8;box-sizing:border-box;z-index:10030;box-shadow:0 12px 32px #0005}#wasfa-translate .wt-heading{font-weight:800;margin:0 0 8px}#wasfa-translate .wt-hint,#wasfa-translate .wt-status{font-size:13px;line-height:1.7;margin:8px 0;overflow-wrap:anywhere}#wasfa-translate .wt-languages{display:flex;gap:8px}#wasfa-translate .wt-language{flex:1;min-height:40px;border:1px solid #c9a227;border-radius:9px;background:#2b1c0b;color:#fff0cf;font:inherit;font-weight:800;cursor:pointer}#wasfa-translate .wt-language:disabled{opacity:.45;cursor:not-allowed}html[lang="en"] body,html[lang="en"] main,html[lang="en"] header,html[lang="en"] footer{direction:ltr!important;text-align:left!important}html[lang="en"] .rating-box{direction:ltr!important;text-align:left!important}html[lang="ar"] .rating-box{direction:rtl!important;text-align:right!important}html[lang="en"] .meta,html[lang="en"] .tip,html[lang="en"] .ing-sec,html[lang="en"] main section{direction:ltr!important;text-align:left!important}html[lang="en"] .btns,html[lang="en"] .recipe-actions,html[lang="en"] .plat-nav{direction:ltr!important}html[lang="en"] #wasfa-translate{direction:ltr!important}html[lang="en"] #wasfa-translate .wt-panel{text-align:left}html[lang="en"] ul,html[lang="en"] ol{padding-inline-start:1.5rem!important;padding-inline-end:0!important}@media(max-width:760px){#wasfa-translate{position:relative;top:auto;left:auto;width:auto;margin:10px;z-index:50}}#wasfa-translate .wt-globe{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;padding:9px 17px;border:1px solid rgba(255,211,92,.85);background:linear-gradient(145deg,#2b1c0b,#171008);color:#ffe7a6;box-shadow:0 5px 18px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08);font-size:.94rem;letter-spacing:.01em;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}#wasfa-translate .wt-globe:hover{transform:translateY(-1px);border-color:#ffe08a;box-shadow:0 8px 22px rgba(0,0,0,.3),0 0 0 3px rgba(232,184,75,.12)}#wasfa-translate .wt-globe:active{transform:scale(.98)}#wasfa-translate .wt-globe:focus-visible,#wasfa-translate .wt-language:focus-visible{outline:3px solid #ffd35c;outline-offset:3px}#wasfa-translate .wt-panel{border-color:rgba(255,211,92,.72);border-radius:18px;background:linear-gradient(155deg,#2a1b0b,#171008);box-shadow:0 16px 38px rgba(0,0,0,.38);backdrop-filter:blur(12px)}#wasfa-translate .wt-heading{font-size:1rem;color:#ffe08a}#wasfa-translate .wt-language{min-height:44px;border-radius:12px;background:#211609;border-color:rgba(232,184,75,.5);transition:background .18s ease,border-color .18s ease,transform .18s ease}#wasfa-translate .wt-language:hover:not(:disabled){border-color:#ffd35c;transform:translateY(-1px)}html[lang="en"] #wasfa-translate .wt-en,html[lang="ar"] #wasfa-translate .wt-ar{background:linear-gradient(135deg,#f3c75d,#d99a27);border-color:#ffe08a;color:#241605;box-shadow:0 3px 10px rgba(232,184,75,.2)}@media(prefers-reduced-motion:reduce){#wasfa-translate .wt-globe,#wasfa-translate .wt-language{transition:none}#wasfa-translate .wt-globe:hover,#wasfa-translate .wt-language:hover{transform:none}}';
   document.head.appendChild(style);
   var panel=old.querySelector(".wt-panel"),toggle=old.querySelector(".wt-globe");
   toggle.addEventListener("click",function(){panel.hidden=!panel.hidden;toggle.setAttribute("aria-expanded",panel.hidden?"false":"true");});
@@ -1265,9 +1311,27 @@ menuBtn.addEventListener('click',function(){
   document.addEventListener("click",function(e){if(!old.contains(e.target))panel.hidden=true;});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){panel.hidden=true;toggle.focus();}});
   if(getLanguagePreference()==="en"&&supportedPage)setLanguage(true);
-  var ratingHost=document.getElementById("tiklocker-rating-widget");
-  if(ratingHost)new MutationObserver(function(){localizeRatingWidget();}).observe(ratingHost,{childList:true,subtree:true,characterData:true});
-  new MutationObserver(function(records){if(!english)return;records.forEach(function(rec){if(rec.type==="characterData"){translateTextNode(rec.target,true);return;}rec.addedNodes.forEach(function(n){if(n.nodeType===1||n.nodeType===3)translateTree(n,true);});});}).observe(document.body,{childList:true,characterData:true,subtree:true});
+  new MutationObserver(function(records){
+   records=records.slice().sort(function(a,b){return (a.type==="attributes"?1:0)-(b.type==="attributes"?1:0);});
+   records.forEach(function(rec){
+    if(rec.type==="attributes"){
+     if(english&&rec.target.nodeType===1)translateAttributes(rec.target,true);
+     return;
+    }
+    if(rec.type==="characterData"){if(english)translateTextNode(rec.target,true);return;}
+    rec.addedNodes.forEach(function(n){
+     if(n.nodeType===1&&(n.id==="tiklocker-rating-widget"||n.querySelector&&n.querySelector("#tiklocker-rating-widget")))localizeRatingWidget();
+     if(english&&(n.nodeType===1||n.nodeType===3))translateTree(n,true);
+    });
+   });
+   localizeRatingWidget();
+  }).observe(document.body,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["alt","aria-label","title","placeholder"]});
+  window.addEventListener("pageshow",function(ev){
+   if(!ev.persisted)return;
+   var pref=getLanguagePreference();
+   if(supportedPage&&(pref==="en")!==english)setLanguage(pref==="en",true);
+   else if(supportedPage)setLanguage(english,true);
+  });
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
@@ -1282,7 +1346,7 @@ var M={
 "صلوا على النبي ﷺ واشتركوا ليصلكم جديد الوصفات":"Subscribe to get every new recipe"
 };
 function fix(){
-if(!document.getElementById("wt-phone-fix")){var s=document.createElement("style");s.id="wt-phone-fix";s.textContent="#wasfa-translate{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;inset-inline-start:auto!important;width:auto!important;max-width:calc(100vw - 20px)!important;margin:10px!important;z-index:50!important;pointer-events:auto!important;touch-action:manipulation}#wasfa-translate button{pointer-events:auto!important;touch-action:manipulation;position:relative;z-index:51!important}#wasfa-translate .wt-panel{pointer-events:auto!important;touch-action:manipulation;top:calc(100% + 8px)!important;bottom:auto!important;left:0!important;right:auto!important;inset-inline-start:0!important;max-width:calc(100vw - 24px)!important;z-index:51!important}";document.head.appendChild(s);}
+if(!document.getElementById("wt-phone-fix")){var s=document.createElement("style");s.id="wt-phone-fix";s.textContent="#wasfa-translate{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;inset-inline-start:auto!important;width:auto!important;max-width:calc(100vw - 20px)!important;margin:10px!important;z-index:50!important;pointer-events:auto!important;touch-action:manipulation}#wasfa-translate button{pointer-events:auto!important;touch-action:manipulation;position:relative;z-index:51!important}#wasfa-translate .wt-panel{pointer-events:auto!important;touch-action:manipulation;position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;inset-inline-start:auto!important;width:min(420px,100%)!important;max-width:100%!important;margin-top:8px!important;box-sizing:border-box!important;z-index:51!important}";document.head.appendChild(s);}
 if(document.documentElement.lang!=="en"&&!document.body.classList.contains("wt-english"))return;
 var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
 while(n=w.nextNode()){var t=n.nodeValue.trim();if(M[t])n.nodeValue=n.nodeValue.replace(t,M[t]);}
