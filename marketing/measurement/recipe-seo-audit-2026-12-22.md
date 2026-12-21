@@ -56,3 +56,19 @@ The revisions describe ingredients and techniques already present in each recipe
 ## Verification boundary
 
 This was a repository markup audit, not a live-browser, Google Search Console, Rich Results Test, social-card preview, or indexing test. It does not prove current search visibility, click-through rate, or ranking. No files were changed beyond adding this report.
+
+
+## Coverage update — 22 December 2026 (two additional recipe pages)
+
+The development branch now contains 35 recipe HTML pages (excluding `recipes/index.html`), rather than the 33-page baseline audited above. The two additional pages were individually re-read:
+
+| Page | Title / metadata | Canonical | Recipe JSON-LD | Social image |
+|---|---|---|---:|---|
+| `recipes/grilled-chicken-garlic-lemon.html` | Dish-led title and specific description | Matches public recipe URL | 1 node | Recipe-specific `assets/grilled-chicken.jpg` |
+| `recipes/crispy-chicken-broast.html` | Dish-led title and specific description | Matches public recipe URL | 1 node | Recipe-specific `assets/broast-chicken.jpg` |
+
+Both pages therefore pass this limited source-level presence check for title, meta description, canonical, one Recipe node, and Open Graph image. The previous 33-page audit results remain the historical baseline; this update does not claim a fresh exhaustive re-audit of all 35 pages.
+
+The new pages are linked from the chicken category, and the grilled-chicken page is also linked from the grills category; the recipe index ItemList now contains 35 entries. Browser rendering, Rich Results Test, social-card preview, live indexing, and search performance remain unverified here.
+
+No `main` or production files were changed.
