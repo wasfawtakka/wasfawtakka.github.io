@@ -97,3 +97,18 @@ Markup-level comparison of visible recipe cards against the single JSON-LD `Item
 No card-to-ItemList count mismatch or missing recipe destination was found on these three pages. `recipes/index.html` has one ItemList with 33 entries; its separate social-preview image gap is documented above.
 
 This was a source-markup audit only. It does not establish browser rendering, mobile layout, Google indexing, or search performance.
+
+
+## Current-state correction — 22 December 2026 (after chicken recipe pages)
+
+The earlier follow-up sections above are historical snapshots and are superseded for the two chicken cards by the verified development-branch state below:
+
+- `chicken.html` now links the grilled-chicken card to `recipes/grilled-chicken-garlic-lemon.html` and the crispy-broast card to `recipes/crispy-chicken-broast.html`. Both links are real recipe destinations; the former Instagram/"coming soon" gap is resolved in source.
+- `chicken.html` currently exposes 12 Recipe ItemList entries. Its card/link markup includes both new dedicated destinations.
+- `grills.html` currently exposes 5 Recipe ItemList entries, including `recipes/grilled-chicken-garlic-lemon.html`.
+- `recipes/index.html` currently exposes 35 Recipe ItemList entries (up from the historical 33-entry snapshot), including both new chicken pages.
+- Both new pages were re-read directly: each has a distinct page title, canonical URL on the public site domain, meta description, one Recipe JSON-LD node, and a recipe-specific Open Graph image.
+
+This is a source-markup verification on `design/phase-1-home-refresh`; it does not establish mobile rendering, social-card rendering, Google indexing, ranking, or traffic. The historical findings above are retained to preserve the audit trail, but the chicken-card destination issue is no longer current.
+
+No `main` or production files were changed.
