@@ -235,3 +235,6 @@
 /* preview review: keep footer clear of fixed bottom nav */
 footer{padding-bottom:7rem!important}
 .blessing{text-align:center!important}
+/* alignment spacing fix dec21 */
+p{max-width:100%;padding-inline:1rem;box-sizing:border-box}
+a,button,span,strong,b{word-spacing:normal}
