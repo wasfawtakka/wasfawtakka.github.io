@@ -1,5 +1,5 @@
 /* وصفة وتكة — ريمكس التكة + قراءة صوتية + منيو */
-window.__wtPlusVersion="20261221x";
+window.__wtPlusVersion="20261221y";
 (function(){
 "use strict";
 var CATALOG=[{"slug": "saleeg-taifi", "title": "السليق الطائفي"}, {"slug": "jareesh-najdi", "title": "الجريش النجدي"}, {"slug": "moroccan-pastilla", "title": "البسطيلة المغربية"}, {"slug": "kibbeh-bil-laban", "title": "الكبة باللبن"}, {"slug": "chicken-biryani", "title": "برياني الدجاج"}, {"slug": "salted-caramel-cheesecake", "title": "تشيز كيك الكراميل المملح"}, {"slug": "lentil-soup", "title": "شوربة العدس الأصفر"}, {"slug": "beef-onion-tagine", "title": "طاجن لحمة بالبصل"}, {"slug": "talbina", "title": "التلبينة النبوية"}, {"slug": "buffalo-wings", "title": "أجنحة البافلو"}, {"slug": "asian-beef-noodles", "title": "نودلز اللحم الآسيوية"}, {"slug": "chicken-maqluba", "title": "المقلوبة الملكية"}, {"slug": "chicken-quesadilla", "title": "كاساديا الدجاج"}, {"slug": "smash-burger", "title": "سماش برجر البيت"}, {"slug": "grilled-chicken-burger", "title": "برجر الدجاج المشوي"}, {"slug": "kofta-skewer", "title": "كفتة لا تفك من السيخ"}, {"slug": "spinach-pasta", "title": "مكرونة بصوص السبانخ"}, {"slug": "crispy-chicken-burger", "title": "البرجر الكرسبي"}, {"slug": "philly-cheesesteak", "title": "فيلي تشيز ستيك"}, {"slug":"chicken-tandoori","title":"دجاج تندوري"},{"slug":"garlic-sauce","title":"صوص الثوم"},{"slug":"mango-sauce","title":"صوص المانجو"},{"slug":"bbq-garlic-sauce","title":"صوص باربكيو بالثوم"},{"slug":"coriander-mint-sauce","title":"صوص الكزبرة والنعناع"},{"slug":"sumac-sauce","title":"صوص السماق"},{"slug":"cheese-sauce","title":"صوص الجبنة"},{"slug":"shish-tawook","title":"شيش طاووق"},{"slug":"rotisserie-chicken","title":"دجاج مشوي"},{"slug":"shish-kebab","title":"شيش كباب"}];
@@ -192,14 +192,14 @@ menuBtn.addEventListener('click',function(){
         return fetch(url,{cache:"no-store",redirect:"follow"}).then(function(response){
           if(!response.ok)return null;
           return response.text().then(function(html){
-            var canonicalTag=html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])([^>]*)>/i);
-            var canonicalHref=canonicalTag&&(canonicalTag[1].match(/\\bhref=["']([^"']+)["']/i)||[])[1];
+            var canonicalTag=html.match(/<link\b(?=[^>]*\brel=["']canonical["'])([^>]*)>/i);
+            var canonicalHref=canonicalTag&&(canonicalTag[1].match(/\bhref=["']([^"']+)["']/i)||[])[1];
             var canonicalSlug=canonicalHref?slugOf(canonicalHref):"";
-            var heading=/<h1[\\s>]/i.test(html);
-            var recipeSchema=/"@type"\\s*:\\s*"Recipe"/.test(html);
+            var heading=/<h1[\s>]/i.test(html);
+            var recipeSchema=/"@type"\s*:\s*"Recipe"/.test(html);
             if(!expectedSlug||canonicalSlug!==expectedSlug||!heading||!recipeSchema)return null;
-            var imageTag=html.match(/<meta\\b(?=[^>]*\\bproperty=["']og:image["'])([^>]*)>/i);
-            var pageImage=imageTag&&(imageTag[1].match(/\\bcontent=["']([^"']+)["']/i)||[])[1];
+            var imageTag=html.match(/<meta\b(?=[^>]*\bproperty=["']og:image["'])([^>]*)>/i);
+            var pageImage=imageTag&&(imageTag[1].match(/\bcontent=["']([^"']+)["']/i)||[])[1];
             return {item:item,image:pageImage||item.img};
           });
         }).catch(function(){return null;});
