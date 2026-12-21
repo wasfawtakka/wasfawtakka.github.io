@@ -254,3 +254,6 @@ html[lang="en"] .card:hover .watch .arrow,html[lang="en"] .subscribe-link:hover 
 .card-body p:not(.card-meta),.group-card .group-count,.plat-card .handle{color:#4a3421!important;opacity:1!important}
 @media (prefers-color-scheme:dark){.card-body p:not(.card-meta),.group-card .group-count,.plat-card .handle{color:#e8d2ae!important}}
 section p{color:#5a4632!important;opacity:1!important}
+.wt-quick-copy{align-items:flex-end;text-align:right}
+html[lang="en"] .wt-quick-copy{align-items:flex-start;text-align:left}
+p,section p,.section-sub{color:#5a4632!important;opacity:1!important}
