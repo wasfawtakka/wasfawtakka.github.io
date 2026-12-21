@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl"><head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EHTFY88718"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EHTFY88718');</script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>قائمة مشترياتي | وصفة وتكة</title><meta name="description" content="قائمة مشترياتك من وصفات وصفة وتكة: اجمع المقادير وعلّم على اللي اشتريته وانسخها أو شاركها.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قائمة مشترياتي | وصفة وتكة</title><meta property="og:title" content="قائمة مشترياتي | وصفة وتكة"><meta property="og:description" content="قائمة مشترياتك من وصفات وصفة وتكة: اجمع المقادير وعلّم على اللي اشتريته وانسخها أو شاركها."><meta property="og:type" content="website"><meta property="og:url" content="https://wasfawtakka.github.io/shopping.html"><meta property="og:site_name" content="وصفة وتكة"><meta name="description" content="قائمة مشترياتك من وصفات وصفة وتكة: اجمع المقادير وعلّم على اللي اشتريته وانسخها أو شاركها.">
 <link rel="canonical" href="https://wasfawtakka.github.io/shopping.html">
 <link rel="icon" type="image/png" href="favicon.png"><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#171008;color:#f5ead2;line-height:1.9}
 a{color:#e8b84b}header,main,footer{max-width:860px;margin:auto;padding:20px}
@@ -38,42 +38,81 @@ footer .brandline{display:flex;justify-content:center;gap:.38em;font-weight:900;
 footer .brandline b{color:#e8b84b}
 footer p{margin:.35rem auto;max-width:36rem}
 @media(max-width:420px){.btn{padding:11px 16px}}
+
+@media(max-width:760px){
+ body{padding-top:0!important;padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))!important}
+ #wasfa-translate{position:fixed!important;top:auto!important;bottom:calc(7.25rem + env(safe-area-inset-bottom,0px))!important;left:10px!important;right:auto!important;z-index:10020!important}
+ #wasfa-translate .wt-globe{min-height:44px!important;padding:9px 13px!important}
+ #wasfa-translate .wt-panel{position:absolute!important;top:auto!important;bottom:calc(100% + 8px)!important;left:0!important;right:auto!important;width:min(300px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:55vh!important;overflow:auto!important;overflow-wrap:anywhere!important;word-break:normal!important;box-sizing:border-box!important}
+ #wasfa-translate .wt-hint{white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
+ header,main,footer{padding:14px 16px}
+ h1{font-size:clamp(1.3rem,5vw,1.6rem);line-height:1.3;margin:.2em 0}
+ .btns{gap:10px;align-items:stretch}
+ .btns .btn{min-height:46px;padding:8px 12px;font-size:.92rem;white-space:normal;flex:1 1 calc(50% - 8px);display:inline-flex;justify-content:center;align-items:center;line-height:1.4}
+ .btns #clearBtn{flex-basis:100%}
+ .plat-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+ .plat-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;background:#211609;border:1px solid #4a3517;border-radius:12px;text-align:center;overflow-wrap:anywhere}
+ #shopList{overflow-wrap:anywhere}
+ #shopList input{accent-color:#e8b84b}
+ #shopMsg{color:#f0dfbf}
+ .meta{color:#e2cba7}
+ input::placeholder,textarea::placeholder{color:#cbb89a;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(max-width:760px){.btn:disabled{opacity:.38;filter:grayscale(1);cursor:not-allowed;box-shadow:none}}
 </style>
-<link rel="stylesheet" href="assets/takka-plus.css"></head><body>
-<header><div class="top"><a class="brand" href="./">وصفه <b>وتكه</b></a><a href="./">كل الوصفات ←</a></div></header>
+<link rel="stylesheet" href="assets/takka-plus.css?v=20261221w">  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261221w">
+  <script src="assets/takka-mobile-nav.js?v=20261221w" defer></script>
+</head><body>
+<header><div class="top"><a class="brand" href="./">وصفة <b>وتكة</b></a><a href="./">كل الوصفات ←</a></div></header>
 <main><h1>قائمة مشترياتي</h1><p class="meta">المقادير اللي ضفتها من صفحات الوصفات، علّم على اللي اشتريته.</p>
 <section><div id="shopList"></div>
 <div class="btns"><button class="btn" id="copyBtn" type="button">انسخ القائمة</button>
 <button class="btn alt" id="shareBtn" type="button">شارك القائمة</button>
 <button class="btn alt" id="clearBtn" type="button">امسح القائمة</button></div>
-<p id="shopMsg"></p></section>
+<p id="shopMsg" aria-live="polite"></p></section>
 <nav class="plat-nav" aria-label="تابع وصفة وتكة على كل المنصات"><a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">قناة تيليجرام</a>
-    <a href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24" rel="noopener">قناة واتساب</a><a href="https://x.com/wasfawtakka" target="_top" rel="noopener"><bdi>X</bdi></a><a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener"><bdi>Pinterest</bdi></a><a href="https://cookpad.com/sa/مستخدمين/117649430" target="_top" rel="noopener"><bdi>Cookpad</bdi></a></nav></main><footer><div class="brandline"><span>وصفه</span><b>وتكه</b></div><p>صلوا على النبي ﷺ</p><p>للتواصل مع البراند، تابعنا عبر منصات «وصفة وتكة» الرسمية في الروابط اللي فوق، وانضم لقناة تيليجرام.</p><p>© <span class="year-now">2026</span> وصفة وتكة <bdi>Wasfa w Takka</bdi> — جميع الحقوق محفوظة.</p><p class="foot-links"><a href="about.html">من نحن</a> · <a href="contact.html">تواصل معنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="winter-soups.html">شوربات شتوية</a> · <a href="quick-dinner.html">عشاء سريع</a> · <a href="budget-recipes.html">وصفات اقتصادية</a></p>
+    <a href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24" rel="noopener">قناة واتساب</a><a href="https://x.com/wasfawtakka" target="_top" rel="noopener"><bdi>X</bdi></a><a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener"><bdi>Pinterest</bdi></a></nav></main><footer><div class="brandline"><span>وصفة</span> <b>وتكة</b></div><p>صلوا على النبي ﷺ</p><p>للتواصل مع البراند، تابعنا عبر منصات «وصفة وتكة» الرسمية في الروابط اللي فوق، وانضم لقناة تيليجرام.</p><p>© 2026 وصفة وتكة — جميع الحقوق محفوظة.</p><p class="foot-links"><a href="about.html">من نحن</a> · <a href="contact.html">تواصل معنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="winter-soups.html">شوربات شتوية</a> · <a href="quick-dinner.html">عشاء سريع</a> · <a href="budget-recipes.html">وصفات اقتصادية</a></p>
 </footer>
-<script src="assets/takka-plus.js?v=20261220d" defer></script>
+<script src="assets/takka-plus.js?v=20261221w" defer></script>
 <script>
 var KEY="wasfa-shopping";
-function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
+function load(){
+ var flat=[];try{var raw=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(raw))flat=raw;}catch(e){}
+ /* Merge grouped recipe-page storage, matching ingredients independently of amount/unit. */
+ function ingredientKey(value){
+  return String(value||"").toLowerCase()
+   .replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);})
+   .replace(/[ً-ٰٟـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي")
+   .replace(/^(?:نصف|ربع|ثلاثة\s+أرباع|\d+(?:[.,]\d+)?(?:\s*(?:إلى|–|-)\s*\d+(?:[.,]\d+)?)?)\s*(?:كيلو\s*جرام|كيلوجرام|كيلو|كجم|جرام|جم|ملليلتر|مل|لتر|ملعقة\s+(?:كبيرة|صغيرة|طعام|شاي)|ملاعق(?:\s+(?:كبيرة|صغيرة))?|ملعقة|ملاعق|أكواب|كوب|فصوص|فص|ورقات|ورقة|بصلات|بصلة|بيضات|بيضة|شرائح|شريحة|قطع|قطعة|حبات|حبة|رشة|ليمونات|ليمونة|علب|علبة|أكياس|كيس|أرغفة|رغيف|أشخاص|شخص|حزم|حزمة|أعواد|عود|ثمرات|ثمرة)\s*/,"")
+   .replace(/^\s*من\s+/,"").replace(/[،,:؛]/g," ").replace(/\s+/g," ").trim();
+ }
+ try{var groups=JSON.parse(localStorage.getItem("wt-shop")||"[]");if(Array.isArray(groups))groups.forEach(function(g){if(!g||!Array.isArray(g.items))return;g.items.forEach(function(item){item=String(item||"").trim();if(!item)return;var key=ingredientKey(item),existing=flat.find(function(x){return x&&x.recipe===g.title&&ingredientKey(x.item||"")===key;});if(existing){if(existing.item!==item){existing.item=item;existing.done=false;}}else flat.push({recipe:String(g.title||"وصفة"),recipeKey:"",item:item,done:false});});});}catch(e){}
+ flat=flat.filter(function(entry){var item=String(entry&&entry.item||"");return entry&&typeof entry==="object"&&item.indexOf("ملح")===-1&&item.indexOf("اختياري")===-1&&item.indexOf("حسب الرغبة")===-1;});
+ try{localStorage.setItem(KEY,JSON.stringify(flat));}catch(e){}
+ return flat;
+}
 function save(l){try{localStorage.setItem(KEY,JSON.stringify(l))}catch(e){}}
 function render(){
  var l=load(),box=document.getElementById("shopList");box.innerHTML="";
- if(!l.length){box.innerHTML="<p>القائمة فاضية. افتح أي وصفة ودوس «ضيف المقادير لقائمة مشترياتي».</p>";return;}
+ ["copyBtn","shareBtn","clearBtn"].forEach(function(id){var btn=document.getElementById(id);if(btn){btn.disabled=!l.length;btn.setAttribute("aria-disabled",l.length?"false":"true");}});
+ if(!l.length){box.innerHTML="<p>القائمة فاضية. افتح أي وصفة واضغط «ضيف المقادير لقائمة مشترياتي».</p>";return;}
  var last="";
  l.forEach(function(it,i){
-   if(it.recipe!==last){var h=document.createElement("h3");h.textContent=it.recipe;box.appendChild(h);last=it.recipe;}
-   var label=document.createElement("label");label.style.display="block";
-   var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!it.done;
-   cb.onchange=function(){l[i].done=cb.checked;save(l);render();};
-   var sp=document.createElement("span");sp.textContent=" "+it.item;
-   if(it.done)sp.style.textDecoration="line-through";
-   label.appendChild(cb);label.appendChild(sp);box.appendChild(label);
+  if(it.recipe!==last){var h=document.createElement("h3");h.textContent=it.recipe;box.appendChild(h);last=it.recipe;}
+  var label=document.createElement("label");label.style.display="block";
+  var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!it.done;
+  cb.onchange=function(){l[i].done=cb.checked;save(l);render();};
+  var sp=document.createElement("span");sp.textContent=" "+it.item;if(it.done)sp.style.textDecoration="line-through";
+  label.appendChild(cb);label.appendChild(sp);box.appendChild(label);
  });
 }
 render();
 function text(){return load().map(function(it){return (it.done?"✓ ":"- ")+it.item+" ("+it.recipe+")"}).join("\n");}
 function copyText(value){
  var msg=document.getElementById("shopMsg");
- function done(){msg.textContent="اتنسخت القائمة ✓";}
+ function done(){msg.textContent=value.trim()?"اتنسخت القائمة ✓":"القائمة فاضية؛ أضف مقادير من صفحة وصفة أولاً."; }
  function fallback(){
   var field=document.createElement("textarea");field.value=value;field.setAttribute("readonly","");
   field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();
@@ -84,12 +123,11 @@ function copyText(value){
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(done).catch(fallback);}
  else{fallback();}
 }
-document.getElementById("copyBtn").onclick=function(){copyText(text());};
+document.getElementById("copyBtn").onclick=function(){var value=text();if(!value.trim()){document.getElementById("shopMsg").textContent="القائمة فاضية؛ افتح وصفة واضغط «ضيف لقائمة التسوق» أولاً.";return;}copyText(value);};
 document.getElementById("shareBtn").onclick=function(){
- var value="قائمة مشترياتي من وصفة وتكة:\n"+text();
- var msg=document.getElementById("shopMsg");
+ var body=text();var msg=document.getElementById("shopMsg");if(!body.trim()){msg.textContent="القائمة فاضية؛ أضف مقادير من صفحة وصفة أولاً.";return;}var value="قائمة مشترياتي من وصفة وتكة:\n"+body;
  if(navigator.share){navigator.share({text:value}).catch(function(err){if(err&&err.name!=="AbortError")copyText(value);});}
  else{copyText(value);}
 };
-document.getElementById("clearBtn").onclick=function(){save([]);render();};
+document.getElementById("clearBtn").onclick=function(){save([]);try{localStorage.removeItem("wt-shop");}catch(e){}render();document.getElementById("shopMsg").textContent="اتمسحت القائمة.";};
 </script></body></html>

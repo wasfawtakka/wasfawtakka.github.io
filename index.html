@@ -22,16 +22,16 @@
 <meta property="og:title" content="وصفة وتكة | Wasfa w Takka" />
 <meta property="og:description" content="وصفات عربية وعالمية مكتوبة بالمقادير والفيديو: سليق وجريش وبسطيلة وكبة وبرياني، وتكة صغيرة تفرق في الطعم. فيديو جديد كل يوم." />
 <meta property="og:url" content="https://wasfawtakka.github.io/" />
-<meta property="og:image" content="https://wasfawtakka.github.io/recipes/images/chicken-biryani.jpg" />
+<meta property="og:image" content="https://wasfawtakka.github.io/recipes/images/lentil-soup.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="720" />
 <meta property="og:image:height" content="540" />
-<meta property="og:image:alt" content="برياني دجاج بالرز البسمتي والزعفران والبصل المحمّر — وصفة وتكة" />
+<meta property="og:image:alt" content="شوربة العدس الأصفر — أحدث وصفة منشورة من وصفة وتكة" />
 <meta property="og:locale" content="ar_AR" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="وصفة وتكة | Wasfa w Takka" />
 <meta name="twitter:description" content="وصفات عربية وعالمية مكتوبة بالمقادير والفيديو: سليق وجريش وبسطيلة وكبة وبرياني، وتكة صغيرة تفرق في الطعم. فيديو جديد كل يوم." />
-<meta name="twitter:image" content="https://wasfawtakka.github.io/recipes/images/chicken-biryani.jpg" />
+<meta name="twitter:image" content="https://wasfawtakka.github.io/recipes/images/lentil-soup.jpg" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -84,7 +84,7 @@
 <style>
 :root{
   --bg:#fdf6ea; --surface:#fffdf8; --ink:#2a1708; --muted:#7c5c40;
-  --line:#eed9ba; --saffron:#c96a04; --gold:#f0a500; --gold-2:#ffc93c;
+  --line:#eed9ba; --saffron:#984f00; --gold:#f0a500; --gold-2:#ffc93c;
   --tomato:#bc3418; --deep:#180c04; --deep-2:#261407; --cream:#fff3df;
   --gold-grad:linear-gradient(120deg,#b96a00,#f0a500 38%,#ffd35c 55%,#e08a00 82%);
   --hero-bg:radial-gradient(1100px 520px at 85% -10%,rgba(240,165,0,.20),transparent 60%),
@@ -549,10 +549,316 @@ footer .contact-note{margin-top:1rem}
 footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 .mobile-bar .mb-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media print{.favs,.groups-sec{display:none!important}}
+
+/* المرحلة الثانية: ضبط تجربة الصفحة الرئيسية على الهواتف */
+@media(max-width:600px){
+  .hero-inner{padding:2.8rem 0 2.4rem}
+  .hero-grid{gap:1.8rem}
+  .hero h1{font-size:clamp(2.8rem,12vw,3.7rem);overflow-wrap:anywhere}
+  .hero .hook{line-height:1.45}
+  .hero-cta{gap:.65rem}
+  .hero-cta .btn{min-height:3.1rem;justify-content:center;flex:1 1 9rem;padding:.65rem 1rem}
+  .features{margin-top:2rem}
+  .feature{padding: .9rem 1rem}
+  .toolbar{gap:.8rem}
+  .filters{gap:.45rem}
+  .filters button{min-height:2.85rem;padding:.42rem .9rem}
+  .grid{gap:1rem}
+  .card-body{padding:1rem 1.05rem 1.15rem}
+  .card-body h3{font-size:1.25rem;line-height:1.45}
+  .card-foot{align-items:flex-start}
+  .platform-tag{white-space:normal}
+  .recipe-card summary{padding:1.05rem 1rem;gap:.75rem}
+  .recipe-card .rhead h3{font-size:1.12rem;line-height:1.5}
+  .recipe-body{padding:0 1rem 1.25rem}
+  .groups-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  .group-card{padding:1rem;overflow-wrap:anywhere}
+  .group-card strong{font-size:1.02rem}
+  .plat-card{padding:1.5rem 1rem}
+}
+@media(max-width:380px){
+  .wrap{width:calc(100% - 2rem)}
+  .hero h1{font-size:clamp(2.55rem,11.5vw,3rem)}
+  .hero .lead{font-size:1rem}
+  .hero-cta .btn{flex-basis:100%}
+  .groups-grid{grid-template-columns:1fr}
+  .filters button{padding-inline:.78rem;font-size:.94rem}
+  .recipe-card .rnum{width:2.5rem;height:2.5rem}
+  .recipe-card .toggle{width:2.25rem;height:2.25rem}
+}
+@media(hover:none){
+  .card:hover,.tip:hover,.plat-card:hover,.group-card:hover{transform:none}
+  .card:hover .thumb img{transform:none}
+}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/", "https://cookpad.com/sa/مستخدمين/117649430"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
-<link rel="stylesheet" href="assets/takka-plus.css">
+<link rel="stylesheet" href="assets/takka-plus.css?v=20261221w">
+  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261221w">
+<style id="homepage-mobile-layout-repair">
+@media (max-width:760px) {
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  .hero{overflow:hidden}
+  .hero-inner.wrap,main>section.wrap,.wt-quick-start,#recipes{box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin-inline:auto}
+  .hero-inner.wrap{padding:2.25rem 16px 2rem}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.35rem;min-width:0}
+  .hero-copy,.hero-visual,.hero-arch{width:100%;min-width:0;max-width:100%}
+  .hero-copy{text-align:center;padding:0}
+  .hero .latin{letter-spacing:.16em;text-indent:.16em}
+  .hero h1{display:block;width:100%;max-width:100%;margin:.45rem auto .35rem;padding:0;font-size:clamp(2.15rem,9vw,3rem);line-height:1.35;white-space:normal;overflow:visible;overflow-wrap:normal;word-break:normal}
+  .hero h1 .w{white-space:normal}
+  .hero .hook,.hero p.lead,.hero-note{box-sizing:border-box;width:100%;max-width:100%;margin-inline:auto;padding-inline:0;text-align:center;line-height:1.8;white-space:normal;overflow-wrap:anywhere}
+  .hero .hook{font-size:clamp(1.15rem,4.8vw,1.5rem)}
+  .hero p.lead{font-size:1rem}
+  .hero-note{font-size:.86rem}
+  .hero-note bdi{white-space:normal}
+  .hero-cta{width:100%;max-width:100%;justify-content:center;gap:.55rem}
+  .hero-cta .btn{flex:1 1 9rem;min-width:0;max-width:100%;padding-inline:.9rem;white-space:normal;text-align:center;justify-content:center}
+  .features{width:100%;min-width:0;margin-top:1.5rem}
+  .feature{min-width:0;width:100%;padding:.9rem 1rem}
+  .feature>div{min-width:0;flex:1}
+  .feature strong,.feature span{white-space:normal;overflow-wrap:anywhere;color:#f4e3c7}
+  .feature strong{color:#fff3df}
+  .wt-quick-start{padding:0 16px;margin:1rem auto 1.5rem}
+  .wt-quick-heading{text-align:center;padding-inline:0}
+  .wt-quick-heading h2{color:#fff0d2;line-height:1.45;overflow-wrap:anywhere}
+  .wt-quick-heading p{color:#e3d0ae}
+  .wt-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;min-width:0}
+  .wt-quick-card{box-sizing:border-box;display:flex;width:100%;min-width:0;max-width:100%;gap:.5rem;padding:.8rem .6rem;opacity:1;background:#2b1b0b;border:1px solid #b98b35;color:#fff3dc}
+  .wt-quick-primary{background:#49300e;border-color:#e8b84b}
+  .wt-quick-copy{flex:1 1 auto;min-width:0}
+  .wt-quick-copy strong{color:#fff3dc;font-size:.86rem;line-height:1.5;overflow-wrap:anywhere}
+  .wt-quick-copy small{color:#f0dfbf;font-size:.73rem;line-height:1.5;overflow-wrap:anywhere}
+  .wt-quick-arrow{flex:0 0 auto}
+  #recent-recipes{box-sizing:border-box;width:calc(100% - 32px);max-width:100%;margin:1.5rem auto;padding:1rem}
+  #recent-recipes h2,#recent-recipes p,#recent-recipes .recent-card span{color:#fff0d2;overflow-wrap:anywhere}
+  #recipes{padding:2.5rem 16px 1rem}
+  #recipes .sec-head{width:100%;max-width:100%;margin:0 auto 1.4rem;padding-inline:0}
+  #recipes .sec-head h2,#recipes .sec-head p,#recipes .orn{max-width:100%;overflow-wrap:anywhere}
+  #recipes .sec-head p{color:#e3d0ae}
+  #recipes .toolbar{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;gap:.8rem}
+  #recipes #searchBox.search{position:relative;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:auto;min-height:0;overflow:visible;margin:0;padding:0}
+  #recipes #searchBox input#searchInput{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:56px;min-height:56px;margin:0;padding:10px 3rem;border-radius:16px;font-size:16px;line-height:1.5;-webkit-appearance:none;appearance:none}
+  #recipes #searchBox>svg,#recipes #searchBox .clear{top:50%;transform:translateY(-50%);translate:none}
+  #recipes .sec-head p,#recipes .result-count,#recipes .card-body p{opacity:1}
+  #recipes .result-count{color:#e3d0ae;line-height:1.8}
+  #recipes .card-body h3{overflow-wrap:anywhere}
+}
+@media(max-width:380px){.hero-inner.wrap{padding-inline:14px}.hero h1{font-size:2.1rem}.wt-quick-start,#recipes{padding-inline:14px}.wt-quick-card{padding:.7rem .5rem;gap:.4rem}.wt-quick-copy strong{font-size:.82rem}.wt-quick-copy small{font-size:.69rem}}
+
+/* Mobile acceptance pass: readable cards, centered recipe callout, and safe bottom controls */
+@media(max-width:760px){
+ html,body{width:100%;max-width:100%;overflow-x:hidden}
+ .hero-inner.wrap{box-sizing:border-box;width:100%;max-width:100%;padding-inline:18px}
+ .hero-copy{width:100%;min-width:0}
+ .hero h1{font-size:clamp(2.2rem,8vw,3.1rem);line-height:1.32;overflow-wrap:anywhere}
+ .hero-note{padding-inline:0;overflow-wrap:anywhere}
+ .wt-quick-start{box-sizing:border-box;width:calc(100% - 32px);max-width:100%;padding:0;margin-inline:auto}
+ .wt-quick-heading h2{color:#2a1708!important;line-height:1.5}
+ .wt-quick-heading p{color:#70420b!important}
+ .wt-quick-kicker{color:#80500a!important}
+ .wt-quick-grid{grid-template-columns:minmax(0,1fr);gap:.7rem}
+ .wt-quick-card{background:#fff8eb!important;color:#2a1708!important;border:1px solid #c48a20}
+ .wt-quick-primary{background:#f7e7c5!important;border-color:#a86b08}
+ .wt-quick-copy strong{color:#2a1708!important;font-size:.96rem}
+ .wt-quick-copy small{color:#70420b!important;font-size:.82rem}
+ .wt-quick-arrow{color:#80500a}
+ #recent-recipes{box-sizing:border-box;width:calc(100% - 32px)!important;max-width:100%!important;margin:1.25rem auto!important;padding:1rem!important;background:#211609;border:1px solid #b98b35;border-radius:16px;color:#fff3df}
+ #recent-recipes h2{color:#ffd35c!important;line-height:1.5}
+ #recent-recipes p{color:#e7d4b2!important;opacity:1}
+ #recent-recipes .recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+ #recent-recipes .recent-card{background:#2a1b0b;border-color:#b98b35;color:#fff3df}
+ #recent-recipes .recent-card span{color:#fff3df!important;line-height:1.65}
+ .wt-recipe-of-day{box-sizing:border-box;width:calc(100% - 32px);max-width:100%;min-width:0;margin:1rem auto;padding:1rem 1.1rem;background:#211609;border:1px solid rgba(232,184,75,.6);border-radius:16px;color:#fff3df;overflow-wrap:anywhere}
+ .wt-recipe-of-day h2{margin:.1rem 0 .5rem;color:#ffd35c!important;line-height:1.5}
+ .wt-recipe-of-day p{margin:0;color:#f5ead2;line-height:1.8}
+ .wt-recipe-of-day a{color:#ffd35c;font-weight:800}
+ .mobile-bar{inset-inline:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:8px;background:rgba(24,12,4,.97);border:1px solid rgba(240,165,0,.55);border-radius:18px;gap:0}
+ .mobile-bar .mb-sub{display:none!important}
+ .mobile-bar .mb-watch{display:flex;flex:1 1 100%;width:100%;min-width:0;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4;padding:.55rem .85rem}
+ .mobile-bar .mb-watch .mb-label{display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+ .wt-mobile-dock{bottom:calc(5.7rem + env(safe-area-inset-bottom,0px))!important}
+ body{padding-bottom:calc(12rem + env(safe-area-inset-bottom,0px))!important}
+ .marquee{box-sizing:border-box;width:100%;max-width:100vw;overflow:hidden;padding-inline:8px}
+ .marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}.marquee-track{width:max-content;max-width:none;gap:.9rem;padding-inline:12px}
+}
+</style>
+
+<style id="preview-mobile-fixes">
+@media(max-width:760px){
+  html{scroll-padding-top:76px}
+  body{padding-top:0!important;padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))!important}
+  #wasfa-translate{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;margin:10px!important;z-index:50!important}
+  #wasfa-translate .wt-globe{min-height:44px!important;padding:9px 13px!important}
+  #wasfa-translate .wt-panel{position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;width:min(420px,100%)!important;max-width:100%!important;max-height:none!important;overflow:visible!important;margin-top:8px!important;overflow-wrap:anywhere!important;word-break:normal!important;box-sizing:border-box!important}
+  #wasfa-translate .wt-hint{white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
+  .mobile-bar{min-height:64px}
+  .wt-mobile-dock{bottom:calc(5.55rem + env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:540px){
+  .hero-note,.feature span,.wt-quick-copy small,.card-body p{color:#f0dfbf}
+}
+</style>
+<style id="preview-game-cards-mobile-fix">
+#new-features .groups-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:14px;min-width:0}
+#new-features .group-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-width:0;max-width:100%;padding:16px 14px;line-height:1.75;overflow-wrap:anywhere;word-break:normal}
+#new-features .group-card .group-name,#new-features .group-card .group-count{display:block;width:100%;min-width:0;max-width:100%;white-space:normal;line-height:1.75;overflow-wrap:anywhere;word-break:normal}
+#new-features .group-card .group-name{font-family:"Cairo",sans-serif;font-size:1.05rem;font-weight:900;color:var(--saffron)}
+#new-features .group-card .group-count{font-size:.9rem;color:var(--muted)}
+@media(max-width:420px){#new-features .groups-grid{grid-template-columns:minmax(0,1fr);gap:10px}#new-features .group-card{padding:14px 15px}}
+
+/* Homepage visual refinement — preview branch only */
+.hero-inner{padding-block:4.25rem 3.35rem}
+.hero-grid{gap:3rem}
+.hero-copy{max-width:660px}
+.hero .latin{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:.42rem .9rem;border:1px solid rgba(255,211,92,.28);
+  border-radius:999px;background:rgba(255,243,223,.055);
+  letter-spacing:.28em;text-indent:.28em
+}
+.hero h1{letter-spacing:-.035em}
+.hero .hook{margin-top:.85rem}
+.hero p.lead{line-height:1.95}
+.hero-arch{border-radius:1.8rem;border-width:1px;outline:1px solid rgba(255,211,92,.18);outline-offset:6px}
+.hero-badge{backdrop-filter:blur(12px)}
+.features{box-shadow:0 18px 42px rgba(0,0,0,.16)}
+.feature{transition:background .2s ease}
+.feature:hover{background:rgba(255,243,223,.045)}
+.wt-quick-start{margin-block:1.8rem 2.6rem}
+.wt-quick-heading{margin-bottom:1.15rem}
+.wt-quick-heading h2{letter-spacing:-.02em}
+.wt-quick-grid{gap:1rem}
+.wt-quick-card{
+  min-height:96px;padding:1.05rem 1.1rem;border-radius:18px;
+  box-shadow:0 10px 24px rgba(0,0,0,.12)
+}
+.wt-quick-icon{border:1px solid rgba(232,184,75,.18)}
+.wt-quick-copy strong{line-height:1.55}
+#recipes{padding-top:3.1rem}
+#recipes .sec-head{max-width:48rem;margin-bottom:2.2rem}
+#recipes .sec-head p{line-height:1.95}
+#recipes .grid{gap:1.25rem}
+#recipes .card{border-radius:1.35rem}
+#recipes .thumb{background:#241507}
+#recipes .card-body{padding:1.2rem 1.25rem 1.35rem}
+#recipes .card-body h3{line-height:1.45}
+#recipes .card-foot .watch{min-height:2.85rem}
+.takka-sec{margin-top:2.6rem}
+.takka-sec .sec-head{margin-bottom:2.2rem}
+.tips{gap:1rem}
+.tip{border-radius:1.35rem;padding:1.8rem 1.5rem 1.55rem}
+.tip h3{padding-inline-end:2.4rem;line-height:1.5}
+.tip p{line-height:1.95}
+@media(min-width:900px){
+  .hero-inner{padding-block:5rem 3.8rem}
+  .hero-grid{gap:3.7rem}
+  .hero-visual{max-width:460px}
+  .features{margin-top:2.5rem}
+  .wt-quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #recipes .grid{gap:1.45rem}
+}
+@media(max-width:760px){
+  .hero-inner.wrap{padding:2rem 16px 1.7rem}
+  .hero .latin{font-size:.72rem;padding:.35rem .75rem}
+  .hero p.lead{line-height:1.85}
+  .hero-cta{margin-top:1.15rem}
+  .hero-arch{border-radius:1.25rem;outline-offset:3px}
+  .features{margin-top:1.35rem}
+  .feature{padding:.85rem .95rem}
+  .wt-quick-start{margin-block:1.1rem 1.8rem}
+  .wt-quick-heading{margin-bottom:.85rem}
+  .wt-quick-grid{gap:.65rem}
+  .wt-quick-card{min-height:88px;padding:.8rem .7rem;border-radius:15px}
+  #recipes{padding-top:2.2rem}
+  #recipes .sec-head{margin-bottom:1.45rem}
+  #recipes .card-body{padding:1rem}
+  .takka-sec{margin-top:1.8rem;padding-block:2.6rem 2.9rem}
+  .takka-sec .sec-head{margin-bottom:1.5rem}
+  .tip{padding:1.45rem 1.15rem 1.2rem}
+}
+@media(max-width:420px){
+  .wt-quick-card{min-height:82px}
+  .wt-quick-copy strong{font-size:.84rem}
+  .wt-quick-copy small{font-size:.7rem}
+  .tip h3{font-size:1.12rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .feature{transition:none}
+}
+
+
+/* Homepage refinement — feature, community and footer sections */
+#new-features{padding-block:3.4rem 3.8rem}
+#new-features .sec-head{max-width:680px;margin:0 auto 2rem;text-align:center}
+#new-features .sec-head .orn,
+.follow .sec-head .orn{display:inline-flex;align-items:center;gap:.55rem;padding:.38rem .9rem;border:1px solid rgba(232,184,75,.35);border-radius:999px;background:rgba(232,184,75,.08);color:var(--saffron);font-weight:800}
+#new-features .sec-head h2,
+.follow .sec-head h2{margin:.65rem 0 .45rem;letter-spacing:-.025em}
+#new-features .sec-head p,
+.follow .sec-head p{max-width:620px;margin-inline:auto;line-height:1.95}
+.groups-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}
+.group-card{
+ position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;
+ min-height:142px;padding:1.3rem 1.1rem;border-radius:1.25rem;overflow:hidden;
+ background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface) 88%,var(--gold) 12%));
+ border-color:color-mix(in srgb,var(--line) 72%,var(--gold) 28%);
+ box-shadow:0 12px 28px rgba(54,30,5,.08)
+}
+.group-card:before{content:"";position:absolute;z-index:-1;inset-inline-start:-28px;bottom:-38px;width:108px;height:108px;border:1px solid rgba(232,184,75,.2);border-radius:32px;transform:rotate(28deg)}
+.group-card .group-name{font-family:"Cairo",sans-serif;font-size:1.12rem;font-weight:900;line-height:1.55;color:var(--saffron)}
+.group-card .group-count{margin-top:.4rem;color:var(--muted);font-size:.88rem;line-height:1.7}
+.group-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px 34px rgba(54,30,5,.13)}
+.follow{padding-top:3.2rem}
+.follow .sec-head{max-width:720px;margin:0 auto 2rem;text-align:center}
+.follow .sec-head .proof{display:inline-flex;justify-content:center;max-width:100%;margin-top:.9rem;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.88rem;line-height:1.7}
+.plat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.plat-card{min-width:0;min-height:225px;padding:1.5rem 1rem 1.35rem;border-radius:1.3rem}
+.plat-card .pic{width:3.6rem;height:3.6rem;border-radius:1.15rem}
+.plat-card h3{line-height:1.4}
+.plat-card .handle{max-width:100%;overflow-wrap:anywhere;font-size:.86rem}
+.plat-card .go{margin-top:auto;padding-top:.75rem;font-size:.9rem;line-height:1.6}
+footer{position:relative;overflow:hidden;border-top:1px solid rgba(232,184,75,.22)}
+footer:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,201,60,.7),transparent)}
+footer nav{max-width:980px;margin:1.7rem auto;gap:.65rem}
+footer nav a{display:inline-flex;align-items:center;justify-content:center;min-height:2.65rem;padding:.35rem .85rem;border:1px solid rgba(232,184,75,.2);border-radius:999px;background:rgba(255,243,223,.045);font-size:.88rem;line-height:1.5}
+footer nav a:hover{background:rgba(232,184,75,.13);border-color:rgba(255,201,60,.55)}
+footer .handles{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:1050px){
+ .groups-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .plat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ #new-features{padding-block:2.5rem 2.8rem}
+ #new-features .sec-head,.follow .sec-head{margin-bottom:1.4rem}
+ .groups-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+ .group-card{min-height:118px;padding:1rem .85rem;border-radius:1.05rem}
+ .group-card .group-name{font-size:1rem}
+ .group-card .group-count{font-size:.8rem;line-height:1.6}
+ .plat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+ .plat-card{min-height:205px;padding:1.2rem .75rem 1.1rem;border-radius:1.05rem}
+ .plat-card .pic{width:3.2rem;height:3.2rem;border-radius:1rem}
+ .plat-card h3{font-size:1.12rem}
+ .plat-card .go{font-size:.82rem}
+ .follow{padding-top:2.4rem;padding-bottom:2.8rem}
+ .follow .sec-head .proof{border-radius:1rem}
+ footer{padding-top:2.5rem}
+ footer nav{gap:.5rem;margin:1.2rem auto}
+ footer nav a{min-height:2.45rem;padding:.3rem .7rem;font-size:.82rem}
+}
+@media(max-width:380px){
+ .groups-grid,.plat-grid{gap:.55rem}
+ .group-card{min-height:108px;padding:.85rem .7rem}
+ .group-card .group-name{font-size:.94rem}
+ .group-card .group-count{font-size:.75rem}
+ .plat-card{min-height:195px;padding-inline:.55rem}
+ .plat-card .go{font-size:.77rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .group-card,.plat-card,.plat-card .pic{transition:none}
+}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#recipes">تخطَّ إلى الوصفات</a>
@@ -562,7 +868,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     <div class="hero-grid">
       <div class="hero-copy">
         <div class="latin">Wasfa w Takka</div>
-        <h1>وصفه <span class="w">وتكه</span></h1>
+        <h1>وصفة <span class="w">وتكة</span></h1>
         <p class="hook">الطعم الحلو له سر… <span class="hl">والتكه عندنا</span></p>
         <p class="lead">وصفات سريعة وأكلات عربية وعالمية من مطابخ العالم، وكل وصفة فيها تكة صغيرة تفرق في الطعم وتخلي أكلك زي المطاعم.</p>
         <div class="hero-cta">
@@ -574,20 +880,13 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
             تابعنا</a>
           <a class="btn btn-ghost" href="recipes/">كل الوصفات المكتوبة</a>
         </div>
-        <p class="hero-note"><span class="pulse" aria-hidden="true"></span> فيديو جديد كل يوم على يوتيوب وتيك توك وإنستجرام وفيسبوك، وانضم لقناتي تيليجرام وواتساب، وتابعنا كمان على <bdi>Threads</bdi> و <bdi>X</bdi> و <bdi>Pinterest</bdi> و <bdi>Cookpad</bdi></p>
+        <p class="hero-note"><span class="pulse" aria-hidden="true"></span> فيديو جديد كل يوم على يوتيوب وتيك توك وإنستجرام وفيسبوك، وانضم لقناتي تيليجرام وواتساب، وتابعنا كمان على <bdi>Threads</bdi> و <bdi>X</bdi> و <bdi>Pinterest</bdi></p>
       </div>
 
       <div class="hero-visual">
-        <a class="hero-latest" href="https://www.youtube.com/watch?v=w2XEgyMsX5c" target="_top" rel="noopener" aria-label="شاهد أحدث وصفة: الكبة باللبن">
-          <div class="hero-arch">
-            <img src="recipes/images/kibbeh-bil-laban.jpg" alt="الكبة باللبن — وصفة وتكة" width="720" height="540" fetchpriority="high" decoding="async" />
-          </div>
-          <span class="hero-chip">أحدث وصفة</span>
-          <span class="hero-badge">
-            <strong>الكبة باللبن</strong>
-            <span>كبة شامية باللبن والصنوبر والنعناع</span>
-          </span>
-        </a>
+        <div class="hero-arch">
+          <img src="recipes/images/talbina.jpg" alt="التلبينة النبوية — أحدث وصفة من وصفة وتكة" width="720" height="540" fetchpriority="high" decoding="async" />
+        </div>
       </div>
     </div>
 
@@ -613,6 +912,33 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 </div>
 
 <main>
+  <section class="wt-quick-start wrap" aria-label="ابدأ التصفح">
+  <div class="wt-quick-heading">
+    <span class="wt-quick-kicker">اختار اللي يناسبك</span>
+    <h2>محتاج إيه النهارده؟</h2>
+    <p>كل اللي بتدور عليه في خطوة واحدة.</p>
+  </div>
+  <div class="wt-quick-grid">
+    <a class="wt-quick-card wt-quick-primary" href="recipes/">
+      <span class="wt-quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg></span>
+      <span class="wt-quick-copy"><strong>كل الوصفات</strong><small>تصفح مكتبة وصفة وتكة</small></span><span class="wt-quick-arrow" aria-hidden="true">←</span>
+    </a>
+    <a class="wt-quick-card" href="#written-recipes">
+      <span class="wt-quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></span>
+      <span class="wt-quick-copy"><strong>وصفات بالمقادير</strong><small>مقادير وخطوات بالتفصيل</small></span><span class="wt-quick-arrow" aria-hidden="true">←</span>
+    </a>
+    <a class="wt-quick-card" href="shopping.html">
+      <span class="wt-quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14l1 17H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M8 12h8"/></svg></span>
+      <span class="wt-quick-copy"><strong>قائمة مشترياتي</strong><small>جهّز طلباتك قبل الطبخ</small></span><span class="wt-quick-arrow" aria-hidden="true">←</span>
+    </a>
+    <a class="wt-quick-card" href="weekly-menu.html">
+      <span class="wt-quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 17h7"/></svg></span>
+      <span class="wt-quick-copy"><strong>المنيو الأسبوعي</strong><small>رتّب أكلك على مدار الأسبوع</small></span><span class="wt-quick-arrow" aria-hidden="true">←</span>
+    </a>
+  </div>
+</section>
+
+
   
 <section id="recent-recipes" hidden style="max-width:1100px;margin:2rem auto;padding:0 1rem">
   <h2>أكمل من حيث وقفت ⏪</h2>
@@ -1202,7 +1528,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     <div class="sec-head reveal">
       <div class="orn">المقادير والطريقة خطوة بخطوة</div>
       <h2 id="written-title">وصفات مكتوبة بالمقادير<span class="dot">.</span></h2>
-      <p>طريقة عمل أشهر وصفات وصفة وتكة مكتوبة بالمقادير الدقيقة والخطوات، دوس على أي وصفة عشان تفتح مقاديرها وطريقتها كاملة.</p>
+      <p>طريقة عمل وصفات وصفة وتكة مكتوبة بالمقادير الدقيقة والخطوات. لدينا 29 وصفة مكتوبة فريدة؛ وقد تظهر بعض الوصفات أيضًا ضمن بطاقات الفيديو. دوس على أي وصفة لفتح مقاديرها وطريقتها كاملة.</p>
     </div>
 
     <div class="written-grid">
@@ -1477,7 +1803,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
       <div class="orn">وصفة جديدة كل يوم</div>
       <h2 id="follow-title">تابع وصفة وتكة</h2>
       <p>نفس الوصفات والتكات على كل المنصات، اختار اللي بتفتحه كل يوم واشترك عشان يوصلك كل جديد.</p>
-      <p class="proof" style="color:#c9a86a;font-weight:700">فيديو جديد كل يوم · وصفات مكتوبة بالمقادير · تابعنا على 10 منصات</p>
+      <p class="proof" style="color:#65452d;font-weight:700">فيديو جديد كل يوم · وصفات مكتوبة بالمقادير · تابعنا على 9 منصات</p>
     </div>
     <div class="plat-grid">
       <a class="plat-card reveal" href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">
@@ -1534,23 +1860,17 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
         <span class="handle">@wasfawtakka</span>
         <span class="go">تابعنا على <bdi>Pinterest</bdi> <span class="arrow" aria-hidden="true">←</span></span>
       </a>
-      <a class="plat-card reveal" href="https://cookpad.com/sa/مستخدمين/117649430" target="_top" rel="noopener">
-        <span class="pic pic-cp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13.6A4.6 4.6 0 1 1 8.7 4.6a5.6 5.6 0 0 1 6.6 0A4.6 4.6 0 1 1 17 13.6V17H7v-3.4Z"/><path d="M7 19.5h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-        <h3><bdi>Cookpad</bdi></h3>
-        <span class="handle">@wasfawtakka</span>
-        <span class="go">تابعنا على <bdi>Cookpad</bdi> <span class="arrow" aria-hidden="true">←</span></span>
-      </a>
       </div>
   </section>
 </main>
 
 <footer>
-  <div class="brand">وصفه <span class="w">وتكه</span></div>
+  <div class="brand">وصفة <span class="w">وتكة</span></div>
   <div class="latin">Wasfa w Takka</div>
   <nav aria-label="روابط سريعة">
     <a href="#recipes">أحدث الوصفات</a>
     <a href="#written-recipes">وصفات مكتوبة بالمقادير</a>
-    <a href="recipes/">فهرس كل الوصفات (29 وصفة)</a>
+    <a href="recipes/">فهرس الوصفات المكتوبة (29 وصفة فريدة)</a>
     <a href="saudi.html">أكلات سعودية</a>
     <a href="egyptian.html">أكلات مصرية</a>
     <a href="chicken.html">وصفات دجاج</a>
@@ -1579,24 +1899,14 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     <a href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24" rel="noopener">قناة واتساب</a>
     <a href="https://x.com/wasfawtakka" target="_top" rel="noopener"><bdi>X</bdi></a>
     <a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener"><bdi>Pinterest</bdi></a>
-    <a href="https://cookpad.com/sa/مستخدمين/117649430" target="_top" rel="noopener"><bdi>Cookpad</bdi></a>
   </nav>
   <p class="blessing">صلوا على النبي ﷺ</p>
   <p>واشتركوا وفعّلوا الإشعارات عشان يوصلكم كل جديد من وصفة وتكة</p>
   <p class="contact-note">للتواصل مع البراند، تابعنا وراسلنا عبر منصات «وصفة وتكة» الرسمية في الروابط اللي فوق.</p>
   <p class="handles"><bdi>@WasfaWTakka</bdi> · <bdi>@wasfawtakka</bdi></p>
-  <p class="copyright">© <span class="year-now">2026</span> وصفة وتكة <bdi>Wasfa w Takka</bdi> — جميع الحقوق محفوظة.</p>
+  <p class="copyright">© 2026 وصفة وتكة — جميع الحقوق محفوظة.</p>
 <p class="foot-links"><a href="about.html">من نحن</a> · <a href="contact.html">تواصل معنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="winter-soups.html">شوربات شتوية</a> · <a href="quick-dinner.html">عشاء سريع</a> · <a href="budget-recipes.html">وصفات اقتصادية</a></p>
 </footer>
-
-<nav class="mobile-bar" aria-label="شاهد أحدث وصفة واشترك في يوتيوب">
-  <a class="mb-watch" href="https://www.youtube.com/watch?v=w2XEgyMsX5c" target="_top" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-    <span class="mb-label">شاهد أحدث وصفة: الكبة باللبن</span></a>
-  <a class="mb-sub" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-    اشترك في يوتيوب</a>
-</nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1637,7 +1947,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
   }
   cards.forEach(function(c){ c._hay=normalize(c.getAttribute("data-search")+" "+c.textContent); });
   written.forEach(function(c){ c._hay=normalize((c.getAttribute("data-search")||"")+" "+c.textContent); });
-  var SYN={"صنوبره":"صنوبر","حبوب الصنوبر":"صنوبر","فراخ":"دجاج","فرخه":"دجاج","رز":"ارز","ارز":"رز","لحمه":"لحم","لحم":"لحمه","حلو":"حلويات","كيك":"تشيز"};
+  var SYN={"صنوبره":"صنوبر","حبوب الصنوبر":"صنوبر","فراخ":"دجاج","فرخه":"دجاج","رز":"ارز","ارز":"رز","لحمه":"لحم","لحم":"لحمه","حلو":"حلويات","كيك":"تشيز","garlic":"ثوم","chicken":"دجاج","beef":"لحم","burger":"برجر","sauce":"صوص","cheese":"جبن","lentil":"عدس","spinach":"سبانخ","mango":"مانجو","sumac":"سماق","kebab":"كباب","kofta":"كفتة","biryani":"برياني","maqluba":"مقلوبة","quesadilla":"كاساديا","buffalo":"بافلو","noodles":"نودلز","tagine":"طاجن","saleeg":"سليق","jareesh":"جريش","kibbeh":"كبة","pastilla":"بسطيلة","talbina":"تلبينة","cheesecake":"تشيز","caramel":"كراميل","tandoori":"تندوري","tawook":"طاووق","rotisserie":"شواية","crispy":"كرسبي","grilled":"مشوي","philly":"فيلي","smash":"سماش","rice":"ارز","soup":"شوربة","dessert":"حلويات","onion":"بصل","yogurt":"زبادي","coriander":"كزبرة","mint":"نعناع"};
 
   function matches(el,k){return k==="all"||el.getAttribute("data-kitchen")===k||(el.getAttribute("data-tags")||"").split(" ").indexOf(k)>-1;}
   function recipeWord(n){
@@ -1658,6 +1968,32 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     var q=normalize(input.value);
     var visible=0, writtenVisible=0;
     function okSearch(c){return !q||q.split(" ").every(function(w){return c._hay.indexOf(w)>-1||(SYN[w]&&c._hay.indexOf(SYN[w])>-1);});}
+    document.querySelectorAll("[data-count]").forEach(function(el){
+      var key=el.getAttribute("data-count");
+      var n=cards.filter(function(c){return matches(c,key)&&okSearch(c);}).length+
+        written.filter(function(c){return matches(c,key)&&okSearch(c);}).length;
+      el.textContent=String(n);
+    });
+    /* Rank search results: recipe titles before ingredient-only matches. */
+    var grid=document.getElementById("grid");
+    if(grid&&q){
+      var terms=q.split(" ");
+      cards.slice().sort(function(a,b){
+        function score(card){
+          var title=normalize((card.querySelector("h3")||{}).textContent||"");
+          var hay=card._hay||"";
+          var exactTitle=title===q?100:0;
+          var startsTitle=title.indexOf(q)===0?70:0;
+          var containsTitle=title.indexOf(q)>-1?45:0;
+          var titleWords=terms.reduce(function(n,w){return n+(title.indexOf(w)>-1?12:0);},0);
+          var hayWords=terms.reduce(function(n,w){return n+(hay.indexOf(w)>-1?1:0);},0);
+          return exactTitle+startsTitle+containsTitle+titleWords+hayWords;
+        }
+        return score(b)-score(a)||cards.indexOf(a)-cards.indexOf(b);
+      }).forEach(function(card){grid.appendChild(card);});
+    }else if(grid){
+      cards.forEach(function(card){grid.appendChild(card);});
+    }
     cards.forEach(function(c){
       var show=matches(c,activeFilter)&&okSearch(c);
       c.hidden=!show;
@@ -1672,7 +2008,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     searchBox.classList.toggle("has-text",input.value.length>0);
     emptyEl.classList.toggle("show",visible===0&&(!!q||activeFilter!=="all"));
     if(!q&&activeFilter==="all"){
-      countEl.innerHTML="بنعرض <strong>"+recipeWord(cards.length)+" بالفيديو</strong> من المنشور والمجدول واللي جاي قريباً، و<strong>"+recipeWord(written.length)+" مكتوبة بالمقادير</strong> تحت";
+      countEl.innerHTML="بنعرض <strong>"+recipeWord(cards.length)+" بطاقة فيديو</strong> من المنشور والمجدول واللي جاي قريباً، و<strong>"+recipeWord(written.length)+" بطاقات مكتوبة مختارة</strong> تحت، والفهرس الكامل 29 وصفة";
     }else if(visible>0){
       countEl.innerHTML="لقينا <strong>"+recipeWord(visible)+"</strong>"+(q?" مطابقة لبحثك":"")+(activeFilter!=="all"?" في التصنيف ده":"");
     }else{
@@ -1728,7 +2064,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
       }
     });
     lines.push("https://wasfawtakka.github.io/#"+card.id);
-    return lines.join("\n").replace(/\n{3,}/g,"\n\n").trim();
+    var nl=String.fromCharCode(10);return lines.join(nl).replace(new RegExp(nl+"{3,}","g"),nl+nl).trim();
   }
   function copyText(text,done){
     function fallback(){
@@ -1771,7 +2107,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
     var wa=document.createElement("a");
     wa.className="ra-btn ra-wa";wa.target="_top";wa.rel="noopener";
-    wa.href="https://wa.me/?text="+encodeURIComponent(title+" — وصفة وتكة\nhttps://wasfawtakka.github.io/#"+card.id);
+    wa.href="https://wa.me/?text="+encodeURIComponent(title+" — وصفة وتكة"+String.fromCharCode(10)+"https://wasfawtakka.github.io/#"+card.id);
     wa.innerHTML=iconShare+"<span>مشاركة واتساب</span>";
     wa.setAttribute("aria-label","مشاركة "+title+" على واتساب");
 
@@ -1869,28 +2205,17 @@ document.querySelectorAll("[data-publish]").forEach(function(el){
 var latest=null;
 SCHED.forEach(function(s){if(now>=s.t)latest=s;});
 if(latest){
+  var heroImage=document.querySelector(".hero-arch img");
+  if(heroImage){heroImage.src=latest.img;heroImage.alt=latest.name+" — أحدث وصفة من وصفة وتكة";}
   document.querySelectorAll(".mb-watch").forEach(function(a){
     a.href="https://www.youtube.com/watch?v="+latest.video;
     a.setAttribute("aria-label","شاهد أحدث وصفة: "+latest.name);
     var lbl=a.querySelector(".mb-label"); if(lbl)lbl.textContent="شاهد أحدث وصفة: "+latest.name;
   });
-  var chip=document.querySelector(".hero-chip");
-  var badge=document.querySelector(".hero-badge");
-  var heroImg=document.querySelector(".hero-arch img");
-  var heroLink=document.querySelector(".hero-latest");
-  if(chip&&badge&&heroImg){
-    chip.textContent="أحدث وصفة";
-    badge.querySelector("strong").textContent=latest.name;
-    badge.querySelector("span").textContent=latest.desc;
-    heroImg.src="assets/hero-spinach.jpg"; heroImg.alt=latest.name+" — وصفة وتكة";
-  }
-  if(heroLink){
-    heroLink.href="https://www.youtube.com/watch?v="+latest.video;
-    heroLink.setAttribute("aria-label","شاهد أحدث وصفة: "+latest.name);
-  }
+
 }
 /* GA4 conversion events */
-var PLAT={"youtube.com":"youtube","tiktok.com":"tiktok","instagram.com":"instagram","facebook.com":"facebook","threads.com":"threads","t.me":"telegram","x.com":"x","pinterest.com":"pinterest","cookpad.com":"cookpad"};
+var PLAT={"youtube.com":"youtube","tiktok.com":"tiktok","instagram.com":"instagram","facebook.com":"facebook","threads.com":"threads","t.me":"telegram","x.com":"x","pinterest.com":"pinterest",".com":""};
 document.addEventListener("click",function(e){
   var a=e.target.closest?e.target.closest("a"):null; if(!a||!a.href)return;
   if(typeof gtag!=="function")return;
@@ -1902,6 +2227,7 @@ document.addEventListener("click",function(e){
 });
 })();
 </script>
-<script src="assets/takka-plus.js?v=20261220d" defer></script>
+<script src="assets/takka-plus.js?v=20261221w" defer></script><script>(function(){window.addEventListener("load",function(){if(window.__wtPlusVersion==="20261221w")return;try{var k="wt-cb-"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("wtcb",Date.now());location.replace(u.toString());});})();</script>
+  <script src="assets/takka-mobile-nav.js?v=20261221w" defer></script>
 </body>
 </html>
