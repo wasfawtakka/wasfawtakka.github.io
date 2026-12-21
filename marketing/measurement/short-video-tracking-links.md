@@ -35,3 +35,15 @@
 5. لا تعتبر وجود UTM دليلًا على وصول زيارات؛ راجع GA4 بعد النشر وتأكد من ظهور المصدر والحملة والمحتوى.
 
 **تنبيه:** هذه الروابط لا تنشر الفيديو ولا تنشئ منشورًا ولا تضمن ظهور تقارير GA4؛ هي فقط روابط قياس جاهزة للاستخدام عند النشر.
+
+
+## إضافات — وصفات الدجاج الجديدة (22 ديسمبر 2026)
+
+| المنصة | الفيديو | رابط التتبع |
+|---|---|---|
+| Instagram Reels | الدجاج المشوي بالزبادي والثوم والليمون | https://wasfawtakka.github.io/recipes/grilled-chicken-garlic-lemon.html?utm_source=instagram&utm_medium=organic_social_video&utm_campaign=saudi_recipes_short_video_202612&utm_content=grilled_chicken_reel_01 |
+| Instagram Reels | بروست الدجاج المقرمش | https://wasfawtakka.github.io/recipes/crispy-chicken-broast.html?utm_source=instagram&utm_medium=organic_social_video&utm_campaign=saudi_recipes_short_video_202612&utm_content=chicken_broast_reel_01 |
+| YouTube Shorts | الدجاج المشوي بالزبادي والثوم والليمون | https://wasfawtakka.github.io/recipes/grilled-chicken-garlic-lemon.html?utm_source=youtube&utm_medium=organic_video&utm_campaign=saudi_recipes_short_video_202612&utm_content=grilled_chicken_short_01 |
+| YouTube Shorts | بروست الدجاج المقرمش | https://wasfawtakka.github.io/recipes/crispy-chicken-broast.html?utm_source=youtube&utm_medium=organic_video&utm_campaign=saudi_recipes_short_video_202612&utm_content=chicken_broast_short_01 |
+
+تظل الروابط مسودات للاستخدام عند النشر فقط. لم يتم نشر أي محتوى أو اختبار وصول بيانات GA4 بهذه الإضافات.
