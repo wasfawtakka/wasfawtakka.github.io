@@ -257,3 +257,5 @@ section p{color:#5a4632!important;opacity:1!important}
 .wt-quick-copy{align-items:flex-end;text-align:right}
 html[lang="en"] .wt-quick-copy{align-items:flex-start;text-align:left}
 p,section p,.section-sub{color:#5a4632!important;opacity:1!important}
+.hero p,.hero .sub,.dark p{color:#f5e6c8!important;opacity:1!important}
+section{padding-inline:16px!important;box-sizing:border-box!important}
