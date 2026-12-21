@@ -1,5 +1,5 @@
 /* وصفة وتكة — ريمكس التكة + قراءة صوتية + منيو */
-window.__wtPlusVersion="20261221o";
+window.__wtPlusVersion="20261221p";
 (function(){
 "use strict";
 var CATALOG=[{"slug": "saleeg-taifi", "title": "السليق الطائفي"}, {"slug": "jareesh-najdi", "title": "الجريش النجدي"}, {"slug": "moroccan-pastilla", "title": "البسطيلة المغربية"}, {"slug": "kibbeh-bil-laban", "title": "الكبة باللبن"}, {"slug": "chicken-biryani", "title": "برياني الدجاج"}, {"slug": "salted-caramel-cheesecake", "title": "تشيز كيك الكراميل المملح"}, {"slug": "lentil-soup", "title": "شوربة العدس الأصفر"}, {"slug": "beef-onion-tagine", "title": "طاجن لحمة بالبصل"}, {"slug": "talbina", "title": "التلبينة النبوية"}, {"slug": "buffalo-wings", "title": "أجنحة البافلو"}, {"slug": "asian-beef-noodles", "title": "نودلز اللحم الآسيوية"}, {"slug": "chicken-maqluba", "title": "المقلوبة الملكية"}, {"slug": "chicken-quesadilla", "title": "كاساديا الدجاج"}, {"slug": "smash-burger", "title": "سماش برجر البيت"}, {"slug": "grilled-chicken-burger", "title": "برجر الدجاج المشوي"}, {"slug": "kofta-skewer", "title": "كفتة لا تفك من السيخ"}, {"slug": "spinach-pasta", "title": "مكرونة بصوص السبانخ"}, {"slug": "crispy-chicken-burger", "title": "البرجر الكرسبي"}, {"slug": "philly-cheesesteak", "title": "فيلي تشيز ستيك"}, {"slug":"chicken-tandoori","title":"دجاج تندوري"},{"slug":"garlic-sauce","title":"صوص الثوم"},{"slug":"mango-sauce","title":"صوص المانجو"},{"slug":"bbq-garlic-sauce","title":"صوص باربكيو بالثوم"},{"slug":"coriander-mint-sauce","title":"صوص الكزبرة والنعناع"},{"slug":"sumac-sauce","title":"صوص السماق"},{"slug":"cheese-sauce","title":"صوص الجبنة"},{"slug":"shish-tawook","title":"شيش طاووق"},{"slug":"rotisserie-chicken","title":"دجاج مشوي"},{"slug":"shish-kebab","title":"شيش كباب"}];
@@ -191,7 +191,7 @@ menuBtn.addEventListener('click',function(){
       grid.textContent="";
       items.forEach(function(x){
         var a=document.createElement("a");a.className="recent-card";a.href=localRecipeUrl(x.url);
-        var im=document.createElement("img");im.src=localImageUrl(x.img);im.alt=x.title;im.loading="lazy";
+        var im=document.createElement("img");im.src=localImageUrl(x.img);im.alt="";im.setAttribute("aria-hidden","true");im.loading="lazy";
         var sp=document.createElement("span");sp.textContent=x.title;
         a.appendChild(im);a.appendChild(sp);grid.appendChild(a);
       });
@@ -1292,8 +1292,11 @@ menuBtn.addEventListener('click',function(){
    if(!el.dataset.wtBrandWrapped){
     if((el.getAttribute("aria-label")||"").indexOf("الصفحة الرئيسية")>-1)el.dataset.wtBrandHome="1";
     var visual=document.createElement("span");visual.className="wt-brand-visual";visual.setAttribute("aria-hidden","true");
-    var needsGap=el.childNodes.length>1&&!Array.prototype.some.call(el.childNodes,function(n){return n.nodeType===3&&/\s$/.test(n.nodeValue);});
+    var needsGap=el.children.length>1;
     if(needsGap)visual.style.gap=".38em";
+    Array.prototype.slice.call(el.childNodes).forEach(function(n,i,nodes){
+     if(i>0&&n.nodeType===1&&nodes[i-1].nodeType===1)el.insertBefore(document.createTextNode(" "),n);
+    });
     while(el.firstChild)visual.appendChild(el.firstChild);
     el.appendChild(visual);el.dataset.wtBrandWrapped="1";
    }
@@ -1303,10 +1306,19 @@ menuBtn.addEventListener('click',function(){
    el.setAttribute("aria-label",label);
   });
  }
+ function syncCopyright(toEnglish){
+  var year;
+  try{year=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Riyadh",year:"numeric"}).format(new Date());}
+  catch(e){year=String(new Date().getFullYear());}
+  var line=toEnglish?("© "+year+" Wasfa w Takka — All rights reserved."):("© "+year+" وصفة وتكة — جميع الحقوق محفوظة.");
+  document.querySelectorAll("footer p").forEach(function(p){
+   if(/^©/.test(p.textContent.trim())&&p.textContent!==line)p.textContent=line;
+  });
+ }
  function setLanguage(toEnglish,userInitiated){
   var nextLanguage=!!toEnglish;
   english=nextLanguage;document.documentElement.lang=english?"en":"ar";document.documentElement.dir=english?"ltr":"rtl";
-  document.body.classList.toggle("wt-english",english);translateTree(document.body,english);translateAttributes(document.head,english);syncBrandAccessibility(english);
+  document.body.classList.toggle("wt-english",english);translateTree(document.body,english);translateAttributes(document.head,english);syncBrandAccessibility(english);syncCopyright(english);
    if(location.pathname.toLowerCase().endsWith("/garlic-sauce.html")){var recipeHeading=document.querySelector("main h1");if(recipeHeading&&recipeHeading.firstChild&&recipeHeading.firstChild.nodeType===3){var headingNode=recipeHeading.firstChild,headingArabic="طريقة عمل صوص الثوم",headingEnglish="Creamy Garlic Sauce",headingOutput=english?headingEnglish:headingArabic;var headingState=originals.get(headingNode)||{source:headingArabic,last:headingNode.nodeValue};headingState.source=headingArabic;headingState.last=headingOutput;originals.set(headingNode,headingState);headingNode.nodeValue=headingOutput;}}
   var ratingBox=document.querySelector(".rating-box"),ratingWidget=document.getElementById("tiklocker-rating-widget");
   [ratingBox,ratingWidget].forEach(function(el){if(el){el.setAttribute("lang",english?"en":"ar");el.setAttribute("dir",english?"ltr":"rtl");}});
@@ -1343,7 +1355,7 @@ menuBtn.addEventListener('click',function(){
   old.querySelector(".wt-ar").addEventListener("click",function(){panel.hidden=true;toggle.setAttribute("aria-expanded","false");setLanguage(false,true);syncLanguageButton(false);});
   document.addEventListener("click",function(e){if(!old.contains(e.target)){panel.hidden=true;toggle.setAttribute("aria-expanded","false");}});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){panel.hidden=true;toggle.setAttribute("aria-expanded","false");toggle.focus();}});
-  syncBrandAccessibility(initialEnglish);syncLanguageButton(initialEnglish);
+  syncBrandAccessibility(initialEnglish);syncCopyright(initialEnglish);syncLanguageButton(initialEnglish);
   if(initialEnglish)setLanguage(true);
   new MutationObserver(function(records){
    records=records.slice().sort(function(a,b){return (a.type==="attributes"?1:0)-(b.type==="attributes"?1:0);});
