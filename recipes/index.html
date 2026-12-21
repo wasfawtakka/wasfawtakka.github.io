@@ -309,5 +309,21 @@ empty.hidden=count!==0;
 })();
 </script>
 <script src="../assets/takka-plus.js?v=20261221y" defer></script><script>(function(){window.addEventListener("load",function(){if(window.__wtPlusVersion==="20261221y")return;try{var k="wt-cb-"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("wtcb",Date.now());location.replace(u.toString());});})();</script>
+<script>
+(function(){
+  document.addEventListener("click",function(event){
+    var link=event.target&&event.target.closest?event.target.closest(".group li a[href]"):null;
+    if(!link)return;
+    var href=link.getAttribute("href")||"";
+    if(!/^[^?#]+\.html(?:[?#]|$)/i.test(href))return;
+    if(document.documentElement.lang==="en"){
+      event.preventDefault();
+      var target=new URL(href,location.href);
+      target.searchParams.set("lang","en");
+      location.href=target.toString();
+    }
+  });
+})();
+</script>
 </body>
 </html>
