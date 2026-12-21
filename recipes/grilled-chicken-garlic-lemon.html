@@ -93,6 +93,7 @@ meta('meta[name="description"]',value?'Juicy yogurt-marinated grilled chicken wi
 meta('meta[property="og:title"]',document.title);
 meta('meta[property="og:description"]',value?'Yogurt, garlic, lemon and spice-marinated chicken, grilled over charcoal or roasted in the oven.':'دجاج مشوي بتتبيلة الزبادي والثوم والليمون والبهارات، مع خيار الفحم أو الفرن ونصائح للنضج المتساوي.');
 meta('meta[name="twitter:title"]',document.title);
+var hero=document.querySelector('.hero-art img');if(hero)hero.alt=value?'Whole grilled chicken with golden browned skin':'دجاج مشوي كامل بجلد ذهبي محمر';
 btn.textContent=value?'العربية':'English';
 document.getElementById('printBtn').textContent=value?'Print recipe':'طباعة الوصفة';
 document.getElementById('shareBtn').textContent=value?'Share recipe':'مشاركة الوصفة';
