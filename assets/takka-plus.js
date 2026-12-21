@@ -156,7 +156,7 @@ menuBtn.addEventListener('click',function(){
     if(!value)return "";
     try{
       var path=new URL(value,location.href).pathname;
-      var m=path.match(/(?:^|\\/)recipes\\/images\\/(.+)$/i);
+      var m=path.match(/(?:^|\/)recipes\/(.+)$/i);
       if(m)return basePath()+"recipes/images/"+m[1];
     }catch(e){}
     return value;
@@ -172,7 +172,7 @@ menuBtn.addEventListener('click',function(){
   }
   function read(){try{return clean(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){return[]}}
   function save(list){try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}}
-  if(/\\/recipes\\/[^\\/]+\\.html$/.test(location.pathname)){
+  if(/\/recipes\/[^\/]+\.html$/.test(location.pathname)){
     var h=document.querySelector("h1");
     var og=document.querySelector('meta[property="og:image"]');
     if(h){
@@ -1343,7 +1343,7 @@ menuBtn.addEventListener('click',function(){
   document.title=english?(translatePhrase(originalTitle)||originalTitle):originalTitle;
   localizeRatingWidget();
   saveLanguagePreference(english?"en":"ar");reflectLanguageInUrl(english?"en":"ar");
-  if(location.pathname.toLowerCase().indexOf("/recipes/")!==-1&&!/\\/recipes\\/[^\\/]+\\.html$/i.test(location.pathname)){
+  if(location.pathname.toLowerCase().indexOf("/recipes/")!==-1&&!/\/recipes\/[^\/]+\.html$/i.test(location.pathname)){
    document.querySelectorAll(".group li a[href$='.html'],.group li a[href*='.html?']").forEach(function(a){
     if(!a.dataset.wtLanguageBase)a.dataset.wtLanguageBase=a.getAttribute("href");
     try{
