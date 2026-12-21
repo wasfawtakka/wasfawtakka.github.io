@@ -111,7 +111,7 @@ if(btn)btn.addEventListener("click",function(){
 <p>جربتوها قبل كده ولا أول مرة؟ اكتبوا رأيكم أو سؤالكم عن الوصفة هنا.</p>
 <div id="disqus_thread"></div>
 <script>
-var disqus_config=function(){this.page.url="https://wasfawtakka.github.io/recipes/asian-beef-noodles.html";this.page.identifier="recipe-asian-beef-noodles";};
+var disqus_config=function(){this.page.url="https://wasfawtakka.github.io/recipes/asian-beef-noodles.html";this.page.identifier="recipe-asian-beef-noodles";this.language=(function(){try{return localStorage.getItem("wt-language")==="en"?"en":"ar";}catch(e){return "ar";}})();};
 (function(){var d=document,s=d.createElement('script');s.src='https://wasfawtakka.disqus.com/embed.js';s.setAttribute('data-timestamp',+new Date());(d.head||d.body).appendChild(s);})();
 </script>
 <noscript>فعّلوا JavaScript لعرض التعليقات.</noscript>
@@ -384,6 +384,6 @@ exitBtn.addEventListener("click",function(){setCook(false);});
 try{localStorage.setItem("wt-last",JSON.stringify({path:path,title:title}));}catch(e){}
 })();
 </script>
-<script src="../assets/takka-plus.js?v=20261221j" defer></script>
+<script src="../assets/takka-plus.js?v=20261221k" defer></script>
 </body>
 </html>

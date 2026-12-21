@@ -278,7 +278,7 @@ var count=0;
 groups.forEach(function(group){
 var visible=0;
 group.querySelectorAll('li').forEach(function(li){
-var match=!q||li.textContent.toLocaleLowerCase().includes(q);
+var a=li.querySelector('a');var hay=(li.textContent+' '+((a&&a.getAttribute('href'))||'')).toLocaleLowerCase();var match=!q||hay.includes(q);
 li.hidden=!match;if(match)visible++;
 });
 group.hidden=visible===0;count+=visible;
@@ -287,5 +287,6 @@ empty.hidden=count!==0;
 });
 })();
 </script>
+<script src="../assets/takka-plus.js?v=20261221k" defer></script>
 </body>
 </html>
