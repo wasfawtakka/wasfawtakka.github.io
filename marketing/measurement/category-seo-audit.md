@@ -82,3 +82,18 @@ Reference: Google Search Central, [Link best practices](https://developers.googl
 ### Measurement limitation
 
 No live GA4 or Search Console report was available during this review. Do not infer traffic, query volume, impressions, or ranking changes from these technical checks. Once analytics access is connected, prioritize actual search queries, impressions, clicks, CTR, and landing-page engagement.
+
+
+### Additional category pages recheck — 2026-12-22
+
+Markup-level comparison of visible recipe cards against the single JSON-LD `ItemList` on three more category pages:
+
+| Page | Visible cards | ItemList entries | Card destinations |
+|---|---:|---:|---|
+| `quick-dinner.html` | 7 | 7 | All 7 point to dedicated recipe pages |
+| `budget-recipes.html` | 5 | 5 | All 5 point to dedicated recipe pages |
+| `winter-soups.html` | 4 | 4 | All 4 point to dedicated recipe pages |
+
+No card-to-ItemList count mismatch or missing recipe destination was found on these three pages. `recipes/index.html` has one ItemList with 33 entries; its separate social-preview image gap is documented above.
+
+This was a source-markup audit only. It does not establish browser rendering, mobile layout, Google indexing, or search performance.
