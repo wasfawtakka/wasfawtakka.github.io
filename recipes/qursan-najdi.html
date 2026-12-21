@@ -64,7 +64,10 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);pad
 <script>
 (function(){
 var btn=document.getElementById('langToggle');
-btn.addEventListener('click',function(){var en=document.body.classList.toggle('en');document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';btn.textContent=en?'العربية':'English';});
+function setLanguage(en){document.body.classList.toggle('en',en);document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';btn.textContent=en?'العربية':'English';}
+btn.addEventListener('click',function(){setLanguage(!document.body.classList.contains('en'));});
+var requestedLanguage='';try{requestedLanguage=new URLSearchParams(location.search).get('lang')||'';}catch(e){}
+setLanguage(requestedLanguage==='en');
 document.getElementById('printBtn').addEventListener('click',function(){window.print();});
 document.getElementById('shareBtn').addEventListener('click',function(){var u=location.href,t=document.title;if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(t+' '+u);this.textContent='تم نسخ الرابط';}});
 })();
