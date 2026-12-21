@@ -11,8 +11,8 @@
 - **الدجاج:** دجاجة كاملة 1.3–1.5 كجم، مفتوحة من الظهر ومفرودة (Spatchcock)، أو مقطعة 8 قطع.
 - **التحضير:** 15 دقيقة.
 - **التتبيل:** ساعتان على الأقل، والأفضل 6–12 ساعة في الثلاجة.
-- **الطهي:** نحو 40–55 دقيقة على الفحم غير المباشر، أو 45–60 دقيقة في فرن 200°م؛ الوقت إرشادي ويتغير حسب حجم الدجاج وطريقة تقطيعه.
-- **الإجمالي:** نحو 3 ساعات و15 دقيقة كحد أدنى مع التتبيل، دون احتساب التبريد/الراحة.
+- **الطهي:** للدجاجة المفرودة بوزن 1.4 كجم: ابدأ بفحص النضج بعد 45 دقيقة في فرن 200°م أو على الفحم غير المباشر؛ قد تحتاج قرابة 45–60 دقيقة أو أكثر حسب الجهاز وسُمك الدجاج. إذا استُخدمت 8 قطع بدل الدجاجة الكاملة، تختلف المدة حسب حجم كل قطعة ولا يُعتمد توقيت الدجاجة الكاملة.
+- **الإجمالي:** قرابة 3 ساعات كحد أدنى عند التتبيل ساعتين، وقد يمتد إلى نحو 7–13 ساعة عند التتبيل المفضل 6–12 ساعة؛ يشمل ذلك الطهي والراحة بصورة تقريبية.
 
 ## المقادير
 
@@ -51,13 +51,13 @@
 
 - فرد الدجاجة يساعد على نضج أكثر تجانسًا، خصوصًا على الفحم.
 - جفف سطح الدجاج قبل التتبيل لتحسين التصاق التتبيلة.
-- لا تضع الدجاج فوق لهب شديد طوال الوقت؛ السكر الطبيعي في الزبادي والثوم قد يتحمر بسرعة قبل نضج الداخل.
+- لا تضع الدجاج فوق لهب شديد طوال الوقت؛ مكونات التتبيلة قد تتحمر بسرعة قبل نضج الداخل.
 - لا تعتمد على لون العصارة أو الجلد وحده للحكم على السلامة؛ ميزان الحرارة هو الفيصل.
 
 ## ملاحظات تحريرية وسلامة
 
 - زمن الطهي تقديري وليس ضمانًا؛ الوزن، سماكة القطع، حرارة الشواية والفرن تؤثر فيه.
-- تُحفظ التتبيلة التي لامست الدجاج النيئ ولا تُستخدم كصوص إلا بعد غليها جيدًا؛ الأفضل تجهيز كمية منفصلة للتقديم.
+- الأفضل حجز جزء من التتبيلة النظيفة قبل ملامسة الدجاج النيئ لاستخدامه في التقديم. تُتلف التتبيلة التي لامست الدجاج النيئ، أو تُغلى جيدًا إذا تقرر استخدامها وفق إرشادات السلامة.
 - يُحفظ الدجاج أثناء التتبيل في الثلاجة، وليس على سطح المطبخ.
 - يجب بلوغ 74°م داخليًا وفق إرشادات FoodSafety.gov/USDA.
 
@@ -82,7 +82,7 @@
 **Chicken:** 1.3–1.5 kg whole chicken, spatchcocked, or 8 bone-in pieces  
 **Prep:** 15 minutes  
 **Marinating:** At least 2 hours; ideally 6–12 hours, refrigerated  
-**Cook:** Approximately 40–55 minutes over indirect charcoal heat, or 45–60 minutes in a 200°C oven. Timing varies with size and cut.
+**Cook:** For a 1.4 kg spatchcocked chicken, begin checking at 45 minutes in a 200°C oven or over indirect charcoal; it may take about 45–60 minutes or longer depending on the equipment and bird thickness. If using 8 separate pieces, cooking time varies by piece size and should not be copied from the whole-bird estimate.
 
 **Ingredients**
 - 1 whole chicken (about 1.4 kg), spatchcocked, or 8 bone-in pieces
@@ -120,8 +120,7 @@
 ## المراجع المستخدمة لبناء المسودة
 
 1. Maggi Arabia — Grilled Chicken: مرجع إقليمي لفكرة الدجاج المفرود وخياري الفحم/الفرن: https://www.maggiarabia.com/en/recipes/grilled-chicken
-2. Al Jouf Agricultural Development — Grilled chicken with olive oil and thyme: مرجع سعودي لمزيج زيت الزيتون والليمون والثوم والزعتر وخيارات الشوي: https://aljouf.com.sa/en/recipes/frenchfries/12
-3. Saudi Food and Drug Authority / National Nutrition Committee — Saudi Food Composition Tables: مرجع محلي عام، وليس مصدرًا لهذه الوصفة بعينها: https://www.sfda.gov.sa/sites/default/files/2026-04/SFCT-A.pdf
-4. FoodSafety.gov — Safe minimum internal temperatures (poultry 74°C): https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures
+2. USDA Food Safety and Inspection Service — Chicken from Farm to Table: إرشادات فحص الصدر والفخذ ودرجة النضج الآمنة للدجاج: https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/poultry/chicken-farm-table
+3. FoodSafety.gov — Safe minimum internal temperatures (poultry 74°C): https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures
 
 **تنبيه توثيقي:** هذه صياغة وصفة منزلية مقترحة جمعت مبادئ عامة من المراجع أعلاه؛ ليست نقلًا حرفيًا لوصفة مصدر واحد، وتحتاج تجربة مطبخية قبل الاعتماد.
