@@ -6,6 +6,7 @@ on:
       - design/phase-1-home-refresh
     paths:
       - '.github/workflows/optimize-recipe-images.yml'
+      - 'recipes/images/*.jpg'
   workflow_dispatch:
 
 permissions:
@@ -55,8 +56,6 @@ jobs:
               html = page.read_text(encoding='utf-8')
               count = 0
               def replace_img(match):
-                  nonlocal_dummy = None
-                  nonlocal_count[0] += 0
                   tag = match.group(0)
                   sm = src_re.search(tag)
                   if not sm:
@@ -70,7 +69,6 @@ jobs:
                       return tag
                   webp_relative = Path(raw.split('?', 1)[0]).with_suffix('.webp').as_posix()
                   return f'<picture><source type="image/webp" srcset="{webp_relative}">{tag}</picture>'
-              nonlocal_count = [0]
               updated = img_re.sub(replace_img, html)
               if updated != html:
                   page.write_text(updated, encoding='utf-8')
