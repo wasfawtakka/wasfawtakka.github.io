@@ -884,7 +884,7 @@ menuBtn.addEventListener('click',function(){
   "أجنحة الدجاج بافلو":"Buffalo Chicken Wings","شيش طاووق":"Shish Tawook","دجاج مشوي على طريقة الشواية":"Rotisserie Chicken","كباب شيش":"Shish Kebab",
   "السليق الطائفي":"Taif Saleeg","الجريش النجدي":"Najdi Jareesh","كبة باللبن":"Kibbeh bil Laban","شوربة العدس":"Lentil Soup","مكرونة بصوص السبانخ":"Spinach Sauce Pasta",
   "التلبينة":"Talbina","تشيز كيك الكراميل المملح":"Salted Caramel Cheesecake","صوص باربكيو بالثوم":"BBQ Garlic Sauce","صوص الكزبرة والنعناع":"Coriander and Mint Sauce","صوص الجبن":"Cheese Sauce",
-  "طاجن اللحم بالبصل":"Beef and Onion Tagine",
+  "طاجن اللحم بالبصل":"Beef and Onion Tagine","بطاطس النجريسكو باللحمة والبشاميل":"Potato Negresco with Meat and Bechamel","بطاطس النجريسكو باللحمة والبشاميل | وصفة وتكة":"Potato Negresco with Meat and Bechamel | Wasfa w Takka",
   "التتبيلة من غير زيت هي السر: الزيت يفك الغلاف بعد القلي. والغطسة السريعة في الماء البارد وإعادة التغطية والضغط يعملوا القرمشة، والراحة 10 دقائق تثبّتها.":"The oil-free marinade is the secret: oil can loosen the coating after frying. A quick dip in cold water, a second coating and pressing create the crunch, and resting for 10 minutes sets it.",
   "تسخين المقلاة قبل ما الدجاج ينزل يخليه ياخد لون بسرعة وما يلزقش، والتتبيلة بالطحينة والزبادي تخلي الصدر طري وما ينشفش.":"Preheating the pan helps the chicken brown quickly without sticking, while the tahini and yogurt marinade keeps the breast tender and moist.",
   "التجميد الجزئي 30 دقيقة يخليك تقطّع اللحم شرائح كالورق، والشرائح الرفيعة تستوي في دقائق على نار عالية وتفضل طرية تحت الجبنة السايحة.":"Partially freezing the beef for 30 minutes lets you slice it paper-thin. The thin slices cook in minutes over high heat and stay tender under the melted cheese.",
