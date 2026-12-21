@@ -1,5 +1,5 @@
 /* وصفة وتكة — ريمكس التكة + قراءة صوتية + منيو */
-window.__wtPlusVersion="20261221m";
+window.__wtPlusVersion="20261221n";
 (function(){
 "use strict";
 var CATALOG=[{"slug": "saleeg-taifi", "title": "السليق الطائفي"}, {"slug": "jareesh-najdi", "title": "الجريش النجدي"}, {"slug": "moroccan-pastilla", "title": "البسطيلة المغربية"}, {"slug": "kibbeh-bil-laban", "title": "الكبة باللبن"}, {"slug": "chicken-biryani", "title": "برياني الدجاج"}, {"slug": "salted-caramel-cheesecake", "title": "تشيز كيك الكراميل المملح"}, {"slug": "lentil-soup", "title": "شوربة العدس الأصفر"}, {"slug": "beef-onion-tagine", "title": "طاجن لحمة بالبصل"}, {"slug": "talbina", "title": "التلبينة النبوية"}, {"slug": "buffalo-wings", "title": "أجنحة البافلو"}, {"slug": "asian-beef-noodles", "title": "نودلز اللحم الآسيوية"}, {"slug": "chicken-maqluba", "title": "المقلوبة الملكية"}, {"slug": "chicken-quesadilla", "title": "كاساديا الدجاج"}, {"slug": "smash-burger", "title": "سماش برجر البيت"}, {"slug": "grilled-chicken-burger", "title": "برجر الدجاج المشوي"}, {"slug": "kofta-skewer", "title": "كفتة لا تفك من السيخ"}, {"slug": "spinach-pasta", "title": "مكرونة بصوص السبانخ"}, {"slug": "crispy-chicken-burger", "title": "البرجر الكرسبي"}, {"slug": "philly-cheesesteak", "title": "فيلي تشيز ستيك"}, {"slug":"chicken-tandoori","title":"دجاج تندوري"},{"slug":"garlic-sauce","title":"صوص الثوم"},{"slug":"mango-sauce","title":"صوص المانجو"},{"slug":"bbq-garlic-sauce","title":"صوص باربكيو بالثوم"},{"slug":"coriander-mint-sauce","title":"صوص الكزبرة والنعناع"},{"slug":"sumac-sauce","title":"صوص السماق"},{"slug":"cheese-sauce","title":"صوص الجبنة"},{"slug":"shish-tawook","title":"شيش طاووق"},{"slug":"rotisserie-chicken","title":"دجاج مشوي"},{"slug":"shish-kebab","title":"شيش كباب"}];
@@ -512,10 +512,19 @@ menuBtn.addEventListener('click',function(){
 /* تحديثات المطبخ: تشيك مقادير + وضع طبخ + مؤقتات */
 (function(){
  if(location.pathname.indexOf('/recipes/')===-1)return;
+ var isRecipeList=/\/recipes\/(?:index\.html)?$/i.test(location.pathname);
+ if(isRecipeList){
+   document.querySelectorAll('.group li').forEach(function(li){
+     li.title='افتح الوصفة';
+     var link=li.querySelector('a[href]');
+     if(link)link.title='افتح الوصفة';
+   });
+   return;
+ }
  var style=document.createElement('style');
  style.textContent='.ing-item{cursor:pointer}.ing-done{opacity:.45;text-decoration:line-through}.cook-btn{display:block;margin:14px auto;padding:12px 22px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;font-size:17px;cursor:pointer}.timer-btn{margin-inline-start:8px;padding:2px 10px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;cursor:pointer;font-size:14px}#cook-mode{position:fixed;inset:0;background:#0d0a05;color:#fff8e6;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}#cook-mode.open{display:flex}#cook-step{font-size:30px;line-height:1.7;max-width:700px}#cook-count{color:#c9a227;margin-bottom:18px;font-size:18px}.cook-nav{display:flex;gap:14px;margin-top:28px}.cook-nav button{padding:14px 30px;font-size:19px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;cursor:pointer}';
  document.head.appendChild(style);
- document.querySelectorAll('ul li').forEach(function(li){
+ document.querySelectorAll('.ing-sec ul li').forEach(function(li){
    li.classList.add('ing-item');
    li.title='دوس لما تحط المكوّن';
    li.addEventListener('click',function(){li.classList.toggle('ing-done');});
@@ -568,10 +577,13 @@ menuBtn.addEventListener('click',function(){
  style.textContent='.fav-btn{display:block;margin:10px auto;padding:10px 20px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;font-size:16px;cursor:pointer}.jump-btn{display:block;margin:10px auto;padding:10px 20px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;font-size:16px;cursor:pointer}.fridge-chip{margin:4px;padding:8px 14px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:inherit;cursor:pointer}.fridge-chip.on{background:#c9a227;color:#1a1408}';
  document.head.appendChild(style);
  if(location.pathname.indexOf('/recipes/')!==-1){
+   var isRecipeList=/\/recipes\/(?:index\.html)?$/i.test(location.pathname);
    var h=document.querySelector('h1');
-   var jb=document.createElement('button');jb.className='jump-btn';jb.textContent='⬇️ انزل للمقادير على طول';
+   var jb=document.createElement('button');jb.className='jump-btn';
+   jb.textContent=isRecipeList?'⬇️ انزل لقائمة الوصفات':'⬇️ انزل للمقادير على طول';
+   jb.setAttribute('aria-label',isRecipeList?'انزل لقائمة الوصفات':'انزل للمقادير');
    jb.addEventListener('click',function(){
-     var t=[].slice.call(document.querySelectorAll('h2')).filter(function(x){return x.textContent.indexOf('المقادير')!==-1||x.textContent.indexOf('المكونات')!==-1;})[0];
+     var t=isRecipeList?document.querySelector('.group'):(document.querySelector('.ing-sec')||[].slice.call(document.querySelectorAll('h2')).filter(function(x){return x.textContent.indexOf('المقادير')!==-1||x.textContent.indexOf('المكونات')!==-1||x.textContent.indexOf('Ingredients')!==-1;})[0]);
      if(t)t.scrollIntoView({behavior:'smooth'});
    });
    if(h&&h.parentNode)h.parentNode.insertBefore(jb,h.nextSibling);
@@ -696,7 +708,7 @@ menuBtn.addEventListener('click',function(){
   "وصفة جديدة كل يوم، اشترك عشان توصلك":"Subscribe for a new recipe every day","نسخ المقادير":"Copy ingredients",
   "مشاركة واتساب":"Share on WhatsApp","طباعة الوصفة":"Print recipe","تابع وصفة وتكة على كل المنصات":"Follow Wasfa w Takka on all platforms",
   "احفظ الوصفة ♡":"Save recipe ♡","محفوظة في مفضلتي ♥":"Saved to favorites ♥",
-  "وضع الطبخ":"Cooking mode","اخرج من وضع الطبخ":"Exit cooking mode","⬇️ انزل للمقادير على طول":"⬇️ Jump to ingredients",
+  "وضع الطبخ":"Cooking mode","اخرج من وضع الطبخ":"Exit cooking mode","⬇️ انزل للمقادير على طول":"⬇️ Jump to ingredients","⬇️ انزل لقائمة الوصفات":"⬇️ Jump to recipe list","انزل للمقادير":"Jump to ingredients","انزل لقائمة الوصفات":"Jump to recipe list","افتح الوصفة":"Open recipe",
   "اتخطى لـالمقادير ↓":"Skip to ingredients ↓","اتخطى لـالمكونات ↓":"Skip to ingredients ↓",
   "→ الخطوة اللي قبلها":"→ Previous step","الخطوة اللي بعدها ←":"Next step ←",
   "شاهد أحدث وصفة واشترك في يوتيوب":"Watch the latest recipe and subscribe on YouTube","اشترك في يوتيوب":"Subscribe on YouTube",
@@ -1272,7 +1284,7 @@ menuBtn.addEventListener('click',function(){
  function setLanguage(toEnglish,userInitiated){
   var nextLanguage=!!toEnglish;
   english=nextLanguage;document.documentElement.lang=english?"en":"ar";document.documentElement.dir=english?"ltr":"rtl";
-  document.body.classList.toggle("wt-english",english);translateTree(document.body,english);translateAttributes(document.head,english);
+  document.body.classList.toggle("wt-english",english);translateTree(document.body,english);translateAttributes(document.head,english);document.querySelectorAll("a.brand,.hero h1,footer .brand").forEach(function(el){el.setAttribute("aria-label",english?"Wasfa w Takka":"وصفة وتكة");});
    if(location.pathname.toLowerCase().endsWith("/garlic-sauce.html")){var recipeHeading=document.querySelector("main h1");if(recipeHeading&&recipeHeading.firstChild&&recipeHeading.firstChild.nodeType===3){var headingNode=recipeHeading.firstChild,headingArabic="طريقة عمل صوص الثوم",headingEnglish="Creamy Garlic Sauce",headingOutput=english?headingEnglish:headingArabic;var headingState=originals.get(headingNode)||{source:headingArabic,last:headingNode.nodeValue};headingState.source=headingArabic;headingState.last=headingOutput;originals.set(headingNode,headingState);headingNode.nodeValue=headingOutput;}}
   var ratingBox=document.querySelector(".rating-box"),ratingWidget=document.getElementById("tiklocker-rating-widget");
   [ratingBox,ratingWidget].forEach(function(el){if(el){el.setAttribute("lang",english?"en":"ar");el.setAttribute("dir",english?"ltr":"rtl");}});
@@ -1310,7 +1322,7 @@ menuBtn.addEventListener('click',function(){
   old.querySelector(".wt-ar").addEventListener("click",function(){panel.hidden=true;setLanguage(false,true);});
   document.addEventListener("click",function(e){if(!old.contains(e.target))panel.hidden=true;});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){panel.hidden=true;toggle.focus();}});
-  if(getLanguagePreference()==="en"&&supportedPage)setLanguage(true);
+  if(getLanguagePreference()==="en"&&supportedPage)setLanguage(true);else document.querySelectorAll("a.brand,.hero h1,footer .brand").forEach(function(el){el.setAttribute("aria-label","وصفة وتكة");});
   new MutationObserver(function(records){
    records=records.slice().sort(function(a,b){return (a.type==="attributes"?1:0)-(b.type==="attributes"?1:0);});
    records.forEach(function(rec){
