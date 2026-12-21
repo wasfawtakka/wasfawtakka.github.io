@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>(function(){try{var en=(new URLSearchParams(location.search).get("lang")||"").toLowerCase()==="en";if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}})();</script>
+<script>(function(){try{var en=(new URLSearchParams(location.search).get("lang")||"").toLowerCase()==="en";document.documentElement.lang=en?"en":"ar";document.documentElement.dir=en?"ltr":"rtl";document.documentElement.classList.toggle("en",en);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>بطاطس النجريسكو باللحمة والبشاميل | وصفة وتكة</title>
 <meta name="description" content="طريقة عمل بطاطس النجريسكو باللحمة المفرومة والبصل المقلي والبشاميل والموزاريلا، بمقادير واضحة وخطوات سهلة.">
@@ -70,7 +70,7 @@ html[lang="en"] #ar{display:none!important}html[lang="en"] #en{display:block!imp
 <body>
 <header><div class="top"><a class="brand" href="../index.html"><span data-lang="ar">وصفة <span style="color:var(--gold)">وتكة</span></span><span data-lang="en" hidden>Wasfa <span style="color:var(--gold)">wa Takka</span></span></a><a href="index.html"><span data-lang="ar">كل الوصفات</span><span data-lang="en" hidden>All recipes</span></a></div></header>
 <main>
-<div class="actions"><button class="btn alt" id="langToggle" type="button">English</button></div>
+<div class="actions"><button class="btn alt" id="langToggle" type="button">English</button><button class="btn alt" id="printBtn" type="button">طباعة الوصفة</button><button class="btn alt" id="shareBtn" type="button">مشاركة الوصفة</button></div>
 <article id="ar" lang="ar">
 <p class="meta">وصفات الفرن · تكفي 4–5 أشخاص · تحضير 25 دقيقة · خبز 15–20 دقيقة تقريبًا</p>
 <h1>بطاطس النجريسكو باللحمة المفرومة والبشاميل</h1>
@@ -112,6 +112,6 @@ html[lang="en"] #ar{display:none!important}html[lang="en"] #en{display:block!imp
 </main>
 <footer><p><a href="index.html"><span data-lang="ar">كل الوصفات</span><span data-lang="en" hidden>All recipes</span></a> · <a href="../index.html"><span data-lang="ar">العودة إلى وصفة وتكة</span><span data-lang="en" hidden>Back to Wasfa wa Takka</span></a></p><p><span data-lang="ar">© 2026 وصفة وتكة</span><span data-lang="en" hidden>© 2026 Wasfa wa Takka</span></p></footer>
 <script>
-(function(){var ar=document.getElementById("ar"),en=document.getElementById("en"),btn=document.getElementById("langToggle");function setLanguage(showEnglish){en.hidden=!showEnglish;ar.hidden=showEnglish;document.querySelectorAll("[data-lang]").forEach(function(n){n.hidden=(n.getAttribute("data-lang")==="en")!==showEnglish});document.title=showEnglish?"Egyptian Potato Negresco with Minced Beef & Béchamel | Wasfa wa Takka":"بطاطس النجريسكو باللحمة والبشاميل | وصفة وتكة";btn.setAttribute("aria-label",showEnglish?"التبديل إلى العربية":"Switch to English");document.documentElement.lang=showEnglish?"en":"ar";document.documentElement.dir=showEnglish?"ltr":"rtl";btn.textContent=showEnglish?"العربية":"English";}btn.addEventListener("click",function(){setLanguage(en.hidden);});var requestedLanguage="";try{requestedLanguage=new URLSearchParams(location.search).get("lang")||"";}catch(e){}setLanguage(requestedLanguage==="en");})();
+(function(){var ar=document.getElementById("ar"),en=document.getElementById("en"),btn=document.getElementById("langToggle"),printBtn=document.getElementById("printBtn"),shareBtn=document.getElementById("shareBtn");function reflectLanguage(showEnglish){try{var u=new URL(location.href);u.searchParams.set("lang",showEnglish?"en":"ar");history.replaceState(history.state,"",u.toString());}catch(e){}}function setLanguage(showEnglish){en.hidden=!showEnglish;ar.hidden=showEnglish;document.querySelectorAll("[data-lang]").forEach(function(n){n.hidden=(n.getAttribute("data-lang")==="en")!==showEnglish});document.title=showEnglish?"Egyptian Potato Negresco with Minced Beef & Béchamel | Wasfa wa Takka":"بطاطس النجريسكو باللحمة والبشاميل | وصفة وتكة";btn.setAttribute("aria-label",showEnglish?"Switch to Arabic":"Switch to English");document.documentElement.lang=showEnglish?"en":"ar";document.documentElement.dir=showEnglish?"ltr":"rtl";document.documentElement.classList.toggle("en",showEnglish);btn.textContent=showEnglish?"العربية":"English";printBtn.textContent=showEnglish?"Print recipe":"طباعة الوصفة";shareBtn.textContent=showEnglish?"Share recipe":"مشاركة الوصفة";}btn.addEventListener("click",function(){var showEnglish=en.hidden;setLanguage(showEnglish);reflectLanguage(showEnglish);});var requestedLanguage="";try{requestedLanguage=new URLSearchParams(location.search).get("lang")||"";}catch(e){}setLanguage(requestedLanguage.toLowerCase()==="en");printBtn.addEventListener("click",function(){window.print();});shareBtn.addEventListener("click",function(){var u=location.href,t=document.title,showEnglish=document.documentElement.lang==="en";if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(t+" "+u);this.textContent=showEnglish?"Link copied":"تم نسخ الرابط";}});})();
 </script>
 </body></html>
