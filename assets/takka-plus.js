@@ -1,5 +1,5 @@
 /* وصفة وتكة — ريمكس التكة + قراءة صوتية + منيو */
-window.__wtPlusVersion="20261221w";
+window.__wtPlusVersion="20261221x";
 (function(){
 "use strict";
 var CATALOG=[{"slug": "saleeg-taifi", "title": "السليق الطائفي"}, {"slug": "jareesh-najdi", "title": "الجريش النجدي"}, {"slug": "moroccan-pastilla", "title": "البسطيلة المغربية"}, {"slug": "kibbeh-bil-laban", "title": "الكبة باللبن"}, {"slug": "chicken-biryani", "title": "برياني الدجاج"}, {"slug": "salted-caramel-cheesecake", "title": "تشيز كيك الكراميل المملح"}, {"slug": "lentil-soup", "title": "شوربة العدس الأصفر"}, {"slug": "beef-onion-tagine", "title": "طاجن لحمة بالبصل"}, {"slug": "talbina", "title": "التلبينة النبوية"}, {"slug": "buffalo-wings", "title": "أجنحة البافلو"}, {"slug": "asian-beef-noodles", "title": "نودلز اللحم الآسيوية"}, {"slug": "chicken-maqluba", "title": "المقلوبة الملكية"}, {"slug": "chicken-quesadilla", "title": "كاساديا الدجاج"}, {"slug": "smash-burger", "title": "سماش برجر البيت"}, {"slug": "grilled-chicken-burger", "title": "برجر الدجاج المشوي"}, {"slug": "kofta-skewer", "title": "كفتة لا تفك من السيخ"}, {"slug": "spinach-pasta", "title": "مكرونة بصوص السبانخ"}, {"slug": "crispy-chicken-burger", "title": "البرجر الكرسبي"}, {"slug": "philly-cheesesteak", "title": "فيلي تشيز ستيك"}, {"slug":"chicken-tandoori","title":"دجاج تندوري"},{"slug":"garlic-sauce","title":"صوص الثوم"},{"slug":"mango-sauce","title":"صوص المانجو"},{"slug":"bbq-garlic-sauce","title":"صوص باربكيو بالثوم"},{"slug":"coriander-mint-sauce","title":"صوص الكزبرة والنعناع"},{"slug":"sumac-sauce","title":"صوص السماق"},{"slug":"cheese-sauce","title":"صوص الجبنة"},{"slug":"shish-tawook","title":"شيش طاووق"},{"slug":"rotisserie-chicken","title":"دجاج مشوي"},{"slug":"shish-kebab","title":"شيش كباب"}];
@@ -188,9 +188,13 @@ menuBtn.addEventListener('click',function(){
     if(grid){
       var items=read().slice(0,8);
       Promise.all(items.map(function(item){
-        return fetch(localRecipeUrl(item.url),{method:"HEAD",cache:"no-store"}).then(function(response){
-          return response.status===404?null:item;
-        }).catch(function(){return item;});
+        var url=localRecipeUrl(item.url);
+        return fetch(url,{cache:"no-store",redirect:"follow"}).then(function(response){
+          if(!response.ok)return null;
+          return response.text().then(function(html){
+            return /"@type"\s*:\s*"Recipe"/.test(html)&&/<h1[\s>]/i.test(html)?item:null;
+          });
+        }).catch(function(){return null;});
       })).then(function(results){
         var validAll=results.filter(Boolean);
         if(validAll.length!==items.length)save(validAll.slice(0,8));
@@ -200,9 +204,14 @@ menuBtn.addEventListener('click',function(){
           var href=localRecipeUrl(x.url);
           if(document.documentElement.lang==="en")href+=(href.indexOf("?")===-1?"?":"&")+"lang=en";
           var a=document.createElement("a");a.className="recent-card";a.href=href;
-          var im=document.createElement("img");im.src=localImageUrl(x.img);im.alt="";im.setAttribute("aria-hidden","true");im.loading="lazy";
+          var imageUrl=localImageUrl(x.img);
+          if(imageUrl){
+            var im=document.createElement("img");im.src=imageUrl;im.alt="";im.setAttribute("aria-hidden","true");im.loading="lazy";
+            im.addEventListener("error",function(){im.remove();});
+            a.appendChild(im);
+          }
           var sp=document.createElement("span");sp.textContent=x.title;
-          a.appendChild(im);a.appendChild(sp);grid.appendChild(a);
+          a.appendChild(sp);grid.appendChild(a);
         });
         box.hidden=valid.length===0;
       });
