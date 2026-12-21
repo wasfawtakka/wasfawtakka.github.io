@@ -276,3 +276,8 @@ footer,footer nav,footer p,footer .blessing{text-align:center!important}
 footer nav{justify-content:center!important}
 footer{margin-bottom:0!important}
 .recipe-day,.wt-recipe-day{background:#241605!important;color:#f5e6c8!important}
+.wt-recipe-of-day{background:#241605!important}
+.wt-recipe-of-day *{color:#fff3df!important;opacity:1!important}
+.wt-quick-card{background:#fff8eb!important;color:#2a1708!important}
+.wt-quick-copy strong{color:#2a1708!important}
+.wt-quick-copy small{color:#70420b!important}
