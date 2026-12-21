@@ -245,3 +245,5 @@ a[class*="card"],div[class*="card"]{max-width:100%;box-sizing:border-box}
 html[lang="en"] .wt-quick-arrow{transform:scaleX(-1)}
 footer{text-align:center}
 input[type="search"]{text-overflow:ellipsis}
+html[lang="en"] a{ }
+.card p,.recipe-card p{color:#5a4632!important;opacity:1!important}
