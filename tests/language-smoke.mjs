@@ -22,6 +22,7 @@ try {
   const context = await browser.newContext();
   const page = await context.newPage();
   page.on("pageerror", error => console.error("PAGE ERROR:", error.message));
+  page.on("console", message => console.log("BROWSER", message.type(), message.text()));
   let normalDictionaryRequests = 0;
   await page.route("**/assets/takka-dict.js*", async route => {
     normalDictionaryRequests++;
