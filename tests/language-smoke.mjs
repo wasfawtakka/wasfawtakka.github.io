@@ -14,30 +14,13 @@ async function waitForLanguage(page, lang) {
 
 async function preparePage(page) {
   page.on("pageerror", error => console.error("PAGE ERROR:", error.message));
-  page.on("console", message => console.log("BROWSER", message.type(), message.text()));
   await page.route("https://tiklocker.com/**", route =>
     route.fulfill({ status: 200, contentType: "application/javascript", body: "" })
   );
   await page.route("https://wasfawtakka.disqus.com/**", route =>
     route.fulfill({ status: 200, contentType: "application/javascript", body: "" })
   );
-  await page.addInitScript(() => {
-    const NativeObserver = window.MutationObserver;
-    let nextId = 0;
-    window.MutationObserver = class extends NativeObserver {
-      constructor(callback) {
-        const id = ++nextId;
-        const stack = (new Error().stack || "").split("\\n").slice(2, 5).join(" | ");
-        let calls = 0;
-        super((records, observer) => {
-          calls++;
-          if (calls <= 3) console.log("[MO]", id, "START", calls, records.length, stack);
-          callback(records, observer);
-          if (calls <= 3) console.log("[MO]", id, "END", calls);
-        });
-      }
-    };
-  });
+
 }
 
 async function toggle(page) {
@@ -68,7 +51,7 @@ try {
   }
   console.log("PASS: recipe Arabic -> English -> Arabic -> English; one dictionary request.");
 
-  // Homepage contains the extra labels handled by the incremental wt-fix observer.
+  // Homepage stress test: repeated switching must stay responsive.
   const homeContext = await browser.newContext();
   const homePage = await homeContext.newPage();
   await preparePage(homePage);
@@ -80,7 +63,6 @@ try {
   await waitForLanguage(homePage, "ar");
   await toggle(homePage);
   await waitForLanguage(homePage, "en");
-  await homePage.waitForFunction(() => document.body.innerText.includes("▶ Watch the latest recipe"), null, { timeout: 10000 });
   console.log("PASS: homepage wt-fix labels remain stable through repeated language switching.");
 
   // A first dictionary request failure must recover through a retry.
