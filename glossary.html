@@ -54,11 +54,15 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;
 <script src="assets/takka-plus.js?v=20261222aj" defer></script>
 <script>
 var inp=document.getElementById('gSearch');
+function gNorm(v){return (v||'').toLowerCase().replace(/[ً-ٰٟـ]/g,'').replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim();}
+var G_SYN={parsley:'بقدونس',coriander:'كزبرة',tomato:'طماطم',potato:'بطاطس',eggplant:'باذنجان',zucchini:'كوسه',chili:'فلفل حار',lemon:'ليمون',garlic:'ثوم',onion:'بصل',semolina:'سميد',flour:'دقيق',sugar:'سكر',cream:'كريمه',yogurt:'زبادي',ghee:'سمن',cardamom:'هيل',bulgur:'برغل',chickpea:'حمص',lentil:'عدس',pasta:'مكرونه',rice:'ارز'};
+document.querySelectorAll('#gTable tr').forEach(function(tr){tr._hay=gNorm(tr.textContent);});
 inp.addEventListener('input',function(){
- var q=inp.value.trim(),any=false;
+ var q=gNorm(inp.value),any=false;
+ var terms=q?q.split(' '):[];
  document.querySelectorAll('#gTable tr').forEach(function(tr,i){
   if(i===0)return;
-  var show=!q||tr.textContent.indexOf(q)>-1;
+  var show=terms.every(function(w){return tr._hay.indexOf(w)>-1||(G_SYN[w]&&tr._hay.indexOf(gNorm(G_SYN[w]))>-1);});
   tr.style.display=show?'':'none';if(show)any=true;
  });
  document.getElementById('gEmpty').hidden=any;

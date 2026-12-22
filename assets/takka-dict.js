@@ -1,5 +1,11 @@
 /* Wasfa w Takka EN dictionary — lazy-loaded only when English is needed */
  window.WT_TRANSLATIONS={
+  "فتوش":"Fattoush",
+  "حريرة":"Harira",
+  "كنافة":"Kunafa",
+  "صوص":"Sauce",
+  "كلمات بحث شائعة":"Popular searches",
+  "مفيش وصفة مطابقة للبحث. جرّب اسم أكلة أو مكون أساسي زي «دجاج» أو «سماق»، أو امسح البحث وشوف كل الوصفات.":"No recipe matches your search. Try a dish name or a main ingredient like “chicken” or “sumac”, or clear the search to see all recipes.",
   "طريقة عمل وصفات وصفة وتكة مكتوبة بالمقادير الدقيقة والخطوات. لدينا 40 وصفة مكتوبة فريدة؛ وقد تظهر بعض الوصفات أيضًا ضمن بطاقات الفيديو. دوس على أي وصفة لفتح مقاديرها وطريقتها كاملة.":"Wasfa w Takka recipes written with exact quantities and steps. We have 40 unique written recipes; some also appear as video cards. Tap any recipe to open its full ingredients and method.",
   "فهرس الوصفات المكتوبة (40 وصفة فريدة)":"Written recipes index (40 unique recipes)",
   "صيادية السمك على طريقة الساحل السعودي":"Saudi Sayadiya Fish and Brown Rice",

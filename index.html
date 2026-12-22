@@ -238,6 +238,9 @@ section{padding:3.6rem 0 1rem;scroll-margin-top:1rem}
   place-items:center;background:var(--line);color:var(--ink)}
 .search .clear svg{position:static;translate:none;width:1rem;height:1rem;color:inherit}
 .search.has-text .clear{display:grid}
+.search-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
+.search-chips button{border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:.42rem .85rem;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;min-height:2.5rem}
+.search-chips button:hover,.search-chips button:focus-visible{border-color:var(--gold);outline:none}
 .filters{display:flex;gap:.5rem;flex-wrap:wrap}
 @media(min-width:820px){.filters{justify-content:flex-end}}
 .filters button{min-height:2.9rem;padding:.45rem 1.2rem;border-radius:999px;cursor:pointer;
@@ -694,6 +697,14 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
         <button class="clear" id="clearSearch" type="button" aria-label="مسح البحث">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
+      </div>
+      <div class="search-chips" aria-label="كلمات بحث شائعة">
+        <button type="button" data-q="فتوش">فتوش</button>
+        <button type="button" data-q="حريرة">حريرة</button>
+        <button type="button" data-q="كنافة">كنافة</button>
+        <button type="button" data-q="دجاج">دجاج</button>
+        <button type="button" data-q="صوص">صوص</button>
+        <button type="button" data-q="حلويات">حلويات</button>
       </div>
       <div class="filters" role="group" aria-label="تصفية حسب المطبخ">
         <button type="button" data-filter="all" aria-pressed="true">الكل <span class="n" data-count="all"></span></button>
@@ -1852,11 +1863,12 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
       .replace(/[ً-ٰٟـ]/g,"")          /* diacritics */
       .replace(/[إأآا]/g,"ا")
       .replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
-      .replace(/\s+/g," ").trim();
+      .replace(/[،,.;:!?؟"'()\[\]{}|/\\_-]+/g," ").replace(/\s+/g," ").trim();
   }
   cards.forEach(function(c){ c._hay=normalize(c.getAttribute("data-search")+" "+c.textContent); });
   written.forEach(function(c){ c._hay=normalize((c.getAttribute("data-search")||"")+" "+c.textContent); });
-  var SYN={"صنوبره":"صنوبر","حبوب الصنوبر":"صنوبر","فراخ":"دجاج","فرخه":"دجاج","رز":"ارز","ارز":"رز","لحمه":"لحم","لحم":"لحمه","حلو":"حلويات","كيك":"تشيز","garlic":"ثوم","chicken":"دجاج","beef":"لحم","burger":"برجر","sauce":"صوص","cheese":"جبن","lentil":"عدس","spinach":"سبانخ","mango":"مانجو","sumac":"سماق","kebab":"كباب","kofta":"كفتة","biryani":"برياني","maqluba":"مقلوبة","quesadilla":"كاساديا","buffalo":"بافلو","noodles":"نودلز","tagine":"طاجن","saleeg":"سليق","jareesh":"جريش","kibbeh":"كبة","pastilla":"بسطيلة","talbina":"تلبينة","cheesecake":"تشيز","caramel":"كراميل","tandoori":"تندوري","tawook":"طاووق","rotisserie":"شواية","crispy":"كرسبي","grilled":"مشوي","philly":"فيلي","smash":"سماش","rice":"ارز","soup":"شوربة","dessert":"حلويات","onion":"بصل","yogurt":"زبادي","coriander":"كزبرة","mint":"نعناع"};
+  var SYN={"صنوبره":"صنوبر","حبوب الصنوبر":"صنوبر","فراخ":"دجاج","فرخه":"دجاج","رز":"ارز","ارز":"رز","لحمه":"لحم","لحم":"لحمه","حلو":"حلويات","كيك":"تشيز","garlic":"ثوم","chicken":"دجاج","beef":"لحم","burger":"برجر","sauce":"صوص","cheese":"جبن","lentil":"عدس","spinach":"سبانخ","mango":"مانجو","sumac":"سماق","kebab":"كباب","kofta":"كفتة","biryani":"برياني","maqluba":"مقلوبة","quesadilla":"كاساديا","buffalo":"بافلو","noodles":"نودلز","tagine":"طاجن","saleeg":"سليق","jareesh":"جريش","kibbeh":"كبة","pastilla":"بسطيلة","talbina":"تلبينة","cheesecake":"تشيز","caramel":"كراميل","tandoori":"تندوري","tawook":"طاووق","rotisserie":"شواية","crispy":"كرسبي","grilled":"مشوي","philly":"فيلي","smash":"سماش","rice":"ارز","soup":"شوربة","dessert":"حلويات","onion":"بصل","yogurt":"زبادي","coriander":"كزبرة","mint":"نعناع","harira":"حريرة","fattoush":"فتوش","kunafa":"كنافة","hasawi":"حساوي","mutabbaq":"مطبق","sayadiya":"صيادية","negresco":"نجريسكو","iskender":"اسكندر","fish":"سمك","lamb":"لحم","salad":"سلطة","جبنه":"جبن","طماطم":"طماطم","بندورة":"طماطم","بطاطا":"بطاطس","توم":"ثوم","حبهان":"هيل","طحين":"دقيق","روب":"زبادي","معدنوس":"بقدونس"};
+  Object.keys(SYN).forEach(function(k){var nk=normalize(k);if(nk!==k&&!SYN[nk])SYN[nk]=SYN[k];SYN[k]=normalize(SYN[k]);if(SYN[nk])SYN[nk]=normalize(SYN[nk]);});
 
   function matches(el,k){return k==="all"||el.getAttribute("data-kitchen")===k||(el.getAttribute("data-tags")||"").split(" ").indexOf(k)>-1;}
   function recipeWord(n){
@@ -1894,7 +1906,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           var exactTitle=title===q?100:0;
           var startsTitle=title.indexOf(q)===0?70:0;
           var containsTitle=title.indexOf(q)>-1?45:0;
-          var titleWords=terms.reduce(function(n,w){return n+(title.indexOf(w)>-1?12:0);},0);
+          var titleWords=terms.reduce(function(n,w){return n+((title.indexOf(w)>-1||(SYN[w]&&title.indexOf(SYN[w])>-1))?12:0);},0);
           var hayWords=terms.reduce(function(n,w){return n+(hay.indexOf(w)>-1?1:0);},0);
           return exactTitle+startsTitle+containsTitle+titleWords+hayWords;
         }
@@ -1932,6 +1944,9 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
       activeFilter=btn.getAttribute("data-filter");
       apply();
     });
+  });
+  document.querySelectorAll(".search-chips button").forEach(function(btn){
+    btn.addEventListener("click",function(){input.value=btn.getAttribute("data-q");apply();input.focus();});
   });
   input.addEventListener("input",apply);
   clearBtn.addEventListener("click",function(){ input.value=""; apply(); input.focus(); });
