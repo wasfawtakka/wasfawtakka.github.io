@@ -732,3 +732,24 @@ body.wt-has-navbar #langToggle{display:none!important}
 body:has(.tools) .jump-btn,body:has(.tools) .cook-btn{display:none!important}
 body:not(:has(.tools)) .wt-recipe-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem;margin:14px auto}
 body:not(:has(.tools)) .wt-recipe-actions .jump-btn,body:not(:has(.tools)) .wt-recipe-actions .cook-btn{display:inline-flex;flex:1 1 140px;align-items:center;justify-content:center;text-align:center;margin:0;padding:10px 12px;font-size:.95rem;line-height:1.5;border:1px solid var(--wt-gold);border-radius:999px;background:var(--wt-surface);color:var(--wt-gold-deep);font:inherit;font-weight:800;cursor:pointer;max-width:100%}
+
+/* UX audit 2026-12-22: contrast + touch fixes (light theme cream surfaces) */
+html:not([data-theme="dark"]) body.wt-dark-page main p,
+html:not([data-theme="dark"]) body.wt-dark-page main li,
+html:not([data-theme="dark"]) body.wt-dark-page main td,
+html:not([data-theme="dark"]) body.wt-dark-page main .meta,
+html:not([data-theme="dark"]) body.wt-dark-page main .tip,
+html:not([data-theme="dark"]) body.wt-dark-page main .card p,
+html:not([data-theme="dark"]) body.wt-dark-page main .section-sub{color:var(--wt-ink)!important}
+html:not([data-theme="dark"]) body.wt-dark-page main .tip{background:var(--wt-surface-alt)!important}
+html:not([data-theme="dark"]) #recent-recipes p{color:var(--wt-muted)!important}
+.related a,.cta{color:#fff!important}
+.timer-btn{color:var(--wt-gold-deep)!important;border-color:var(--wt-gold-deep)!important;min-height:34px;padding:5px 12px!important}
+html[data-theme="dark"] .timer-btn{color:#ffd35c!important;border-color:#ffd35c!important}
+html:not([data-theme="dark"]) .scale-bar button{color:var(--wt-gold-deep)!important}
+.scale-bar>span{color:var(--wt-ink);background:var(--wt-surface-alt);border-radius:999px;padding:.35rem .8rem}
+select{min-height:44px}
+input[type="checkbox"]{width:22px;height:22px;accent-color:var(--wt-gold-deep)}
+.sim li a{display:inline-block;padding-block:6px}
+footer a{padding-inline:.4rem}
+html:not([data-theme="dark"]) body.wt-dark-page main .tool-field span{color:var(--wt-muted)!important}
