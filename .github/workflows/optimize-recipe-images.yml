@@ -4,110 +4,203 @@ on:
   push:
     branches:
       - design/phase-1-home-refresh
+    # Explicit targets only. Editing this workflow file alone does not match
+    # these paths, so it cannot trigger itself.
     paths:
-      - 'recipes/images/*.jpg'
+      - 'recipes/images/potato-negresco.jpg'
+      - 'recipes/images/haneeth.jpg'
+      - 'recipes/images/matazeez-najdi.jpg'
+      - 'recipes/images/qursan-najdi.jpg'
+      - 'recipes/images/kibbeh-bil-laban.jpg'
+      - 'recipes/images/rotisserie-chicken.jpg'
+      - 'recipes/images/chicken-tandoori.jpg'
+      - 'recipes/images/shish-kebab.jpg'
+      - 'recipes/images/shish-tawook.jpg'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: optimize-recipe-images-design
+  cancel-in-progress: false
+
 jobs:
   optimize:
+    if: github.ref_name != 'main'
     runs-on: ubuntu-latest
     steps:
       - name: Check out design branch
         uses: actions/checkout@v4
         with:
           ref: design/phase-1-home-refresh
-          fetch-depth: 0
 
       - name: Install image tooling
         run: |
           python -m pip install --disable-pip-version-check Pillow
 
-      - name: Convert largest recipe photos and add WebP sources
+      - name: Convert explicit recipe photos and add WebP sources
+        env:
+          CHANGED_PAGES_FILE: ${{ runner.temp }}/webp-changed-pages.txt
         run: |
           python - <<'PY'
           from pathlib import Path
-          from PIL import Image
+          from PIL import Image, ImageOps
+          import io
+          import os
           import re
 
-          root = Path('.')
+          root = Path('.').resolve()
+          changed_pages_file = Path(os.environ['CHANGED_PAGES_FILE'])
+          # Explicit, reviewed targets; never select dynamically by file size.
+          target_names = [
+              'potato-negresco.jpg',
+              'haneeth.jpg',
+              'matazeez-najdi.jpg',
+              'qursan-najdi.jpg',
+              'kibbeh-bil-laban.jpg',
+              'rotisserie-chicken.jpg',
+              'chicken-tandoori.jpg',
+              'shish-kebab.jpg',
+              'shish-tawook.jpg',
+          ]
           image_dir = root / 'recipes' / 'images'
-          candidates = [p for p in image_dir.glob('*.jpg') if p.is_file()]
-          selected = set(sorted(candidates, key=lambda p: p.stat().st_size, reverse=True)[:9])
-          if len(selected) != 9:
-              raise SystemExit(f'Expected 9 source JPEGs, found {len(selected)}')
+
+          def valid_webp(data, expected_size=None):
+              try:
+                  with Image.open(io.BytesIO(data)) as im:
+                      im.verify()
+                  with Image.open(io.BytesIO(data)) as im:
+                      im.load()
+                      if im.format != 'WEBP' or im.width <= 0 or im.height <= 0:
+                          return False
+                      if expected_size is not None and im.size != expected_size:
+                          return False
+                      return True
+              except Exception:
+                  return False
 
           converted = {}
-          for src in selected:
+          for name in target_names:
+              src = image_dir / name
+              if not src.is_file():
+                  raise SystemExit(f'Missing explicit target: {src}')
               dst = src.with_suffix('.webp')
-              converted[src.resolve()] = dst
-              # Never replace an existing WebP with a larger regenerated file:
-              # a hand-optimized WebP can be smaller than quality=84 output.
-              import io
+              converted[src.resolve()] = dst.resolve()
+
               buf = io.BytesIO()
-              with Image.open(src) as im:
+              with Image.open(src) as raw_im:
+                  im = ImageOps.exif_transpose(raw_im)
+                  if im.mode not in ('RGB', 'RGBA'):
+                      im = im.convert('RGB')
+                  expected_size = im.size
                   im.save(buf, 'WEBP', quality=84, method=6)
-              if dst.is_file() and dst.stat().st_size <= buf.tell():
-                  print(f'Keeping existing {dst} ({dst.stat().st_size} <= {buf.tell()} bytes)')
-                  continue
-              dst.write_bytes(buf.getvalue())
+              generated = buf.getvalue()
+              if not valid_webp(generated, expected_size=expected_size):
+                  raise SystemExit(f'Generated WebP failed validation: {dst}')
+
+              # Never replace a valid existing/hand-optimized WebP with a
+              # larger or equal regenerated file.
+              if dst.is_file():
+                  existing = dst.read_bytes()
+                  if valid_webp(existing) and len(existing) <= len(generated):
+                      print(f'Keeping existing {dst.name} ({len(existing)} <= {len(generated)} bytes)')
+                      continue
+              dst.write_bytes(generated)
+              if not valid_webp(dst.read_bytes(), expected_size=expected_size):
+                  raise SystemExit(f'Written WebP failed validation: {dst}')
+              print(f'Wrote {dst.name} ({len(generated)} bytes)')
 
           img_re = re.compile(r'<img\b[^>]*>', re.I | re.S)
-          src_re = re.compile(r'\bsrc=(["\'])(.*?)\1', re.I | re.S)
+          ignored_re = re.compile(
+              r'<picture\b[^>]*>.*?</picture\s*>|<!--.*?-->|<script\b[^>]*>.*?</script\s*>|<style\b[^>]*>.*?</style\s*>|<template\b[^>]*>.*?</template\s*>',
+              re.I | re.S,
+          )
+          # Negative lookbehind avoids matching data-src="..." or similar attributes.
+          src_re = re.compile(r'(?<![\w-])src\s*=\s*(["\'])(.*?)\1', re.I | re.S)
           changed_pages = []
-          for page in root.rglob('*.html'):
-              if '.git' in page.parts or 'preview' in page.parts:
+
+          for page in sorted(root.rglob('*.html')):
+              if any(part in page.parts for part in ('.git', '.github', 'preview', 'node_modules')):
                   continue
               html = page.read_text(encoding='utf-8')
-              count = 0
+              ignored_spans = [(m.start(), m.end()) for m in ignored_re.finditer(html)]
+
+              def is_ignored(pos):
+                  return any(start <= pos < end for start, end in ignored_spans)
+
               def replace_img(match):
+                  # Idempotency: an img already inside <picture> is untouched,
+                  # so reruns cannot nest or duplicate picture/source tags.
+                  if is_ignored(match.start()):
+                      return match.group(0)
                   tag = match.group(0)
                   sm = src_re.search(tag)
                   if not sm:
                       return tag
-                  raw = sm.group(2)
+                  raw = sm.group(2).strip()
                   if raw.startswith(('http:', 'https:', 'data:', '//', '#')):
                       return tag
-                  source_file = (page.parent / raw.split('?', 1)[0]).resolve()
+                  clean = raw.split('?', 1)[0].split('#', 1)[0]
+                  suffix = raw[len(clean):]
+                  if clean.startswith('/'):
+                      source_file = (root / clean.lstrip('/')).resolve()
+                  else:
+                      source_file = (page.parent / clean).resolve()
                   webp = converted.get(source_file)
                   if not webp:
                       return tag
-                  webp_relative = Path(raw.split('?', 1)[0]).with_suffix('.webp').as_posix()
-                  return f'<picture><source type="image/webp" srcset="{webp_relative}">{tag}</picture>'
+                  if clean.startswith('/'):
+                      webp_src = '/' + webp.relative_to(root).as_posix() + suffix
+                  else:
+                      # Correct relative path from this HTML file's folder.
+                      webp_src = Path(os.path.relpath(webp, page.parent.resolve())).as_posix() + suffix
+                  return f'<picture><source type="image/webp" srcset="{webp_src}">{tag}</picture>'
+
               updated = img_re.sub(replace_img, html)
               if updated != html:
                   page.write_text(updated, encoding='utf-8')
-                  changed_pages.append(str(page))
-          print(f'Converted {len(converted)} JPEGs to WebP')
+                  changed_pages.append(page.relative_to(root).as_posix())
+
+          changed_pages_file.write_text(
+              ''.join(f'{p}\n' for p in changed_pages), encoding='utf-8'
+          )
+          print(f'Checked {len(converted)} explicit JPEG targets')
           print(f'Updated {len(changed_pages)} HTML pages: {changed_pages}')
           if not changed_pages:
-              print('No HTML references needed updating; existing picture sources are kept.')
+              print('No HTML references needed updating; this is a successful no-op.')
           PY
 
       - name: Commit optimized images and picture sources
+        env:
+          CHANGED_PAGES_FILE: ${{ runner.temp }}/webp-changed-pages.txt
         run: |
+          if [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ]; then
+            echo "Refusing to commit on main"
+            exit 1
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add recipes/images/*.webp
-          git add '*.html'
+          # Stage only the explicit WebP targets and HTML files actually changed.
+          git add -- \
+            recipes/images/potato-negresco.webp \
+            recipes/images/haneeth.webp \
+            recipes/images/matazeez-najdi.webp \
+            recipes/images/qursan-najdi.webp \
+            recipes/images/kibbeh-bil-laban.webp \
+            recipes/images/rotisserie-chicken.webp \
+            recipes/images/chicken-tandoori.webp \
+            recipes/images/shish-kebab.webp \
+            recipes/images/shish-tawook.webp
+          if [ -s "$CHANGED_PAGES_FILE" ]; then
+            while IFS= read -r page; do
+              git add -- "$page"
+            done < "$CHANGED_PAGES_FILE"
+          fi
+          rm -f "$CHANGED_PAGES_FILE"
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "Optimize largest recipe images with WebP sources"
-            git push origin HEAD:design/phase-1-home-refresh
+            git commit -m "Optimize explicit recipe images with WebP sources"
+            git push origin HEAD:refs/heads/design/phase-1-home-refresh
           fi
-
-      - name: Package optimized preview
-        run: |
-          mkdir -p preview
-          rsync -a --exclude='.git' --exclude='.github' --exclude='preview' ./ preview/
-
-      - name: Upload optimized preview package
-        uses: actions/upload-artifact@v4
-        with:
-          name: wasfa-webp-preview
-          path: preview/
-          if-no-files-found: error
-          retention-days: 7
