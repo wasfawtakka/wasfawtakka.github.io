@@ -280,3 +280,22 @@
     position:relative;z-index:2;pointer-events:auto!important
   }
 }
+
+/* Language panel inside navbar: anchored dropdown, never off-screen (RTL/LTR) */
+.wt-navbar{overflow:visible!important}
+.wt-navbar .wt-nav-actions{flex:0 0 auto!important;min-width:0!important}
+.wt-navbar .wt-nav-brand{min-width:0!important}
+.wt-navbar #wasfa-translate{
+ position:relative!important;display:inline-block!important;width:auto!important;max-width:100%!important;
+ margin:0!important;box-sizing:border-box!important;z-index:10040!important;flex:0 0 auto!important
+}
+.wt-navbar #wasfa-translate .wt-globe{flex:0 0 auto!important;white-space:nowrap!important}
+.wt-navbar #wasfa-translate .wt-panel{
+ position:absolute!important;top:calc(100% + 10px)!important;
+ inset-inline-end:0!important;inset-inline-start:auto!important;left:auto!important;right:auto!important;
+ width:min(310px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;
+ max-height:70vh!important;overflow:auto!important;margin:0!important;padding:14px!important;
+ box-sizing:border-box!important;z-index:10050!important
+}
+html[dir="rtl"] .wt-navbar #wasfa-translate .wt-panel{left:0!important;right:auto!important}
+html[dir="ltr"] .wt-navbar #wasfa-translate .wt-panel{right:0!important;left:auto!important}
