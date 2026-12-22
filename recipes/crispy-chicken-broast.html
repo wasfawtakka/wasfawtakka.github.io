@@ -27,6 +27,10 @@ section{background:var(--panel);border:1px solid var(--line);border-radius:16px;
 footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);padding:22px 0 34px}
 @media(max-width:560px){section{padding:16px}.hero-art{margin-inline:-2px}header{align-items:flex-start}}
 @media print{body{background:#fff;color:#111}section{background:#fff;border-color:#ccc}h1,h2{color:#111}.actions,header a:last-child{display:none!important}}
+
+.wt-copy-toast{position:fixed;z-index:11000;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:11px 18px;border:1px solid #e8b84b;border-radius:999px;background:#211609;color:#fff3df;font-weight:800;box-shadow:0 8px 28px rgba(0,0,0,.4);transition:opacity .18s ease,transform .18s ease;text-align:center;max-width:calc(100% - 32px)}
+.wt-copy-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.wt-copy-toast{transition:none}}
 </style>
 <link rel="icon" type="image/png" href="../favicon.png"><link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml"><link rel="stylesheet" href="../assets/takka-plus.css?v=20261221w"><link rel="stylesheet" href="../assets/takka-mobile-nav.css?v=20261221w"><script src="../assets/takka-mobile-nav.js?v=20261221w" defer></script>
 </head>
@@ -97,7 +101,24 @@ try{var u=new URL(location.href);u.searchParams.set('lang',value?'en':'ar');hist
 }
 btn.addEventListener('click',function(){setLanguage(!document.documentElement.classList.contains('en'));});setLanguage(en);
 document.getElementById('printBtn').addEventListener('click',function(){window.print();});
-document.getElementById('shareBtn').addEventListener('click',function(){var u=location.href,t=document.title;if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(t+' '+u).then(()=>{this.textContent=en?'Link copied':'تم نسخ الرابط';});}});
+document.getElementById('shareBtn').addEventListener('click',function(){
+  var u=location.href,t=document.title,value=t+' '+u;
+  if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return;}
+  function copied(){
+    var toast=document.getElementById('wtCopyToast');
+    if(!toast){toast=document.createElement('div');toast.id='wtCopyToast';toast.className='wt-copy-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);}
+    toast.textContent=en?'Link copied successfully':'تم نسخ الرابط بنجاح';
+    toast.classList.add('is-visible');
+    window.clearTimeout(window.__wtCopyToastTimer);
+    window.__wtCopyToastTimer=window.setTimeout(function(){toast.classList.remove('is-visible');},2600);
+  }
+  function fallback(){
+    var field=document.createElement('textarea');field.value=value;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
+    try{if(document.execCommand('copy'))copied();}catch(e){}
+    field.remove();
+  }
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(copied).catch(fallback);}else{fallback();}
+ });
 })();
 </script>
 <script type="application/ld+json">
