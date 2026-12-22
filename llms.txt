@@ -26,6 +26,8 @@
 - [المطبق الحجازي باللحم والكراث والبيض](https://wasfawtakka.github.io/recipes/hijazi-mutabbaq.html)
 - [الأرز الحساوي الأصلي باللحم](https://wasfawtakka.github.io/recipes/hasawi-rice-meat.html)
 - [الكنافة النابلسية بالجبنة](https://wasfawtakka.github.io/recipes/kunafa-nabulsi-cheese.html)
+- [الفتوش اللبناني بالسماق ودبس الرمان](https://wasfawtakka.github.io/recipes/lebanese-fattoush.html)
+- [الحريرة المغربية باللحم والحمص والعدس](https://wasfawtakka.github.io/recipes/moroccan-harira.html)
 
 ## أقسام الموقع
 
