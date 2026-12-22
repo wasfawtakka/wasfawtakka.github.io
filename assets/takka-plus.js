@@ -787,7 +787,7 @@ menuBtn.addEventListener('click',function(){
   var early=document.querySelector('script[src*="takka-dict.js"]');
   if(early&&!window.WT_TRANSLATIONS){early.addEventListener("load",function(){translations=window.WT_TRANSLATIONS||{};dictState=window.WT_TRANSLATIONS?"ready":"idle";var w=dictWaiters;dictWaiters=[];w.forEach(function(f){f(dictState==="ready");});});early.addEventListener("error",function(){dictState="idle";var w=dictWaiters;dictWaiters=[];w.forEach(function(f){f(false);});});return;}
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261222ah"):"assets/takka-dict.js?v=20261222ah";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261222ai"):"assets/takka-dict.js?v=20261222ai";
   var s=document.createElement("script");s.src=src;s.async=true;
   s.onload=function(){translations=window.WT_TRANSLATIONS||{};dictState=window.WT_TRANSLATIONS?"ready":"idle";var w=dictWaiters;dictWaiters=[];w.forEach(function(f){f(dictState==="ready");});};
   s.onerror=function(){dictState="idle";var w=dictWaiters;dictWaiters=[];w.forEach(function(f){f(false);});};

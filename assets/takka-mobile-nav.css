@@ -360,3 +360,14 @@ details.recipe-card p>a,details.recipe-card summary a{display:inline-flex;align-
   html[lang="en"] .hero .hook{min-height:6.7rem}
   html[lang="en"] .hero p.lead{min-height:8.3rem}
 }
+/* Final close: EN hero grid columns sized by min-content expanded on
+   translation (copy 618->682px, arch shrank, CLS 0.176 at 1280).
+   minmax(0,...) keeps the fr distribution stable in both languages. */
+@media(min-width:761px){
+  .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.82fr)}
+  .hero-copy,.hero-visual{min-width:0}
+}
+/* Final close: legacy recipe pages (matazeez) footer had content-box
+   sizing, so padding pushed it 38px past the viewport (horizontal
+   scroll at 1280 and 390, both languages). */
+body:has(main>.matazeez-actions-ar) header,body:has(main>.matazeez-actions-ar) footer{box-sizing:border-box}
