@@ -22,7 +22,6 @@ try {
   const context = await browser.newContext();
   const page = await context.newPage();
   page.on("pageerror", error => console.error("PAGE ERROR:", error.message));
-  page.on("console", message => console.log("BROWSER", message.type(), message.text()));
   let normalDictionaryRequests = 0;
   await page.route("**/assets/takka-dict.js*", async route => {
     normalDictionaryRequests++;
@@ -39,7 +38,24 @@ try {
   if (normalDictionaryRequests !== 1) {
     throw new Error("Expected one shared dictionary request, got " + normalDictionaryRequests);
   }
-  console.log("PASS: Arabic -> English -> Arabic -> English; one dictionary request.");
+  console.log("PASS: recipe Arabic -> English -> Arabic -> English; one dictionary request.");
+
+  // Homepage contains the extra labels handled by the incremental wt-fix observer.
+  const homeContext = await browser.newContext();
+  const homePage = await homeContext.newPage();
+  homePage.on("pageerror", error => console.error("HOME PAGE ERROR:", error.message));
+  await homePage.goto(base + "/index.html?lang=ar", { waitUntil: "domcontentloaded", timeout: 15000 });
+  await homePage.locator("#wasfa-translate .wt-globe").waitFor({ timeout: 10000 });
+  await toggle(homePage);
+  await waitForLanguage(homePage, "en");
+  await homePage.waitForFunction(() => document.body.innerText.includes("▶ Watch the latest recipe"), null, { timeout: 10000 });
+  await toggle(homePage);
+  await waitForLanguage(homePage, "ar");
+  await homePage.waitForFunction(() => document.body.innerText.includes("▶ شاهد أحدث وصفة"), null, { timeout: 10000 });
+  await toggle(homePage);
+  await waitForLanguage(homePage, "en");
+  await homePage.waitForFunction(() => document.body.innerText.includes("▶ Watch the latest recipe"), null, { timeout: 10000 });
+  console.log("PASS: homepage wt-fix labels remain stable through repeated language switching.");
 
   // A first dictionary request failure must recover through a retry.
   const retryContext = await browser.newContext();
@@ -79,7 +95,7 @@ try {
   }
   console.log("PASS: choosing Arabic during English loading keeps Arabic active.");
 
-  await Promise.all([context.close(), retryContext.close(), cancelContext.close()]);
+  await Promise.all([context.close(), homeContext.close(), retryContext.close(), cancelContext.close()]);
 } finally {
   await browser.close();
 }
