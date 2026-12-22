@@ -67,14 +67,21 @@ try {
   });
   await toggle(homePage);
   await waitForLanguage(homePage, "en");
+  await homePage.waitForTimeout(100);
+  const firstSwitchWalks = await homePage.evaluate(() => window.__wtBodyTreeWalks);
+  if (firstSwitchWalks !== 1) {
+    throw new Error("One homepage language switch should perform exactly one full body scan; got " + firstSwitchWalks + ".");
+  }
   await toggle(homePage);
   await waitForLanguage(homePage, "ar");
   await toggle(homePage);
   await waitForLanguage(homePage, "en");
   await homePage.waitForTimeout(100);
   const bodyWalks = await homePage.evaluate(() => window.__wtBodyTreeWalks);
-  if (bodyWalks > 1) throw new Error("Language switch rescanned the full homepage " + bodyWalks + " times.");
-  console.log("PASS: homepage language switch performs one full body scan (no duplicate full-page refresh).");
+  if (bodyWalks !== 3) {
+    throw new Error("Three homepage language switches should perform exactly three full body scans; got " + bodyWalks + ".");
+  }
+  console.log("PASS: homepage repeated language switches perform one full body scan per switch.");
 
   // A first dictionary request failure must recover through a retry.
   const retryContext = await browser.newContext();
