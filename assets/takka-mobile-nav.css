@@ -331,4 +331,6 @@ main:has(>article#ar):not(:has(>.wt-recipe-actions))::before{
 main.wrap:has(>.matazeez-actions-ar):not(:has(>.wt-recipe-actions))::before{content:"";display:block;height:178px}
 @media(min-width:761px){main.wrap:has(>.matazeez-actions-ar):not(:has(>.wt-recipe-actions))::before{height:147px}}
 /* EN direct load: hold paint until translation applies (2.5s safety timeout in page) */
-html.wt-en-pending body{visibility:hidden}
+
+@media(max-width:760px){html[lang="en"] .hero-copy{min-height:510px}}@media(min-width:761px){html[lang="en"] .hero-copy{min-height:706px}}
+details.recipe-card p>a,details.recipe-card summary a{display:inline-flex;align-items:center;min-height:28px}

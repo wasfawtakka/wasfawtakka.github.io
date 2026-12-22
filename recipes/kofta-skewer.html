@@ -41,10 +41,10 @@ footer{text-align:center;color:#c9a86a}</style>
 </style>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
-<link rel="stylesheet" href="../assets/takka-plus.css?v=20261222af">
-  <link rel="stylesheet" href="../assets/takka-mobile-nav.css?v=20261222af">
-  <script src="../assets/takka-mobile-nav.js?v=20261222af" defer></script>
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.classList.add("wt-en-pending");setTimeout(function(){document.documentElement.classList.remove("wt-en-pending")},2500);var s=document.createElement("script");s.src="../assets/takka-dict.js?v=20261222af";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
+<link rel="stylesheet" href="../assets/takka-plus.css?v=20261222ag">
+  <link rel="stylesheet" href="../assets/takka-mobile-nav.css?v=20261222ag">
+  <script src="../assets/takka-mobile-nav.js?v=20261222ag" defer></script>
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="../assets/takka-dict.js?v=20261222ag";document.head.appendChild(l);var s=document.createElement("script");s.src="../assets/takka-dict.js?v=20261222ag";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
 <body>
 <header><div class="top"><a class="brand" href="../index.html">وصفة <b>وتكة</b></a><a href="../index.html">→ كل الوصفات</a></div></header>
 <main>
@@ -61,7 +61,7 @@ footer{text-align:center;color:#c9a86a}</style>
 <section><h2>ليه تنجح؟ التكه</h2><p class="tip">الكفتة بتفك من السيخ لأربع أسباب: زيادة الدهن أو البصل، عدم الدعك الجيد مع التتبيلة، عدم تصفية التتبيلة من مائها، والنار الضعيفة. صفّي، وادعك، وريّحها في الثلاجة، واشوِ على نار متوسطة.</p></section>
 <h2>وصفات مشابهة</h2>
 <div class="sim"><a href="smash-burger.html">سماش برجر البيت<br><span class="meta">أمريكي</span></a><a href="kibbeh-bil-laban.html">الكبة باللبن الشامية بالصنوبر والنعناع<br><span class="meta">المطبخ الشامي</span></a><a href="beef-onion-tagine.html">طاجن لحمة بالبصل<br><span class="meta">المطبخ المصري · يكفي 4–6 أشخاص</span></a></div>
-<div class="btns"><a class="btn" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">وصفة جديدة كل يوم، اشترك عشان توصلك</a></div>
+<div class="btns"><a class="btn" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">تابع أحدث وصفاتنا، اشترك عشان توصلك</a></div>
 
 <div class="recipe-actions">
 <button type="button" class="ra-btn" id="copyBtn">نسخ المقادير</button>
@@ -110,7 +110,7 @@ var disqus_config=function(){this.page.url="https://wasfawtakka.github.io/recipe
 </main>
 <footer class="site-footer">
 <p class="foot-brand">وصفة <b>وتكة</b></p>
-<p>وصفات مكتوبة بالمقادير وخطوات واضحة، وفيديو جديد كل يوم.</p>
+<p>وصفات مكتوبة بالمقادير وخطوات واضحة، وتابع أحدث وصفاتنا.</p>
 <p class="foot-contact">تواصل وتابعنا: <a href="https://t.me/wasfawtakka" target="_top" rel="noopener">قناة تيليجرام</a>
     <a href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24" rel="noopener">قناة واتساب</a> · <a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a> · <a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a> · <a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a></p>
 <p>صلوا على النبي ﷺ</p>
@@ -216,7 +216,7 @@ function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 document.querySelectorAll(".btns").forEach(function(b){
   if(b.querySelector('a[href*="sub_confirmation"]')&&!(b.nextElementSibling&&b.nextElementSibling.classList.contains("proof"))){
     var p=document.createElement("p");p.className="proof";
-    p.textContent=isTalbina?"فيديو جديد كل يوم · وصفات تراثية بخطوات واضحة · تابعنا على 9 منصات":"فيديو جديد كل يوم · وصفات مكتوبة بـ"+ingWord+" · تابعنا على 9 منصات";
+    p.textContent=isTalbina?"تابع أحدث وصفاتنا · وصفات تراثية بخطوات واضحة · تابعنا على 9 منصات":"تابع أحدث وصفاتنا · وصفات مكتوبة بـ"+ingWord+" · تابعنا على 9 منصات";
     b.after(p);
   }
 });
@@ -374,6 +374,6 @@ exitBtn.addEventListener("click",function(){setCook(false);});
 try{localStorage.setItem("wt-last",JSON.stringify({path:path,title:title}));}catch(e){}
 })();
 </script>
-<script src="../assets/takka-plus.js?v=20261222af" defer></script>
+<script src="../assets/takka-plus.js?v=20261222ag" defer></script>
 </body>
 </html>
