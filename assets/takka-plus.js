@@ -793,7 +793,7 @@ menuBtn.addEventListener('click',function(){
 (function(){
  "use strict";
  var translations=(window.WT_TRANSLATIONS&&Object.keys(window.WT_TRANSLATIONS).length)?window.WT_TRANSLATIONS:{};
- var dictState=Object.keys(translations).length?"ready":"idle",dictWaiters=[],dictAttempts=0,DICT_MAX_ATTEMPTS=3;
+ var dictState=Object.keys(translations).length?"ready":"idle",dictWaiters=[],dictAttempts=0,DICT_MAX_ATTEMPTS=3,languageObserver=null;
  function hasReadyDict(){return !!(window.WT_TRANSLATIONS&&typeof window.WT_TRANSLATIONS==="object"&&Object.keys(window.WT_TRANSLATIONS).length);}
  function finishDictLoad(ok){
   if(ok&&hasReadyDict()){translations=window.WT_TRANSLATIONS;if(typeof translatePhrase==="function")translatePhrase._skeletons=null;dictState="ready";}
@@ -1113,7 +1113,7 @@ menuBtn.addEventListener('click',function(){
   });
  }
  function setLanguage(toEnglish,userInitiated){
-  console.log("[WT] set:start",toEnglish,english,hasReadyDict());desiredEnglish=!!toEnglish;
+  desiredEnglish=!!toEnglish;
   if(toEnglish&&!hasReadyDict()){
    var globeBtn=document.querySelector("#wasfa-translate .wt-globe");if(globeBtn)globeBtn.setAttribute("aria-busy","true");
    ensureDictionary(function(ok){
@@ -1129,7 +1129,7 @@ menuBtn.addEventListener('click',function(){
   }
   var nextLanguage=!!toEnglish;
   english=nextLanguage;desiredEnglish=null;document.documentElement.classList.remove("wt-en-pending");document.documentElement.lang=english?"en":"ar";document.documentElement.dir=english?"ltr":"rtl";
-  document.body.classList.toggle("wt-english",english);translateTree(document.body,english);console.log("[WT] after-tree",document.documentElement.lang,document.documentElement.dir);translateAttributes(document.head,english);syncBrandAccessibility(english);syncCopyright(english);console.log("[WT] after-brand");
+  document.body.classList.toggle("wt-english",english);translateTree(document.body,english);translateAttributes(document.head,english);syncBrandAccessibility(english);syncCopyright(english);
    if(location.pathname.toLowerCase().endsWith("/garlic-sauce.html")){var recipeHeading=document.querySelector("main h1");if(recipeHeading&&recipeHeading.firstChild&&recipeHeading.firstChild.nodeType===3){var headingNode=recipeHeading.firstChild,headingArabic="طريقة عمل صوص الثوم",headingEnglish="Creamy Garlic Sauce",headingOutput=english?headingEnglish:headingArabic;var headingState=originals.get(headingNode)||{source:headingArabic,last:headingNode.nodeValue};headingState.source=headingArabic;headingState.last=headingOutput;originals.set(headingNode,headingState);headingNode.nodeValue=headingOutput;}}
   var ratingBox=document.querySelector(".rating-box"),ratingWidget=document.getElementById("tiklocker-rating-widget");
   [ratingBox,ratingWidget].forEach(function(el){if(el){el.setAttribute("lang",english?"en":"ar");el.setAttribute("dir",english?"ltr":"rtl");}});
@@ -1141,7 +1141,7 @@ menuBtn.addEventListener('click',function(){
   var hint=document.querySelector("#wasfa-translate .wt-hint");
   if(hint)hint.textContent=english?"English is translated inside the site, without leaving the page.":"الترجمة الإنجليزية داخل الموقع، بدون مغادرة الصفحة.";
   document.title=english?(translatePhrase(originalTitle)||originalTitle):originalTitle;
-  localizeRatingWidget();console.log("[WT] after-rating");
+  localizeRatingWidget();
   saveLanguagePreference(english?"en":"ar");reflectLanguageInUrl(english?"en":"ar");
   {
    document.querySelectorAll("a[href$='.html'],a[href*='.html?'],a[href*='.html#'],a[href$='/'],a[href*='/?']").forEach(function(a){
@@ -1154,8 +1154,8 @@ menuBtn.addEventListener('click',function(){
     }catch(e){}
    });
   }
-  console.log("[WT] after-links");var wa=document.getElementById("waShare");if(wa){var h1=document.querySelector("h1");var shareTitle=h1?h1.textContent.trim():document.title;wa.href="https://wa.me/?text="+encodeURIComponent(shareTitle+" — "+(english?"Wasfa w Takka":"وصفة وتكة")+"\n"+location.href);}
-   console.log("[WT] before-disqus",!!window.DISQUS);try{if(window.DISQUS&&typeof window.DISQUS.reset==="function"){
+  var wa=document.getElementById("waShare");if(wa){var h1=document.querySelector("h1");var shareTitle=h1?h1.textContent.trim():document.title;wa.href="https://wa.me/?text="+encodeURIComponent(shareTitle+" — "+(english?"Wasfa w Takka":"وصفة وتكة")+"\n"+location.href);}
+   try{if(window.DISQUS&&typeof window.DISQUS.reset==="function"){
     var disqusSlug=location.pathname.split("/").pop().replace(/\.html?$/i,"");
     window.DISQUS.reset({reload:true,config:function(){
      this.page.url=location.origin+location.pathname;
@@ -1163,7 +1163,7 @@ menuBtn.addEventListener('click',function(){
      this.language=english?"en":"ar";
     }});
    }}catch(e){}
-  console.log("[WT] after-disqus");if(userInitiated)window.dispatchEvent(new CustomEvent("wt:language-changed",{detail:{language:english?"en":"ar"}}));console.log("[WT] set:end",document.documentElement.lang,document.documentElement.dir);
+  if(languageObserver)languageObserver.takeRecords();if(userInitiated)window.dispatchEvent(new CustomEvent("wt:language-changed",{detail:{language:english?"en":"ar"}}));
  }
  function init(){
   var old=document.getElementById("wasfa-translate");if(!old){old=document.createElement("div");old.id="wasfa-translate";var slot=document.getElementById("wtNavLang");if(slot){slot.appendChild(old);}else{var host=document.querySelector("header")||document.body;host.insertBefore(old,host.firstChild);}}var supportedPage=pageSupported(),initialEnglish=supportedPage&&getLanguagePreference()==="en";old.dataset.previewEnhanced="1";
@@ -1173,7 +1173,7 @@ menuBtn.addEventListener('click',function(){
   document.head.appendChild(style);
   var panel=old.querySelector(".wt-panel"),toggle=old.querySelector(".wt-globe");
   if(!supportedPage){document.documentElement.lang="ar";document.documentElement.dir="rtl";document.documentElement.classList.remove("wt-en-pending");document.body.classList.remove("wt-english");toggle.disabled=true;toggle.setAttribute("aria-disabled","true");toggle.title="الترجمة الإنجليزية غير متاحة في الصفحة دي";reflectLanguageInUrl("ar");}
-  toggle.addEventListener("pointerenter",function(){ensureDictionary(function(){});});toggle.addEventListener("focus",function(){ensureDictionary(function(){});});toggle.addEventListener("click",function(){console.log("[WT] click:start",english,hasReadyDict());if(!supportedPage&&!english)return;panel.hidden=true;toggle.setAttribute("aria-expanded","false");setLanguage(!((desiredEnglish!==null)?desiredEnglish:english),true);console.log("[WT] click:end",english);});
+  toggle.addEventListener("pointerenter",function(){ensureDictionary(function(){});});toggle.addEventListener("focus",function(){ensureDictionary(function(){});});toggle.addEventListener("click",function(){if(!supportedPage&&!english)return;panel.hidden=true;toggle.setAttribute("aria-expanded","false");setLanguage(!((desiredEnglish!==null)?desiredEnglish:english),true);});
   old.querySelector(".wt-en").addEventListener("click",function(){if(!supportedPage)return;panel.hidden=true;toggle.setAttribute("aria-expanded","false");setLanguage(true,true);});
   old.querySelector(".wt-ar").addEventListener("click",function(){panel.hidden=true;toggle.setAttribute("aria-expanded","false");setLanguage(false,true);});
   document.addEventListener("click",function(e){if(!old.contains(e.target)){panel.hidden=true;toggle.setAttribute("aria-expanded","false");}});
@@ -1250,7 +1250,7 @@ if(isEnglish())translateAdded(document.body);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fixInitial,{once:true});
 else fixInitial();
-new MutationObserver(function(records){
+languageObserver=new MutationObserver(function(records){
 var fullRefresh=false;
 records.forEach(function(record){
 if(record.type==="attributes"){
