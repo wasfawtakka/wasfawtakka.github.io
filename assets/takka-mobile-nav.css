@@ -371,3 +371,21 @@ details.recipe-card p>a,details.recipe-card summary a{display:inline-flex;align-
    sizing, so padding pushed it 38px past the viewport (horizontal
    scroll at 1280 and 390, both languages). */
 body:has(main>.matazeez-actions-ar) header,body:has(main>.matazeez-actions-ar) footer{box-sizing:border-box}
+
+ /* CLS reserve: generic recipe template injects actions+badge+tools+shopping
+    details after the h1 (measured 349px mobile / 233px desktop, garlic/shish/
+    lentil). Reserve that exact slot until .wt-recipe-actions is inserted. */
+main:has(>.ing-sec):not(:has(>article#ar)):not(:has(>.tools))>h1:not(.lang-ar)::after{
+  content:"";display:block;height:349px;
+}
+/* Tools+details land first (238px); shrink the reserve until actions+badge arrive. */
+main:has(>.ing-sec):not(:has(>article#ar)):has(>.tools):not(:has(>.wt-recipe-actions))>h1:not(.lang-ar)::after{
+  content:"";display:block;height:103px;
+}
+@media(min-width:761px){
+  main:has(>.ing-sec):not(:has(>article#ar)):not(:has(>.tools))>h1:not(.lang-ar)::after{height:233px}
+  main:has(>.ing-sec):not(:has(>article#ar)):has(>.tools):not(:has(>.wt-recipe-actions))>h1:not(.lang-ar)::after{height:78px}
+}
+@media print{
+  main:has(>.ing-sec)>h1::after{display:none}
+}
