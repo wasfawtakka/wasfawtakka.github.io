@@ -12,9 +12,29 @@ permissions:
 jobs:
   package-preview:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out design branch
         uses: actions/checkout@v4
+
+      - name: Set up Node for browser regression tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run language regression tests against the local preview
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/wasfa-preview-server.log 2>&1 &
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8000/recipes/garlic-sauce.html >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/language-smoke.mjs
 
       - name: Package static site preview
         run: |
