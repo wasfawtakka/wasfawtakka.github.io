@@ -623,7 +623,7 @@ menuBtn.addEventListener('click',function(){
 /* المفضلة + عندي إيه في التلاجة + انزل للوصفة */
 (function(){
  var style=document.createElement('style');
- style.textContent='.fav-btn{display:block;margin:10px auto;padding:10px 20px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;font-size:16px;cursor:pointer}.jump-btn{display:block;margin:10px auto;padding:10px 20px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;font-size:16px;cursor:pointer}.fridge-chip{margin:4px;padding:8px 14px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:inherit;cursor:pointer}.fridge-chip.on{background:#c9a227;color:#1a1408}';
+ style.textContent='.fav-btn{display:block;margin:10px auto;padding:10px 20px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;font-size:16px;cursor:pointer}.jump-btn{display:block;margin:10px auto;padding:10px 20px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;font-size:16px;cursor:pointer}#fridge-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;max-width:760px;margin:0 auto}.fridge-chip{margin:0;padding:8px 10px;min-height:48px;width:100%;border-radius:999px;border:1px solid #c9a227;background:transparent;color:inherit;cursor:pointer;font:inherit}.fridge-chip.on{background:#c9a227;color:#1a1408}#fridge-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;max-width:760px;margin:16px auto 0}.fridge-result{display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 14px;border:1px solid #c9a227;border-radius:14px;text-align:center}';
  document.head.appendChild(style);
  if(location.pathname.indexOf('/recipes/')!==-1){
    var isRecipeList=/\/recipes\/(?:index\.html)?$/i.test(location.pathname);
@@ -680,7 +680,7 @@ menuBtn.addEventListener('click',function(){
        MAP[k].forEach(function(s){score[s]=(score[s]||0)+1;});
      });
      var out=Object.keys(score).sort(function(a,b){return score[b]-score[a];}).slice(0,6);
-     fridge.querySelector('#fridge-results').innerHTML=out.length?out.map(function(s){return '<p><a href="recipes/'+s+'.html">'+(NAMES[s]||s)+'</a></p>';}).join(''):'';
+     fridge.querySelector('#fridge-results').innerHTML=out.length?out.map(function(s){return '<a class="fridge-result" href="recipes/'+s+'.html">'+(NAMES[s]||s)+'</a>';}).join(''):'';
    });
    fridge.querySelector('#fridge-chips').appendChild(c);
  });
