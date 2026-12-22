@@ -1257,10 +1257,7 @@ if(record.type==="attributes"){
 if(record.target===document.documentElement||record.target===document.body)fullRefresh=true;
 return;
 }
-if(record.type==="characterData"){
-if(isEnglish())translateText(record.target);
-return;
-}
+if(record.type==="characterData")return;
 record.addedNodes.forEach(function(node){translateAdded(node);});
 });
 if(fullRefresh)fixInitial();
