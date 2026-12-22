@@ -1,5 +1,5 @@
 /* وصفة وتكة — ريمكس التكة + قراءة صوتية + منيو */
-window.__wtPlusVersion="20261221y";
+window.__wtPlusVersion="20261223ad";
 (function(){
 "use strict";
 
