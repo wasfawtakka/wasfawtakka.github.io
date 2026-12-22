@@ -31,7 +31,7 @@ h1{font-size:2rem;line-height:1.4;margin:.4em 0}.meta{color:#c9a86a}
 section{background:#211609;border:1px solid #3a2a12;border-radius:14px;padding:18px 24px;margin:18px 0}
 h2{color:#e8b84b}li{margin:.35em 0}.tip{border-inline-start:4px solid #e8b84b;padding-inline-start:14px}
 .plat-nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;justify-content:center;margin:1rem 0}.plat-nav a{font-weight:700}
-footer{text-align:center;color:#c9a86a}input,select{font-family:inherit;font-size:1rem;padding:10px 14px;border-radius:10px;border:1px solid #e8b84b;background:#171008;color:#f5ead2}
+footer{text-align:center;color:#c9a86a}input,select{font-family:inherit;font-size:1rem;padding:10px 14px;border-radius:10px;border:1px solid #e8b84b;background:#171008;color:#f5ead2}.tool-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end;margin:12px 0}.tool-field{display:flex;flex-direction:column;gap:7px;min-width:0;font-weight:700;line-height:1.6}.tool-field input,.tool-field select{width:100%;min-width:0;max-width:100%}.tool-input-row{display:flex;align-items:center;gap:8px;min-width:0}.tool-input-row input{flex:1 1 auto}.tool-input-row span{white-space:nowrap;color:#f1dfbd}@media(max-width:480px){.tool-controls{grid-template-columns:minmax(0,1fr);gap:12px}.tool-field{width:100%}}
 table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;padding:8px;text-align:right}th{color:#e8b84b}
 .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#171008;border:1px solid #3a2a12;border-radius:12px;padding:16px}
 @media print{.btns,.plat-nav{display:none!important}body{background:#fff;color:#111}section{background:#fff;border-color:#ccc}h1,h2{color:#111}}</style>
@@ -41,18 +41,14 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;
 <main>
 <h1>أدوات التكة</h1><p class="meta">حاسبة بدائل مقاسة، وتحويل فرن لقلاية هوائية، وأكواب لجرام.</p>
 <section><h2>حاسبة البدائل</h2>
-<p><label>المكون الناقص <select id="subSel"></select></label>
-<label>الكمية <input id="subQty" type="number" value="1" min="0" step="0.25" style="width:6em"></label>
-<span id="subUnit"></span></p>
+<div class="tool-controls"><label class="tool-field">المكون الناقص<select id="subSel"></select></label><label class="tool-field">الكمية<span class="tool-input-row"><input id="subQty" type="number" value="1" min="0" step="0.25"><span id="subUnit"></span></span></label></div>
 <p class="tip" id="subOut" aria-live="polite"></p></section>
 <section><h2>من الفرن للقلاية الهوائية</h2>
-<p><label>حرارة الفرن بالدرجة <input id="afTemp" type="number" value="200" style="width:6em"></label>
-<label>الوقت بالدقيقة <input id="afTime" type="number" value="30" style="width:6em"></label></p>
+<div class="tool-controls"><label class="tool-field">حرارة الفرن بالدرجة (°م)<input id="afTemp" type="number" value="200" min="80" max="250" step="1"></label><label class="tool-field">الوقت بالدقيقة<input id="afTime" type="number" value="30" min="1" max="300" step="1"></label></div>
 <p class="tip" id="afOut" aria-live="polite"></p>
 <p>مفيش تحويل ثابت يناسب كل الأكلات والقلايات. النتيجة الحسابية مجرد نقطة بداية تقريبية؛ ابدأ بفحص الأكل بدري، وراقب اللون والنضج، وقلّب أو رجّ السلة عند الحاجة. استخدم ميزان حرارة للطعام عند الحاجة للتأكد من وصوله لدرجة الأمان المناسبة.</p></section>
 <section><h2>أكواب لجرام</h2>
-<p><label>المكون <select id="cupSel"></select></label>
-<label>أكواب <input id="cupQty" type="number" value="1" min="0" step="0.25" style="width:6em"></label></p>
+<div class="tool-controls"><label class="tool-field">المكون<select id="cupSel"></select></label><label class="tool-field">أكواب<input id="cupQty" type="number" value="1" min="0" max="1000" step="0.25"></label></div>
 <p class="tip" id="cupOut" aria-live="polite"></p></section>
 <div class="btns"><a class="btn" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في يوتيوب</a><a class="btn alt" href="./">شوف الوصفات</a></div>
 <nav class="plat-nav" aria-label="تابع وصفة وتكة على كل المنصات"><a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">تيليجرام</a>
