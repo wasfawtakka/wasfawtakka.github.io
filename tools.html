@@ -74,14 +74,18 @@ var SUBS=[
 ];
 var sel=document.getElementById('subSel');
 SUBS.forEach(function(s,i){var o=document.createElement('option');o.value=i;o.textContent=s.name;sel.appendChild(o);});
-function updSub(){var s=SUBS[sel.value],q=parseFloat(document.getElementById('subQty').value)||0;
- document.getElementById('subUnit').textContent=s.unit;
- document.getElementById('subOut').textContent=s.make(q)+' '+s.warn;}
+function fmtQty(n){return Number(n.toFixed(2)).toString();}
+function updSub(){var s=SUBS[Number(sel.value)],input=document.getElementById('subQty'),q=Number(input.value),unit=document.getElementById('subUnit'),out=document.getElementById('subOut');
+ unit.textContent=s.unit;
+ if(input.value.trim()===''||!Number.isFinite(q)||q<=0||q>1000){out.textContent='أدخل كمية أكبر من صفر، وبحد أقصى 1000، عشان نحسب البديل بشكل صحيح.';return;}
+ var result=s.make(q);
+ result=result.replace(/\d+(?:\.\d+)?/g,function(v){return fmtQty(Number(v));});
+ out.textContent=result+' '+s.warn;}
 sel.onchange=updSub;document.getElementById('subQty').oninput=updSub;updSub();
 function updAf(){var tempInput=document.getElementById('afTemp'),timeInput=document.getElementById('afTime'),t=Number(tempInput.value),m=Number(timeInput.value),out=document.getElementById('afOut');
- if(!Number.isFinite(t)||!Number.isFinite(m)||t<80||t>250||m<=0||m>300){out.textContent='أدخل حرارة فرن من 80 إلى 250°م، ووقتًا أكبر من صفر وحتى 300 دقيقة.';return;}
- var airTemp=Math.max(70,Math.round(t-15)),checkAt=Math.max(1,Math.round(m*.8));
- out.textContent='كنقطة بداية تقريبية: اضبط القلاية على نحو '+airTemp+'°م (أقل بحوالي 15°م من الفرن)، وابدأ فحص الطعام بعد '+checkAt+' دقيقة تقريبًا. قد يحتاج وقتًا أقل أو أكثر حسب نوع الطعام وسُمكه والكمية والجهاز؛ أكمل على دفعات قصيرة حتى النضج، ولا تعتمد على الحساب وحده.';}
+ if(tempInput.value.trim()===''||timeInput.value.trim()===''||!Number.isFinite(t)||!Number.isFinite(m)||t<80||t>250||m<=0||m>300){out.textContent='أدخل حرارة فرن من 80 إلى 250°م، ووقتًا أكبر من صفر وحتى 300 دقيقة.';return;}
+ var airTemp=Math.max(70,Math.round(t-20)),airTime=Math.max(1,Math.round(m*.8));
+ out.textContent='تقدير مبدئي للقلاية الهوائية: '+airTemp+'°م لمدة نحو '+airTime+' دقيقة (خفض الحرارة 20°م والوقت 20%). ابدأ فحص الطعام قبل انتهاء الوقت المحسوب؛ وقد يحتاج تعديلًا حسب نوع الطعام والسُمك والكمية والجهاز. تأكد من النضج ودرجة الأمان الداخلية عند الحاجة.';}
 document.getElementById('afTemp').oninput=updAf;document.getElementById('afTime').oninput=updAf;updAf();
 var CUPS={'دقيق':120,'سكر أبيض':200,'أرز':185,'زبدة':227,'كاكاو':100,'شوفان':90,'سميد':167,'حليب بودرة':100};
 var cs=document.getElementById('cupSel');
