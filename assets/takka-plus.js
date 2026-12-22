@@ -1,5 +1,5 @@
 /* وصفة وتكة — ريمكس التكة + قراءة صوتية + منيو */
-window.__wtPlusVersion="20261223ad";
+window.__wtPlusVersion="20261223ae";
 (function(){
 "use strict";
 
@@ -1251,15 +1251,9 @@ if(isEnglish())translateAdded(document.body);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fixInitial,{once:true});
 else fixInitial();
 new MutationObserver(function(records){
-var fullRefresh=false;
 records.forEach(function(record){
-if(record.type==="attributes"){
-if(record.target===document.documentElement||record.target===document.body)fullRefresh=true;
-return;
-}
-if(record.type==="characterData")return;
+if(record.type==="attributes"||record.type==="characterData")return;
 record.addedNodes.forEach(function(node){translateAdded(node);});
 });
-if(fullRefresh)fixInitial();
-}).observe(document.documentElement,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["lang","class"]});
+}).observe(document.documentElement,{childList:true,subtree:true});
 })();
