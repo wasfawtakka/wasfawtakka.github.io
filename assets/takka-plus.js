@@ -377,7 +377,7 @@ menuBtn.addEventListener('click',function(){
   if(h){
     var badge=document.createElement("p");badge.className="tested-badge";
     badge.textContent="وصفة من أرشيف وصفة وتكة";
-    h.parentNode.insertBefore(badge,h.nextSibling);
+    window.__wtBadge=badge;
   }
   var comments=document.querySelector(".comments-section");
   if(NUT[slug]&&comments){
@@ -584,7 +584,7 @@ menuBtn.addEventListener('click',function(){
  if(!steps.length)return;
  var btn=document.createElement('button');btn.className='cook-btn';btn.type='button';
  var h=document.querySelector('h1');
- if(h&&h.parentNode)h.parentNode.insertBefore(btn,h.nextSibling);else document.body.appendChild(btn);
+ window.__wtCookBtn=btn;
  var overlay=document.createElement('div');overlay.id='cook-mode';
  overlay.innerHTML='<div id="cook-count"></div><div id="cook-step"></div><div class="cook-nav"><button id="cook-prev">اللي قبلها</button><button id="cook-next">اللي بعدها</button><button id="cook-close">خروج</button></div>';
  document.body.appendChild(overlay);
@@ -647,18 +647,16 @@ menuBtn.addEventListener('click',function(){
      }
      if(t)t.scrollIntoView({behavior:'smooth'});
    });
-   if(h&&h.parentNode)h.parentNode.insertBefore(jb,h.nextSibling);
-   var cookBtn=document.querySelector('.cook-btn'),badge=document.querySelector('.tested-badge'),arArticle=document.querySelector('main article#ar');
+   var cookBtn=window.__wtCookBtn||document.querySelector('.cook-btn'),badge=window.__wtBadge||document.querySelector('.tested-badge'),arArticle=document.querySelector('main article#ar');
    if(cookBtn&&!isRecipeList){
      var actions=document.createElement('div');actions.className='wt-recipe-actions';
-     jb.parentNode.insertBefore(actions,jb);actions.appendChild(jb);actions.appendChild(cookBtn);
-     if(arArticle&&arArticle.parentNode){
-       if(badge)arArticle.parentNode.insertBefore(badge,arArticle);
-       arArticle.parentNode.insertBefore(actions,arArticle);
-     }
-   }else if(arArticle&&arArticle.parentNode){
-     if(badge)arArticle.parentNode.insertBefore(badge,arArticle);
-     arArticle.parentNode.insertBefore(jb,arArticle);
+     actions.appendChild(jb);actions.appendChild(cookBtn);
+     var anchor=(arArticle&&arArticle.parentNode)?arArticle:(h?h.nextSibling:null);
+     var parent=(arArticle&&arArticle.parentNode)?arArticle.parentNode:(h?h.parentNode:null);
+     if(parent){parent.insertBefore(actions,anchor);if(badge)parent.insertBefore(badge,actions.nextSibling);}
+   }else{
+     if(h&&h.parentNode)h.parentNode.insertBefore(jb,h.nextSibling);
+     if(badge&&h&&h.parentNode)h.parentNode.insertBefore(badge,jb.nextSibling);
    }
    return;
  }
@@ -787,7 +785,7 @@ menuBtn.addEventListener('click',function(){
   if(dictState==="loading")return;
   dictState="loading";
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261222ad"):"assets/takka-dict.js?v=20261222ad";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261222ae"):"assets/takka-dict.js?v=20261222ae";
   var s=document.createElement("script");s.src=src;s.async=true;
   s.onload=function(){translations=window.WT_TRANSLATIONS||{};dictState=window.WT_TRANSLATIONS?"ready":"idle";var w=dictWaiters;dictWaiters=[];w.forEach(function(f){f(dictState==="ready");});};
   s.onerror=function(){dictState="idle";var w=dictWaiters;dictWaiters=[];w.forEach(function(f){f(false);});};
