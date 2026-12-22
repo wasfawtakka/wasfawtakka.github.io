@@ -5,7 +5,6 @@ on:
     branches:
       - design/phase-1-home-refresh
     paths:
-      - '.github/workflows/optimize-recipe-images.yml'
       - 'recipes/images/*.jpg'
   workflow_dispatch:
 
@@ -43,9 +42,17 @@ jobs:
           converted = {}
           for src in selected:
               dst = src.with_suffix('.webp')
-              with Image.open(src) as im:
-                  im.save(dst, 'WEBP', quality=84, method=6)
               converted[src.resolve()] = dst
+              # Never replace an existing WebP with a larger regenerated file:
+              # a hand-optimized WebP can be smaller than quality=84 output.
+              import io
+              buf = io.BytesIO()
+              with Image.open(src) as im:
+                  im.save(buf, 'WEBP', quality=84, method=6)
+              if dst.is_file() and dst.stat().st_size <= buf.tell():
+                  print(f'Keeping existing {dst} ({dst.stat().st_size} <= {buf.tell()} bytes)')
+                  continue
+              dst.write_bytes(buf.getvalue())
 
           img_re = re.compile(r'<img\b[^>]*>', re.I | re.S)
           src_re = re.compile(r'\bsrc=(["\'])(.*?)\1', re.I | re.S)
@@ -76,7 +83,7 @@ jobs:
           print(f'Converted {len(converted)} JPEGs to WebP')
           print(f'Updated {len(changed_pages)} HTML pages: {changed_pages}')
           if not changed_pages:
-              raise SystemExit('No HTML references were updated; refusing to commit orphan WebP files')
+              print('No HTML references needed updating; existing picture sources are kept.')
           PY
 
       - name: Commit optimized images and picture sources
