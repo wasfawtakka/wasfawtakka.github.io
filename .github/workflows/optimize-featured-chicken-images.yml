@@ -1,0 +1,89 @@
+name: Optimize featured chicken images to WebP
+
+on:
+  push:
+    branches:
+      - design/phase-1-home-refresh
+    paths:
+      - ".github/workflows/optimize-featured-chicken-images.yml"
+      - "assets/grilled-chicken.jpg"
+      - "assets/broast-chicken.jpg"
+
+permissions:
+  contents: write
+
+jobs:
+  webp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out development branch
+        uses: actions/checkout@v4
+        with:
+          ref: design/phase-1-home-refresh
+          fetch-depth: 0
+
+      - name: Convert featured chicken photos and add responsive sources
+        run: |
+          python -m pip install --disable-pip-version-check Pillow
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import re
+
+          root = Path(".")
+          sources = {
+              root / "assets/grilled-chicken.jpg",
+              root / "assets/broast-chicken.jpg",
+          }
+          converted = {}
+          for source in sources:
+              if not source.is_file():
+                  raise SystemExit(f"Missing source image: {source}")
+              target = source.with_suffix(".webp")
+              with Image.open(source) as image:
+                  image.convert("RGB").save(target, "WEBP", quality=86, method=6)
+              converted[source.resolve()] = target
+              print(f"{source}: {source.stat().st_size} -> {target.stat().st_size} bytes")
+
+          pages = [
+              root / "chicken.html",
+              root / "grills.html",
+              root / "recipes/grilled-chicken-garlic-lemon.html",
+              root / "recipes/crispy-chicken-broast.html",
+          ]
+          img_re = re.compile(r"<img\\b[^>]*>", re.I | re.S)
+          src_re = re.compile(r"\\bsrc=([\"'])(.*?)\\1", re.I | re.S)
+          changed = []
+          for page in pages:
+              html = page.read_text(encoding="utf-8")
+              def replace_img(match):
+                  tag = match.group(0)
+                  found = src_re.search(tag)
+                  if not found:
+                      return tag
+                  raw = found.group(2)
+                  source = (page.parent / raw.split("?", 1)[0]).resolve()
+                  if source not in converted:
+                      return tag
+                  webp_path = Path(raw.split("?", 1)[0]).with_suffix(".webp").as_posix()
+                  return f'<picture><source type="image/webp" srcset="{webp_path}">{tag}</picture>'
+              updated = img_re.sub(replace_img, html)
+              if updated != html:
+                  page.write_text(updated, encoding="utf-8")
+                  changed.append(str(page))
+          if len(changed) != 4:
+              raise SystemExit(f"Expected to update 4 pages, updated {len(changed)}: {changed}")
+          print(f"Updated responsive image sources in: {changed}")
+          PY
+
+      - name: Commit WebP assets and picture sources
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/grilled-chicken.webp assets/broast-chicken.webp chicken.html grills.html recipes/grilled-chicken-garlic-lemon.html recipes/crispy-chicken-broast.html
+          if git diff --cached --quiet; then
+            echo "Featured WebP assets are already up to date."
+            exit 0
+          fi
+          git commit -m "Add WebP sources for grilled chicken and broast photos"
+          git push origin HEAD:design/phase-1-home-refresh
