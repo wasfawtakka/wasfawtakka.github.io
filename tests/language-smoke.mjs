@@ -57,13 +57,24 @@ try {
   await preparePage(homePage);
   await homePage.goto(base + "/index.html?lang=ar", { waitUntil: "domcontentloaded", timeout: 15000 });
   await homePage.locator("#wasfa-translate .wt-globe").waitFor({ timeout: 10000 });
+  await homePage.evaluate(() => {
+    window.__wtBodyTreeWalks = 0;
+    const original = document.createTreeWalker.bind(document);
+    document.createTreeWalker = function(root, ...args) {
+      if (root === document.body) window.__wtBodyTreeWalks++;
+      return original(root, ...args);
+    };
+  });
   await toggle(homePage);
   await waitForLanguage(homePage, "en");
   await toggle(homePage);
   await waitForLanguage(homePage, "ar");
   await toggle(homePage);
   await waitForLanguage(homePage, "en");
-  console.log("PASS: homepage wt-fix labels remain stable through repeated language switching.");
+  await homePage.waitForTimeout(100);
+  const bodyWalks = await homePage.evaluate(() => window.__wtBodyTreeWalks);
+  if (bodyWalks > 1) throw new Error("Language switch rescanned the full homepage " + bodyWalks + " times.");
+  console.log("PASS: homepage language switch performs one full body scan (no duplicate full-page refresh).");
 
   // A first dictionary request failure must recover through a retry.
   const retryContext = await browser.newContext();
