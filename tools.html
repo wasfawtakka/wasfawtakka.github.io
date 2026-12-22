@@ -68,20 +68,31 @@ var SUBS=[
  {name:'خميرة طازجة',unit:'جرام',make:function(q){return fmtQty(q)+' جرام خميرة طازجة = '+fmtQty(q/3)+' جرام خميرة فورية تقريباً.';},warn:'الخميرة الفورية بتتخلط مع الدقيق على طول من غير تفعيل.'},
  {name:'نشا',unit:'ملعقة كبيرة',make:function(q){return 'بديل '+fmtQty(q)+' ملعقة نشا للتتقيل: '+fmtQty(q*2)+' ملعقة دقيق.';},warn:'الدقيق بيخلي الصوص معكّر شوية وطعمه بيبان لو ما استواش.'}
 ];
-var SUBS_EN=[{name:'Buttermilk',unit:'cup'},{name:'Egg',unit:'egg'},{name:'Butter',unit:'cup'},{name:'Brown sugar',unit:'cup'},{name:'Cooking cream',unit:'cup'},{name:'Cream cheese',unit:'cup'},{name:'Fresh yeast',unit:'g'},{name:'Cornstarch',unit:'tbsp'}];
+var SUBS_EN=[
+ {name:'Buttermilk',unit:'cup',make:function(q){return 'For '+fmtQty(q)+' cup buttermilk: use '+fmtQty(q)+' cup milk minus '+fmtQty(q)+' tbsp, then add '+fmtQty(q)+' tbsp lemon juice or vinegar. Rest 5–10 minutes.';},warn:'Best for cakes and marinades. Let the milk thicken for 5–10 minutes before using.'},
+ {name:'Egg',unit:'egg',make:function(q){return 'Egg substitute for baking: '+fmtQty(q*0.25)+' cup yogurt or '+fmtQty(q*0.5)+' mashed banana per '+fmtQty(q)+' egg.';},warn:'For cakes and baked goods only; not suitable for omelettes or custards.'},
+ {name:'Butter',unit:'cup',make:function(q){return 'For '+fmtQty(q)+' cup butter in cakes, use about '+fmtQty(q*0.75)+' cup vegetable oil.';},warn:'Best for cakes and some baked goods. Cookies and doughs that rely on solid butter may turn out differently.'},
+ {name:'Brown sugar',unit:'cup',make:function(q){return 'For '+fmtQty(q)+' cup brown sugar, mix '+fmtQty(q)+' cup white sugar with '+fmtQty(q)+' tbsp molasses or date syrup.';},warn:'Mix until the colour is evenly combined.'},
+ {name:'Cooking cream',unit:'cup',make:function(q){return 'For '+fmtQty(q)+' cup cooking cream, combine '+fmtQty(q*0.75)+' cup milk with '+fmtQty(q*0.25)+' cup melted butter.';},warn:'An approximate cooking substitute. It will not whip like cream and is not suitable for every dessert.'},
+ {name:'Cream cheese',unit:'cup',make:function(q){return 'Use about '+fmtQty(q)+' cup processed cheese triangles or cream (qashta) as a substitute.';},warn:'An approximate, recipe-dependent substitute; flavour, texture and saltiness differ. Not recommended as a guaranteed cheesecake substitute.'},
+ {name:'Fresh yeast',unit:'g',make:function(q){return fmtQty(q)+' g fresh yeast ≈ '+fmtQty(q/3)+' g instant yeast.';},warn:'Mix instant yeast directly with the flour; no activation is needed.'},
+ {name:'Cornstarch',unit:'tbsp',make:function(q){return 'To replace '+fmtQty(q)+' tbsp cornstarch, use '+fmtQty(q*2)+' tbsp flour.';},warn:'Flour may make the sauce cloudy and can taste raw if not cooked thoroughly.'}
+];
 var sel=document.getElementById('subSel');
 SUBS.forEach(function(s,i){var o=document.createElement('option');o.value=i;o.textContent=s.name;sel.appendChild(o);});
 function fmtQty(n){return Number(n.toFixed(2)).toString();}
 function updSub(){var s=SUBS[Number(sel.value)],input=document.getElementById('subQty'),q=Number(input.value),unit=document.getElementById('subUnit'),out=document.getElementById('subOut');
  unit.textContent=document.documentElement.lang==='en'?SUBS_EN[Number(sel.value)].unit:s.unit;
- if(input.value.trim()===''||!Number.isFinite(q)||q<=0||q>1000){out.textContent='أدخل كمية أكبر من صفر، وبحد أقصى 1000، عشان نحسب البديل بشكل صحيح.';return;}
- var result=s.make(q);
- out.textContent=result+' '+s.warn;}
+ var en=document.documentElement.lang==='en';
+ if(input.value.trim()===''||!Number.isFinite(q)||q<=0||q>1000){out.textContent=en?'Enter a quantity greater than zero and no more than 1,000.':'أدخل كمية أكبر من صفر، وبحد أقصى 1000، عشان نحسب البديل بشكل صحيح.';return;}
+ var result=en?SUBS_EN[Number(sel.value)].make(q):s.make(q);
+ out.textContent=result+' '+(en?SUBS_EN[Number(sel.value)].warn:s.warn);}
 sel.onchange=updSub;document.getElementById('subQty').oninput=updSub;updSub();
 function updAf(){var tempInput=document.getElementById('afTemp'),timeInput=document.getElementById('afTime'),t=Number(tempInput.value),m=Number(timeInput.value),out=document.getElementById('afOut');
- if(tempInput.value.trim()===''||timeInput.value.trim()===''||!Number.isFinite(t)||!Number.isFinite(m)||t<80||t>250||m<=0||m>300){out.textContent='أدخل حرارة فرن من 80 إلى 250°م، ووقتًا أكبر من صفر وحتى 300 دقيقة.';return;}
+ var en=document.documentElement.lang==='en';
+ if(tempInput.value.trim()===''||timeInput.value.trim()===''||!Number.isFinite(t)||!Number.isFinite(m)||t<80||t>250||m<=0||m>300){out.textContent=en?'Enter an oven temperature from 80 to 250°C and a time greater than zero, up to 300 minutes.':'أدخل حرارة فرن من 80 إلى 250°م، ووقتًا أكبر من صفر وحتى 300 دقيقة.';return;}
  var airTemp=Math.max(70,Math.round(t-20)),airTime=Math.max(1,Math.round(m*.8));
- out.textContent='تقدير مبدئي للقلاية الهوائية: '+airTemp+'°م لمدة نحو '+airTime+' دقيقة (خفض الحرارة 20°م والوقت 20%). ابدأ فحص الطعام قبل انتهاء الوقت المحسوب؛ وقد يحتاج تعديلًا حسب نوع الطعام والسُمك والكمية والجهاز. تأكد من النضج ودرجة الأمان الداخلية عند الحاجة.';}
+ out.textContent=en?'Air-fryer starting estimate: '+airTemp+'°C for about '+airTime+' minutes (20°C lower and 20% less time). Check the food early; adjust for food type, thickness, quantity and appliance. Verify doneness and a safe internal temperature when needed.':'تقدير مبدئي للقلاية الهوائية: '+airTemp+'°م لمدة نحو '+airTime+' دقيقة (خفض الحرارة 20°م والوقت 20%). ابدأ فحص الطعام قبل انتهاء الوقت المحسوب؛ وقد يحتاج تعديلًا حسب نوع الطعام والسُمك والكمية والجهاز. تأكد من النضج ودرجة الأمان الداخلية عند الحاجة.';}
 document.getElementById('afTemp').oninput=updAf;document.getElementById('afTime').oninput=updAf;updAf();
 var CUPS={'دقيق':120,'سكر أبيض':200,'أرز':185,'زبدة':227,'كاكاو':100,'شوفان':90,'سميد':167,'حليب بودرة':100};
 var CUPS_EN={'دقيق':'Flour','سكر أبيض':'White sugar','أرز':'Rice','زبدة':'Butter','كاكاو':'Cocoa','شوفان':'Oats','سميد':'Semolina','حليب بودرة':'Powdered milk'};
@@ -92,8 +103,9 @@ window.addEventListener('wt:language-changed',syncToolOptionLanguage);
 new MutationObserver(syncToolOptionLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 syncToolOptionLanguage();
 function updCup(){var input=document.getElementById('cupQty'),q=Number(input.value),out=document.getElementById('cupOut');
- if(input.value.trim()===''||!Number.isFinite(q)||q<=0||q>1000){out.textContent='أدخل كمية أكواب أكبر من صفر، وبحد أقصى 1000، عشان نحسب الوزن بشكل صحيح.';return;}
- out.textContent=fmtQty(q)+' كوب '+cs.value+' = '+Math.round(q*CUPS[cs.value])+' جرام تقريباً. الوزن تقريبي وقد يختلف حسب نوع المكون وطريقة ملء الكوب.';}
+ var en=document.documentElement.lang==='en';
+ if(input.value.trim()===''||!Number.isFinite(q)||q<=0||q>1000){out.textContent=en?'Enter a cup quantity greater than zero and no more than 1,000.':'أدخل كمية أكواب أكبر من صفر، وبحد أقصى 1000، عشان نحسب الوزن بشكل صحيح.';return;}
+ out.textContent=en?fmtQty(q)+' cup(s) of '+CUPS_EN[cs.value]+' ≈ '+Math.round(q*CUPS[cs.value])+' g. Approximate weight; results vary with the ingredient and how the cup is filled.':fmtQty(q)+' كوب '+cs.value+' = '+Math.round(q*CUPS[cs.value])+' جرام تقريباً. الوزن تقريبي وقد يختلف حسب نوع المكون وطريقة ملء الكوب.';}
 cs.onchange=updCup;document.getElementById('cupQty').oninput=updCup;updCup();
 </script>
 </body>
