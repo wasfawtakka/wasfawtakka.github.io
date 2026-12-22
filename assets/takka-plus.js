@@ -748,7 +748,7 @@ menuBtn.addEventListener('click',function(){
   "شاهد أحدث وصفة":"Watch the latest recipe","اشترك في يوتيوب":"Subscribe on YouTube",
   "المطبخ المصري":"Egyptian cuisine","المطبخ الشامي":"Levantine cuisine","المطبخ السعودي":"Saudi cuisine",
   "المطبخ الآسيوي":"Asian cuisine","المطبخ المكسيكي":"Mexican cuisine","مشويات":"Grilled dishes","أكلة تراثية":"Traditional dish",
-  "→ كل الوصفات":"→ All recipes","كل الوصفات":"All recipes","يوتيوب":"YouTube","تيك توك":"TikTok","إنستجرام":"Instagram","فيسبوك":"Facebook","تيليجرام":"Telegram",
+  "→ كل الوصفات":"→ All recipes","كل الوصفات":"All recipes","كل الوصفات ←":"All recipes →","يوتيوب":"YouTube","تيك توك":"TikTok","إنستجرام":"Instagram","فيسبوك":"Facebook","تيليجرام":"Telegram",
   "احذف المجموعة":"Remove group","انسخ القائمة":"Copy shopping list","اتنسخت ✓":"Copied ✓","ابعتها واتساب":"Send via WhatsApp","فضّي القائمة":"Clear list",
   "ضيف لقائمة التسوق":"Add to shopping list","أضف لقائمة التسوق":"Add to shopping list","ضيف المقادير لقائمة التسوق":"Add ingredients to shopping list","🛒 ضيف المقادير لقائمة مشترياتي":"🛒 Add ingredients to my shopping list","✓ اتضافت كل المقادير لقائمة مشترياتي":"✓ All ingredients added to my shopping list","✓ اتحدثت قائمة المشتريات بالمقادير الحالية":"✓ Shopping list updated with current ingredients","✓ مقادير الوصفة دي موجودة بالفعل في القائمة":"✓ This recipe is already in your list","تعذر حفظ القائمة؛ حاول مرة أخرى":"Could not save the list; please try again","اتضافت للقائمة ✓":"Added to list ✓","قائمة التسوق":"Shopping list","صنف":"item","أصناف":"items",
   "النصف":"Half","الأصلية":"Original","الضعف":"Double","3 أضعاف":"Triple","كمية الوصفة:":"Recipe quantity:","تغيير كمية المقادير":"Adjust ingredient quantities",
@@ -1469,7 +1469,7 @@ menuBtn.addEventListener('click',function(){
   if(node.nodeValue!==output)node.nodeValue=output;
  }
  function translateAttributes(root,toEnglish){
-  var attrs=["alt","aria-label","title","placeholder"],nodes=[];
+  var attrs=["alt","aria-label","title","placeholder","content"],nodes=[];
   if(root.nodeType===1)nodes.push(root);
   if(root.querySelectorAll)nodes=nodes.concat(Array.prototype.slice.call(root.querySelectorAll("[alt],[aria-label],[title],[placeholder]")));
   nodes.forEach(function(el){if(el.closest&&el.closest("#wasfa-translate"))return;attrs.forEach(function(a){if(!el.hasAttribute(a))return;
