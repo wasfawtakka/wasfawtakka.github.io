@@ -41,14 +41,14 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;
 <main>
 <h1>أدوات التكة</h1><p class="meta">حاسبة بدائل مقاسة، وتحويل فرن لقلاية هوائية، وأكواب لجرام.</p>
 <section><h2>حاسبة البدائل</h2>
-<div class="tool-controls"><label class="tool-field">المكون الناقص<select id="subSel"></select></label><label class="tool-field">الكمية<span class="tool-input-row"><input id="subQty" type="number" value="1" min="0" step="0.25"><span id="subUnit"></span></span></label></div>
+<div class="tool-controls"><label class="tool-field">المكون الناقص<select id="subSel"></select></label><label class="tool-field">الكمية<span class="tool-input-row"><input id="subQty" type="number" value="1" min="0.25" max="1000" step="0.25" inputmode="decimal"><span id="subUnit"></span></span></label></div>
 <p class="tip" id="subOut" aria-live="polite"></p></section>
 <section><h2>من الفرن للقلاية الهوائية</h2>
 <div class="tool-controls"><label class="tool-field">حرارة الفرن بالدرجة (°م)<input id="afTemp" type="number" value="200" min="80" max="250" step="1"></label><label class="tool-field">الوقت بالدقيقة<input id="afTime" type="number" value="30" min="1" max="300" step="1"></label></div>
 <p class="tip" id="afOut" aria-live="polite"></p>
 <p>مفيش تحويل ثابت يناسب كل الأكلات والقلايات. النتيجة الحسابية مجرد نقطة بداية تقريبية؛ ابدأ بفحص الأكل بدري، وراقب اللون والنضج، وقلّب أو رجّ السلة عند الحاجة. استخدم ميزان حرارة للطعام عند الحاجة للتأكد من وصوله لدرجة الأمان المناسبة.</p></section>
 <section><h2>أكواب لجرام</h2>
-<div class="tool-controls"><label class="tool-field">المكون<select id="cupSel"></select></label><label class="tool-field">أكواب<input id="cupQty" type="number" value="1" min="0" max="1000" step="0.25"></label></div>
+<div class="tool-controls"><label class="tool-field">المكون<select id="cupSel"></select></label><label class="tool-field">أكواب<input id="cupQty" type="number" value="1" min="0.25" max="1000" step="0.25" inputmode="decimal"></label></div>
 <p class="tip" id="cupOut" aria-live="polite"></p></section>
 <div class="btns"><a class="btn" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في يوتيوب</a><a class="btn alt" href="./">شوف الوصفات</a></div>
 <nav class="plat-nav" aria-label="تابع وصفة وتكة على كل المنصات"><a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">تيليجرام</a>
@@ -68,11 +68,12 @@ var SUBS=[
  {name:'خميرة طازجة',unit:'جرام',make:function(q){return fmtQty(q)+' جرام خميرة طازجة = '+fmtQty(q/3)+' جرام خميرة فورية تقريباً.';},warn:'الخميرة الفورية بتتخلط مع الدقيق على طول من غير تفعيل.'},
  {name:'نشا',unit:'ملعقة كبيرة',make:function(q){return 'بديل '+fmtQty(q)+' ملعقة نشا للتتقيل: '+fmtQty(q*2)+' ملعقة دقيق.';},warn:'الدقيق بيخلي الصوص معكّر شوية وطعمه بيبان لو ما استواش.'}
 ];
+var SUBS_EN=[{name:'Buttermilk',unit:'cup'},{name:'Egg',unit:'egg'},{name:'Butter',unit:'cup'},{name:'Brown sugar',unit:'cup'},{name:'Cooking cream',unit:'cup'},{name:'Cream cheese',unit:'cup'},{name:'Fresh yeast',unit:'g'},{name:'Cornstarch',unit:'tbsp'}];
 var sel=document.getElementById('subSel');
 SUBS.forEach(function(s,i){var o=document.createElement('option');o.value=i;o.textContent=s.name;sel.appendChild(o);});
 function fmtQty(n){return Number(n.toFixed(2)).toString();}
 function updSub(){var s=SUBS[Number(sel.value)],input=document.getElementById('subQty'),q=Number(input.value),unit=document.getElementById('subUnit'),out=document.getElementById('subOut');
- unit.textContent=s.unit;
+ unit.textContent=document.documentElement.lang==='en'?SUBS_EN[Number(sel.value)].unit:s.unit;
  if(input.value.trim()===''||!Number.isFinite(q)||q<=0||q>1000){out.textContent='أدخل كمية أكبر من صفر، وبحد أقصى 1000، عشان نحسب البديل بشكل صحيح.';return;}
  var result=s.make(q);
  out.textContent=result+' '+s.warn;}
@@ -83,8 +84,12 @@ function updAf(){var tempInput=document.getElementById('afTemp'),timeInput=docum
  out.textContent='تقدير مبدئي للقلاية الهوائية: '+airTemp+'°م لمدة نحو '+airTime+' دقيقة (خفض الحرارة 20°م والوقت 20%). ابدأ فحص الطعام قبل انتهاء الوقت المحسوب؛ وقد يحتاج تعديلًا حسب نوع الطعام والسُمك والكمية والجهاز. تأكد من النضج ودرجة الأمان الداخلية عند الحاجة.';}
 document.getElementById('afTemp').oninput=updAf;document.getElementById('afTime').oninput=updAf;updAf();
 var CUPS={'دقيق':120,'سكر أبيض':200,'أرز':185,'زبدة':227,'كاكاو':100,'شوفان':90,'سميد':167,'حليب بودرة':100};
+var CUPS_EN={'دقيق':'Flour','سكر أبيض':'White sugar','أرز':'Rice','زبدة':'Butter','كاكاو':'Cocoa','شوفان':'Oats','سميد':'Semolina','حليب بودرة':'Powdered milk'};
 var cs=document.getElementById('cupSel');
 Object.keys(CUPS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;cs.appendChild(o);});
+function syncToolOptionLanguage(){var en=document.documentElement.lang==='en';Array.prototype.forEach.call(sel.options,function(o){o.textContent=en?SUBS_EN[Number(o.value)].name:SUBS[Number(o.value)].name;});Array.prototype.forEach.call(cs.options,function(o){o.textContent=en?CUPS_EN[o.value]:o.value;});updSub();updAf();updCup();}
+window.addEventListener('wt:language-changed',syncToolOptionLanguage);
+syncToolOptionLanguage();
 function updCup(){var input=document.getElementById('cupQty'),q=Number(input.value),out=document.getElementById('cupOut');
  if(input.value.trim()===''||!Number.isFinite(q)||q<=0||q>1000){out.textContent='أدخل كمية أكواب أكبر من صفر، وبحد أقصى 1000، عشان نحسب الوزن بشكل صحيح.';return;}
  out.textContent=fmtQty(q)+' كوب '+cs.value+' = '+Math.round(q*CUPS[cs.value])+' جرام تقريباً. الوزن تقريبي وقد يختلف حسب نوع المكون وطريقة ملء الكوب.';}
