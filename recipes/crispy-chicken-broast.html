@@ -30,7 +30,7 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);pad
 
 .wt-copy-toast{position:fixed;z-index:11000;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:11px 18px;border:1px solid #e8b84b;border-radius:999px;background:#211609;color:#fff3df;font-weight:800;box-shadow:0 8px 28px rgba(0,0,0,.4);transition:opacity .18s ease,transform .18s ease;text-align:center;max-width:calc(100% - 32px)}
 .wt-copy-toast.is-visible{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){.wt-copy-toast{transition:none}}
+@media(max-width:760px){.wt-copy-toast{bottom:calc(6.2rem + env(safe-area-inset-bottom,0px))}}\n@media(prefers-reduced-motion:reduce){.wt-copy-toast{transition:none}}
 
 /* Keep one footer language visible at a time, including inline brand labels. */
 .lang-en{display:none!important}
@@ -39,7 +39,7 @@ html.en .lang-en{display:revert!important}
 html:not(.en) .lang-en{display:none!important}
 html:not(.en) .lang-ar{display:revert!important}
 </style>
-<link rel="icon" type="image/png" href="../favicon.png"><link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml"><link rel="stylesheet" href="../assets/takka-plus.css?v=20261221w"><link rel="stylesheet" href="../assets/takka-mobile-nav.css?v=20261221w"><script src="../assets/takka-mobile-nav.js?v=20261221w" defer></script>
+<link rel="icon" type="image/png" href="../favicon.png"><link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml"><link rel="stylesheet" href="../assets/takka-plus.css?v=20261222a"><link rel="stylesheet" href="../assets/takka-mobile-nav.css?v=20261222a"><script src="../assets/takka-mobile-nav.js?v=20261222a" defer></script>
 </head>
 <body>
 <header><a class="brand" href="../">وصفة <span style="color:var(--gold)">وتكة</span></a><a class="lang-ar" href="index.html">كل الوصفات ←</a><a class="lang-en" href="index.html">All recipes →</a></header>
