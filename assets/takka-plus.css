@@ -235,3 +235,28 @@
 /* preview review: keep footer clear of fixed bottom nav */
 footer{padding-bottom:7rem!important}
 .blessing{text-align:center!important}
+
+
+/* Readability fix for dark utility/editorial pages: override legacy dark-brown paragraph colors. */
+body.wt-dark-page p,
+body.wt-dark-page section p,
+body.wt-dark-page .meta,
+body.wt-dark-page .tip,
+body.wt-dark-page .card p,
+body.wt-dark-page .card-grid p,
+body.wt-dark-page td,
+body.wt-dark-page footer,
+body.wt-dark-page footer p,
+body.wt-dark-page .section-sub {
+  color: #f1dfbd !important;
+  opacity: 1 !important;
+}
+body.wt-dark-page .meta,
+body.wt-dark-page footer {
+  color: #dfc49a !important;
+}
+body.wt-dark-page input::placeholder,
+body.wt-dark-page textarea::placeholder {
+  color: #cbb58f !important;
+  opacity: 1 !important;
+}
