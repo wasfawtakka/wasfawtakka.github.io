@@ -1180,7 +1180,7 @@ menuBtn.addEventListener('click',function(){
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){panel.hidden=true;toggle.setAttribute("aria-expanded","false");toggle.focus();}});
   if(!initialEnglish)document.documentElement.classList.remove("wt-en-pending");syncBrandAccessibility(initialEnglish);syncCopyright(initialEnglish);syncLanguageButton(initialEnglish);
   if(initialEnglish)setLanguage(true);
-  new MutationObserver(function(records){
+  languageObserver=new MutationObserver(function(records){
    records=records.slice().sort(function(a,b){return (a.type==="attributes"?1:0)-(b.type==="attributes"?1:0);});
    records.forEach(function(rec){
     if(rec.type==="attributes"){
@@ -1250,7 +1250,7 @@ if(isEnglish())translateAdded(document.body);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fixInitial,{once:true});
 else fixInitial();
-languageObserver=new MutationObserver(function(records){
+new MutationObserver(function(records){
 var fullRefresh=false;
 records.forEach(function(record){
 if(record.type==="attributes"){
