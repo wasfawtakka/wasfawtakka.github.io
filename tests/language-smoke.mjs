@@ -12,6 +12,32 @@ async function waitForLanguage(page, lang) {
   );
 }
 
+async function preparePage(page) {
+  page.on("pageerror", error => console.error("PAGE ERROR:", error.message));
+  page.on("console", message => console.log("BROWSER", message.type(), message.text()));
+  await page.route("https://tiklocker.com/**", route =>
+    route.fulfill({ status: 200, contentType: "application/javascript", body: "" })
+  );
+  await page.route("https://wasfawtakka.disqus.com/**", route =>
+    route.fulfill({ status: 200, contentType: "application/javascript", body: "" })
+  );
+  await page.addInitScript(() => {
+    const NativeObserver = window.MutationObserver;
+    let callbacks = 0;
+    window.MutationObserver = class extends NativeObserver {
+      constructor(callback) {
+        super((records, observer) => {
+          callbacks++;
+          if (callbacks <= 25) {
+            console.log("[MO] callback", callbacks, records.map(record => record.type).join(","));
+          }
+          callback(records, observer);
+        });
+      }
+    };
+  });
+}
+
 async function toggle(page) {
   await page.locator("#wasfa-translate .wt-globe").click({ timeout: 10000 });
 }
@@ -44,7 +70,7 @@ try {
   // Homepage contains the extra labels handled by the incremental wt-fix observer.
   const homeContext = await browser.newContext();
   const homePage = await homeContext.newPage();
-  homePage.on("pageerror", error => console.error("HOME PAGE ERROR:", error.message));
+  await preparePage(homePage);
   await homePage.goto(base + "/index.html?lang=ar", { waitUntil: "domcontentloaded", timeout: 15000 });
   await homePage.locator("#wasfa-translate .wt-globe").waitFor({ timeout: 10000 });
   await toggle(homePage);
@@ -61,6 +87,7 @@ try {
   // A first dictionary request failure must recover through a retry.
   const retryContext = await browser.newContext();
   const retryPage = await retryContext.newPage();
+  await preparePage(retryPage);
   let retryRequests = 0;
   await retryPage.route("**/assets/takka-dict.js*", async route => {
     retryRequests++;
@@ -80,6 +107,7 @@ try {
   // must not override the user's most recent choice.
   const cancelContext = await browser.newContext();
   const cancelPage = await cancelContext.newPage();
+  await preparePage(cancelPage);
   await cancelPage.route("**/assets/takka-dict.js*", async route => {
     await new Promise(resolve => setTimeout(resolve, 1200));
     await route.continue();
