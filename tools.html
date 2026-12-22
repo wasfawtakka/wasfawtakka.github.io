@@ -89,6 +89,7 @@ var cs=document.getElementById('cupSel');
 Object.keys(CUPS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;cs.appendChild(o);});
 function syncToolOptionLanguage(){var en=document.documentElement.lang==='en';Array.prototype.forEach.call(sel.options,function(o){o.textContent=en?SUBS_EN[Number(o.value)].name:SUBS[Number(o.value)].name;});Array.prototype.forEach.call(cs.options,function(o){o.textContent=en?CUPS_EN[o.value]:o.value;});updSub();updAf();updCup();}
 window.addEventListener('wt:language-changed',syncToolOptionLanguage);
+new MutationObserver(syncToolOptionLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 syncToolOptionLanguage();
 function updCup(){var input=document.getElementById('cupQty'),q=Number(input.value),out=document.getElementById('cupOut');
  if(input.value.trim()===''||!Number.isFinite(q)||q<=0||q>1000){out.textContent='أدخل كمية أكواب أكبر من صفر، وبحد أقصى 1000، عشان نحسب الوزن بشكل صحيح.';return;}
