@@ -2,8 +2,9 @@
 (function(){
   if(document.querySelector('.wt-mobile-dock'))return;
   var inRecipes=location.pathname.indexOf('/recipes/')!==-1;
+  var isRecipeIndex=inRecipes&&(/\/recipes\/?$|\/recipes\/index\.html$/i).test(location.pathname);
   var root=inRecipes?'../':'./';
-  var searchTarget=inRecipes?'../#searchBox':'#searchBox';
+  var searchTarget=isRecipeIndex?'#recipeSearch':(inRecipes?'../index.html#searchBox':((location.pathname==='/'||/\/index\.html$/i.test(location.pathname))?'#searchBox':'index.html#searchBox'));
   var dock=document.createElement('nav');
   dock.className='wt-mobile-dock';
   dock.innerHTML=
@@ -31,7 +32,7 @@
   else if(inRecipes&&(location.pathname.endsWith('/recipes/')||location.pathname.endsWith('/recipes/index.html')))links[1].setAttribute('aria-current','page');
   links[2].addEventListener('click',function(e){
     if(searchTarget.charAt(0)==='#'){
-      var box=document.getElementById('searchInput')||document.getElementById('searchBox');
+      var box=document.getElementById('recipeSearch')||document.getElementById('searchInput')||document.getElementById('searchBox');
       if(box){e.preventDefault();box.scrollIntoView({behavior:'smooth',block:'center'});var input=box.matches('input')?box:box.querySelector('input');if(input)input.focus();}
     }
   });
