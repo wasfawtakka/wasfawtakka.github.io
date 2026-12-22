@@ -19,7 +19,6 @@
 - [كاساديا الدجاج](https://wasfawtakka.github.io/recipes/chicken-quesadilla.html)
 - [سماش برجر البيت](https://wasfawtakka.github.io/recipes/smash-burger.html)
 - [برجر الدجاج المشوي](https://wasfawtakka.github.io/recipes/grilled-chicken-burger.html)
-- [كفتة لا تفك من السيخ](https://wasfawtakka.github.io/recipes/kofta-skewer.html)
 - [مكرونة بصوص السبانخ](https://wasfawtakka.github.io/recipes/spinach-pasta.html)
 - [البرجر الكرسبي](https://wasfawtakka.github.io/recipes/crispy-chicken-burger.html)
 - [فيلي تشيز ستيك](https://wasfawtakka.github.io/recipes/philly-cheesesteak.html)
