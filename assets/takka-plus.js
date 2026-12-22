@@ -648,15 +648,29 @@ menuBtn.addEventListener('click',function(){
      if(t)t.scrollIntoView({behavior:'smooth'});
    });
    var cookBtn=window.__wtCookBtn||document.querySelector('.cook-btn'),badge=window.__wtBadge||document.querySelector('.tested-badge'),arArticle=document.querySelector('main article#ar');
+   var hasOwnJump=[].slice.call(document.querySelectorAll('button,a')).some(function(x){return x.offsetParent!==null&&/اتخطى.*المقادير|انخطى.*المقادير|Skip to ingredients/i.test(x.textContent||'');});
    if(cookBtn&&!isRecipeList){
      var actions=document.createElement('div');actions.className='wt-recipe-actions';
-     actions.appendChild(jb);actions.appendChild(cookBtn);
+     if(!hasOwnJump)actions.appendChild(jb);actions.appendChild(cookBtn);
      var anchor=(arArticle&&arArticle.parentNode)?arArticle:(h?h.nextSibling:null);
      var parent=(arArticle&&arArticle.parentNode)?arArticle.parentNode:(h?h.parentNode:null);
      if(parent){parent.insertBefore(actions,anchor);if(badge)parent.insertBefore(badge,actions.nextSibling);}
    }else{
-     if(h&&h.parentNode)h.parentNode.insertBefore(jb,h.nextSibling);
-     if(badge&&h&&h.parentNode)h.parentNode.insertBefore(badge,jb.nextSibling);
+     if(h&&h.parentNode&&!hasOwnJump)h.parentNode.insertBefore(jb,h.nextSibling);
+     if(badge&&h&&h.parentNode)h.parentNode.insertBefore(badge,(jb.parentNode?jb:h).nextSibling);
+   }
+   if(!isRecipeList&&!document.querySelector('.print-btn,#printBtn')){
+     var ps=document.createElement('div');ps.className='wt-print-share';
+     var pb=document.createElement('button');pb.type='button';pb.className='wt-print-btn';
+     var sb=document.createElement('button');sb.type='button';sb.className='wt-share-btn';
+     function syncPs(){var en=jumpEnglish();pb.textContent=en?'Print recipe':'طباعة الوصفة';sb.textContent=en?'Share recipe':'مشاركة الوصفة';pb.setAttribute('aria-label',pb.textContent);sb.setAttribute('aria-label',sb.textContent);}
+     syncPs();window.addEventListener('wt:language-changed',function(){setTimeout(syncPs,0);});
+     pb.addEventListener('click',function(){window.print();});
+     sb.addEventListener('click',function(){var data={title:document.title,url:location.href};if(navigator.share){navigator.share(data).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){sb.textContent=jumpEnglish()?'Link copied':'اتنسخ الرابط';setTimeout(syncPs,2000);});}});
+     ps.appendChild(pb);ps.appendChild(sb);
+     var anchorEl=document.querySelector('.wt-recipe-actions')||jb;
+     if(anchorEl&&anchorEl.parentNode)anchorEl.parentNode.insertBefore(ps,anchorEl.nextSibling);
+     else if(h&&h.parentNode)h.parentNode.insertBefore(ps,h.nextSibling);
    }
    return;
  }

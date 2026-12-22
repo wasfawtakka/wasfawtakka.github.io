@@ -753,3 +753,13 @@ input[type="checkbox"]{width:22px;height:22px;accent-color:var(--wt-gold-deep)}
 .sim li a{display:inline-block;padding-block:6px}
 footer a{padding-inline:.4rem}
 html:not([data-theme="dark"]) body.wt-dark-page main .tool-field span{color:var(--wt-muted)!important}
+
+/* Recipe reading/tools UX 2026-12-22 */
+.timer-btn{min-height:44px!important;padding:8px 14px!important}
+.jump-btn,.fav-btn,.cook-btn,.print-btn,.share-btn{min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--wt-gold-deep,#9a6a00);outline-offset:2px}
+.wt-print-share{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:12px auto}
+.wt-print-share button{flex:1 1 140px;max-width:260px;padding:10px 12px;border-radius:999px;border:1px solid var(--wt-gold);background:var(--wt-surface);color:var(--wt-gold-deep);font:inherit;font-weight:800;cursor:pointer}
+main ol>li{margin-block:.7rem;line-height:1.9}
+.ing-sec li .ing-check{flex-basis:24px;width:24px;height:24px}
+@media print{.wt-print-share,.wt-recipe-actions,.jump-btn,.timer-btn{display:none!important}}

@@ -1,5 +1,8 @@
 /* Wasfa w Takka EN dictionary — lazy-loaded only when English is needed */
  window.WT_TRANSLATIONS={
+  "مشاركة الوصفة":"Share recipe",
+  "طريقة عمل نودلز اللحم الآسيوية بشرائح لحم محمّرة وفلفل وجزر، مع صوص الصويا والمحار والزنجبيل والعسل لقوام لامع بطعم المطاعم.":"Asian beef noodles with seared beef strips, peppers and carrots in a glossy soy, oyster sauce, ginger and honey sauce, restaurant style.",
+  "طريقة عمل سماش برجر بلحم بقري بنسبة دهون 20٪، يُحمّر بالضغط في مقلاة ساخنة ويُقدّم مع جبن ذائب وصوص برجر بيتي وخبز محمّص.":"Smash burger with 20% fat beef, pressed and seared in a hot pan, served with melted cheese, homemade burger sauce and a toasted bun.",
   "فتوش":"Fattoush",
   "حريرة":"Harira",
   "كنافة":"Kunafa",
