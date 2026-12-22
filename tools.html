@@ -84,14 +84,14 @@ function fmtQty(n){return Number(n.toFixed(2)).toString();}
 function updSub(){var s=SUBS[Number(sel.value)],input=document.getElementById('subQty'),q=Number(input.value),unit=document.getElementById('subUnit'),out=document.getElementById('subOut');
  unit.textContent=document.documentElement.lang==='en'?SUBS_EN[Number(sel.value)].unit:s.unit;
  var en=document.documentElement.lang==='en';
- if(input.value.trim()===''||!Number.isFinite(q)||q<=0||q>1000){out.textContent=en?'Enter a quantity greater than zero and no more than 1,000.':'أدخل كمية أكبر من صفر، وبحد أقصى 1000، عشان نحسب البديل بشكل صحيح.';return;}
+ if(input.value.trim()===''||!Number.isFinite(q)||q<0.25||q>1000){out.textContent=en?'Enter a quantity greater than zero and no more than 1,000.':'أدخل كمية أكبر من صفر، وبحد أقصى 1000، عشان نحسب البديل بشكل صحيح.';return;}
  var result=en?SUBS_EN[Number(sel.value)].make(q):s.make(q);
  out.textContent=result+' '+(en?SUBS_EN[Number(sel.value)].warn:s.warn);}
 sel.onchange=updSub;document.getElementById('subQty').oninput=updSub;updSub();
 function updAf(){var tempInput=document.getElementById('afTemp'),timeInput=document.getElementById('afTime'),t=Number(tempInput.value),m=Number(timeInput.value),out=document.getElementById('afOut');
  var en=document.documentElement.lang==='en';
- if(tempInput.value.trim()===''||timeInput.value.trim()===''||!Number.isFinite(t)||!Number.isFinite(m)||t<80||t>250||m<=0||m>300){out.textContent=en?'Enter an oven temperature from 80 to 250°C and a time greater than zero, up to 300 minutes.':'أدخل حرارة فرن من 80 إلى 250°م، ووقتًا أكبر من صفر وحتى 300 دقيقة.';return;}
- var airTemp=Math.max(70,Math.round(t-20)),airTime=Math.max(1,Math.round(m*.8));
+ if(tempInput.value.trim()===''||timeInput.value.trim()===''||!Number.isFinite(t)||!Number.isFinite(m)||t<80||t>250||m<1||m>300){out.textContent=en?'Enter an oven temperature from 80 to 250°C and a time greater than zero, up to 300 minutes.':'أدخل حرارة فرن من 80 إلى 250°م، ووقتًا أكبر من صفر وحتى 300 دقيقة.';return;}
+ var airTemp=Math.round(t-20),airTime=Math.max(1,Math.round(m*.8));
  out.textContent=en?'Air-fryer starting estimate: '+airTemp+'°C for about '+airTime+' minutes (20°C lower and 20% less time). Check the food early; adjust for food type, thickness, quantity and appliance. Verify doneness and a safe internal temperature when needed.':'تقدير مبدئي للقلاية الهوائية: '+airTemp+'°م لمدة نحو '+airTime+' دقيقة (خفض الحرارة 20°م والوقت 20%). ابدأ فحص الطعام قبل انتهاء الوقت المحسوب؛ وقد يحتاج تعديلًا حسب نوع الطعام والسُمك والكمية والجهاز. تأكد من النضج ودرجة الأمان الداخلية عند الحاجة.';}
 document.getElementById('afTemp').oninput=updAf;document.getElementById('afTime').oninput=updAf;updAf();
 var CUPS={'دقيق':120,'سكر أبيض':200,'أرز':185,'زبدة':227,'كاكاو':100,'شوفان':90,'سميد':167,'حليب بودرة':100};
