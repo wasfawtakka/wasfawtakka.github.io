@@ -389,3 +389,17 @@ main:has(>.ing-sec):not(:has(>article#ar)):has(>.tools):not(:has(>.wt-recipe-act
 @media print{
   main:has(>.ing-sec)>h1::after{display:none}
 }
+
+/* Bilingual recipe template (.recipe-en): JS inserts only actions+badge
+   after the Arabic h1 and never a direct-child .tools, so the generic
+   349px/233px reserve above never cleared and left a large blank gap
+   under the title in Arabic. Reserve only the measured actions+badge
+   slot for this template, and clear it once actions are inserted. */
+main:has(>.recipe-en):has(>.ing-sec):not(:has(>article#ar)):not(:has(>.wt-recipe-actions))>h1:not(.lang-ar)::after{height:154px}
+main:has(>.recipe-en):has(>.ing-sec):not(:has(>article#ar)):has(>.wt-recipe-actions)>h1:not(.lang-ar)::after{display:none}
+@media(min-width:641px) and (max-width:760px){
+  main:has(>.recipe-en):has(>.ing-sec):not(:has(>article#ar)):not(:has(>.wt-recipe-actions))>h1:not(.lang-ar)::after{height:123px}
+}
+@media(min-width:761px){
+  main:has(>.recipe-en):has(>.ing-sec):not(:has(>article#ar)):not(:has(>.wt-recipe-actions))>h1:not(.lang-ar)::after{height:163px}
+}
