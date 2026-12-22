@@ -101,13 +101,13 @@
   --shadow-sm:0 8px 22px rgba(96,48,4,.10);
   --radius:1.4rem;
 }
-@media (prefers-color-scheme: dark){
-  :root{
+
+  html[data-theme="dark"] {
     --bg:#140a04; --surface:#221307; --ink:#fff3df; --muted:#cfa87e;
     --line:#3d2510; --saffron:#f0a500;
     --shadow:0 18px 40px rgba(0,0,0,.5); --shadow-sm:0 8px 22px rgba(0,0,0,.4);
   }
-}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
@@ -255,10 +255,10 @@ section{padding:3.6rem 0 1rem;scroll-margin-top:1rem}
 .filters button:hover{border-color:var(--gold);transform:translateY(-1px)}
 .filters button[aria-pressed="true"]{background:var(--deep);color:var(--gold-2);border-color:var(--deep)}
 .filters button[aria-pressed="true"] .n{background:rgba(240,165,0,.25);color:var(--gold-2)}
-@media (prefers-color-scheme: dark){
-  .filters button[aria-pressed="true"]{background:var(--gold);color:var(--deep);border-color:var(--gold)}
-  .filters button[aria-pressed="true"] .n{background:rgba(24,12,4,.18);color:var(--deep)}
-}
+
+  html[data-theme="dark"] .filters button[aria-pressed="true"] {background:var(--gold);color:var(--deep);border-color:var(--gold)}
+  html[data-theme="dark"] .filters button[aria-pressed="true"] .n {background:rgba(24,12,4,.18);color:var(--deep)}
+
 .result-count{color:var(--muted);font-size:.95rem;margin:0 0 1.1rem}
 .result-count strong{color:var(--ink)}
 
@@ -340,9 +340,9 @@ section{padding:3.6rem 0 1rem;scroll-margin-top:1rem}
   border:1.5px solid var(--line);color:var(--saffron);transition:transform .3s,background .3s,color .3s}
 .recipe-card .toggle svg{width:1.1rem;height:1.1rem}
 .recipe-card[open] .toggle{transform:rotate(45deg);background:var(--deep);color:var(--gold-2);border-color:var(--deep)}
-@media (prefers-color-scheme: dark){
-  .recipe-card[open] .toggle{background:var(--gold);color:var(--deep);border-color:var(--gold)}
-}
+
+  html[data-theme="dark"] .recipe-card[open] .toggle {background:var(--gold);color:var(--deep);border-color:var(--gold)}
+
 .recipe-body{padding:0 1.5rem 1.6rem;border-top:1px dashed var(--line)}
 .recipe-body h4{font-family:"Cairo",sans-serif;font-weight:800;font-size:1.08rem;color:var(--saffron);
   margin:1.2rem 0 .45rem;display:flex;align-items:center;gap:.55rem}
@@ -593,272 +593,8 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
-<link rel="stylesheet" href="assets/takka-plus.css?v=20261221w">
-  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261221w">
-<style id="homepage-mobile-layout-repair">
-@media (max-width:760px) {
-  html,body{width:100%;max-width:100%;overflow-x:clip}
-  .hero{overflow:hidden}
-  .hero-inner.wrap,main>section.wrap,.wt-quick-start,#recipes{box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin-inline:auto}
-  .hero-inner.wrap{padding:2.25rem 16px 2rem}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.35rem;min-width:0}
-  .hero-copy,.hero-visual,.hero-arch{width:100%;min-width:0;max-width:100%}
-  .hero-copy{text-align:center;padding:0}
-  .hero .latin{letter-spacing:.16em;text-indent:.16em}
-  .hero h1{display:block;width:100%;max-width:100%;margin:.45rem auto .35rem;padding:0;font-size:clamp(2.15rem,9vw,3rem);line-height:1.35;white-space:normal;overflow:visible;overflow-wrap:normal;word-break:normal}
-  .hero h1 .w{white-space:normal}
-  .hero .hook,.hero p.lead,.hero-note{box-sizing:border-box;width:100%;max-width:100%;margin-inline:auto;padding-inline:0;text-align:center;line-height:1.8;white-space:normal;overflow-wrap:anywhere}
-  .hero .hook{font-size:clamp(1.15rem,4.8vw,1.5rem)}
-  .hero p.lead{font-size:1rem}
-  .hero-note{font-size:.86rem}
-  .hero-note bdi{white-space:normal}
-  .hero-cta{width:100%;max-width:100%;justify-content:center;gap:.55rem}
-  .hero-cta .btn{flex:1 1 9rem;min-width:0;max-width:100%;padding-inline:.9rem;white-space:normal;text-align:center;justify-content:center}
-  .features{width:100%;min-width:0;margin-top:1.5rem}
-  .feature{min-width:0;width:100%;padding:.9rem 1rem}
-  .feature>div{min-width:0;flex:1}
-  .feature strong,.feature span{white-space:normal;overflow-wrap:anywhere;color:#f4e3c7}
-  .feature strong{color:#fff3df}
-  .wt-quick-start{padding:0 16px;margin:1rem auto 1.5rem}
-  .wt-quick-heading{text-align:center;padding-inline:0}
-  .wt-quick-heading h2{color:#fff0d2;line-height:1.45;overflow-wrap:anywhere}
-  .wt-quick-heading p{color:#e3d0ae}
-  .wt-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;min-width:0}
-  .wt-quick-card{box-sizing:border-box;display:flex;width:100%;min-width:0;max-width:100%;gap:.5rem;padding:.8rem .6rem;opacity:1;background:#2b1b0b;border:1px solid #b98b35;color:#fff3dc}
-  .wt-quick-primary{background:#49300e;border-color:#e8b84b}
-  .wt-quick-copy{flex:1 1 auto;min-width:0}
-  .wt-quick-copy strong{color:#fff3dc;font-size:.86rem;line-height:1.5;overflow-wrap:anywhere}
-  .wt-quick-copy small{color:#f0dfbf;font-size:.73rem;line-height:1.5;overflow-wrap:anywhere}
-  .wt-quick-arrow{flex:0 0 auto}
-  #recent-recipes{box-sizing:border-box;width:calc(100% - 32px);max-width:100%;margin:1.5rem auto;padding:1rem}
-  #recent-recipes h2,#recent-recipes p,#recent-recipes .recent-card span{color:#fff0d2;overflow-wrap:anywhere}
-  #recipes{padding:2.5rem 16px 1rem}
-  #recipes .sec-head{width:100%;max-width:100%;margin:0 auto 1.4rem;padding-inline:0}
-  #recipes .sec-head h2,#recipes .sec-head p,#recipes .orn{max-width:100%;overflow-wrap:anywhere}
-  #recipes .sec-head p{color:#e3d0ae}
-  #recipes .toolbar{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;gap:.8rem}
-  #recipes #searchBox.search{position:relative;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:auto;min-height:0;overflow:visible;margin:0;padding:0}
-  #recipes #searchBox input#searchInput{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:56px;min-height:56px;margin:0;padding:10px 3rem;border-radius:16px;font-size:16px;line-height:1.5;-webkit-appearance:none;appearance:none}
-  #recipes #searchBox>svg,#recipes #searchBox .clear{top:50%;transform:translateY(-50%);translate:none}
-  #recipes .sec-head p,#recipes .result-count,#recipes .card-body p{opacity:1}
-  #recipes .result-count{color:#e3d0ae;line-height:1.8}
-  #recipes .card-body h3{overflow-wrap:anywhere}
-}
-@media(max-width:380px){.hero-inner.wrap{padding-inline:14px}.hero h1{font-size:2.1rem}.wt-quick-start,#recipes{padding-inline:14px}.wt-quick-card{padding:.7rem .5rem;gap:.4rem}.wt-quick-copy strong{font-size:.82rem}.wt-quick-copy small{font-size:.69rem}}
-
-/* Mobile acceptance pass: readable cards, centered recipe callout, and safe bottom controls */
-@media(max-width:760px){
- html,body{width:100%;max-width:100%;overflow-x:hidden}
- .hero-inner.wrap{box-sizing:border-box;width:100%;max-width:100%;padding-inline:18px}
- .hero-copy{width:100%;min-width:0}
- .hero h1{font-size:clamp(2.2rem,8vw,3.1rem);line-height:1.32;overflow-wrap:anywhere}
- .hero-note{padding-inline:0;overflow-wrap:anywhere}
- .wt-quick-start{box-sizing:border-box;width:calc(100% - 32px);max-width:100%;padding:0;margin-inline:auto}
- .wt-quick-heading h2{color:#2a1708!important;line-height:1.5}
- .wt-quick-heading p{color:#70420b!important}
- .wt-quick-kicker{color:#80500a!important}
- .wt-quick-grid{grid-template-columns:minmax(0,1fr);gap:.7rem}
- .wt-quick-card{background:#fff8eb!important;color:#2a1708!important;border:1px solid #c48a20}
- .wt-quick-primary{background:#f7e7c5!important;border-color:#a86b08}
- .wt-quick-copy strong{color:#2a1708!important;font-size:.96rem}
- .wt-quick-copy small{color:#70420b!important;font-size:.82rem}
- .wt-quick-arrow{color:#80500a}
- #recent-recipes{box-sizing:border-box;width:calc(100% - 32px)!important;max-width:100%!important;margin:1.25rem auto!important;padding:1rem!important;background:#211609;border:1px solid #b98b35;border-radius:16px;color:#fff3df}
- #recent-recipes h2{color:#ffd35c!important;line-height:1.5}
- #recent-recipes p{color:#e7d4b2!important;opacity:1}
- #recent-recipes .recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
- #recent-recipes .recent-card{background:#2a1b0b;border-color:#b98b35;color:#fff3df}
- #recent-recipes .recent-card span{color:#fff3df!important;line-height:1.65}
- .wt-recipe-of-day{box-sizing:border-box;width:calc(100% - 32px);max-width:100%;min-width:0;margin:1rem auto;padding:1rem 1.1rem;background:#211609;border:1px solid rgba(232,184,75,.6);border-radius:16px;color:#fff3df;overflow-wrap:anywhere}
- .wt-recipe-of-day h2{margin:.1rem 0 .5rem;color:#ffd35c!important;line-height:1.5}
- .wt-recipe-of-day p{margin:0;color:#f5ead2;line-height:1.8}
- .wt-recipe-of-day a{color:#ffd35c;font-weight:800}
- .mobile-bar{inset-inline:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:8px;background:rgba(24,12,4,.97);border:1px solid rgba(240,165,0,.55);border-radius:18px;gap:0}
- .mobile-bar .mb-sub{display:none!important}
- .mobile-bar .mb-watch{display:flex;flex:1 1 100%;width:100%;min-width:0;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4;padding:.55rem .85rem}
- .mobile-bar .mb-watch .mb-label{display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
- .wt-mobile-dock{bottom:calc(5.7rem + env(safe-area-inset-bottom,0px))!important}
- body{padding-bottom:calc(12rem + env(safe-area-inset-bottom,0px))!important}
- .marquee{box-sizing:border-box;width:100%;max-width:100vw;overflow:hidden;padding-inline:8px}
- .marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}.marquee-track{width:max-content;max-width:none;gap:.9rem;padding-inline:12px}
-}
-</style>
-
-<style id="preview-mobile-fixes">
-@media(max-width:760px){
-  html{scroll-padding-top:76px}
-  body{padding-top:0!important;padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))!important}
-  #wasfa-translate{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;margin:10px!important;z-index:50!important}
-  #wasfa-translate .wt-globe{min-height:44px!important;padding:9px 13px!important}
-  #wasfa-translate .wt-panel{position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;width:min(420px,100%)!important;max-width:100%!important;max-height:none!important;overflow:visible!important;margin-top:8px!important;overflow-wrap:anywhere!important;word-break:normal!important;box-sizing:border-box!important}
-  #wasfa-translate .wt-hint{white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
-  .mobile-bar{min-height:64px}
-  .wt-mobile-dock{bottom:calc(5.55rem + env(safe-area-inset-bottom,0px))!important}
-}
-@media(max-width:540px){
-  .hero-note,.feature span,.wt-quick-copy small,.card-body p{color:#f0dfbf}
-}
-</style>
-<style id="preview-game-cards-mobile-fix">
-#new-features .groups-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:14px;min-width:0}
-#new-features .group-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-width:0;max-width:100%;padding:16px 14px;line-height:1.75;overflow-wrap:anywhere;word-break:normal}
-#new-features .group-card .group-name,#new-features .group-card .group-count{display:block;width:100%;min-width:0;max-width:100%;white-space:normal;line-height:1.75;overflow-wrap:anywhere;word-break:normal}
-#new-features .group-card .group-name{font-family:"Cairo",sans-serif;font-size:1.05rem;font-weight:900;color:var(--saffron)}
-#new-features .group-card .group-count{font-size:.9rem;color:var(--muted)}
-@media(max-width:420px){#new-features .groups-grid{grid-template-columns:minmax(0,1fr);gap:10px}#new-features .group-card{padding:14px 15px}}
-
-/* Homepage visual refinement — preview branch only */
-.hero-inner{padding-block:4.25rem 3.35rem}
-.hero-grid{gap:3rem}
-.hero-copy{max-width:660px}
-.hero .latin{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:.42rem .9rem;border:1px solid rgba(255,211,92,.28);
-  border-radius:999px;background:rgba(255,243,223,.055);
-  letter-spacing:.28em;text-indent:.28em
-}
-.hero h1{letter-spacing:-.035em}
-.hero .hook{margin-top:.85rem}
-.hero p.lead{line-height:1.95}
-.hero-arch{border-radius:1.8rem;border-width:1px;outline:1px solid rgba(255,211,92,.18);outline-offset:6px}
-.hero-badge{backdrop-filter:blur(12px)}
-.features{box-shadow:0 18px 42px rgba(0,0,0,.16)}
-.feature{transition:background .2s ease}
-.feature:hover{background:rgba(255,243,223,.045)}
-.wt-quick-start{margin-block:1.8rem 2.6rem}
-.wt-quick-heading{margin-bottom:1.15rem}
-.wt-quick-heading h2{letter-spacing:-.02em}
-.wt-quick-grid{gap:1rem}
-.wt-quick-card{
-  min-height:96px;padding:1.05rem 1.1rem;border-radius:18px;
-  box-shadow:0 10px 24px rgba(0,0,0,.12)
-}
-.wt-quick-icon{border:1px solid rgba(232,184,75,.18)}
-.wt-quick-copy strong{line-height:1.55}
-#recipes{padding-top:3.1rem}
-#recipes .sec-head{max-width:48rem;margin-bottom:2.2rem}
-#recipes .sec-head p{line-height:1.95}
-#recipes .grid{gap:1.25rem}
-#recipes .card{border-radius:1.35rem}
-#recipes .thumb{background:#241507}
-#recipes .card-body{padding:1.2rem 1.25rem 1.35rem}
-#recipes .card-body h3{line-height:1.45}
-#recipes .card-foot .watch{min-height:2.85rem}
-.takka-sec{margin-top:2.6rem}
-.takka-sec .sec-head{margin-bottom:2.2rem}
-.tips{gap:1rem}
-.tip{border-radius:1.35rem;padding:1.8rem 1.5rem 1.55rem}
-.tip h3{padding-inline-end:2.4rem;line-height:1.5}
-.tip p{line-height:1.95}
-@media(min-width:900px){
-  .hero-inner{padding-block:5rem 3.8rem}
-  .hero-grid{gap:3.7rem}
-  .hero-visual{max-width:460px}
-  .features{margin-top:2.5rem}
-  .wt-quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  #recipes .grid{gap:1.45rem}
-}
-@media(max-width:760px){
-  .hero-inner.wrap{padding:2rem 16px 1.7rem}
-  .hero .latin{font-size:.72rem;padding:.35rem .75rem}
-  .hero p.lead{line-height:1.85}
-  .hero-cta{margin-top:1.15rem}
-  .hero-arch{border-radius:1.25rem;outline-offset:3px}
-  .features{margin-top:1.35rem}
-  .feature{padding:.85rem .95rem}
-  .wt-quick-start{margin-block:1.1rem 1.8rem}
-  .wt-quick-heading{margin-bottom:.85rem}
-  .wt-quick-grid{gap:.65rem}
-  .wt-quick-card{min-height:88px;padding:.8rem .7rem;border-radius:15px}
-  #recipes{padding-top:2.2rem}
-  #recipes .sec-head{margin-bottom:1.45rem}
-  #recipes .card-body{padding:1rem}
-  .takka-sec{margin-top:1.8rem;padding-block:2.6rem 2.9rem}
-  .takka-sec .sec-head{margin-bottom:1.5rem}
-  .tip{padding:1.45rem 1.15rem 1.2rem}
-}
-@media(max-width:420px){
-  .wt-quick-card{min-height:82px}
-  .wt-quick-copy strong{font-size:.84rem}
-  .wt-quick-copy small{font-size:.7rem}
-  .tip h3{font-size:1.12rem}
-}
-@media(prefers-reduced-motion:reduce){
-  .feature{transition:none}
-}
-
-
-/* Homepage refinement — feature, community and footer sections */
-#new-features{padding-block:3.4rem 3.8rem}
-#new-features .sec-head{max-width:680px;margin:0 auto 2rem;text-align:center}
-#new-features .sec-head .orn,
-.follow .sec-head .orn{display:inline-flex;align-items:center;gap:.55rem;padding:.38rem .9rem;border:1px solid rgba(232,184,75,.35);border-radius:999px;background:rgba(232,184,75,.08);color:var(--saffron);font-weight:800}
-#new-features .sec-head h2,
-.follow .sec-head h2{margin:.65rem 0 .45rem;letter-spacing:-.025em}
-#new-features .sec-head p,
-.follow .sec-head p{max-width:620px;margin-inline:auto;line-height:1.95}
-.groups-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}
-.group-card{
- position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;
- min-height:142px;padding:1.3rem 1.1rem;border-radius:1.25rem;overflow:hidden;
- background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface) 88%,var(--gold) 12%));
- border-color:color-mix(in srgb,var(--line) 72%,var(--gold) 28%);
- box-shadow:0 12px 28px rgba(54,30,5,.08)
-}
-.group-card:before{content:"";position:absolute;z-index:-1;inset-inline-start:-28px;bottom:-38px;width:108px;height:108px;border:1px solid rgba(232,184,75,.2);border-radius:32px;transform:rotate(28deg)}
-.group-card .group-name{font-family:"Cairo",sans-serif;font-size:1.12rem;font-weight:900;line-height:1.55;color:var(--saffron)}
-.group-card .group-count{margin-top:.4rem;color:var(--muted);font-size:.88rem;line-height:1.7}
-.group-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px 34px rgba(54,30,5,.13)}
-.follow{padding-top:3.2rem}
-.follow .sec-head{max-width:720px;margin:0 auto 2rem;text-align:center}
-.follow .sec-head .proof{display:inline-flex;justify-content:center;max-width:100%;margin-top:.9rem;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.88rem;line-height:1.7}
-.plat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
-.plat-card{min-width:0;min-height:225px;padding:1.5rem 1rem 1.35rem;border-radius:1.3rem}
-.plat-card .pic{width:3.6rem;height:3.6rem;border-radius:1.15rem}
-.plat-card h3{line-height:1.4}
-.plat-card .handle{max-width:100%;overflow-wrap:anywhere;font-size:.86rem}
-.plat-card .go{margin-top:auto;padding-top:.75rem;font-size:.9rem;line-height:1.6}
-footer{position:relative;overflow:hidden;border-top:1px solid rgba(232,184,75,.22)}
-footer:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,201,60,.7),transparent)}
-footer nav{max-width:980px;margin:1.7rem auto;gap:.65rem}
-footer nav a{display:inline-flex;align-items:center;justify-content:center;min-height:2.65rem;padding:.35rem .85rem;border:1px solid rgba(232,184,75,.2);border-radius:999px;background:rgba(255,243,223,.045);font-size:.88rem;line-height:1.5}
-footer nav a:hover{background:rgba(232,184,75,.13);border-color:rgba(255,201,60,.55)}
-footer .handles{max-width:100%;overflow-wrap:anywhere}
-@media(max-width:1050px){
- .groups-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .plat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(max-width:760px){
- #new-features{padding-block:2.5rem 2.8rem}
- #new-features .sec-head,.follow .sec-head{margin-bottom:1.4rem}
- .groups-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
- .group-card{min-height:118px;padding:1rem .85rem;border-radius:1.05rem}
- .group-card .group-name{font-size:1rem}
- .group-card .group-count{font-size:.8rem;line-height:1.6}
- .plat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
- .plat-card{min-height:205px;padding:1.2rem .75rem 1.1rem;border-radius:1.05rem}
- .plat-card .pic{width:3.2rem;height:3.2rem;border-radius:1rem}
- .plat-card h3{font-size:1.12rem}
- .plat-card .go{font-size:.82rem}
- .follow{padding-top:2.4rem;padding-bottom:2.8rem}
- .follow .sec-head .proof{border-radius:1rem}
- footer{padding-top:2.5rem}
- footer nav{gap:.5rem;margin:1.2rem auto}
- footer nav a{min-height:2.45rem;padding:.3rem .7rem;font-size:.82rem}
-}
-@media(max-width:380px){
- .groups-grid,.plat-grid{gap:.55rem}
- .group-card{min-height:108px;padding:.85rem .7rem}
- .group-card .group-name{font-size:.94rem}
- .group-card .group-count{font-size:.75rem}
- .plat-card{min-height:195px;padding-inline:.55rem}
- .plat-card .go{font-size:.77rem}
-}
-@media(prefers-reduced-motion:reduce){
- .group-card,.plat-card,.plat-card .pic{transition:none}
-}
-
-</style>
+<link rel="stylesheet" href="assets/takka-plus.css?v=20261222u">
+  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261222u">
 </head>
 <body>
 <a class="skip" href="#recipes">تخطَّ إلى الوصفات</a>
@@ -1521,14 +1257,14 @@ footer .handles{max-width:100%;overflow-wrap:anywhere}
     <a class="group-card" href="chicken.html"><strong>وصفات دجاج</strong><br>12 وصفة من مطابخ العالم</a>
     <a class="group-card" href="desserts.html"><strong>حلويات</strong><br>تشيز كيك الكراميل المملح وقريباً المزيد</a>
     <a class="group-card" href="sauces.html"><strong>الصوصات</strong><br>6 صوصات بالمقادير بالجرام</a>
-    <a class="group-card" href="grills.html"><strong>المشويات</strong><br>4 وصفات بالمقادير بالجرام</a>
+    <a class="group-card" href="grills.html"><strong>المشويات</strong><br>5 وصفات بالمقادير بالجرام</a>
   </div>
 </section>
 <section class="wrap written" id="written-recipes" aria-labelledby="written-title">
     <div class="sec-head reveal">
       <div class="orn">المقادير والطريقة خطوة بخطوة</div>
       <h2 id="written-title">وصفات مكتوبة بالمقادير<span class="dot">.</span></h2>
-      <p>طريقة عمل وصفات وصفة وتكة مكتوبة بالمقادير الدقيقة والخطوات. لدينا 33 وصفة مكتوبة فريدة؛ وقد تظهر بعض الوصفات أيضًا ضمن بطاقات الفيديو. دوس على أي وصفة لفتح مقاديرها وطريقتها كاملة.</p>
+      <p>طريقة عمل وصفات وصفة وتكة مكتوبة بالمقادير الدقيقة والخطوات. لدينا 35 وصفة مكتوبة فريدة؛ وقد تظهر بعض الوصفات أيضًا ضمن بطاقات الفيديو. دوس على أي وصفة لفتح مقاديرها وطريقتها كاملة.</p>
     </div>
 
     <div class="written-grid">
@@ -1803,7 +1539,7 @@ footer .handles{max-width:100%;overflow-wrap:anywhere}
       <div class="orn">وصفة جديدة كل يوم</div>
       <h2 id="follow-title">تابع وصفة وتكة</h2>
       <p>نفس الوصفات والتكات على كل المنصات، اختار اللي بتفتحه كل يوم واشترك عشان يوصلك كل جديد.</p>
-      <p class="proof" style="color:#65452d;font-weight:700">فيديو جديد كل يوم · وصفات مكتوبة بالمقادير · تابعنا على 9 منصات</p>
+      <p class="proof">فيديو جديد كل يوم · وصفات مكتوبة بالمقادير · تابعنا على 9 منصات</p>
     </div>
     <div class="plat-grid">
       <a class="plat-card reveal" href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">
@@ -1870,7 +1606,7 @@ footer .handles{max-width:100%;overflow-wrap:anywhere}
   <nav aria-label="روابط سريعة">
     <a href="#recipes">أحدث الوصفات</a>
     <a href="#written-recipes">وصفات مكتوبة بالمقادير</a>
-    <a href="recipes/">فهرس الوصفات المكتوبة (33 وصفة فريدة)</a>
+    <a href="recipes/">فهرس الوصفات المكتوبة (35 وصفة فريدة)</a>
     <a href="saudi.html">أكلات سعودية</a>
     <a href="egyptian.html">أكلات مصرية</a>
     <a href="chicken.html">وصفات دجاج</a>
@@ -2008,7 +1744,7 @@ footer .handles{max-width:100%;overflow-wrap:anywhere}
     searchBox.classList.toggle("has-text",input.value.length>0);
     emptyEl.classList.toggle("show",visible===0&&(!!q||activeFilter!=="all"));
     if(!q&&activeFilter==="all"){
-      countEl.innerHTML="بنعرض <strong>"+recipeWord(cards.length)+" بطاقة فيديو</strong> من المنشور والمجدول واللي جاي قريباً، و<strong>"+recipeWord(written.length)+" بطاقات مكتوبة مختارة</strong> تحت، والفهرس الكامل 33 وصفة";
+      countEl.innerHTML="بنعرض <strong>"+recipeWord(cards.length)+" بطاقة فيديو</strong> من المنشور والمجدول واللي جاي قريباً، و<strong>"+recipeWord(written.length)+" بطاقات مكتوبة مختارة</strong> تحت، والفهرس الكامل 35 وصفة";
     }else if(visible>0){
       countEl.innerHTML="لقينا <strong>"+recipeWord(visible)+"</strong>"+(q?" مطابقة لبحثك":"")+(activeFilter!=="all"?" في التصنيف ده":"");
     }else{
@@ -2227,7 +1963,7 @@ document.addEventListener("click",function(e){
 });
 })();
 </script>
-<script src="assets/takka-plus.js?v=20261221z" defer></script><script>(function(){window.addEventListener("load",function(){if(window.__wtPlusVersion==="20261221y")return;try{var k="wt-cb-"+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("wtcb",Date.now());location.replace(u.toString());});})();</script>
-  <script src="assets/takka-mobile-nav.js?v=20261221w" defer></script>
+<script src="assets/takka-plus.js?v=20261222u" defer></script>
+  <script src="assets/takka-mobile-nav.js?v=20261222u" defer></script>
 </body>
 </html>

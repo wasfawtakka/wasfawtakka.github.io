@@ -37,3 +37,81 @@
     }
   });
 })();
+
+/* Sticky navbar, theme switcher (cream/espresso) & language slot — merged, dock above unchanged */
+(function(){
+  var html=document.documentElement;
+  var inRecipes=location.pathname.indexOf('/recipes/')!==-1;
+  var root=inRecipes?'../':'./';
+  function savedTheme(){try{return localStorage.getItem('wt-theme')||'light';}catch(e){return 'light';}}
+  function applyTheme(t){
+    t=(t==='dark')?'dark':'light';
+    if(html.getAttribute('data-theme')!==t)html.setAttribute('data-theme',t);
+    try{localStorage.setItem('wt-theme',t);}catch(e){}
+    var btn=document.getElementById('wtThemeBtn');
+    if(btn){
+      var en=(html.lang||'').toLowerCase().indexOf('en')===0;
+      btn.querySelector('.wt-theme-icon').textContent=(t==='dark')?'☀️':'🌙';
+      btn.querySelector('.wt-theme-label').textContent=(t==='dark')?(en?'Light':'النهاري'):(en?'Dark':'الليلي');
+      btn.setAttribute('aria-label',en?'Switch color theme':'تبديل الوضع الليلي والنهاري');
+      btn.setAttribute('aria-pressed',t==='dark'?'true':'false');
+    }
+  }
+  applyTheme(savedTheme());
+  if(document.body){
+    document.body.classList.add(document.querySelector('header.hero')?'wt-home':'wt-subpage');
+  }
+  if(!document.getElementById('wtNavbar')&&document.body){
+    var nav=document.createElement('nav');
+    nav.className='wt-navbar';nav.id='wtNavbar';
+    nav.innerHTML='<div class="wt-navbar-inner">'+
+      '<a class="wt-nav-brand" href="'+root+'"><span>وصفة</span> <b>وتكة</b></a>'+
+      '<div class="wt-nav-links">'+
+      '<a href="'+root+'recipes/" data-nlink="recipes">كل الوصفات</a>'+
+      '<a href="'+root+'saudi.html" data-nlink="saudi">أكلات سعودية</a>'+
+      '<a href="'+root+'grills.html" data-nlink="grills">المشويات</a>'+
+      '<a href="'+root+'sauces.html" data-nlink="sauces">الصوصات</a>'+
+      '<a href="'+root+'tools.html" data-nlink="tools">أدوات التكة</a></div>'+
+      '<div class="wt-nav-actions">'+
+      '<button type="button" class="wt-theme-btn" id="wtThemeBtn"><span class="wt-theme-icon" aria-hidden="true">🌙</span><span class="wt-theme-label">الليلي</span></button>'+
+      '<div class="wt-nav-lang" id="wtNavLang"></div></div></div>';
+    document.body.insertBefore(nav,document.body.firstChild);
+    document.body.classList.add('wt-has-navbar');
+    document.getElementById('wtThemeBtn').addEventListener('click',function(){
+      applyTheme(html.getAttribute('data-theme')==='dark'?'light':'dark');
+    });
+    applyTheme(savedTheme());
+    nav.querySelectorAll('.wt-nav-links a').forEach(function(a){
+      var href=a.getAttribute('href').replace(/^\.\.\/|^\.\//,'');
+      if(href&&location.pathname.indexOf('/'+href)!==-1)a.setAttribute('aria-current','page');
+    });
+  }
+  function moveTranslate(){
+    var slot=document.getElementById('wtNavLang');
+    var wt=document.getElementById('wasfa-translate');
+    if(slot&&wt&&wt.parentNode!==slot){slot.appendChild(wt);return true;}
+    return !!(slot&&wt);
+  }
+  if(!moveTranslate()&&window.MutationObserver&&document.body){
+    var obs=new MutationObserver(function(){if(moveTranslate())obs.disconnect();});
+    obs.observe(document.body,{childList:true,subtree:true});
+    setTimeout(function(){obs.disconnect();},8000);
+  }
+  function updateNavLang(){
+    var en=(html.lang||'').toLowerCase().indexOf('en')===0;
+    var nav=document.getElementById('wtNavbar');if(!nav)return;
+    var brand=nav.querySelector('.wt-nav-brand');
+    var wantBrand=en?'<span>Wasfa</span> <b>w Takka</b>':'<span>وصفة</span> <b>وتكة</b>';
+    if(brand&&brand.innerHTML!==wantBrand)brand.innerHTML=wantBrand;
+    var map=en?{recipes:'All Recipes',saudi:'Saudi',grills:'Grills',sauces:'Sauces',tools:'Tools'}
+              :{recipes:'كل الوصفات',saudi:'أكلات سعودية',grills:'المشويات',sauces:'الصوصات',tools:'أدوات التكة'};
+    nav.querySelectorAll('[data-nlink]').forEach(function(a){
+      if(a.textContent!==map[a.dataset.nlink])a.textContent=map[a.dataset.nlink];
+    });
+    applyTheme(html.getAttribute('data-theme')||'light');
+  }
+  updateNavLang();
+  if(window.MutationObserver){
+    new MutationObserver(updateNavLang).observe(html,{attributes:true,attributeFilter:['lang','dir']});
+  }
+})();
