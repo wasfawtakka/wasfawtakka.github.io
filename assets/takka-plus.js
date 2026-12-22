@@ -799,9 +799,10 @@ menuBtn.addEventListener('click',function(){
   else dictState="idle";
   var w=dictWaiters;dictWaiters=[];w.forEach(function(f){try{f(dictState==="ready");}catch(e){}});
  }
+ function dictAttemptFailed(){dictState="idle";if(dictAttempts<DICT_MAX_ATTEMPTS)ensureDictionary(function(){});else finishDictLoad(false);}
  function ensureDictionary(cb,manual){
   if(hasReadyDict()){translations=window.WT_TRANSLATIONS;if(typeof translatePhrase==="function")translatePhrase._skeletons=null;dictState="ready";cb(true);return;}
-  if(manual)dictAttempts=0;
+  if(manual&&dictState!=="loading")dictAttempts=0;
   if(dictAttempts>=DICT_MAX_ATTEMPTS){cb(false);return;}
   dictWaiters.push(cb);
   if(dictState==="loading")return;
@@ -814,28 +815,29 @@ menuBtn.addEventListener('click',function(){
     if(settledEarly)return;settledEarly=true;
     if(hasReadyDict()){finishDictLoad(true);return;}
     early.dataset.wtDictError="1";if(early.parentNode)early.parentNode.removeChild(early);
-    dictState="idle";if(dictAttempts<DICT_MAX_ATTEMPTS)ensureDictionary(function(){});else finishDictLoad(false);
+    dictAttemptFailed();
    },3500);
-   early.addEventListener("load",function(){if(settledEarly)return;settledEarly=true;clearTimeout(earlyTimer);early.dataset.wtDictDone="1";finishDictLoad(hasReadyDict());},{once:true});
-   early.addEventListener("error",function(){if(settledEarly)return;settledEarly=true;clearTimeout(earlyTimer);early.dataset.wtDictError="1";if(early.parentNode)early.parentNode.removeChild(early);dictState="idle";if(dictAttempts<DICT_MAX_ATTEMPTS)ensureDictionary(function(){});else finishDictLoad(false);},{once:true});
+   early.addEventListener("load",function(){if(settledEarly)return;settledEarly=true;clearTimeout(earlyTimer);early.dataset.wtDictDone="1";if(hasReadyDict())finishDictLoad(true);else{early.dataset.wtDictError="1";if(early.parentNode)early.parentNode.removeChild(early);dictAttemptFailed();}},{once:true});
+   early.addEventListener("error",function(){if(settledEarly)return;settledEarly=true;clearTimeout(earlyTimer);early.dataset.wtDictError="1";if(early.parentNode)early.parentNode.removeChild(early);dictAttemptFailed();},{once:true});
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
   var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261222ak"):"assets/takka-dict.js?v=20261222ak";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
-  var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictState="idle";if(dictAttempts<DICT_MAX_ATTEMPTS)ensureDictionary(function(){});else finishDictLoad(false);},6000);
-  s.onload=function(){if(settled)return;settled=true;clearTimeout(timer);s.dataset.wtDictDone="1";finishDictLoad(hasReadyDict());};
-  s.onerror=function(){if(settled)return;settled=true;clearTimeout(timer);s.dataset.wtDictError="1";if(s.parentNode)s.parentNode.removeChild(s);finishDictLoad(false);};
+  var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
+  s.onload=function(){if(settled)return;settled=true;clearTimeout(timer);s.dataset.wtDictDone="1";if(hasReadyDict())finishDictLoad(true);else{s.dataset.wtDictError="1";if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();}};
+  s.onerror=function(){if(settled)return;settled=true;clearTimeout(timer);s.dataset.wtDictError="1";if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();};
   document.head.appendChild(s);
  }
- var supported={"index.html":true,"kibbeh-bil-laban.html":true,"spinach-pasta.html":true,"lentil-soup.html":true,"chicken-biryani.html":true,"chicken-maqluba.html":true,"asian-beef-noodles.html":true,"bbq-garlic-sauce.html":true,"beef-onion-tagine.html":true,"buffalo-wings.html":true,"cheese-sauce.html":true,"chicken-quesadilla.html":true,"chicken-tandoori.html":true,"coriander-mint-sauce.html":true,"crispy-chicken-burger.html":true,"garlic-sauce.html":true,"grilled-chicken-burger.html":true,"jareesh-najdi.html":true,"mango-sauce.html":true,"moroccan-pastilla.html":true,"philly-cheesesteak.html":true,"rotisserie-chicken.html":true,"saleeg-taifi.html":true,"salted-caramel-cheesecake.html":true,"shish-kebab.html":true,"shish-tawook.html":true,"smash-burger.html":true,"sumac-sauce.html":true,"talbina.html":true,"qursan-najdi.html":true,"haneeth-aseeri.html":true,"matazeez-najdi.html":true,"potato-negresco.html":true,"crispy-chicken-broast.html":true,"grilled-chicken-garlic-lemon.html":true,"chicken.html":true,"grills.html":true,"tools.html":true,"404.html":true,"about.html":true,"budget-recipes.html":true,"clinic.html":true,"clinic-saleeg-vs-jareesh.html":true,"clinic-why-chicken-dry.html":true,"clinic-why-kofta-falls.html":true,"contact.html":true,"desserts.html":true,"egyptian.html":true,"glossary.html":true,"menu.html":true,"privacy.html":true,"quick-dinner.html":true,"sauces.html":true,"saudi.html":true,"shopping.html":true,"takka-today.html":true,"weekly-menu.html":true,"whatsapp.html":true,"winter-soups.html":true};
+ var supported={"index.html":true,"kibbeh-bil-laban.html":true,"spinach-pasta.html":true,"lentil-soup.html":true,"chicken-biryani.html":true,"chicken-maqluba.html":true,"asian-beef-noodles.html":true,"bbq-garlic-sauce.html":true,"beef-onion-tagine.html":true,"buffalo-wings.html":true,"cheese-sauce.html":true,"chicken-quesadilla.html":true,"chicken-tandoori.html":true,"coriander-mint-sauce.html":true,"crispy-chicken-burger.html":true,"garlic-sauce.html":true,"grilled-chicken-burger.html":true,"jareesh-najdi.html":true,"mango-sauce.html":true,"moroccan-pastilla.html":true,"philly-cheesesteak.html":true,"rotisserie-chicken.html":true,"saleeg-taifi.html":true,"salted-caramel-cheesecake.html":true,"shish-kebab.html":true,"shish-tawook.html":true,"smash-burger.html":true,"sumac-sauce.html":true,"talbina.html":true,"qursan-najdi.html":true,"haneeth-aseeri.html":true,"matazeez-najdi.html":true,"potato-negresco.html":true,"crispy-chicken-broast.html":true,"grilled-chicken-garlic-lemon.html":true,"chicken.html":true,"grills.html":true,"tools.html":true,"about.html":true,"budget-recipes.html":true,"clinic.html":true,"clinic-saleeg-vs-jareesh.html":true,"clinic-why-chicken-dry.html":true,"clinic-why-kofta-falls.html":true,"contact.html":true,"desserts.html":true,"egyptian.html":true,"glossary.html":true,"menu.html":true,"privacy.html":true,"quick-dinner.html":true,"sauces.html":true,"saudi.html":true,"shopping.html":true,"takka-today.html":true,"weekly-menu.html":true,"whatsapp.html":true,"winter-soups.html":true};
  var originals=new WeakMap(),attrOriginals=new WeakMap(),english=false,desiredEnglish=null;
  function pageSupported(){
   var p=location.pathname.toLowerCase();
   try{p=decodeURIComponent(p);}catch(e){}
   p=p.replace(/\/+$/,"");
   var file=p.split("/").pop()||"";
+  if(file==="404.html")return false;
   if(file===""||file==="index.html"||file==="recipes")return true;
   if(supported[file])return true;
   // Content-based fallback: never depend on base path / slug alone.
