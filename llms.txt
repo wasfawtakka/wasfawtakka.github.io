@@ -23,6 +23,8 @@
 - [مكرونة بصوص السبانخ](https://wasfawtakka.github.io/recipes/spinach-pasta.html)
 - [البرجر الكرسبي](https://wasfawtakka.github.io/recipes/crispy-chicken-burger.html)
 - [فيلي تشيز ستيك](https://wasfawtakka.github.io/recipes/philly-cheesesteak.html)
+- [صيادية السمك على طريقة الساحل السعودي](https://wasfawtakka.github.io/recipes/sayadiya-fish-rice.html)
+- [المطبق الحجازي باللحم والكراث والبيض](https://wasfawtakka.github.io/recipes/hijazi-mutabbaq.html)
 
 ## أقسام الموقع
 
