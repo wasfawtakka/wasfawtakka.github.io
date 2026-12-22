@@ -79,7 +79,6 @@ function updSub(){var s=SUBS[Number(sel.value)],input=document.getElementById('s
  unit.textContent=s.unit;
  if(input.value.trim()===''||!Number.isFinite(q)||q<=0||q>1000){out.textContent='أدخل كمية أكبر من صفر، وبحد أقصى 1000، عشان نحسب البديل بشكل صحيح.';return;}
  var result=s.make(q);
- result=result.replace(/\d+(?:\.\d+)?/g,function(v){return fmtQty(Number(v));});
  out.textContent=result+' '+s.warn;}
 sel.onchange=updSub;document.getElementById('subQty').oninput=updSub;updSub();
 function updAf(){var tempInput=document.getElementById('afTemp'),timeInput=document.getElementById('afTime'),t=Number(tempInput.value),m=Number(timeInput.value),out=document.getElementById('afOut');
@@ -90,8 +89,9 @@ document.getElementById('afTemp').oninput=updAf;document.getElementById('afTime'
 var CUPS={'دقيق':120,'سكر أبيض':200,'أرز':185,'زبدة':227,'كاكاو':100,'شوفان':90,'سميد':167,'حليب بودرة':100};
 var cs=document.getElementById('cupSel');
 Object.keys(CUPS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;cs.appendChild(o);});
-function updCup(){var q=parseFloat(document.getElementById('cupQty').value)||0;
- document.getElementById('cupOut').textContent=q+' كوب '+cs.value+' = '+Math.round(q*CUPS[cs.value])+' جرام تقريباً.';}
+function updCup(){var input=document.getElementById('cupQty'),q=Number(input.value),out=document.getElementById('cupOut');
+ if(input.value.trim()===''||!Number.isFinite(q)||q<=0||q>1000){out.textContent='أدخل كمية أكواب أكبر من صفر، وبحد أقصى 1000، عشان نحسب الوزن بشكل صحيح.';return;}
+ out.textContent=fmtQty(q)+' كوب '+cs.value+' = '+Math.round(q*CUPS[cs.value])+' جرام تقريباً.';}
 cs.onchange=updCup;document.getElementById('cupQty').oninput=updCup;updCup();
 </script>
 </body>
