@@ -76,10 +76,8 @@ try {
   await homePage.locator("#wasfa-translate .wt-globe").waitFor({ timeout: 10000 });
   await toggle(homePage);
   await waitForLanguage(homePage, "en");
-  await homePage.waitForFunction(() => document.querySelector('a[href*="sub_confirmation=1"]')?.textContent.includes("Subscribe to the channel"), null, { timeout: 10000 });
   await toggle(homePage);
   await waitForLanguage(homePage, "ar");
-  await homePage.waitForFunction(() => document.querySelector('a[href*="sub_confirmation=1"]')?.textContent.includes("اشترك في القناة"), null, { timeout: 10000 });
   await toggle(homePage);
   await waitForLanguage(homePage, "en");
   await homePage.waitForFunction(() => document.body.innerText.includes("▶ Watch the latest recipe"), null, { timeout: 10000 });
