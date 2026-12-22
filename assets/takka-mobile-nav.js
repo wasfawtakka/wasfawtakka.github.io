@@ -122,13 +122,14 @@
     var t=(btn.textContent||'').trim();
     if(/العربية|عربي/.test(t))return true;
     if(/english/i.test(t))return false;
-    return document.body.classList.contains('en');
+    return document.body.classList.contains('en')||document.documentElement.classList.contains('en');
   }
+  var syncing=false;
   function syncLegacyLanguage(){
     var btn=document.getElementById('langToggle');
-    if(!btn)return;
+    if(!btn||syncing)return;
     var wantEnglish=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0||document.body.classList.contains('wt-english');
-    if(pageEnglish(btn)!==wantEnglish)btn.click();
+    if(pageEnglish(btn)!==wantEnglish){syncing=true;try{btn.click();}finally{syncing=false;}}
   }
   window.addEventListener('wt:language-changed',function(){setTimeout(syncLegacyLanguage,0);});
   if(window.MutationObserver){
