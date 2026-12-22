@@ -84,13 +84,13 @@ function fmtQty(n){return Number(n.toFixed(2)).toString();}
 function updSub(){var s=SUBS[Number(sel.value)],input=document.getElementById('subQty'),q=Number(input.value),unit=document.getElementById('subUnit'),out=document.getElementById('subOut');
  unit.textContent=document.documentElement.lang==='en'?SUBS_EN[Number(sel.value)].unit:s.unit;
  var en=document.documentElement.lang==='en';
- if(input.value.trim()===''||!Number.isFinite(q)||q<0.25||q>1000){out.textContent=en?'Enter a quantity greater than zero and no more than 1,000.':'أدخل كمية أكبر من صفر، وبحد أقصى 1000، عشان نحسب البديل بشكل صحيح.';return;}
+ if(input.value.trim()===''||!Number.isFinite(q)||q<0.25||q>1000){out.textContent=en?'Enter a quantity from 0.25 to 1,000.':'أدخل كمية من 0.25 إلى 1000 عشان نحسب البديل بشكل صحيح.';return;}
  var result=en?SUBS_EN[Number(sel.value)].make(q):s.make(q);
  out.textContent=result+' '+(en?SUBS_EN[Number(sel.value)].warn:s.warn);}
 sel.onchange=updSub;document.getElementById('subQty').oninput=updSub;updSub();
 function updAf(){var tempInput=document.getElementById('afTemp'),timeInput=document.getElementById('afTime'),t=Number(tempInput.value),m=Number(timeInput.value),out=document.getElementById('afOut');
  var en=document.documentElement.lang==='en';
- if(tempInput.value.trim()===''||timeInput.value.trim()===''||!Number.isFinite(t)||!Number.isFinite(m)||t<80||t>250||m<1||m>300){out.textContent=en?'Enter an oven temperature from 80 to 250°C and a time greater than zero, up to 300 minutes.':'أدخل حرارة فرن من 80 إلى 250°م، ووقتًا أكبر من صفر وحتى 300 دقيقة.';return;}
+ if(tempInput.value.trim()===''||timeInput.value.trim()===''||!Number.isFinite(t)||!Number.isFinite(m)||t<80||t>250||m<1||m>300){out.textContent=en?'Enter an oven temperature from 80 to 250°C and a cooking time from 1 to 300 minutes.':'أدخل حرارة فرن من 80 إلى 250°م، ووقتًا من 1 إلى 300 دقيقة.';return;}
  var airTemp=Math.round(t-20),airTime=Math.max(1,Math.round(m*.8));
  out.textContent=en?'Air-fryer starting estimate: '+airTemp+'°C for about '+airTime+' minutes (20°C lower and 20% less time). Check the food early; adjust for food type, thickness, quantity and appliance. Verify doneness and a safe internal temperature when needed.':'تقدير مبدئي للقلاية الهوائية: '+airTemp+'°م لمدة نحو '+airTime+' دقيقة (خفض الحرارة 20°م والوقت 20%). ابدأ فحص الطعام قبل انتهاء الوقت المحسوب؛ وقد يحتاج تعديلًا حسب نوع الطعام والسُمك والكمية والجهاز. تأكد من النضج ودرجة الأمان الداخلية عند الحاجة.';}
 document.getElementById('afTemp').oninput=updAf;document.getElementById('afTime').oninput=updAf;updAf();
@@ -104,7 +104,7 @@ new MutationObserver(syncToolOptionLanguage).observe(document.documentElement,{a
 syncToolOptionLanguage();
 function updCup(){var input=document.getElementById('cupQty'),q=Number(input.value),out=document.getElementById('cupOut');
  var en=document.documentElement.lang==='en';
- if(input.value.trim()===''||!Number.isFinite(q)||q<=0||q>1000){out.textContent=en?'Enter a cup quantity greater than zero and no more than 1,000.':'أدخل كمية أكواب أكبر من صفر، وبحد أقصى 1000، عشان نحسب الوزن بشكل صحيح.';return;}
+ if(input.value.trim()===''||!Number.isFinite(q)||q<0.25||q>1000){out.textContent=en?'Enter a cup quantity from 0.25 to 1,000.':'أدخل كمية أكواب من 0.25 إلى 1000 عشان نحسب الوزن بشكل صحيح.';return;}
  out.textContent=en?fmtQty(q)+' cup(s) of '+CUPS_EN[cs.value]+' ≈ '+Math.round(q*CUPS[cs.value])+' g. Approximate weight; results vary with the ingredient and how the cup is filled.':fmtQty(q)+' كوب '+cs.value+' = '+Math.round(q*CUPS[cs.value])+' جرام تقريباً. الوزن تقريبي وقد يختلف حسب نوع المكون وطريقة ملء الكوب.';}
 cs.onchange=updCup;document.getElementById('cupQty').oninput=updCup;updCup();
 </script>
