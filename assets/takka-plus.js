@@ -773,8 +773,9 @@ menuBtn.addEventListener('click',function(){
   close.addEventListener("click",function(){panel.hidden=true;toggle.setAttribute("aria-expanded","false");toggle.focus();});
   var arabic=document.createElement("button");arabic.type="button";arabic.className="wt-arabic";arabic.textContent="العربية";
   arabic.addEventListener("click",function(){
-   var clean=location.pathname+location.search.replace(/([?&])_x_tr_(sl|tl|hl|pto)=[^&]*/g,"$1").replace(/[?&]$/,"")+location.hash;
-   location.assign(location.origin+clean);
+   var nativeArabic=wrap.querySelector(".wt-ar");
+   if(nativeArabic)nativeArabic.click();
+   else{panel.hidden=true;toggle.setAttribute("aria-expanded","false");}
   });
   actions.appendChild(arabic);actions.appendChild(close);panel.insertBefore(actions,panel.firstChild);
   var st=document.createElement("style");
