@@ -78,8 +78,10 @@ function updSub(){var s=SUBS[sel.value],q=parseFloat(document.getElementById('su
  document.getElementById('subUnit').textContent=s.unit;
  document.getElementById('subOut').textContent=s.make(q)+' '+s.warn;}
 sel.onchange=updSub;document.getElementById('subQty').oninput=updSub;updSub();
-function updAf(){var t=parseFloat(document.getElementById('afTemp').value)||0,m=parseFloat(document.getElementById('afTime').value)||0;
- document.getElementById('afOut').textContent='كنقطة بداية تجريبية فقط: جرّب حرارة أقل بنحو 10–20 درجة مئوية من الفرن، وابدأ فحص النضج قبل انتهاء الوقت الأصلي. لا تعتمد على وقت محسوب ثابت؛ السمك والكمية ونوع الجهاز بيغيّروا النتيجة.';}
+function updAf(){var tempInput=document.getElementById('afTemp'),timeInput=document.getElementById('afTime'),t=Number(tempInput.value),m=Number(timeInput.value),out=document.getElementById('afOut');
+ if(!Number.isFinite(t)||!Number.isFinite(m)||t<80||t>250||m<=0||m>300){out.textContent='أدخل حرارة فرن من 80 إلى 250°م، ووقتًا أكبر من صفر وحتى 300 دقيقة.';return;}
+ var airTemp=Math.max(70,Math.round(t-15)),checkAt=Math.max(1,Math.round(m*.8));
+ out.textContent='كنقطة بداية تقريبية: اضبط القلاية على نحو '+airTemp+'°م (أقل بحوالي 15°م من الفرن)، وابدأ فحص الطعام بعد '+checkAt+' دقيقة تقريبًا. قد يحتاج وقتًا أقل أو أكثر حسب نوع الطعام وسُمكه والكمية والجهاز؛ أكمل على دفعات قصيرة حتى النضج، ولا تعتمد على الحساب وحده.';}
 document.getElementById('afTemp').oninput=updAf;document.getElementById('afTime').oninput=updAf;updAf();
 var CUPS={'دقيق':120,'سكر أبيض':200,'أرز':185,'زبدة':227,'كاكاو':100,'شوفان':90,'سميد':167,'حليب بودرة':100};
 var cs=document.getElementById('cupSel');
