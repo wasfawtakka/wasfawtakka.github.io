@@ -584,5 +584,10 @@ Object.assign(window.WT_TRANSLATIONS,{"وصفة وتكة | وصفات سعودي
 "«وصفة وتكة» براند طبخ عربي، بيقدم وصفات سعودية وعربية وعالمية مكتوبة بالمقادير بالجرام، من المطابخ المصرية والسعودية والشامية والمغربية والهندية وغيرها.":"Wasfa w Takka is an Arabic cooking brand offering Saudi, Arabic and international recipes written with gram quantities, from Egyptian, Saudi, Levantine, Moroccan, Indian and other kitchens.",
 "وصفات مكتوبة بالمقادير والخطوات على الموقع، وفيديوهات وصفات على منصاتنا.":"Written recipes with quantities and steps on the site, and recipe videos on our platforms.",
 "تابعنا على يوتيوب وتيك توك وإنستجرام وفيسبوك وباقي منصاتنا التسع في الروابط اللي تحت، وانضم لقناة واتساب وتيليجرام عشان يوصلك الجديد أول بأول.":"Follow us on YouTube, TikTok, Instagram, Facebook and our other nine platforms in the links below, and join the WhatsApp and Telegram channels to get new recipes first.",
-"اشترك عشان توصلك وصفاتنا الجديدة":"Subscribe to get our new recipes"
+"اشترك عشان توصلك وصفاتنا الجديدة":"Subscribe to get our new recipes",
+"مطبخ مصري · بطاطس بالبشاميل":"Egyptian kitchen · Potatoes with béchamel",
+"بطاطس مهروسة باللحمة المفرومة والبشاميل والموزاريلا، صينية مصرية مشبعة.":"Mashed potatoes with minced beef, béchamel and mozzarella — a filling Egyptian tray bake.",
+"مطبخ شامي · أكلة دافية":"Levantine kitchen · Warm dish",
+"كبة شامية باللبن والصنوبر والنعناع، طبق دافئ يدفي في ليالي الشتا.":"Levantine kibbeh in yogurt with pine nuts and mint — a warm dish for winter nights.",
+"صفحة قناة واتساب":"WhatsApp channel page"
 });
