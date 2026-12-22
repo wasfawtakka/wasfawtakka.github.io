@@ -787,7 +787,7 @@ menuBtn.addEventListener('click',function(){
   if(dictState==="loading")return;
   dictState="loading";
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261222ab"):"assets/takka-dict.js?v=20261222ab";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261222ac"):"assets/takka-dict.js?v=20261222ac";
   var s=document.createElement("script");s.src=src;s.async=true;
   s.onload=function(){translations=window.WT_TRANSLATIONS||{};dictState=window.WT_TRANSLATIONS?"ready":"idle";var w=dictWaiters;dictWaiters=[];w.forEach(function(f){f(dictState==="ready");});};
   s.onerror=function(){dictState="idle";var w=dictWaiters;dictWaiters=[];w.forEach(function(f){f(false);});};
