@@ -1223,8 +1223,11 @@ menuBtn.addEventListener('click',function(){
   "وصفات مكتوبة بالمقادير وخطوات واضحة، وفيديو جديد كل يوم.":"Written recipes with measured ingredients and clear steps, plus a new video every day.",
   "صلوا على النبي ﷺ":"Peace and blessings be upon the Prophet ﷺ",
   "© 2026 وصفة وتكة — جميع الحقوق محفوظة.":"© 2026 Wasfa w Takka — All rights reserved.",
-  "حاسبة بدائل مكونات مقاسة على كميتك، وتحويل حرارة ووقت الفرن للقلاية الهوائية، وتحويل الأكواب لجرام من وصفة وتكة.":"Measured ingredient-substitute calculator, oven-to-air-fryer temperature and time conversion, and cups-to-grams conversion from Wasfa w Takka."
-"بدائل وقلاية وأكواب لجرام":"Substitutes, air fryer and cup-to-gram conversions","معجم اللهجات":"Dialect glossary","المعدنوس هو إيه؟":"What is maadanous?",
+  "حاسبة بدائل مكونات مقاسة على كميتك، وتحويل حرارة ووقت الفرن للقلاية الهوائية، وتحويل الأكواب لجرام من وصفة وتكة.":"Measured ingredient-substitute calculator, oven-to-air-fryer temperature and time conversion, and cups-to-grams conversion from Wasfa w Takka.",
+  "أدوات سريعة قبل ما تبدأ تطبخ":"Quick tools before you start cooking",
+  "شوف الوصفات المكتوبة":"Browse written recipes",
+  "أدوات التكة — بدائل وقلاية هوائية وأكواب لجرام | وصفة وتكة":"Takka Tools — Substitutes, Air Fryer and Cups to Grams | Wasfa w Takka",
+  "بدائل وقلاية وأكواب لجرام":"Substitutes, air fryer and cup-to-gram conversions","معجم اللهجات":"Dialect glossary","المعدنوس هو إيه؟":"What is maadanous?",
   "المنيو":"Menu","شاركه برابط واحد":"Share it with one link",
   "🧊 عندك إيه في التلاجة؟":"🧊 What is in your fridge?","اختار المكونات اللي عندك وهنرشح لك وصفات من عندنا.":"Choose the ingredients you have and we will suggest recipes.",
   "لحمة":"Beef","جبنة":"Cheese","عدس":"Lentils","رز":"Rice","زبادي":"Yogurt","ثوم":"Garlic","سبانخ":"Spinach","مانجو":"Mango","سماق":"Sumac","شعير":"Barley","جريش":"Jareesh",
