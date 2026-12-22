@@ -23,15 +23,17 @@ async function preparePage(page) {
   );
   await page.addInitScript(() => {
     const NativeObserver = window.MutationObserver;
-    let callbacks = 0;
+    let nextId = 0;
     window.MutationObserver = class extends NativeObserver {
       constructor(callback) {
+        const id = ++nextId;
+        const stack = (new Error().stack || "").split("\\n").slice(2, 5).join(" | ");
+        let calls = 0;
         super((records, observer) => {
-          callbacks++;
-          if (callbacks <= 25) {
-            console.log("[MO] callback", callbacks, records.map(record => record.type).join(","));
-          }
+          calls++;
+          if (calls <= 3) console.log("[MO]", id, "START", calls, records.length, stack);
           callback(records, observer);
+          if (calls <= 3) console.log("[MO]", id, "END", calls);
         });
       }
     };
