@@ -763,3 +763,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 main ol>li{margin-block:.7rem;line-height:1.9}
 .ing-sec li .ing-check{flex-basis:24px;width:24px;height:24px}
 @media print{.wt-print-share,.wt-recipe-actions,.jump-btn,.timer-btn{display:none!important}}
+
+/* Cards + language/theme buttons unification 2026-12-22 */
+/* Top-bar controls: full 44px touch target, theme label stays visible on phones */
+.wt-theme-btn,#wasfa-translate .wt-globe{min-height:44px!important;box-sizing:border-box}
+.wt-theme-btn{gap:6px}
+@media(max-width:420px){
+  .wt-theme-btn .wt-theme-label{display:inline!important}
+  .wt-theme-btn{padding:6px 10px}
+  .wt-nav-brand{font-size:1.05rem}
+  #wasfa-translate .wt-globe{padding:6px 10px!important}
+}
+/* Similar/related links: one pill system, no bullets, no underline, no edge clipping */
+.sim ul{list-style:none!important;padding:0!important;margin:0!important;display:flex;flex-wrap:wrap;gap:10px}
+.sim li{margin:0!important}
+.sim{display:flex;flex-wrap:wrap;gap:10px}
+.sim>h2{flex-basis:100%}
+.sim a,.related a{
+  display:inline-flex!important;align-items:center;min-height:44px;box-sizing:border-box;
+  padding:9px 16px!important;margin:0!important;border-radius:999px!important;
+  border:1px solid var(--wt-line)!important;background:var(--wt-surface-alt)!important;
+  color:var(--wt-ink)!important;text-decoration:none!important;font-weight:700;line-height:1.5;
+  max-width:100%;overflow-wrap:anywhere;
+}
+.related{display:block}
+.related a{margin:0 4px 8px!important;background:#23402f!important;color:#fff!important;border-color:#23402f!important}
+html[data-theme="dark"] .related a{background:#2e5c40!important;border-color:#2e5c40!important}
+.sim a .meta{margin-inline-start:8px;font-weight:600}
+/* Bilingual pages carry both a related card (Arabic) and a similar section:
+   in Arabic they duplicate the same links, so show only the related card;
+   in English the related card is hidden by the template and similar shows. */
+body:not(.en):not(.wt-english) main:has(>.related)>.sim{display:none!important}
+/* Buttons never overflow their container in either language */
+.btns{display:flex;flex-wrap:wrap;gap:12px;max-width:100%}
+.btn{white-space:normal!important;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.plat-nav{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+.plat-nav a{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+/* Card grids: equal-height rows, footer pinned, images keep ratio */
+.grid{align-items:stretch}
+.grid>.card{height:100%}
+.card .thumb img,.recipe-card img{aspect-ratio:4/3;object-fit:cover}
