@@ -307,3 +307,28 @@ body:not(.wt-has-navbar)::before{
   content:"";display:block;height:63px;background:#180c04;
 }
 @media print{body:not(.wt-has-navbar)::before{display:none}}
+
+/* Accessibility closing round: dock contrast on subpages, focus, touch */
+body.wt-subpage .wt-mobile-dock a{color:#e9d7b5}
+body.wt-subpage .wt-mobile-dock a[aria-current="page"]{color:#ffd35c}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d99a27;outline-offset:2px}
+footer a{display:inline-block;padding-block:.35rem}
+.wt-theme-btn,.wt-navbar #wasfa-translate .wt-globe{min-height:40px}
+
+/* CLS reserve: recipe actions+badge (178px mobile / 147px desktop, measured)
+   are JS-moved above legacy recipe content; reserve exact space until inserted. */
+main:has(>h1.lang-ar):not(:has(>.wt-recipe-actions))::before,
+main:has(>article#ar):not(:has(>.wt-recipe-actions))::before{
+  content:"";display:block;height:178px;
+}
+@media(min-width:761px){
+  main:has(>h1.lang-ar):not(:has(>.wt-recipe-actions))::before,
+  main:has(>article#ar):not(:has(>.wt-recipe-actions))::before{height:147px}
+}
+@media print{
+  main:has(>h1.lang-ar)::before,main:has(>article#ar)::before{display:none}
+}
+main.wrap:has(>.matazeez-actions-ar):not(:has(>.wt-recipe-actions))::before{content:"";display:block;height:178px}
+@media(min-width:761px){main.wrap:has(>.matazeez-actions-ar):not(:has(>.wt-recipe-actions))::before{height:147px}}
+/* EN direct load: hold paint until translation applies (2.5s safety timeout in page) */
+html.wt-en-pending body{visibility:hidden}
