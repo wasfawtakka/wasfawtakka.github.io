@@ -299,3 +299,75 @@
 }
 html[dir="rtl"] .wt-navbar #wasfa-translate .wt-panel{left:0!important;right:auto!important}
 html[dir="ltr"] .wt-navbar #wasfa-translate .wt-panel{right:0!important;left:auto!important}
+
+/* CLS reserve: navbar is JS-injected (63px measured mobile+desktop);
+   reserve its exact space before injection so content does not jump.
+   Placeholder disappears once body.wt-has-navbar is set. */
+body:not(.wt-has-navbar)::before{
+  content:"";display:block;height:63px;background:#180c04;
+}
+@media print{body:not(.wt-has-navbar)::before{display:none}}
+
+/* Accessibility closing round: dock contrast on subpages, focus, touch */
+body.wt-subpage .wt-mobile-dock a{color:#e9d7b5}
+body.wt-subpage .wt-mobile-dock a[aria-current="page"]{color:#ffd35c}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d99a27;outline-offset:2px}
+footer a{display:inline-block;padding-block:.35rem}
+.wt-theme-btn,.wt-navbar #wasfa-translate .wt-globe{min-height:40px}
+
+/* CLS reserve: recipe actions+badge (178px mobile / 147px desktop, measured)
+   are JS-moved above legacy recipe content; reserve exact space until inserted. */
+main:has(>article#ar):not(:has(>.wt-recipe-actions))::before{
+  content:"";display:block;height:178px;
+}
+/* Actions are inserted after the Arabic h1 (before the English h1), so reserve
+   in that exact slot: after h1.lang-ar in Arabic, after the English eyebrow in
+   English. Reserving at the top of main made the eyebrow/title jump up 178px. */
+main:has(>h1.lang-ar):not(:has(>.wt-recipe-actions))>h1.lang-ar::after{
+  content:"";display:block;height:178px;
+}
+html[lang="en"] main:has(>h1.lang-ar):not(:has(>.wt-recipe-actions))>p.eyebrow.lang-en::after{
+  content:"";display:block;height:174px;
+}
+@media(min-width:761px){
+  main:has(>article#ar):not(:has(>.wt-recipe-actions))::before{height:147px}
+  main:has(>h1.lang-ar):not(:has(>.wt-recipe-actions))>h1.lang-ar::after,
+  html[lang="en"] main:has(>h1.lang-ar):not(:has(>.wt-recipe-actions))>p.eyebrow.lang-en::after{height:147px}
+}
+@media print{
+  main:has(>article#ar)::before,
+  main:has(>h1.lang-ar)>h1.lang-ar::after,
+  html[lang="en"] main:has(>h1.lang-ar)>p.eyebrow.lang-en::after{display:none}
+}
+/* EN hero: translated hook/lead wrap taller than Arabic (measured 390px:
+   hook 24.3->48.7, lead 96.3->120.3); hold their EN height from first paint
+   so the CTA/note below do not shift when translation applies. */
+@media(max-width:760px){
+  html[lang="en"] .hero .hook{min-height:3.05rem}
+  html[lang="en"] .hero p.lead{min-height:7.55rem}
+  /* CTA buttons wrap shorter in EN (106.2 Arabic -> 97.6 measured) */
+  html[lang="en"] .hero-cta{min-height:6.65rem}
+}
+main.wrap:has(>.matazeez-actions-ar):not(:has(>.wt-recipe-actions))::before{content:"";display:block;height:178px}
+@media(min-width:761px){main.wrap:has(>.matazeez-actions-ar):not(:has(>.wt-recipe-actions))::before{height:147px}}
+/* EN direct load: hold paint until translation applies (2.5s safety timeout in page) */
+
+@media(max-width:760px){html[lang="en"] .hero-copy{min-height:510px}}@media(min-width:761px){html[lang="en"] .hero-copy{min-height:706px}}
+details.recipe-card p>a,details.recipe-card summary a{display:inline-flex;align-items:center;min-height:28px}
+@media(min-width:761px){
+  /* EN hero at 1280 measured: h1 114.7->229.4, hook 53.2->106.4, lead 99.1->132.1 */
+  html[lang="en"] .hero h1{min-height:14.4rem}
+  html[lang="en"] .hero .hook{min-height:6.7rem}
+  html[lang="en"] .hero p.lead{min-height:8.3rem}
+}
+/* Final close: EN hero grid columns sized by min-content expanded on
+   translation (copy 618->682px, arch shrank, CLS 0.176 at 1280).
+   minmax(0,...) keeps the fr distribution stable in both languages. */
+@media(min-width:761px){
+  .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.82fr)}
+  .hero-copy,.hero-visual{min-width:0}
+}
+/* Final close: legacy recipe pages (matazeez) footer had content-box
+   sizing, so padding pushed it 38px past the viewport (horizontal
+   scroll at 1280 and 390, both languages). */
+body:has(main>.matazeez-actions-ar) header,body:has(main>.matazeez-actions-ar) footer{box-sizing:border-box}
