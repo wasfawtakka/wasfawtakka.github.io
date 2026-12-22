@@ -51,8 +51,8 @@ jobs:
               root / "recipes/grilled-chicken-garlic-lemon.html",
               root / "recipes/crispy-chicken-broast.html",
           ]
-          img_re = re.compile(r"<img\\b[^>]*>", re.I | re.S)
-          src_re = re.compile(r"\\bsrc=([\"'])(.*?)\\1", re.I | re.S)
+          img_re = re.compile(r"<img\b[^>]*>", re.I | re.S)
+          src_re = re.compile(r"\bsrc=([\"'])(.*?)\1", re.I | re.S)
           changed = []
           for page in pages:
               html = page.read_text(encoding="utf-8")
