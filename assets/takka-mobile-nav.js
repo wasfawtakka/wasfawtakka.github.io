@@ -115,3 +115,25 @@
     new MutationObserver(updateNavLang).observe(html,{attributes:true,attributeFilter:['lang','dir']});
   }
 })();
+
+/* Legacy recipe pages: navbar language button drives the page's own hidden #langToggle */
+(function(){
+  function pageEnglish(btn){
+    var t=(btn.textContent||'').trim();
+    if(/العربية|عربي/.test(t))return true;
+    if(/english/i.test(t))return false;
+    return document.body.classList.contains('en');
+  }
+  function syncLegacyLanguage(){
+    var btn=document.getElementById('langToggle');
+    if(!btn)return;
+    var wantEnglish=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0||document.body.classList.contains('wt-english');
+    if(pageEnglish(btn)!==wantEnglish)btn.click();
+  }
+  window.addEventListener('wt:language-changed',function(){setTimeout(syncLegacyLanguage,0);});
+  if(window.MutationObserver){
+    new MutationObserver(function(){syncLegacyLanguage();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(syncLegacyLanguage,0);});
+  else setTimeout(syncLegacyLanguage,0);
+})();

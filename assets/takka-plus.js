@@ -582,22 +582,38 @@ menuBtn.addEventListener('click',function(){
    li.appendChild(b);
  });
  if(!steps.length)return;
- var btn=document.createElement('button');btn.className='cook-btn';btn.textContent='وضع الطبخ خطوة خطوة';
+ var btn=document.createElement('button');btn.className='cook-btn';btn.type='button';
  var h=document.querySelector('h1');
  if(h&&h.parentNode)h.parentNode.insertBefore(btn,h.nextSibling);else document.body.appendChild(btn);
  var overlay=document.createElement('div');overlay.id='cook-mode';
  overlay.innerHTML='<div id="cook-count"></div><div id="cook-step"></div><div class="cook-nav"><button id="cook-prev">اللي قبلها</button><button id="cook-next">اللي بعدها</button><button id="cook-close">خروج</button></div>';
  document.body.appendChild(overlay);
- var i=0,wake=null;
- function show(){
-   overlay.querySelector('#cook-count').textContent='خطوة '+(i+1)+' من '+steps.length;
-   overlay.querySelector('#cook-step').textContent=steps[i].textContent.replace(/⏱.*$/,'').trim();
+ var i=0,wake=null,visibleSteps=steps;
+ function cookEnglish(){return (document.documentElement.lang||'').toLowerCase().indexOf('en')===0||document.body.classList.contains('en')||document.body.classList.contains('wt-english');}
+ function syncCookLabels(){
+   var en=cookEnglish();
+   btn.textContent=en?'Step-by-step cooking mode':'وضع الطبخ خطوة خطوة';
+   btn.setAttribute('aria-label',btn.textContent);
+   overlay.querySelector('#cook-prev').textContent=en?'Previous':'اللي قبلها';
+   overlay.querySelector('#cook-next').textContent=en?'Next':'اللي بعدها';
+   overlay.querySelector('#cook-close').textContent=en?'Exit':'خروج';
+   if(overlay.classList.contains('open'))show();
  }
+ function show(){
+   if(!visibleSteps.length)return;
+   overlay.querySelector('#cook-count').textContent=cookEnglish()?('Step '+(i+1)+' of '+visibleSteps.length):('خطوة '+(i+1)+' من '+visibleSteps.length);
+   overlay.querySelector('#cook-step').textContent=visibleSteps[i].textContent.replace(/⏱.*$/,'').trim();
+ }
+ syncCookLabels();
+ window.addEventListener('wt:language-changed',function(){setTimeout(syncCookLabels,0);});
+ if(window.MutationObserver)new MutationObserver(function(){syncCookLabels();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','class']});
  btn.addEventListener('click',function(){
-   i=0;show();overlay.classList.add('open');
+   visibleSteps=steps.filter(function(li){return li.offsetParent!==null;});
+   if(!visibleSteps.length)visibleSteps=steps;
+   i=0;syncCookLabels();show();overlay.classList.add('open');
    if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){wake=w;}).catch(function(){});
  });
- overlay.querySelector('#cook-next').addEventListener('click',function(){if(i<steps.length-1){i++;show();}});
+ overlay.querySelector('#cook-next').addEventListener('click',function(){if(i<visibleSteps.length-1){i++;show();}});
  overlay.querySelector('#cook-prev').addEventListener('click',function(){if(i>0){i--;show();}});
  overlay.querySelector('#cook-close').addEventListener('click',function(){
    overlay.classList.remove('open');if(wake){wake.release();wake=null;}
@@ -612,14 +628,38 @@ menuBtn.addEventListener('click',function(){
  if(location.pathname.indexOf('/recipes/')!==-1){
    var isRecipeList=/\/recipes\/(?:index\.html)?$/i.test(location.pathname);
    var h=document.querySelector('h1');
-   var jb=document.createElement('button');jb.className='jump-btn';
-   jb.textContent=isRecipeList?'⬇️ انزل لقائمة الوصفات':'⬇️ انزل للمقادير على طول';
-   jb.setAttribute('aria-label',isRecipeList?'انزل لقائمة الوصفات':'انزل للمقادير');
+   var jb=document.createElement('button');jb.className='jump-btn';jb.type='button';
+   function jumpEnglish(){return (document.documentElement.lang||'').toLowerCase().indexOf('en')===0||document.body.classList.contains('en')||document.body.classList.contains('wt-english');}
+   function syncJumpLabel(){
+     var en=jumpEnglish();
+     jb.textContent=isRecipeList?(en?'⬇️ Jump to the recipe list':'⬇️ انزل لقائمة الوصفات'):(en?'⬇️ Jump to ingredients':'⬇️ انزل للمقادير على طول');
+     jb.setAttribute('aria-label',isRecipeList?(en?'Jump to the recipe list':'انزل لقائمة الوصفات'):(en?'Jump to ingredients':'انزل للمقادير'));
+   }
+   syncJumpLabel();
+   window.addEventListener('wt:language-changed',function(){setTimeout(syncJumpLabel,0);});
+   if(window.MutationObserver)new MutationObserver(function(){syncJumpLabel();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','class']});
    jb.addEventListener('click',function(){
-     var t=isRecipeList?document.querySelector('.group'):(document.querySelector('.ing-sec')||[].slice.call(document.querySelectorAll('h2')).filter(function(x){return x.textContent.indexOf('المقادير')!==-1||x.textContent.indexOf('المكونات')!==-1||x.textContent.indexOf('Ingredients')!==-1;})[0]);
+     var visible=function(el){return el&&el.offsetParent!==null;};
+     var t=null;
+     if(isRecipeList){t=[].slice.call(document.querySelectorAll('.group')).filter(visible)[0];}
+     else{
+       t=[].slice.call(document.querySelectorAll('.ing-sec')).filter(visible)[0]||[].slice.call(document.querySelectorAll('h2,h3')).filter(function(x){return visible(x)&&(x.textContent.indexOf('المقادير')!==-1||x.textContent.indexOf('المكونات')!==-1||x.textContent.indexOf('Ingredients')!==-1);})[0];
+     }
      if(t)t.scrollIntoView({behavior:'smooth'});
    });
    if(h&&h.parentNode)h.parentNode.insertBefore(jb,h.nextSibling);
+   var cookBtn=document.querySelector('.cook-btn'),badge=document.querySelector('.tested-badge'),arArticle=document.querySelector('main article#ar');
+   if(cookBtn&&!isRecipeList){
+     var actions=document.createElement('div');actions.className='wt-recipe-actions';
+     jb.parentNode.insertBefore(actions,jb);actions.appendChild(jb);actions.appendChild(cookBtn);
+     if(arArticle&&arArticle.parentNode){
+       if(badge)arArticle.parentNode.insertBefore(badge,arArticle);
+       arArticle.parentNode.insertBefore(actions,arArticle);
+     }
+   }else if(arArticle&&arArticle.parentNode){
+     if(badge)arArticle.parentNode.insertBefore(badge,arArticle);
+     arArticle.parentNode.insertBefore(jb,arArticle);
+   }
    return;
  }
  /* الصفحة الرئيسية: مفضلة + تلاجة */
@@ -1043,7 +1083,7 @@ menuBtn.addEventListener('click',function(){
   "دجاج مشوي بالزبادي والثوم والليمون":"Yoghurt, garlic and lemon grilled chicken"
 
  });
- var supported={"index.html":true,"kibbeh-bil-laban.html":true,"spinach-pasta.html":true,"lentil-soup.html":true,"chicken-biryani.html":true,"chicken-maqluba.html":true,"asian-beef-noodles.html":true,"bbq-garlic-sauce.html":true,"beef-onion-tagine.html":true,"buffalo-wings.html":true,"cheese-sauce.html":true,"chicken-quesadilla.html":true,"chicken-tandoori.html":true,"coriander-mint-sauce.html":true,"crispy-chicken-burger.html":true,"garlic-sauce.html":true,"grilled-chicken-burger.html":true,"jareesh-najdi.html":true,"kofta-skewer.html":true,"mango-sauce.html":true,"moroccan-pastilla.html":true,"philly-cheesesteak.html":true,"rotisserie-chicken.html":true,"saleeg-taifi.html":true,"salted-caramel-cheesecake.html":true,"shish-kebab.html":true,"shish-tawook.html":true,"smash-burger.html":true,"sumac-sauce.html":true,"talbina.html":true,"qursan-najdi.html":true,"haneeth-aseeri.html":true,"matazeez-najdi.html":true,"potato-negresco.html":true,"chicken.html":true,"grills.html":true,"tools.html":true};
+ var supported={"index.html":true,"kibbeh-bil-laban.html":true,"spinach-pasta.html":true,"lentil-soup.html":true,"chicken-biryani.html":true,"chicken-maqluba.html":true,"asian-beef-noodles.html":true,"bbq-garlic-sauce.html":true,"beef-onion-tagine.html":true,"buffalo-wings.html":true,"cheese-sauce.html":true,"chicken-quesadilla.html":true,"chicken-tandoori.html":true,"coriander-mint-sauce.html":true,"crispy-chicken-burger.html":true,"garlic-sauce.html":true,"grilled-chicken-burger.html":true,"jareesh-najdi.html":true,"kofta-skewer.html":true,"mango-sauce.html":true,"moroccan-pastilla.html":true,"philly-cheesesteak.html":true,"rotisserie-chicken.html":true,"saleeg-taifi.html":true,"salted-caramel-cheesecake.html":true,"shish-kebab.html":true,"shish-tawook.html":true,"smash-burger.html":true,"sumac-sauce.html":true,"talbina.html":true,"qursan-najdi.html":true,"haneeth-aseeri.html":true,"matazeez-najdi.html":true,"potato-negresco.html":true,"crispy-chicken-broast.html":true,"grilled-chicken-garlic-lemon.html":true,"chicken.html":true,"grills.html":true,"tools.html":true};
  var originals=new WeakMap(),attrOriginals=new WeakMap(),english=false;
  function pageSupported(){
   var p=location.pathname.toLowerCase();
