@@ -663,6 +663,9 @@ menuBtn.addEventListener('click',function(){
    return;
  }
  /* الصفحة الرئيسية: مفضلة + تلاجة */
+ if(location.pathname.indexOf('/recipes/')!==-1)return;
+ if(!/(?:^|\/)index\.html$/i.test(location.pathname)&&!/\/$/.test(location.pathname))return;
+ if(document.getElementById('fridge-chips'))return;
  var main=document.querySelector('main')||document.body;
  var MAP={'دجاج':['chicken-biryani','chicken-maqluba','buffalo-wings','crispy-chicken-burger','grilled-chicken-burger','chicken-quesadilla','chicken-tandoori','rotisserie-chicken','shish-tawook','saleeg-taifi'],'لحمة':['beef-onion-tagine','kofta-skewer','shish-kebab','smash-burger','philly-cheesesteak','asian-beef-noodles','kibbeh-bil-laban'],'جبنة':['cheese-sauce','chicken-quesadilla','philly-cheesesteak','smash-burger','spinach-pasta','salted-caramel-cheesecake'],'عدس':['lentil-soup'],'رز':['chicken-biryani','chicken-maqluba','saleeg-taifi'],'زبادي':['kibbeh-bil-laban','chicken-tandoori','garlic-sauce'],'ثوم':['garlic-sauce','bbq-garlic-sauce'],'سبانخ':['spinach-pasta'],'مانجو':['mango-sauce'],'سماق':['sumac-sauce'],'شعير':['talbina'],'جريش':['jareesh-najdi']};
  var NAMES={'chicken-biryani':'برياني الدجاج','chicken-maqluba':'المقلوبة الملكية','buffalo-wings':'أجنحة البافلو','crispy-chicken-burger':'البرجر الكرسبي','grilled-chicken-burger':'برجر الدجاج المشوي','chicken-quesadilla':'كاساديا الدجاج','chicken-tandoori':'دجاج تندوري','rotisserie-chicken':'الدجاج المشوي','shish-tawook':'شيش طاووق','saleeg-taifi':'السليق الطائفي','beef-onion-tagine':'طاجن لحمة بالبصل','kofta-skewer':'كفتة لا تفك من السيخ','shish-kebab':'شيش كباب','smash-burger':'سماش برجر البيت','philly-cheesesteak':'فيلي تشيز ستيك','asian-beef-noodles':'نودلز اللحم الآسيوية','kibbeh-bil-laban':'الكبة باللبن','cheese-sauce':'صوص الجبنة','spinach-pasta':'مكرونة بصوص السبانخ','salted-caramel-cheesecake':'تشيز كيك الكراميل المملح','lentil-soup':'شوربة العدس الأصفر','garlic-sauce':'صوص الثوم','bbq-garlic-sauce':'صوص الباربكيو بالثوم','mango-sauce':'صوص المانجو','sumac-sauce':'صوص السماق','talbina':'التلبينة النبوية','jareesh-najdi':'الجريش النجدي'};
@@ -689,6 +692,8 @@ menuBtn.addEventListener('click',function(){
 /* اطلب وصفة من اللي في تلاجتك */
 (function(){
  if(location.pathname.indexOf('/recipes/')!==-1)return;
+ if(!/(?:^|\/)index\.html$/i.test(location.pathname)&&!/\/$/.test(location.pathname))return;
+ if(document.getElementById('fridge-request'))return;
  var main=document.querySelector('main')||document.body;
  var sec=document.createElement('section');
  sec.innerHTML='<h2>📩 عندك مكونات ومش عارف تعمل بيها إيه؟</h2><p>اكتب اللي عندك في التلاجة وابعت لنا، وهنرد عليك بوصفة من مطبخ وصفة وتكة، وأحلى طلب كل أسبوع ممكن يبقى فيديو.</p><textarea id="fridge-request" rows="3" style="width:100%;max-width:560px;padding:12px;border-radius:12px" placeholder="مثال: عندي دجاج وبطاطس وجبنة..."></textarea><br><button id="fridge-send" class="jump-btn">ابعت الطلب</button>';
@@ -696,7 +701,7 @@ menuBtn.addEventListener('click',function(){
  sec.querySelector('#fridge-send').addEventListener('click',function(){
    var txt=sec.querySelector('#fridge-request').value.trim();
    if(!txt){alert('اكتب المكونات اللي عندك الأول');return;}
-   location.href='mailto:mbese321@gmail.com?subject='+encodeURIComponent('طلب وصفة من التلاجة')+'&body='+encodeURIComponent('عندي في التلاجة: '+txt);
+   var msg='طلب وصفة من التلاجة\nعندي في التلاجة: '+txt; if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).catch(function(){}); window.open('contact.html','_blank','noopener');
  });
 })();
 
@@ -704,6 +709,8 @@ menuBtn.addEventListener('click',function(){
 /* وصفة اليوم */
 (function(){
  if(location.pathname.indexOf('/recipes/')!==-1)return;
+ if(!/(?:^|\/)index\.html$/i.test(location.pathname)&&!/\/$/.test(location.pathname))return;
+ if(document.querySelector('.wt-recipe-of-day'))return;
  var RECIPES=[['lentil-soup','شوربة العدس الأصفر'],['beef-onion-tagine','طاجن لحمة بالبصل'],['chicken-biryani','برياني الدجاج'],['saleeg-taifi','السليق الطائفي'],['jareesh-najdi','الجريش النجدي'],['kibbeh-bil-laban','الكبة باللبن'],['buffalo-wings','أجنحة البافلو'],['kofta-skewer','كفتة لا تفك من السيخ'],['chicken-maqluba','المقلوبة الملكية'],['salted-caramel-cheesecake','تشيز كيك الكراميل المملح']];
  var r=RECIPES[Math.floor(Date.now()/86400000)%RECIPES.length];
  var main=document.querySelector('main')||document.body,sec=document.createElement('section');sec.className='wt-recipe-of-day';
@@ -1512,7 +1519,7 @@ menuBtn.addEventListener('click',function(){
   var attrs=["alt","aria-label","title","placeholder","content"],nodes=[];
   if(root.nodeType===1)nodes.push(root);
   if(root.querySelectorAll)nodes=nodes.concat(Array.prototype.slice.call(root.querySelectorAll("[alt],[aria-label],[title],[placeholder]")));
-  nodes.forEach(function(el){if(el.closest&&el.closest("#wasfa-translate"))return;attrs.forEach(function(a){if(!el.hasAttribute(a))return;
+  nodes.forEach(function(el){if(el.id==="wtThemeBtn")return;if(el.closest&&el.closest("#wasfa-translate"))return;attrs.forEach(function(a){if(!el.hasAttribute(a))return;
    if(a==="aria-label"&&el.classList&&el.classList.contains("ing-check")){
     var li=el.closest("li");var liText=li?li.textContent.trim():"";
     if(liText){var want=toEnglish?("I have: "+liText):("عندي "+liText);if(el.getAttribute(a)!==want)el.setAttribute(a,want);return;}
@@ -1591,8 +1598,9 @@ menuBtn.addEventListener('click',function(){
   document.title=english?(translatePhrase(originalTitle)||originalTitle):originalTitle;
   localizeRatingWidget();
   saveLanguagePreference(english?"en":"ar");reflectLanguageInUrl(english?"en":"ar");
-  if(location.pathname.toLowerCase().indexOf("/recipes/")!==-1&&!/\/recipes\/[^\/]+\.html$/i.test(location.pathname)){
-   document.querySelectorAll(".group li a[href$='.html'],.group li a[href*='.html?']").forEach(function(a){
+  {
+   document.querySelectorAll("a[href$='.html'],a[href*='.html?'],a[href*='.html#'],a[href$='/'],a[href*='/?']").forEach(function(a){
+    var raw=a.getAttribute("href")||""; if(/^(?:https?:|mailto:|tel:|whatsapp:|#)/i.test(raw))return;
     if(!a.dataset.wtLanguageBase)a.dataset.wtLanguageBase=a.getAttribute("href");
     try{
      var link=new URL(a.dataset.wtLanguageBase,location.href);
