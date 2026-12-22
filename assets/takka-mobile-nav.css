@@ -299,3 +299,11 @@
 }
 html[dir="rtl"] .wt-navbar #wasfa-translate .wt-panel{left:0!important;right:auto!important}
 html[dir="ltr"] .wt-navbar #wasfa-translate .wt-panel{right:0!important;left:auto!important}
+
+/* CLS reserve: navbar is JS-injected (63px measured mobile+desktop);
+   reserve its exact space before injection so content does not jump.
+   Placeholder disappears once body.wt-has-navbar is set. */
+body:not(.wt-has-navbar)::before{
+  content:"";display:block;height:63px;background:#180c04;
+}
+@media print{body:not(.wt-has-navbar)::before{display:none}}
