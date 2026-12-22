@@ -909,7 +909,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal d1" data-tags="chicken" data-publish="2026-12-21T12:00:00+03:00" data-kitchen="world" data-search="أجنحة البافلو بافلو دجاج حار أمريكي أجنحة صوص حار زبدة كرفس">
         <a class="thumb" href="https://www.youtube.com/watch?v=GAD6to0mMR8" target="_top" rel="noopener" aria-label="شاهد فيديو أجنحة البافلو">
-          <picture><source type="image/webp" srcset="recipes/images/buffalo-wings.webp"><img src="recipes/images/buffalo-wings.jpg" alt="أجنحة بافلو حارة لامعة مع صوص وكرفس" width="720" height="540" loading="lazy" decoding="async" /></picture>
+          <img src="recipes/images/buffalo-wings.jpg" alt="أجنحة بافلو حارة لامعة مع صوص وكرفس" width="720" height="540" loading="lazy" decoding="async" />
           <span class="kitchen">مطبخ أمريكي</span>
           <span class="status">قريباً · 21 ديسمبر</span>
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
@@ -2045,7 +2045,7 @@ var latest=null;
 SCHED.forEach(function(s){if(now>=s.t)latest=s;});
 if(latest){
   var heroImage=document.querySelector(".hero-arch img");
-  if(heroImage){heroImage.src=(latest.slug==="buffalo-wings"?"recipes/images/buffalo-wings.webp":latest.img);heroImage.alt=latest.name+" — أحدث وصفة من وصفة وتكة";}
+  if(heroImage){heroImage.src=latest.img;heroImage.alt=latest.name+" — أحدث وصفة من وصفة وتكة";}
   document.querySelectorAll(".mb-watch").forEach(function(a){
     a.href="https://www.youtube.com/watch?v="+latest.video;
     a.setAttribute("aria-label","شاهد أحدث وصفة: "+latest.name);
