@@ -798,10 +798,11 @@ menuBtn.addEventListener('click',function(){
   dictWaiters.push(cb);
   if(dictState==="loading")return;
   dictState="loading";
-  var early=document.querySelector('script[src*="takka-dict.js"]');
-  if(early&&!window.WT_TRANSLATIONS){early.addEventListener("load",function(){translations=window.WT_TRANSLATIONS||{};dictState=window.WT_TRANSLATIONS?"ready":"idle";var w=dictWaiters;dictWaiters=[];w.forEach(function(f){f(dictState==="ready");});});early.addEventListener("error",function(){dictState="idle";var w=dictWaiters;dictWaiters=[];w.forEach(function(f){f(false);});});return;}
+  // Always create a fresh loader when the dictionary is unavailable.
+  // A previous async early-loader may already have fired its error event;
+  // listening to that old element would leave the English switch waiting forever.
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261222aj"):"assets/takka-dict.js?v=20261222aj";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261222ak"):"assets/takka-dict.js?v=20261222ak";
   var s=document.createElement("script");s.src=src;s.async=true;
   s.onload=function(){translations=window.WT_TRANSLATIONS||{};dictState=window.WT_TRANSLATIONS?"ready":"idle";var w=dictWaiters;dictWaiters=[];w.forEach(function(f){f(dictState==="ready");});};
   s.onerror=function(){dictState="idle";var w=dictWaiters;dictWaiters=[];w.forEach(function(f){f(false);});};
