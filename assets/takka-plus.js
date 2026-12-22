@@ -1101,6 +1101,7 @@ menuBtn.addEventListener('click',function(){
   });
  }
  function setLanguage(toEnglish,userInitiated){
+  console.log("[WT-LANG] setLanguage:start",toEnglish,english,hasReadyDict());
   desiredEnglish=!!toEnglish;
   if(toEnglish&&!hasReadyDict()){
    var globeBtn=document.querySelector("#wasfa-translate .wt-globe");if(globeBtn)globeBtn.setAttribute("aria-busy","true");
@@ -1117,7 +1118,7 @@ menuBtn.addEventListener('click',function(){
   }
   var nextLanguage=!!toEnglish;
   english=nextLanguage;document.documentElement.classList.remove("wt-en-pending");document.documentElement.lang=english?"en":"ar";document.documentElement.dir=english?"ltr":"rtl";
-  document.body.classList.toggle("wt-english",english);translateTree(document.body,english);translateAttributes(document.head,english);syncBrandAccessibility(english);syncCopyright(english);
+  document.body.classList.toggle("wt-english",english);var wtStart=performance.now();console.log("[WT-LANG] translate:start",english,document.querySelectorAll("*").length);translateTree(document.body,english);console.log("[WT-LANG] translate:end",performance.now()-wtStart);translateAttributes(document.head,english);syncBrandAccessibility(english);syncCopyright(english);
    if(location.pathname.toLowerCase().endsWith("/garlic-sauce.html")){var recipeHeading=document.querySelector("main h1");if(recipeHeading&&recipeHeading.firstChild&&recipeHeading.firstChild.nodeType===3){var headingNode=recipeHeading.firstChild,headingArabic="طريقة عمل صوص الثوم",headingEnglish="Creamy Garlic Sauce",headingOutput=english?headingEnglish:headingArabic;var headingState=originals.get(headingNode)||{source:headingArabic,last:headingNode.nodeValue};headingState.source=headingArabic;headingState.last=headingOutput;originals.set(headingNode,headingState);headingNode.nodeValue=headingOutput;}}
   var ratingBox=document.querySelector(".rating-box"),ratingWidget=document.getElementById("tiklocker-rating-widget");
   [ratingBox,ratingWidget].forEach(function(el){if(el){el.setAttribute("lang",english?"en":"ar");el.setAttribute("dir",english?"ltr":"rtl");}});
@@ -1161,7 +1162,7 @@ menuBtn.addEventListener('click',function(){
   document.head.appendChild(style);
   var panel=old.querySelector(".wt-panel"),toggle=old.querySelector(".wt-globe");
   if(!supportedPage){document.documentElement.lang="ar";document.documentElement.dir="rtl";document.documentElement.classList.remove("wt-en-pending");document.body.classList.remove("wt-english");toggle.disabled=true;toggle.setAttribute("aria-disabled","true");toggle.title="الترجمة الإنجليزية غير متاحة في الصفحة دي";reflectLanguageInUrl("ar");}
-  toggle.addEventListener("pointerenter",function(){ensureDictionary(function(){});});toggle.addEventListener("focus",function(){ensureDictionary(function(){});});toggle.addEventListener("click",function(){if(!supportedPage&&!english)return;panel.hidden=true;toggle.setAttribute("aria-expanded","false");setLanguage(!((desiredEnglish!==null)?desiredEnglish:english),true);});
+  toggle.addEventListener("pointerenter",function(){console.log("[WT-LANG] prefetch",dictState,hasReadyDict());ensureDictionary(function(){});});toggle.addEventListener("focus",function(){console.log("[WT-LANG] focus",dictState,hasReadyDict());ensureDictionary(function(){});});toggle.addEventListener("click",function(){console.log("[WT-LANG] click:start",english,desiredEnglish,hasReadyDict());if(!supportedPage&&!english)return;panel.hidden=true;toggle.setAttribute("aria-expanded","false");setLanguage(!((desiredEnglish!==null)?desiredEnglish:english),true);console.log("[WT-LANG] click:end",english,desiredEnglish);});
   old.querySelector(".wt-en").addEventListener("click",function(){if(!supportedPage)return;panel.hidden=true;toggle.setAttribute("aria-expanded","false");setLanguage(true,true);});
   old.querySelector(".wt-ar").addEventListener("click",function(){panel.hidden=true;toggle.setAttribute("aria-expanded","false");setLanguage(false,true);});
   document.addEventListener("click",function(e){if(!old.contains(e.target)){panel.hidden=true;toggle.setAttribute("aria-expanded","false");}});
