@@ -403,3 +403,52 @@ main:has(>.recipe-en):has(>.ing-sec):not(:has(>article#ar)):has(>.wt-recipe-acti
 @media(min-width:761px){
   main:has(>.recipe-en):has(>.ing-sec):not(:has(>article#ar)):not(:has(>.wt-recipe-actions))>h1:not(.lang-ar)::after{height:163px}
 }
+
+
+/* Targeted top-control repair for the two legacy recipe pages.
+   This file loads after takka-plus.css, so these are the final authoritative rules. */
+body.wt-recipe-controls-fix .wt-navbar-inner{
+  width:min(1160px,calc(100% - 1rem))!important;
+  min-height:62px;box-sizing:border-box;gap:6px!important;
+}
+body.wt-recipe-controls-fix .wt-nav-brand{
+  flex:0 1 auto!important;min-width:0!important;
+  font-size:clamp(.94rem,4vw,1.12rem)!important;
+  white-space:nowrap!important;
+}
+body.wt-recipe-controls-fix .wt-nav-actions{
+  display:flex!important;flex:0 0 auto!important;align-items:center!important;
+  justify-content:flex-end!important;gap:6px!important;min-width:0!important;
+}
+body.wt-recipe-controls-fix .wt-theme-btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:5px!important;min-width:44px!important;min-height:44px!important;
+  padding:8px 10px!important;box-sizing:border-box!important;
+  line-height:1.2!important;white-space:nowrap!important;flex:0 0 auto!important;
+}
+body.wt-recipe-controls-fix .wt-theme-btn .wt-theme-icon{
+  display:inline-block!important;flex:0 0 auto!important;line-height:1!important;
+}
+body.wt-recipe-controls-fix .wt-theme-btn .wt-theme-label{
+  display:inline!important;visibility:visible!important;opacity:1!important;
+  white-space:nowrap!important;line-height:1.2!important;
+}
+body.wt-recipe-controls-fix .wt-navbar #wasfa-translate{
+  display:inline-flex!important;position:relative!important;flex:0 0 auto!important;
+  width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;
+}
+body.wt-recipe-controls-fix .wt-navbar #wasfa-translate .wt-globe{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:44px!important;min-height:44px!important;padding:8px 10px!important;
+  box-sizing:border-box!important;line-height:1.2!important;white-space:nowrap!important;
+}
+body.wt-recipe-controls-fix .wt-navbar #wasfa-translate .wt-panel{
+  max-width:calc(100vw - 24px)!important;box-sizing:border-box!important;
+}
+@media(max-width:360px){
+  body.wt-recipe-controls-fix .wt-navbar-inner{width:calc(100% - 12px)!important}
+  body.wt-recipe-controls-fix .wt-nav-brand{font-size:.9rem!important}
+  body.wt-recipe-controls-fix .wt-nav-actions{gap:4px!important}
+  body.wt-recipe-controls-fix .wt-theme-btn{padding-inline:7px!important}
+  body.wt-recipe-controls-fix .wt-navbar #wasfa-translate .wt-globe{padding-inline:7px!important}
+}
