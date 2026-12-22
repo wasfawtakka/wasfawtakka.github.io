@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<link rel="stylesheet" href="assets/takka-plus.css?v=20261221final1">
+<link rel="stylesheet" href="assets/takka-plus.css?v=20261222x">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "أدوات التكة", "url": "https://wasfawtakka.github.io/tools.html", "inLanguage": "ar"}</script>
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#171008;color:#f5ead2;line-height:1.9}
 a{color:#e8b84b}header,main,footer{max-width:860px;margin:auto;padding:20px}
@@ -31,61 +31,83 @@ h1{font-size:2rem;line-height:1.4;margin:.4em 0}.meta{color:#c9a86a}
 section{background:#211609;border:1px solid #3a2a12;border-radius:14px;padding:18px 24px;margin:18px 0}
 h2{color:#e8b84b}li{margin:.35em 0}.tip{border-inline-start:4px solid #e8b84b;padding-inline-start:14px}
 .plat-nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;justify-content:center;margin:1rem 0}.plat-nav a{font-weight:700}
-footer{text-align:center;color:#c9a86a}input,select{font-family:inherit;font-size:1rem;padding:10px 14px;border-radius:10px;border:1px solid #e8b84b;background:#171008;color:#f5ead2}
+footer{text-align:center;color:#c9a86a}input,select{font-family:inherit;font-size:1rem;padding:10px 14px;border-radius:10px;border:1px solid #e8b84b;background:#171008;color:#f5ead2}.tool-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end;margin:12px 0}.tool-field{display:flex;flex-direction:column;gap:7px;min-width:0;font-weight:700;line-height:1.6}.tool-field input,.tool-field select{width:100%;min-width:0;max-width:100%}.tool-input-row{display:flex;align-items:center;gap:8px;min-width:0}.tool-input-row input{flex:1 1 auto}.tool-input-row span{white-space:nowrap;color:#f1dfbd}@media(max-width:480px){.tool-controls{grid-template-columns:minmax(0,1fr);gap:12px}.tool-field{width:100%}}
 table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;padding:8px;text-align:right}th{color:#e8b84b}
 .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#171008;border:1px solid #3a2a12;border-radius:12px;padding:16px}
 @media print{.btns,.plat-nav{display:none!important}body{background:#fff;color:#111}section{background:#fff;border-color:#ccc}h1,h2{color:#111}}</style>
+<link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261222x">
+<script src="assets/takka-mobile-nav.js?v=20261222x" defer></script>
 </head>
-<body>
+<body class="wt-dark-page">
 <header><div class="top"><a class="brand" href="./">وصفة <b>وتكة</b></a><a href="./">كل الوصفات ←</a></div></header>
 <main>
 <h1>أدوات التكة</h1><p class="meta">حاسبة بدائل مقاسة، وتحويل فرن لقلاية هوائية، وأكواب لجرام.</p>
 <section><h2>حاسبة البدائل</h2>
-<p><label>المكون الناقص <select id="subSel"></select></label>
-<label>الكمية <input id="subQty" type="number" value="1" min="0" step="0.25" style="width:6em"></label>
-<span id="subUnit"></span></p>
+<div class="tool-controls"><label class="tool-field">المكون الناقص<select id="subSel"></select></label><label class="tool-field">الكمية<span class="tool-input-row"><input id="subQty" type="number" value="1" min="0.25" max="1000" step="0.25" inputmode="decimal"><span id="subUnit"></span></span></label></div>
 <p class="tip" id="subOut" aria-live="polite"></p></section>
 <section><h2>من الفرن للقلاية الهوائية</h2>
-<p><label>حرارة الفرن بالدرجة <input id="afTemp" type="number" value="200" style="width:6em"></label>
-<label>الوقت بالدقيقة <input id="afTime" type="number" value="30" style="width:6em"></label></p>
+<div class="tool-controls"><label class="tool-field">حرارة الفرن بالدرجة (°م)<input id="afTemp" type="number" value="200" min="80" max="250" step="1"></label><label class="tool-field">الوقت بالدقيقة<input id="afTime" type="number" value="30" min="1" max="300" step="1"></label></div>
 <p class="tip" id="afOut" aria-live="polite"></p>
 <p>مفيش تحويل ثابت يناسب كل الأكلات والقلايات. النتيجة الحسابية مجرد نقطة بداية تقريبية؛ ابدأ بفحص الأكل بدري، وراقب اللون والنضج، وقلّب أو رجّ السلة عند الحاجة. استخدم ميزان حرارة للطعام عند الحاجة للتأكد من وصوله لدرجة الأمان المناسبة.</p></section>
 <section><h2>أكواب لجرام</h2>
-<p><label>المكون <select id="cupSel"></select></label>
-<label>أكواب <input id="cupQty" type="number" value="1" min="0" step="0.25" style="width:6em"></label></p>
+<div class="tool-controls"><label class="tool-field">المكون<select id="cupSel"></select></label><label class="tool-field">أكواب<input id="cupQty" type="number" value="1" min="0.25" max="1000" step="0.25" inputmode="decimal"></label></div>
 <p class="tip" id="cupOut" aria-live="polite"></p></section>
 <div class="btns"><a class="btn" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في يوتيوب</a><a class="btn alt" href="./">شوف الوصفات</a></div>
 <nav class="plat-nav" aria-label="تابع وصفة وتكة على كل المنصات"><a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">تيليجرام</a>
     <a href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24" rel="noopener">قناة واتساب</a><a href="https://x.com/wasfawtakka" target="_top" rel="noopener"><bdi>X</bdi></a><a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener"><bdi>Pinterest</bdi></a></nav>
 </main>
-<footer><p>وصفات مكتوبة بالمقادير وخطوات واضحة، وفيديو جديد كل يوم.</p><p>صلوا على النبي ﷺ</p><p>© 2026 وصفة وتكة — جميع الحقوق محفوظة.</p><p class="foot-links"><a href="about.html">من نحن</a> <a href="contact.html">تواصل معنا</a> <a href="privacy.html">سياسة الخصوصية</a> <a href="winter-soups.html">شوربات شتوية</a> <a href="quick-dinner.html">عشاء سريع</a> <a href="budget-recipes.html">وصفات اقتصادية</a></p>
+<footer><p>وصفات مكتوبة بالمقادير وخطوات واضحة، وفيديو جديد كل يوم.</p><p>صلوا على النبي ﷺ</p><p>© 2026 وصفة وتكة — جميع الحقوق محفوظة.</p><p class="foot-links"><a href="about.html">من نحن</a> · <a href="contact.html">تواصل معنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="winter-soups.html">شوربات شتوية</a> · <a href="quick-dinner.html">عشاء سريع</a> · <a href="budget-recipes.html">وصفات اقتصادية</a></p>
 </footer>
-<script src="assets/takka-plus.js?v=20261221final1" defer></script>
+<script src="assets/takka-plus.js?v=20261222x" defer></script>
 <script>
 var SUBS=[
- {name:'لبن رائب',unit:'كوب',make:function(q){return 'بديل '+q+' كوب لبن رائب: '+(q)+' كوب حليب ناقص '+q+' ملعقة كبيرة، وزوّد '+q+' ملعقة كبيرة عصير ليمون أو خل، وسيبه 5–10 دقائق لحد ما يروب خفيف.';},warn:'بيشتغل في الكيك والتتبيلات، والقوام أخف سنة من اللبن الرائب الأصلي.'},
- {name:'بيضة',unit:'بيضة',make:function(q){return 'بديل '+q+' بيضة في المخبوزات: '+(q*0.25)+' كوب زبادي أو '+(q*0.5)+' موزة مهروسة.';},warn:'للكيك والمخبوزات بس، مش للأومليت ولا للكاسترد.'},
- {name:'زبدة',unit:'كوب',make:function(q){return 'بديل '+q+' كوب زبدة في الكيك: '+(q*0.75)+' كوب زيت نباتي.';},warn:'القوام هيبقى أطرى والطعم أخف، ومينفعش في البسكويت اللي محتاج زبدة ساقعة.'},
- {name:'سكر بني',unit:'كوب',make:function(q){return 'بديل '+q+' كوب سكر بني: '+q+' كوب سكر أبيض + '+q+' ملعقة كبيرة عسل أسود أو دبس تمر.';},warn:'قلّبهم كويس لحد ما اللون يتوحد.'},
- {name:'كريمة طبخ',unit:'كوب',make:function(q){return 'بديل '+q+' كوب كريمة: '+(q*0.75)+' كوب حليب + '+(q*0.25)+' كوب زبدة سايحة.';},warn:'القوام أخف، فزوّد ملعقة نشا لو الصوص محتاج يتقل.'},
- {name:'جبن كريمي',unit:'كوب',make:function(q){return 'بديل '+q+' كوب جبن كريمي: جبن مثلثات أو قشطة بنفس الكمية تقريباً.';},warn:'في التشيز كيك القوام هيبقى أنعم، فبرّد وقت أطول.'},
- {name:'خميرة طازجة',unit:'جرام',make:function(q){return q+' جرام خميرة طازجة = '+(q/3).toFixed(1)+' جرام خميرة فورية تقريباً.';},warn:'الخميرة الفورية بتتخلط مع الدقيق على طول من غير تفعيل.'},
- {name:'نشا',unit:'ملعقة كبيرة',make:function(q){return 'بديل '+q+' ملعقة نشا للتتقيل: '+(q*2)+' ملعقة دقيق.';},warn:'الدقيق بيخلي الصوص معكّر شوية وطعمه بيبان لو ما استواش.'}
+ {name:'لبن رائب',unit:'كوب',make:function(q){var n=fmtQty(q);return 'بديل '+n+' كوب لبن رائب: '+n+' كوب حليب ناقص '+n+' ملعقة كبيرة، وزوّد '+n+' ملعقة كبيرة عصير ليمون أو خل، وسيبه 5–10 دقائق لحد ما يروب خفيف.';},warn:'مناسب غالباً للكيك والتتبيلات؛ أضف الحمض للحليب واتركه 5–10 دقائق قبل الاستخدام.'},
+ {name:'بيضة',unit:'بيضة',make:function(q){return 'بديل '+fmtQty(q)+' بيضة في المخبوزات: '+fmtQty(q*0.25)+' كوب زبادي أو '+fmtQty(q*0.5)+' موزة مهروسة.';},warn:'للكيك والمخبوزات بس، مش للأومليت ولا للكاسترد.'},
+ {name:'زبدة',unit:'كوب',make:function(q){return 'بديل '+fmtQty(q)+' كوب زبدة في الكيك: '+fmtQty(q*0.75)+' كوب زيت نباتي.';},warn:'للكيك وبعض المخبوزات فقط؛ النتيجة تختلف في البسكويت والعجين الذي يعتمد على تماسك الزبدة.'},
+ {name:'سكر بني',unit:'كوب',make:function(q){return 'بديل '+fmtQty(q)+' كوب سكر بني: '+fmtQty(q)+' كوب سكر أبيض + '+fmtQty(q)+' ملعقة كبيرة عسل أسود أو دبس تمر.';},warn:'قلّبهم كويس لحد ما اللون يتوحد.'},
+ {name:'كريمة طبخ',unit:'كوب',make:function(q){return 'بديل '+fmtQty(q)+' كوب كريمة: '+fmtQty(q*0.75)+' كوب حليب + '+fmtQty(q*0.25)+' كوب زبدة سايحة.';},warn:'بديل تقريبي للطبخ فقط؛ الخليط لا يخفق مثل الكريمة ولا يناسب كل الحلويات.'},
+ {name:'جبن كريمي',unit:'كوب',make:function(q){return 'بديل '+fmtQty(q)+' كوب جبن كريمي: جبن مثلثات أو قشطة بنفس الكمية تقريباً.';},warn:'بديل تقريبي حسب الوصفة؛ الطعم والملمس والملوحة قد تختلف، ومش مضمون للتشيز كيك.'},
+ {name:'خميرة طازجة',unit:'جرام',make:function(q){return fmtQty(q)+' جرام خميرة طازجة = '+fmtQty(q/3)+' جرام خميرة فورية تقريباً.';},warn:'الخميرة الفورية بتتخلط مع الدقيق على طول من غير تفعيل.'},
+ {name:'نشا',unit:'ملعقة كبيرة',make:function(q){return 'بديل '+fmtQty(q)+' ملعقة نشا للتتقيل: '+fmtQty(q*2)+' ملعقة دقيق.';},warn:'الدقيق بيخلي الصوص معكّر شوية وطعمه بيبان لو ما استواش.'}
+];
+var SUBS_EN=[
+ {name:'Buttermilk',unit:'cup',make:function(q){return 'For '+fmtQty(q)+' cup buttermilk: use '+fmtQty(q)+' cup milk minus '+fmtQty(q)+' tbsp, then add '+fmtQty(q)+' tbsp lemon juice or vinegar. Rest 5–10 minutes.';},warn:'Best for cakes and marinades. Let the milk thicken for 5–10 minutes before using.'},
+ {name:'Egg',unit:'egg',make:function(q){return 'Egg substitute for baking: '+fmtQty(q*0.25)+' cup yogurt or '+fmtQty(q*0.5)+' mashed banana per '+fmtQty(q)+' egg.';},warn:'For cakes and baked goods only; not suitable for omelettes or custards.'},
+ {name:'Butter',unit:'cup',make:function(q){return 'For '+fmtQty(q)+' cup butter in cakes, use about '+fmtQty(q*0.75)+' cup vegetable oil.';},warn:'Best for cakes and some baked goods. Cookies and doughs that rely on solid butter may turn out differently.'},
+ {name:'Brown sugar',unit:'cup',make:function(q){return 'For '+fmtQty(q)+' cup brown sugar, mix '+fmtQty(q)+' cup white sugar with '+fmtQty(q)+' tbsp molasses or date syrup.';},warn:'Mix until the colour is evenly combined.'},
+ {name:'Cooking cream',unit:'cup',make:function(q){return 'For '+fmtQty(q)+' cup cooking cream, combine '+fmtQty(q*0.75)+' cup milk with '+fmtQty(q*0.25)+' cup melted butter.';},warn:'An approximate cooking substitute. It will not whip like cream and is not suitable for every dessert.'},
+ {name:'Cream cheese',unit:'cup',make:function(q){return 'Use about '+fmtQty(q)+' cup processed cheese triangles or cream (qashta) as a substitute.';},warn:'An approximate, recipe-dependent substitute; flavour, texture and saltiness differ. Not recommended as a guaranteed cheesecake substitute.'},
+ {name:'Fresh yeast',unit:'g',make:function(q){return fmtQty(q)+' g fresh yeast ≈ '+fmtQty(q/3)+' g instant yeast.';},warn:'Mix instant yeast directly with the flour; no activation is needed.'},
+ {name:'Cornstarch',unit:'tbsp',make:function(q){return 'To replace '+fmtQty(q)+' tbsp cornstarch, use '+fmtQty(q*2)+' tbsp flour.';},warn:'Flour may make the sauce cloudy and can taste raw if not cooked thoroughly.'}
 ];
 var sel=document.getElementById('subSel');
 SUBS.forEach(function(s,i){var o=document.createElement('option');o.value=i;o.textContent=s.name;sel.appendChild(o);});
-function updSub(){var s=SUBS[sel.value],q=parseFloat(document.getElementById('subQty').value)||0;
- document.getElementById('subUnit').textContent=s.unit;
- document.getElementById('subOut').textContent=s.make(q)+' '+s.warn;}
+function fmtQty(n){return Number(n.toFixed(2)).toString();}
+function updSub(){var s=SUBS[Number(sel.value)],input=document.getElementById('subQty'),q=Number(input.value),unit=document.getElementById('subUnit'),out=document.getElementById('subOut');
+ unit.textContent=document.documentElement.lang==='en'?SUBS_EN[Number(sel.value)].unit:s.unit;
+ var en=document.documentElement.lang==='en';
+ if(input.value.trim()===''||!Number.isFinite(q)||q<0.25||q>1000){out.textContent=en?'Enter a quantity from 0.25 to 1,000.':'أدخل كمية من 0.25 إلى 1000 عشان نحسب البديل بشكل صحيح.';return;}
+ var result=en?SUBS_EN[Number(sel.value)].make(q):s.make(q);
+ out.textContent=result+' '+(en?SUBS_EN[Number(sel.value)].warn:s.warn);}
 sel.onchange=updSub;document.getElementById('subQty').oninput=updSub;updSub();
-function updAf(){var t=parseFloat(document.getElementById('afTemp').value)||0,m=parseFloat(document.getElementById('afTime').value)||0;
- document.getElementById('afOut').textContent='كنقطة بداية تجريبية فقط: جرّب حرارة أقل بنحو 10–20 درجة مئوية من الفرن، وابدأ فحص النضج قبل انتهاء الوقت الأصلي. لا تعتمد على وقت محسوب ثابت؛ السمك والكمية ونوع الجهاز بيغيّروا النتيجة.';}
+function updAf(){var tempInput=document.getElementById('afTemp'),timeInput=document.getElementById('afTime'),t=Number(tempInput.value),m=Number(timeInput.value),out=document.getElementById('afOut');
+ var en=document.documentElement.lang==='en';
+ if(tempInput.value.trim()===''||timeInput.value.trim()===''||!Number.isFinite(t)||!Number.isFinite(m)||t<80||t>250||m<1||m>300){out.textContent=en?'Enter an oven temperature from 80 to 250°C and a cooking time from 1 to 300 minutes.':'أدخل حرارة فرن من 80 إلى 250°م، ووقتًا من 1 إلى 300 دقيقة.';return;}
+ var airTemp=Math.round(t-20),airTime=Math.max(1,Math.round(m*.8));
+ out.textContent=en?'Air-fryer starting estimate: '+airTemp+'°C for about '+airTime+' minutes (20°C lower and 20% less time). Check the food early; adjust for food type, thickness, quantity and appliance. Verify doneness and a safe internal temperature when needed.':'تقدير مبدئي للقلاية الهوائية: '+airTemp+'°م لمدة نحو '+airTime+' دقيقة (خفض الحرارة 20°م والوقت 20%). ابدأ فحص الطعام قبل انتهاء الوقت المحسوب؛ وقد يحتاج تعديلًا حسب نوع الطعام والسُمك والكمية والجهاز. تأكد من النضج ودرجة الأمان الداخلية عند الحاجة.';}
 document.getElementById('afTemp').oninput=updAf;document.getElementById('afTime').oninput=updAf;updAf();
 var CUPS={'دقيق':120,'سكر أبيض':200,'أرز':185,'زبدة':227,'كاكاو':100,'شوفان':90,'سميد':167,'حليب بودرة':100};
+var CUPS_EN={'دقيق':'Flour','سكر أبيض':'White sugar','أرز':'Rice','زبدة':'Butter','كاكاو':'Cocoa','شوفان':'Oats','سميد':'Semolina','حليب بودرة':'Powdered milk'};
 var cs=document.getElementById('cupSel');
 Object.keys(CUPS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;cs.appendChild(o);});
-function updCup(){var q=parseFloat(document.getElementById('cupQty').value)||0;
- document.getElementById('cupOut').textContent=q+' كوب '+cs.value+' = '+Math.round(q*CUPS[cs.value])+' جرام تقريباً.';}
+function syncToolOptionLanguage(){var en=document.documentElement.lang==='en';Array.prototype.forEach.call(sel.options,function(o){o.textContent=en?SUBS_EN[Number(o.value)].name:SUBS[Number(o.value)].name;});Array.prototype.forEach.call(cs.options,function(o){o.textContent=en?CUPS_EN[o.value]:o.value;});updSub();updAf();updCup();}
+window.addEventListener('wt:language-changed',syncToolOptionLanguage);
+new MutationObserver(syncToolOptionLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+syncToolOptionLanguage();
+function updCup(){var input=document.getElementById('cupQty'),q=Number(input.value),out=document.getElementById('cupOut');
+ var en=document.documentElement.lang==='en';
+ if(input.value.trim()===''||!Number.isFinite(q)||q<0.25||q>1000){out.textContent=en?'Enter a cup quantity from 0.25 to 1,000.':'أدخل كمية أكواب من 0.25 إلى 1000 عشان نحسب الوزن بشكل صحيح.';return;}
+ out.textContent=en?fmtQty(q)+' cup(s) of '+CUPS_EN[cs.value]+' ≈ '+Math.round(q*CUPS[cs.value])+' g. Approximate weight; results vary with the ingredient and how the cup is filled.':fmtQty(q)+' كوب '+cs.value+' = '+Math.round(q*CUPS[cs.value])+' جرام تقريباً. الوزن تقريبي وقد يختلف حسب نوع المكون وطريقة ملء الكوب.';}
 cs.onchange=updCup;document.getElementById('cupQty').oninput=updCup;updCup();
 </script>
 </body>
