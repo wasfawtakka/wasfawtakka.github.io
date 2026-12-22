@@ -24,6 +24,8 @@
 - [فيلي تشيز ستيك](https://wasfawtakka.github.io/recipes/philly-cheesesteak.html)
 - [صيادية السمك على طريقة الساحل السعودي](https://wasfawtakka.github.io/recipes/sayadiya-fish-rice.html)
 - [المطبق الحجازي باللحم والكراث والبيض](https://wasfawtakka.github.io/recipes/hijazi-mutabbaq.html)
+- [الأرز الحساوي الأصلي باللحم](https://wasfawtakka.github.io/recipes/hasawi-rice-meat.html)
+- [الكنافة النابلسية بالجبنة](https://wasfawtakka.github.io/recipes/kunafa-nabulsi-cheese.html)
 
 ## أقسام الموقع
 
