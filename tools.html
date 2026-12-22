@@ -63,14 +63,14 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;
 <script src="assets/takka-plus.js?v=20261221w" defer></script>
 <script>
 var SUBS=[
- {name:'لبن رائب',unit:'كوب',make:function(q){return 'بديل '+q+' كوب لبن رائب: '+(q)+' كوب حليب ناقص '+q+' ملعقة كبيرة، وزوّد '+q+' ملعقة كبيرة عصير ليمون أو خل، وسيبه 5–10 دقائق لحد ما يروب خفيف.';},warn:'بيشتغل في الكيك والتتبيلات، والقوام أخف سنة من اللبن الرائب الأصلي.'},
- {name:'بيضة',unit:'بيضة',make:function(q){return 'بديل '+q+' بيضة في المخبوزات: '+(q*0.25)+' كوب زبادي أو '+(q*0.5)+' موزة مهروسة.';},warn:'للكيك والمخبوزات بس، مش للأومليت ولا للكاسترد.'},
- {name:'زبدة',unit:'كوب',make:function(q){return 'بديل '+q+' كوب زبدة في الكيك: '+(q*0.75)+' كوب زيت نباتي.';},warn:'القوام هيبقى أطرى والطعم أخف، ومينفعش في البسكويت اللي محتاج زبدة ساقعة.'},
- {name:'سكر بني',unit:'كوب',make:function(q){return 'بديل '+q+' كوب سكر بني: '+q+' كوب سكر أبيض + '+q+' ملعقة كبيرة عسل أسود أو دبس تمر.';},warn:'قلّبهم كويس لحد ما اللون يتوحد.'},
- {name:'كريمة طبخ',unit:'كوب',make:function(q){return 'بديل '+q+' كوب كريمة: '+(q*0.75)+' كوب حليب + '+(q*0.25)+' كوب زبدة سايحة.';},warn:'القوام أخف، فزوّد ملعقة نشا لو الصوص محتاج يتقل.'},
- {name:'جبن كريمي',unit:'كوب',make:function(q){return 'بديل '+q+' كوب جبن كريمي: جبن مثلثات أو قشطة بنفس الكمية تقريباً.';},warn:'في التشيز كيك القوام هيبقى أنعم، فبرّد وقت أطول.'},
- {name:'خميرة طازجة',unit:'جرام',make:function(q){return q+' جرام خميرة طازجة = '+(q/3).toFixed(1)+' جرام خميرة فورية تقريباً.';},warn:'الخميرة الفورية بتتخلط مع الدقيق على طول من غير تفعيل.'},
- {name:'نشا',unit:'ملعقة كبيرة',make:function(q){return 'بديل '+q+' ملعقة نشا للتتقيل: '+(q*2)+' ملعقة دقيق.';},warn:'الدقيق بيخلي الصوص معكّر شوية وطعمه بيبان لو ما استواش.'}
+ {name:'لبن رائب',unit:'كوب',make:function(q){var n=fmtQty(q);return 'بديل '+n+' كوب لبن رائب: '+n+' كوب حليب ناقص '+n+' ملعقة كبيرة، وزوّد '+n+' ملعقة كبيرة عصير ليمون أو خل، وسيبه 5–10 دقائق لحد ما يروب خفيف.';},warn:'مناسب غالباً للكيك والتتبيلات؛ أضف الحمض للحليب واتركه 5–10 دقائق قبل الاستخدام.'},
+ {name:'بيضة',unit:'بيضة',make:function(q){return 'بديل '+fmtQty(q)+' بيضة في المخبوزات: '+fmtQty(q*0.25)+' كوب زبادي أو '+fmtQty(q*0.5)+' موزة مهروسة.';},warn:'للكيك والمخبوزات بس، مش للأومليت ولا للكاسترد.'},
+ {name:'زبدة',unit:'كوب',make:function(q){return 'بديل '+fmtQty(q)+' كوب زبدة في الكيك: '+fmtQty(q*0.75)+' كوب زيت نباتي.';},warn:'للكيك وبعض المخبوزات فقط؛ النتيجة تختلف في البسكويت والعجين الذي يعتمد على تماسك الزبدة.'},
+ {name:'سكر بني',unit:'كوب',make:function(q){return 'بديل '+fmtQty(q)+' كوب سكر بني: '+fmtQty(q)+' كوب سكر أبيض + '+fmtQty(q)+' ملعقة كبيرة عسل أسود أو دبس تمر.';},warn:'قلّبهم كويس لحد ما اللون يتوحد.'},
+ {name:'كريمة طبخ',unit:'كوب',make:function(q){return 'بديل '+fmtQty(q)+' كوب كريمة: '+fmtQty(q*0.75)+' كوب حليب + '+fmtQty(q*0.25)+' كوب زبدة سايحة.';},warn:'بديل تقريبي للطبخ فقط؛ الخليط لا يخفق مثل الكريمة ولا يناسب كل الحلويات.'},
+ {name:'جبن كريمي',unit:'كوب',make:function(q){return 'بديل '+fmtQty(q)+' كوب جبن كريمي: جبن مثلثات أو قشطة بنفس الكمية تقريباً.';},warn:'بديل تقريبي حسب الوصفة؛ الطعم والملمس والملوحة قد تختلف، ومش مضمون للتشيز كيك.'},
+ {name:'خميرة طازجة',unit:'جرام',make:function(q){return fmtQty(q)+' جرام خميرة طازجة = '+fmtQty(q/3)+' جرام خميرة فورية تقريباً.';},warn:'الخميرة الفورية بتتخلط مع الدقيق على طول من غير تفعيل.'},
+ {name:'نشا',unit:'ملعقة كبيرة',make:function(q){return 'بديل '+fmtQty(q)+' ملعقة نشا للتتقيل: '+fmtQty(q*2)+' ملعقة دقيق.';},warn:'الدقيق بيخلي الصوص معكّر شوية وطعمه بيبان لو ما استواش.'}
 ];
 var sel=document.getElementById('subSel');
 SUBS.forEach(function(s,i){var o=document.createElement('option');o.value=i;o.textContent=s.name;sel.appendChild(o);});
@@ -91,7 +91,7 @@ var cs=document.getElementById('cupSel');
 Object.keys(CUPS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;cs.appendChild(o);});
 function updCup(){var input=document.getElementById('cupQty'),q=Number(input.value),out=document.getElementById('cupOut');
  if(input.value.trim()===''||!Number.isFinite(q)||q<=0||q>1000){out.textContent='أدخل كمية أكواب أكبر من صفر، وبحد أقصى 1000، عشان نحسب الوزن بشكل صحيح.';return;}
- out.textContent=fmtQty(q)+' كوب '+cs.value+' = '+Math.round(q*CUPS[cs.value])+' جرام تقريباً.';}
+ out.textContent=fmtQty(q)+' كوب '+cs.value+' = '+Math.round(q*CUPS[cs.value])+' جرام تقريباً. الوزن تقريبي وقد يختلف حسب نوع المكون وطريقة ملء الكوب.';}
 cs.onchange=updCup;document.getElementById('cupQty').oninput=updCup;updCup();
 </script>
 </body>
