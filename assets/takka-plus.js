@@ -792,35 +792,39 @@ menuBtn.addEventListener('click',function(){
 (function(){
  "use strict";
  var translations=(window.WT_TRANSLATIONS&&Object.keys(window.WT_TRANSLATIONS).length)?window.WT_TRANSLATIONS:{};
- var dictState=Object.keys(translations).length?"ready":"idle",dictWaiters=[];
+ var dictState=Object.keys(translations).length?"ready":"idle",dictWaiters=[],dictAttempts=0,DICT_MAX_ATTEMPTS=3;
  function hasReadyDict(){return !!(window.WT_TRANSLATIONS&&typeof window.WT_TRANSLATIONS==="object"&&Object.keys(window.WT_TRANSLATIONS).length);}
  function finishDictLoad(ok){
   if(ok&&hasReadyDict()){translations=window.WT_TRANSLATIONS;if(typeof translatePhrase==="function")translatePhrase._skeletons=null;dictState="ready";}
   else dictState="idle";
   var w=dictWaiters;dictWaiters=[];w.forEach(function(f){try{f(dictState==="ready");}catch(e){}});
  }
- function ensureDictionary(cb){
+ function ensureDictionary(cb,manual){
   if(hasReadyDict()){translations=window.WT_TRANSLATIONS;if(typeof translatePhrase==="function")translatePhrase._skeletons=null;dictState="ready";cb(true);return;}
+  if(manual)dictAttempts=0;
+  if(dictAttempts>=DICT_MAX_ATTEMPTS){cb(false);return;}
   dictWaiters.push(cb);
   if(dictState==="loading")return;
   dictState="loading";
   var early=document.querySelector('script[src*="takka-dict.js"]');
   if(early&&!early.dataset.wtDictDone&&!early.dataset.wtDictError){
+   dictAttempts++;
    var settledEarly=false;
    var earlyTimer=setTimeout(function(){
     if(settledEarly)return;settledEarly=true;
     if(hasReadyDict()){finishDictLoad(true);return;}
     early.dataset.wtDictError="1";if(early.parentNode)early.parentNode.removeChild(early);
-    dictState="idle";ensureDictionary(function(){});
+    dictState="idle";if(dictAttempts<DICT_MAX_ATTEMPTS)ensureDictionary(function(){});else finishDictLoad(false);
    },3500);
    early.addEventListener("load",function(){if(settledEarly)return;settledEarly=true;clearTimeout(earlyTimer);early.dataset.wtDictDone="1";finishDictLoad(hasReadyDict());},{once:true});
-   early.addEventListener("error",function(){if(settledEarly)return;settledEarly=true;clearTimeout(earlyTimer);early.dataset.wtDictError="1";if(early.parentNode)early.parentNode.removeChild(early);dictState="idle";ensureDictionary(function(){});},{once:true});
+   early.addEventListener("error",function(){if(settledEarly)return;settledEarly=true;clearTimeout(earlyTimer);early.dataset.wtDictError="1";if(early.parentNode)early.parentNode.removeChild(early);dictState="idle";if(dictAttempts<DICT_MAX_ATTEMPTS)ensureDictionary(function(){});else finishDictLoad(false);},{once:true});
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
   var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261222ak"):"assets/takka-dict.js?v=20261222ak";
+  dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
-  var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictState="idle";ensureDictionary(function(){});},6000);
+  var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictState="idle";if(dictAttempts<DICT_MAX_ATTEMPTS)ensureDictionary(function(){});else finishDictLoad(false);},6000);
   s.onload=function(){if(settled)return;settled=true;clearTimeout(timer);s.dataset.wtDictDone="1";finishDictLoad(hasReadyDict());};
   s.onerror=function(){if(settled)return;settled=true;clearTimeout(timer);s.dataset.wtDictError="1";if(s.parentNode)s.parentNode.removeChild(s);finishDictLoad(false);};
   document.head.appendChild(s);
@@ -1105,7 +1109,7 @@ menuBtn.addEventListener('click',function(){
     var st=document.querySelector("#wasfa-translate .wt-status");
     if(st)st.textContent="تعذر تحميل الترجمة الإنجليزية. حاول مرة أخرى.";
     document.documentElement.lang="ar";document.documentElement.dir="rtl";syncLanguageButton(false);
-   });
+   },userInitiated);
    return;
   }
   var nextLanguage=!!toEnglish;
@@ -1153,6 +1157,7 @@ menuBtn.addEventListener('click',function(){
   style.textContent='#wasfa-translate{position:relative;display:block;width:auto;max-width:100%;margin:10px;box-sizing:border-box;z-index:50;direction:rtl;box-sizing:border-box}#wasfa-translate .wt-globe{min-height:42px;border:1px solid #c9a227;border-radius:999px;background:#171008;color:#f5e6b8;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer}#wasfa-translate .wt-panel{position:static;width:min(420px,100%);margin-top:8px;padding:14px;border:1px solid #c9a227;border-radius:14px;background:#1a1408;color:#f5e6b8;box-sizing:border-box;z-index:10030;box-shadow:0 12px 32px #0005}#wasfa-translate .wt-heading{font-weight:800;margin:0 0 8px}#wasfa-translate .wt-hint,#wasfa-translate .wt-status{font-size:13px;line-height:1.7;margin:8px 0;overflow-wrap:anywhere}#wasfa-translate .wt-languages{display:flex;gap:8px}#wasfa-translate .wt-language{flex:1;min-height:40px;border:1px solid #c9a227;border-radius:9px;background:#2b1c0b;color:#fff0cf;font:inherit;font-weight:800;cursor:pointer}#wasfa-translate .wt-language:disabled{opacity:.45;cursor:not-allowed}html[lang="en"] body,html[lang="en"] main,html[lang="en"] header,html[lang="en"] footer{direction:ltr!important;text-align:left!important}html[lang="en"] .rating-box{direction:ltr!important;text-align:left!important}html[lang="ar"] .rating-box{direction:rtl!important;text-align:right!important}html[lang="en"] .meta,html[lang="en"] .tip,html[lang="en"] .ing-sec,html[lang="en"] main section{direction:ltr!important;text-align:left!important}html[lang="en"] .btns,html[lang="en"] .recipe-actions,html[lang="en"] .plat-nav{direction:ltr!important}html[lang="en"] #wasfa-translate{direction:ltr!important}html[lang="en"] #wasfa-translate .wt-panel{text-align:left}html[lang="en"] ul,html[lang="en"] ol{padding-inline-start:1.5rem!important;padding-inline-end:0!important}@media(max-width:760px){#wasfa-translate{position:relative;top:auto;left:auto;width:auto;margin:10px;z-index:50}}#wasfa-translate .wt-globe{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;padding:9px 17px;border:1px solid rgba(255,211,92,.85);background:linear-gradient(145deg,#2b1c0b,#171008);color:#ffe7a6;box-shadow:0 5px 18px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08);font-size:.94rem;letter-spacing:.01em;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}#wasfa-translate .wt-globe:hover{transform:translateY(-1px);border-color:#ffe08a;box-shadow:0 8px 22px rgba(0,0,0,.3),0 0 0 3px rgba(232,184,75,.12)}#wasfa-translate .wt-globe:active{transform:scale(.98)}#wasfa-translate .wt-globe:focus-visible,#wasfa-translate .wt-language:focus-visible{outline:3px solid #ffd35c;outline-offset:3px}#wasfa-translate .wt-panel{border-color:rgba(255,211,92,.72);border-radius:18px;background:linear-gradient(155deg,#2a1b0b,#171008);box-shadow:0 16px 38px rgba(0,0,0,.38);backdrop-filter:blur(12px)}#wasfa-translate .wt-heading{font-size:1rem;color:#ffe08a}#wasfa-translate .wt-language{min-height:44px;border-radius:12px;background:#211609;border-color:rgba(232,184,75,.5);transition:background .18s ease,border-color .18s ease,transform .18s ease}#wasfa-translate .wt-language:hover:not(:disabled){border-color:#ffd35c;transform:translateY(-1px)}html[lang="en"] #wasfa-translate .wt-en,html[lang="ar"] #wasfa-translate .wt-ar{background:linear-gradient(135deg,#f3c75d,#d99a27);border-color:#ffe08a;color:#241605;box-shadow:0 3px 10px rgba(232,184,75,.2)}@media(prefers-reduced-motion:reduce){#wasfa-translate .wt-globe,#wasfa-translate .wt-language{transition:none}#wasfa-translate .wt-globe:hover,#wasfa-translate .wt-language:hover{transform:none}}.wt-brand-visual{display:inline-flex;align-items:baseline;gap:.38em}';
   document.head.appendChild(style);
   var panel=old.querySelector(".wt-panel"),toggle=old.querySelector(".wt-globe");
+  if(!supportedPage){document.documentElement.lang="ar";document.documentElement.dir="rtl";document.documentElement.classList.remove("wt-en-pending");document.body.classList.remove("wt-english");toggle.disabled=true;toggle.setAttribute("aria-disabled","true");toggle.title="الترجمة الإنجليزية غير متاحة في الصفحة دي";reflectLanguageInUrl("ar");}
   toggle.addEventListener("pointerenter",function(){ensureDictionary(function(){});});toggle.addEventListener("focus",function(){ensureDictionary(function(){});});toggle.addEventListener("click",function(){if(!supportedPage&&!english)return;panel.hidden=true;toggle.setAttribute("aria-expanded","false");setLanguage(!((desiredEnglish!==null)?desiredEnglish:english),true);});
   old.querySelector(".wt-en").addEventListener("click",function(){if(!supportedPage)return;panel.hidden=true;toggle.setAttribute("aria-expanded","false");setLanguage(true,true);});
   old.querySelector(".wt-ar").addEventListener("click",function(){panel.hidden=true;toggle.setAttribute("aria-expanded","false");setLanguage(false,true);});
