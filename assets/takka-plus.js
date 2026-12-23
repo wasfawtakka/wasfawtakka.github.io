@@ -85,6 +85,29 @@ function remix(kind){
 panel.querySelectorAll('[data-remix]').forEach(function(b){b.addEventListener('click',function(){remix(b.dataset.remix);});});
 /* قراءة صوتية عربية */
 var speakBtn=panel.querySelector('#tpSpeak'),stopBtn=panel.querySelector('#tpStop');
+(function(){
+  function enNow(){return (document.documentElement.lang||'').toLowerCase().indexOf('en')===0;}
+  function setDisabled(off){
+    speakBtn.disabled=off;speakBtn.setAttribute('aria-disabled',off?'true':'false');
+    if(off)note.textContent=enNow()?'Listening is not available in this browser — no matching voice was found. Try another browser.':'الاستماع مش متاح في المتصفح ده — مفيش صوت مناسب. جرّب متصفح تاني.';
+  }
+  function checkVoices(){
+    if(!('speechSynthesis' in window)){setDisabled(true);return;}
+    var vs=speechSynthesis.getVoices();
+    if(!vs.length)return false;
+    var want=enNow()?'en':'ar';
+    setDisabled(!vs.some(function(v){return v.lang&&v.lang.toLowerCase().indexOf(want)===0;}));
+    return true;
+  }
+  if(!checkVoices()){
+    var waited=0;
+    if('speechSynthesis' in window){
+      speechSynthesis.onvoiceschanged=function(){checkVoices();};
+      var iv=setInterval(function(){waited+=500;if(checkVoices()||waited>=3000){clearInterval(iv);if(!speechSynthesis.getVoices().length)setDisabled(true);}},500);
+    }
+  }
+  window.addEventListener('wt:language-changed',function(){setTimeout(checkVoices,50);});
+})();
 speakBtn.addEventListener('click',function(){
   var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
   if(!('speechSynthesis' in window)){note.textContent=en?'This browser does not support speech. Try another browser.':'المتصفح ده مش بيدعم القراءة الصوتية، جرّب متصفح تاني.';return;}
@@ -547,7 +570,7 @@ menuBtn.addEventListener('click',function(){
  if(!keys[slug])return;
  var comments=document.getElementById("disqus_thread"); if(comments){var sec=comments.closest("section"); comments=sec||comments;}
  var box=document.createElement("section");box.className="rating-box";box.lang=document.documentElement.lang||"ar";box.dir=document.documentElement.dir||"rtl";
- box.innerHTML="<h2>قيّم الوصفة ⭐</h2><p>جربتها؟ اديها نجوم وقولنا رأيك في التعليقات تحت.</p><p class=\"rating-loading\" aria-live=\"polite\">جاري تحميل التقييم…</p><div id=\"tiklocker-rating-widget\"></div>";
+ var _en=document.documentElement.lang==="en";box.innerHTML=_en?"<h2>Rate this recipe ⭐</h2><p>Tried it? Give it a star rating and share your thoughts in the comments below.</p><p class=\"rating-loading\" aria-live=\"polite\">Loading ratings…</p><div id=\"tiklocker-rating-widget\"></div>":"<h2>قيّم الوصفة ⭐</h2><p>جربتها؟ اديها نجوم وقولنا رأيك في التعليقات تحت.</p><p class=\"rating-loading\" aria-live=\"polite\">جاري تحميل التقييم…</p><div id=\"tiklocker-rating-widget\"></div>";
  if(comments&&comments.parentNode)comments.parentNode.insertBefore(box,comments);else document.body.appendChild(box);
  var sc=document.createElement("script");
  sc.src="https://tiklocker.com/embed/rating-widget.js";
@@ -556,7 +579,7 @@ menuBtn.addEventListener('click',function(){
  var tries=0;var iv=setInterval(function(){tries++;
    var w=document.getElementById("tiklocker-rating-widget");
    if(w&&w.children.length){var rl=box.querySelector('.rating-loading');if(rl)rl.remove();if(w.parentNode!==box)box.appendChild(w);clearInterval(iv);}
-   if(tries>40){clearInterval(iv);var rl2=box.querySelector('.rating-loading');if(rl2)rl2.textContent=document.documentElement.lang==='en'?'Ratings are unavailable right now; tell us in the comments below.':'التقييم مش متاح دلوقتي؛ قولنا رأيك في التعليقات تحت.';}
+   if(tries>120){clearInterval(iv);var rl2=box.querySelector('.rating-loading');if(rl2)rl2.textContent=document.documentElement.lang==='en'?'Ratings are unavailable right now; tell us in the comments below.':'التقييم مش متاح دلوقتي؛ قولنا رأيك في التعليقات تحت.';}
  },500);
 })();
 
@@ -846,7 +869,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261223av"):"assets/takka-dict.js?v=20261223av";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261223ax"):"assets/takka-dict.js?v=20261223ax";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -861,7 +884,7 @@ menuBtn.addEventListener('click',function(){
   try{p=decodeURIComponent(p);}catch(e){}
   p=p.replace(/\/+$/,"");
   var file=p.split("/").pop()||"";
-  if(file==="404.html")return false;
+  /* 404 is translated like every other page (placeholder + footer included) */
   if(file===""||file==="index.html"||file==="recipes")return true;
   if(supported[file])return true;
   // Content-based fallback: never depend on base path / slug alone.
@@ -1005,11 +1028,13 @@ menuBtn.addEventListener('click',function(){
  function localizeRatingWidget(){
   var w=document.getElementById("tiklocker-rating-widget");if(!w)return;
   var map=english?{"كيف تقيّمنا؟":"How would you rate us?","شكراً لملاحظاتك!":"Thank you for your feedback!","المتوسط:":"Average:","تقييمات)":"votes)","مدعوم من":"Powered by"}:{"How would you rate us?":"كيف تقيّمنا؟","Thank you for your feedback!":"شكراً لملاحظاتك!","Average:":"المتوسط:","votes)":"تقييمات)","Powered by":"مدعوم من"};
+  var rl0=document.querySelector(".rating-box .rating-loading");if(rl0&&w.children.length)rl0.remove();
   var walker=document.createTreeWalker(w,NodeFilter.SHOW_TEXT),nodes=[],n;
   while(n=walker.nextNode())nodes.push(n);
   nodes.forEach(function(node){var out=node.nodeValue;Object.keys(map).forEach(function(k){out=out.split(k).join(map[k]);});
    if(!english){out=out.replace(/\bAverage\s*:/g,"المتوسط:").replace(/\bvotes\b/g,"تقييمات").replace(/Powered by/g,"مدعوم من").replace(/How would you rate us\?/g,"كيف تقيّمنا؟").replace(/Thank you for your feedback!/g,"شكراً لملاحظاتك!");}
    else{out=out.replace(/المتوسط\s*:/g,"Average:").replace(/تقييمات/g,"votes").replace(/مدعوم من/g,"Powered by").replace(/كيف تقيّمنا؟/g,"How would you rate us?").replace(/شكراً لملاحظاتك!/g,"Thank you for your feedback!");}
+   out=out.replace(/(المتوسط|Average)\s*:\s*0(?:\.0)?\s*\(\s*0\s*(تقييمات|votes)\)/g,english?"No ratings yet — be the first to rate":"لسه مفيش تقييمات — كن أول من يقيّم");
    if(node.nodeValue!==out)node.nodeValue=out;});
  }
   function translateTextNode(node,toEnglish){
@@ -1400,7 +1425,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   }
  }
  if(window.WT_TRANSLATIONS)migrate();
- else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261223av";s.onload=migrate;document.head.appendChild(s);}
+ else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261223ax";s.onload=migrate;document.head.appendChild(s);}
 })();
 
 /* Device-final: dedupe/sync shopping stores, count badge, English leftovers */

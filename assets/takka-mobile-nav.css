@@ -588,3 +588,10 @@ html[data-theme="dark"] body.wt-404{background:#171008!important;color:#f5ead2!i
 #menuPick input[type="checkbox"]{width:24px;height:24px;flex:0 0 auto}
 .timer-btn{min-height:44px}
 .rating-box{min-height:7rem}
+
+/* الشريط السفلي لا يحجب آخر المحتوى ولا الفوتر */
+@media(max-width:760px){
+  html{scroll-padding-bottom:calc(6.5rem + env(safe-area-inset-bottom,0px))}
+  body{padding-bottom:calc(6.5rem + env(safe-area-inset-bottom,0px))!important}
+  footer{padding-bottom:1rem}
+}
