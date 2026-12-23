@@ -1007,7 +1007,7 @@ menuBtn.addEventListener('click',function(){
   "▶ شاهد أحدث وصفة":"▶ Watch the latest recipe",
   "شاهد أحدث وصفة":"Watch the latest recipe",
   "✉ اشترك في القناة":"✉ Subscribe to the channel",
-  "اشترك في القناة":"Subscribe to the channel",
+  "اشترك في القناة":"Subscribe to the channel","تابعنا على إنستجرام":"Follow us on Instagram","تابعنا على المنصات":"Follow us on the platforms",
   "اشترك الآن":"Subscribe now",
   "شاهد أحدث وصفة واشترك في يوتيوب":"Watch the latest recipe and subscribe on YouTube",
   "شاهد أحدث وصفة: الكبة باللبن":"Watch the latest recipe: Kibbeh bil Laban",
@@ -1108,8 +1108,41 @@ menuBtn.addEventListener('click',function(){
   }
   return null;
  }
+ function ratingStars(w){
+  var els=Array.prototype.slice.call(w.querySelectorAll('button,[role="button"]'));
+  if(els.length<5){
+   var seen=[],svgs=w.querySelectorAll('svg');
+   svgs.forEach(function(sv){var host=sv.closest('button,[role="button"],a,span,div')||sv;if(seen.indexOf(host)===-1)seen.push(host);});
+   if(seen.length>=5)els=seen;
+  }
+  return els.slice(0,5);
+ }
+ function paintRatingChoice(w){
+  var choice=window.__wtRatingChoice||0;if(!choice)return;
+  ratingStars(w).forEach(function(el,i){
+   el.style.opacity=i<choice?'1':'.32';
+   el.style.filter=i<choice?'':'grayscale(1)';
+  });
+ }
  function localizeRatingWidget(){
   var w=document.getElementById("tiklocker-rating-widget");if(!w)return;
+  ratingStars(w).forEach(function(el,i){
+   var n=i+1;
+   var lbl=english?(n===1?'Rate 1 star':'Rate '+n+' stars'):(n===1?'قيّم بنجمة واحدة':n===2?'قيّم بنجمتين':'قيّم بـ'+n+' نجوم');
+   if(el.getAttribute('aria-label')!==lbl)el.setAttribute('aria-label',lbl);
+   if(el.getAttribute('title')!==lbl)el.setAttribute('title',lbl);
+   if(!el.dataset.wtRateBound){el.dataset.wtRateBound='1';el.addEventListener('click',function(){
+     window.__wtRatingChoice=n;
+     var box=document.querySelector('.rating-box');
+     if(box){var note=box.querySelector('.rating-confirm');
+       if(!note){note=document.createElement('p');note.className='rating-confirm';note.setAttribute('aria-live','polite');box.appendChild(note);}
+       note.textContent=english?('Your rating was recorded ✓ ('+(n===1?'1 star':n+' stars')+'). Thank you!'):('تم تسجيل تقييمك ✓ ('+(n===1?'نجمة واحدة':n===2?'نجمتان':n+' نجوم')+'). شكراً لك!');
+     }
+     setTimeout(function(){paintRatingChoice(w);},60);
+     setTimeout(function(){paintRatingChoice(w);},600);
+   });}
+  });
+  paintRatingChoice(w);
   var map=english?{"كيف تقيّمنا؟":"How would you rate us?","شكراً لملاحظاتك!":"Thank you for your feedback!","المتوسط:":"Average:","تقييمات)":"votes)","مدعوم من":"Powered by"}:{"How would you rate us?":"كيف تقيّمنا؟","Thank you for your feedback!":"شكراً لملاحظاتك!","Average:":"المتوسط:","votes)":"تقييمات)","Powered by":"مدعوم من"};
   var rl0=document.querySelector(".rating-box .rating-loading");if(rl0&&w.children.length)rl0.remove();
   var walker=document.createTreeWalker(w,NodeFilter.SHOW_TEXT),nodes=[],n;
@@ -1118,6 +1151,8 @@ menuBtn.addEventListener('click',function(){
    if(!english){out=out.replace(/\bAverage\s*:/g,"المتوسط:").replace(/\bvotes\b/g,"تقييمات").replace(/Powered by/g,"مدعوم من").replace(/How would you rate us\?/g,"كيف تقيّمنا؟").replace(/Thank you for your feedback!/g,"شكراً لملاحظاتك!");}
    else{out=out.replace(/المتوسط\s*:/g,"Average:").replace(/تقييمات/g,"votes").replace(/مدعوم من/g,"Powered by").replace(/كيف تقيّمنا؟/g,"How would you rate us?").replace(/شكراً لملاحظاتك!/g,"Thank you for your feedback!");}
    out=out.replace(/^\s*\.\.\.\s*$/g,english?'No ratings yet — be the first to rate':'لسه مفيش تقييمات — كن أول من يقيّم').replace(/(المتوسط|Average)?\s*:?\s*0\.0\s*(\(\s*0\s*(تقييمات|votes)\))?/g,english?"No ratings yet — be the first to rate":"لسه مفيش تقييمات — كن أول من يقيّم");
+   out=out.replace(/\b1 votes\b/g,'1 vote').replace(/\(\s*1\s*vote\s*\)/g,'(1 vote)')
+          .replace(/1\s*تقييمات/g,'تقييم واحد').replace(/\(\s*تقييم واحد\s*\)/g,'(تقييم واحد)');
    if(node.nodeValue!==out)node.nodeValue=out;});
  }
   function translateTextNode(node,toEnglish){
@@ -1367,7 +1402,7 @@ var M={
 "▶ شاهد أحدث وصفة":"▶ Watch the latest recipe",
 "شاهد أحدث وصفة":"Watch the latest recipe",
 "✉ اشترك في القناة":"✉ Subscribe to the channel",
-"اشترك في القناة":"Subscribe to the channel",
+"اشترك في القناة":"Subscribe to the channel","تابعنا على إنستجرام":"Follow us on Instagram","تابعنا على المنصات":"Follow us on the platforms",
 "اشترك الآن":"Subscribe now","شاهد أحدث وصفة واشترك في يوتيوب":"Watch the latest recipe and subscribe on YouTube","شاهد أحدث وصفة: الكبة باللبن":"Watch the latest recipe: Kibbeh bil Laban","الكبة باللبن":"Kibbeh bil Laban",
 "صلوا على النبي ﷺ واشتركوا ليصلكم جديد الوصفات":"Subscribe to get every new recipe"
 };
@@ -1677,3 +1712,43 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
 })();
 
 (function(){function done(){if(document.documentElement.lang==="en")document.documentElement.classList.remove("wt-en-loading");}window.addEventListener("wt:language-changed",function(){setTimeout(done,50)});setTimeout(done,1200);})();
+
+
+/* Notifications: stable enable/state control (never appears once then vanishes) */
+(function(){
+ if(document.querySelector('.wt-notify-btn'))return;
+ var en=document.documentElement.lang==='en';
+ var wrap=document.createElement('section');wrap.className='wt-notify';
+ wrap.style.cssText='max-width:860px;margin:1.2rem auto;padding:0 1rem;text-align:center';
+ var btn=document.createElement('button');btn.type='button';btn.className='jump-btn wt-notify-btn';
+ btn.style.cssText='min-height:48px;padding:10px 22px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer';
+ var status=document.createElement('p');status.className='wt-notify-status';status.setAttribute('aria-live','polite');
+ status.style.cssText='margin:.5rem 0 0;opacity:.85';
+ wrap.appendChild(btn);wrap.appendChild(status);
+ function paint(){
+  var supported=('Notification' in window);
+  var perm=supported?Notification.permission:'unsupported';
+  btn.disabled=!supported||perm==='denied';
+  btn.setAttribute('aria-pressed',perm==='granted'?'true':'false');
+  if(!supported){btn.textContent=en?'Notifications are not supported in this browser':'التنبيهات مش مدعومة في المتصفح ده';status.textContent=en?'Open the site in Chrome or Safari to enable notifications.':'افتح الموقع في كروم أو سفاري عشان تفعّل التنبيهات.';}
+  else if(perm==='granted'){btn.textContent=en?'Notifications enabled ✓':'التنبيهات مفعّلة ✓';status.textContent=en?'You will get a heads-up when new recipes land.':'هيوصلك تنبيه لما تنزل وصفات جديدة.';}
+  else if(perm==='denied'){btn.textContent=en?'Notifications are blocked in this browser':'التنبيهات محظورة من المتصفح';status.textContent=en?'Allow notifications for this site from your browser settings to turn them on.':'اسمح بالتنبيهات للموقع ده من إعدادات المتصفح عشان تشتغل.';}
+  else{btn.textContent=en?'Enable notifications':'فعّل التنبيهات';status.textContent=en?'Get a heads-up when new recipes land.':'هيوصلك تنبيه لما تنزل وصفات جديدة.';}
+ }
+ btn.addEventListener('click',function(){
+  if(!('Notification' in window))return;
+  if(Notification.permission==='granted'){paint();return;}
+  try{
+   var r=Notification.requestPermission(function(){paint();});
+   if(r&&r.then)r.then(paint).catch(paint);
+  }catch(e){paint();}
+ });
+ function mount(){
+  if(document.querySelector('.wt-notify-btn'))return;
+  var footer=document.querySelector('footer');
+  if(footer&&footer.parentNode)footer.parentNode.insertBefore(wrap,footer);
+  else document.body.appendChild(wrap);
+  paint();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+})();

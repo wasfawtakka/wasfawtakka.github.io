@@ -35,9 +35,9 @@ footer{text-align:center;color:#c9a86a}input,select{font-family:inherit;font-siz
 table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;padding:8px;text-align:right}th{color:#e8b84b}
 .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#171008;border:1px solid #3a2a12;border-radius:12px;padding:16px}
 @media print{.btns,.plat-nav{display:none!important}body{background:#fff;color:#111}section{background:#fff;border-color:#ccc}h1,h2{color:#111}}</style>
-<link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223bh">
-<script src="assets/takka-mobile-nav.js?v=20261223bh" defer></script>
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{visibility:hidden}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223bh";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223bh";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
+<link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223bi">
+<script src="assets/takka-mobile-nav.js?v=20261223bi" defer></script>
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{visibility:hidden}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223bi";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223bi";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
 <body class="wt-dark-page">
 <header><div class="top"><a class="brand" href="./">وصفة <b>وتكة</b></a><a href="./">كل الوصفات ←</a></div></header>
 <main>
@@ -47,7 +47,7 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;
 <div class="btns"><a class="btn" id="menuWa" target="_top" rel="noopener" href="#">شارك على واتساب</a>
 <button class="btn alt" id="menuCopy" type="button">انسخ رابط المنيو</button>
 <button class="btn alt" type="button" id="menuPrint" onclick="if(this.disabled)return;window.print()">اطبع المنيو</button><button class="btn alt" id="menuClear" type="button">امسح الاختيار</button><button class="btn alt" id="menuShop" type="button">ضيف مقادير المختار لقائمة المشتريات</button><a class="btn alt" href="shopping.html">قائمة المشتريات</a></div><p id="menuShopMsg" aria-live="polite"></p>
-<p><img id="menuQr" width="180" height="180" style="width:180px;height:180px;max-width:60vw" alt="رمز QR لرابط المنيو"></p>
+<p id="menuQrWrap"><canvas id="menuQr" width="180" height="180" style="width:180px;height:180px;max-width:60vw;background:#fff;border-radius:8px" role="img" aria-label="رمز QR لرابط المنيو"></canvas></p><p id="menuCopyMsg" aria-live="polite"></p>
 <p class="tip">امسح الـQR بالموبايل وهيفتح المنيو ده على طول.</p></section>
 <div class="btns"><a class="btn" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في يوتيوب</a><a class="btn alt" href="./">شوف الوصفات</a></div>
 <nav class="plat-nav" aria-label="تابع وصفة وتكة على كل المنصات"><a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">تيليجرام</a>
@@ -55,9 +55,12 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;
 </main>
 <footer><p>وصفات مكتوبة بالمقادير وخطوات واضحة، وتابع أحدث وصفاتنا.</p><p>صلوا على النبي ﷺ</p><p>© 2026 وصفة وتكة — جميع الحقوق محفوظة.</p><p class="foot-links"><a href="about.html">من نحن</a> · <a href="contact.html">تواصل معنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="winter-soups.html">شوربات شتوية</a> · <a href="quick-dinner.html">عشاء سريع</a> · <a href="budget-recipes.html">وصفات اقتصادية</a></p>
 </footer>
-<script src="assets/takka-plus.js?v=20261223bh" defer></script>
+<script src="assets/takka-plus.js?v=20261223bi" defer></script>
 <script>
 var CAT=[{"slug": "saleeg-taifi", "title": "السليق الطائفي"}, {"slug": "jareesh-najdi", "title": "الجريش النجدي"}, {"slug": "moroccan-pastilla", "title": "البسطيلة المغربية"}, {"slug": "kibbeh-bil-laban", "title": "الكبة باللبن"}, {"slug": "chicken-biryani", "title": "برياني الدجاج"}, {"slug": "salted-caramel-cheesecake", "title": "تشيز كيك الكراميل المملح"}, {"slug": "lentil-soup", "title": "شوربة العدس الأصفر"}, {"slug": "beef-onion-tagine", "title": "طاجن لحمة بالبصل"}, {"slug": "talbina", "title": "التلبينة النبوية"}, {"slug": "buffalo-wings", "title": "أجنحة البافلو"}, {"slug": "asian-beef-noodles", "title": "نودلز اللحم الآسيوية"}, {"slug": "chicken-maqluba", "title": "المقلوبة الملكية"}, {"slug": "chicken-quesadilla", "title": "كاساديا الدجاج"}, {"slug": "smash-burger", "title": "سماش برجر البيت"}, {"slug": "grilled-chicken-burger", "title": "برجر الدجاج المشوي"}, {"slug": "spinach-pasta", "title": "مكرونة بصوص السبانخ"}, {"slug": "crispy-chicken-burger", "title": "البرجر الكرسبي"}, {"slug": "philly-cheesesteak", "title": "فيلي تشيز ستيك"}, {"slug": "chicken-tandoori", "title": "دجاج تندوري"}, {"slug": "garlic-sauce", "title": "صوص الثوم"}, {"slug": "mango-sauce", "title": "صوص المانجو"}, {"slug": "bbq-garlic-sauce", "title": "صوص باربكيو بالثوم"}, {"slug": "coriander-mint-sauce", "title": "صوص الكزبرة والنعناع"}, {"slug": "sumac-sauce", "title": "صوص السماق"}, {"slug": "cheese-sauce", "title": "صوص الجبنة"}, {"slug": "shish-tawook", "title": "شيش طاووق"}, {"slug": "rotisserie-chicken", "title": "الدجاج الشواية"}, {"slug": "shish-kebab", "title": "شيش كباب"}, {"slug": "crispy-chicken-broast", "title": "دجاج بروست مقرمش"}, {"slug": "grilled-chicken-garlic-lemon", "title": "الدجاج المشوي بالثوم والليمون"}, {"slug": "haneeth-aseeri", "title": "الحنيذ العسيري"}, {"slug": "hasawi-rice-meat", "title": "الأرز الحساوي باللحم"}, {"slug": "hijazi-mutabbaq", "title": "المطبق الحجازي"}, {"slug": "kunafa-nabulsi-cheese", "title": "الكنافة النابلسية"}, {"slug": "lebanese-fattoush", "title": "الفتوش اللبناني"}, {"slug": "matazeez-najdi", "title": "المطازيز النجدية"}, {"slug": "moroccan-harira", "title": "الحريرة المغربية"}, {"slug": "potato-negresco", "title": "بطاطس النجريسكو"}, {"slug": "qursan-najdi", "title": "القرصان النجدي"}, {"slug": "sayadiya-fish-rice", "title": "صيادية السمك"}, {"slug": "iskender-kebab", "title": "إسكندر كباب التركي", "url": "https://youtube.com/shorts/xl1sbwvkVcI"}];
+var ENT_ALL={'saleeg-taifi':'Taifi Saleeg','jareesh-najdi':'Najdi Jareesh','moroccan-pastilla':'Moroccan Pastilla','kibbeh-bil-laban':'Kibbeh bil Laban','chicken-biryani':'Chicken Biryani','salted-caramel-cheesecake':'Salted Caramel Cheesecake','lentil-soup':'Yellow Lentil Soup','beef-onion-tagine':'Beef Onion Tagine','talbina':'Talbina','buffalo-wings':'Buffalo Wings','asian-beef-noodles':'Asian Beef Noodles','chicken-maqluba':'Royal Maqluba','chicken-quesadilla':'Chicken Quesadilla','smash-burger':'Smash Burger','grilled-chicken-burger':'Grilled Chicken Burger','spinach-pasta':'Spinach Pasta','crispy-chicken-burger':'Crispy Chicken Burger','philly-cheesesteak':'Philly Cheesesteak','garlic-sauce':'Garlic Sauce','mango-sauce':'Mango Sauce','bbq-garlic-sauce':'Smoky BBQ Garlic Sauce','coriander-mint-sauce':'Coriander Mint Sauce','sumac-sauce':'Sumac Sauce','cheese-sauce':'Cheese Sauce','shish-tawook':'Shish Tawook','rotisserie-chicken':'Rotisserie Chicken','shish-kebab':'Shish Kebab','crispy-chicken-broast':'Crispy Broast Chicken','grilled-chicken-garlic-lemon':'Grilled Chicken with Garlic and Lemon','haneeth-aseeri':'Aseeri Haneeth','hasawi-rice-meat':'Hasawi Rice with Meat','hijazi-mutabbaq':'Hijazi Mutabbaq','kunafa-nabulsi-cheese':'Nabulsi Kunafa','lebanese-fattoush':'Lebanese Fattoush','matazeez-najdi':'Najdi Matazeez','moroccan-harira':'Moroccan Harira','potato-negresco':'Potato Negresco','qursan-najdi':'Najdi Qursan','sayadiya-fish-rice':'Fish Sayadiya','iskender-kebab':'Turkish Iskender Kebab','chicken-tandoori':'Chicken Tandoori'};
+function isEN(){return document.documentElement.lang==='en';}
+function titleOf(c){return isEN()&&ENT_ALL[c.slug]?ENT_ALL[c.slug]:c.title;}
 var params=new URLSearchParams(location.search);
 var chosen=(params.get('menu')||'').split(',').filter(function(s){return CAT.some(function(c){return c.slug===s;});});
 if(!chosen.length){try{chosen=JSON.parse(localStorage.getItem('wt-menu')||'[]');}catch(e){chosen=[];}}
@@ -69,7 +72,7 @@ CAT.forEach(function(c){
  var label=document.createElement('label');label.style.display='block';label.style.padding='6px 0';
  var cb=document.createElement('input');cb.type='checkbox';cb.value=c.slug;cb.checked=chosen.indexOf(c.slug)>-1;
  cb.onchange=function(){chosen=Array.prototype.slice.call(pick.querySelectorAll('input:checked')).map(function(x){return x.value;});render();};
- label.appendChild(cb);var SOON={'chicken-quesadilla':['2026-12-24T12:00:00+03:00','24 ديسمبر'],'crispy-chicken-broast':['2026-12-25T20:00:00+03:00','25 ديسمبر'],'iskender-kebab':['2026-12-26T20:00:00+03:00','26 ديسمبر'],'sayadiya-fish-rice':['2026-12-27T20:00:00+03:00','27 ديسمبر']};window.__SOON=SOON;var soon=SOON[c.slug]&&Date.now()<new Date(SOON[c.slug][0]).getTime();var EN=document.documentElement.lang==='en';var ENT={'chicken-quesadilla':'Chicken Quesadilla','crispy-chicken-broast':'Crispy Broast Chicken','iskender-kebab':'Turkish Iskender Kebab','sayadiya-fish-rice':'Fish Sayadiya'};label.appendChild(document.createTextNode(' '+(EN&&ENT[c.slug]?ENT[c.slug]:c.title)+(soon?(EN?' — Video coming soon · '+SOON[c.slug][1].replace('ديسمبر','December')+(c.slug==='iskender-kebab'?'':' · Written recipe available'):' — الفيديو قريباً · '+SOON[c.slug][1]+(c.slug==='iskender-kebab'?'':' · الوصفة مكتوبة ومتاحة')):''))); if(c.slug==='iskender-kebab'&&soon){cb.disabled=true;label.style.opacity='.55';}
+ label.appendChild(cb);var SOON={'chicken-quesadilla':['2026-12-24T12:00:00+03:00','24 ديسمبر'],'crispy-chicken-broast':['2026-12-25T20:00:00+03:00','25 ديسمبر'],'iskender-kebab':['2026-12-26T20:00:00+03:00','26 ديسمبر'],'sayadiya-fish-rice':['2026-12-27T20:00:00+03:00','27 ديسمبر']};window.__SOON=SOON;var soon=SOON[c.slug]&&Date.now()<new Date(SOON[c.slug][0]).getTime();var EN=document.documentElement.lang==='en';var ENT={'chicken-quesadilla':'Chicken Quesadilla','crispy-chicken-broast':'Crispy Broast Chicken','iskender-kebab':'Turkish Iskender Kebab','sayadiya-fish-rice':'Fish Sayadiya'};label.appendChild(document.createTextNode(' '+titleOf(c)+(soon?(EN?' — Video coming soon · '+SOON[c.slug][1].replace('ديسمبر','December')+(c.slug==='iskender-kebab'?'':' · Written recipe available'):' — الفيديو قريباً · '+SOON[c.slug][1]+(c.slug==='iskender-kebab'?'':' · الوصفة مكتوبة ومتاحة')):''))); if(c.slug==='iskender-kebab'&&soon){cb.disabled=true;label.style.opacity='.55';}
  var grp=GROUPS[c.slug]||1; if(grp!==lastGroup){lastGroup=grp;var gh=document.createElement('h3');gh.className='menu-group';gh.textContent=document.documentElement.lang==='en'?(grp===3?'Soups':grp===4?'Salads':grp===5?'Desserts':grp===6?'Sauces':'Main dishes'):(grp===3?'شوربات':grp===4?'سلطات':grp===5?'حلويات':grp===6?'الصوصات':'أطباق رئيسية');pick.appendChild(gh);} label.dataset.group=grp;
  pick.appendChild(label);
 });
@@ -80,21 +83,21 @@ function render(){
  if(!chosen.length){ul.innerHTML='<li>لسه ما اخترتش حاجة، علّم على وصفات من فوق.</li>';}
  chosen.forEach(function(s){var c=CAT.filter(function(x){return x.slug===s;})[0];
   var li=document.createElement('li');
-  var SOON=window.__SOON||{};var EN2=document.documentElement.lang==='en';var ENT2={'chicken-quesadilla':'Chicken Quesadilla','crispy-chicken-broast':'Crispy Broast Chicken','iskender-kebab':'Turkish Iskender Kebab','sayadiya-fish-rice':'Fish Sayadiya'};li.innerHTML=(SOON[s]&&Date.now()<new Date(SOON[s][0]).getTime())?((EN2&&ENT2[s]?ENT2[s]:c.title)+(EN2?' — Coming soon · '+SOON[s][1].replace('ديسمبر','December'):' — قريباً · '+SOON[s][1])):'<a href="'+(c.url||('recipes/'+s+'.html'))+'">'+c.title+'</a>';ul.appendChild(li);});
- var titles=chosen.map(function(s){return CAT.filter(function(x){return x.slug===s;})[0].title;});
+  var SOON=window.__SOON||{};var EN2=document.documentElement.lang==='en';var ENT2={'chicken-quesadilla':'Chicken Quesadilla','crispy-chicken-broast':'Crispy Broast Chicken','iskender-kebab':'Turkish Iskender Kebab','sayadiya-fish-rice':'Fish Sayadiya'};li.innerHTML=(SOON[s]&&Date.now()<new Date(SOON[s][0]).getTime())?(titleOf(c)+(EN2?' — Coming soon · '+SOON[s][1].replace('ديسمبر','December'):' — قريباً · '+SOON[s][1])):'<a href="'+(c.url||('recipes/'+s+'.html'))+'">'+titleOf(c)+'</a>';ul.appendChild(li);});
+ var titles=chosen.map(function(s){return titleOf(CAT.filter(function(x){return x.slug===s;})[0]);});
  var empty=!chosen.length;['menuCopy','menuPrint','menuClear','menuShop'].forEach(function(id){var b=document.getElementById(id);if(b){b.disabled=empty;b.setAttribute('aria-disabled',empty?'true':'false');}});var wa=document.getElementById('menuWa');wa.setAttribute('aria-disabled',empty?'true':'false');wa.style.pointerEvents=empty?'none':'auto';wa.style.opacity=empty?'.45':'1';wa.tabIndex=empty?-1:0;
- document.getElementById('menuWa').href=empty?'#':'https://wa.me/?text='+encodeURIComponent('منيو وصفة وتكة: '+titles.join('، ')+' — '+menuUrl());
- document.getElementById('menuQr').src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(menuUrl());
+ document.getElementById('menuWa').href=empty?'#':'https://wa.me/?text='+encodeURIComponent(isEN()?('Wasfa w Takka menu: '+titles.join(', ')+' — '+menuUrl()):('منيو وصفة وتكة: '+titles.join('، ')+' — '+menuUrl()));
+ drawMenuQr(menuUrl());
  history.replaceState(null,'',menuUrl());
 }
 document.getElementById('menuCopy').onclick=function(){
  var b=this;
- function done(){b.textContent='اتنسخ ✓';setTimeout(function(){b.textContent='انسخ رابط المنيو';},2400);}
+ function done(){var en=isEN(),msg=document.getElementById('menuCopyMsg');b.textContent=en?'Copied ✓':'اتنسخ ✓';if(msg)msg.textContent=en?'Menu link copied ✓':'اتنسخ رابط المنيو ✓';setTimeout(function(){b.textContent=en?'Copy the menu link':'انسخ رابط المنيو';if(msg)msg.textContent='';},3000);}
  function fallback(){
   var field=document.createElement('textarea');field.value=menuUrl();field.setAttribute('readonly','');
   field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
-  try{if(document.execCommand('copy'))done();else b.textContent='انسخ الرابط يدويًا: '+menuUrl();}
-  catch(e){b.textContent='انسخ الرابط يدويًا: '+menuUrl();}
+  try{if(document.execCommand('copy'))done();else b.textContent=(isEN()?'Copy the link manually: ':'انسخ الرابط يدويًا: ')+menuUrl();}
+  catch(e){b.textContent=(isEN()?'Copy the link manually: ':'انسخ الرابط يدويًا: ')+menuUrl();}
   document.body.removeChild(field);
  }
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(menuUrl()).then(done).catch(fallback);}
@@ -108,6 +111,151 @@ if(menuSearch)menuSearch.addEventListener('input',function(){
  var nr=document.getElementById('menuNoResults');if(nr)nr.hidden=visible>0;
 });
 document.getElementById('menuClear').onclick=function(){chosen=[];pick.querySelectorAll('input:checked').forEach(function(x){x.checked=false;});try{localStorage.removeItem('wt-menu');}catch(e){}render();};
+/* Local QR generator (byte mode, error correction M) — no external service */
+function drawMenuQr(text){
+ var cv=document.getElementById('menuQr');if(!cv)return;
+ try{
+  var modules=wtQrModules(text),n=modules.length,ctx=cv.getContext('2d');
+  var quiet=4,scale=cv.width/(n+quiet*2);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle='#111';
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(modules[y][x])ctx.fillRect(Math.floor((x+quiet)*scale),Math.floor((y+quiet)*scale),Math.ceil(scale),Math.ceil(scale));
+  cv.style.display='';var w=document.getElementById('menuQrWrap');if(w)w.style.display='';
+ }catch(e){var wrap=document.getElementById('menuQrWrap');if(wrap)wrap.style.display='none';}
+}
+function wtQrModules(text){
+ var ECC_PER_BLOCK=[-1,10,16,26,18,24,16,18,22,22,26];
+ var NUM_BLOCKS=[-1,1,1,1,2,2,4,4,4,5,5];
+ var bytes=[];for(var i=0;i<text.length;i++){var c=text.charCodeAt(i);if(c<128)bytes.push(c);else if(c<2048){bytes.push(192|(c>>6),128|(c&63));}else{bytes.push(224|(c>>12),128|((c>>6)&63),128|(c&63));}}
+ function numRaw(v){var r=(16*v+128)*v+64;if(v>=2){var na=Math.floor(v/7)+2;r-=(25*na-10)*na-55;if(v>=7)r-=36;}return r;}
+ function capacity(v){return Math.floor(numRaw(v)/8)-ECC_PER_BLOCK[v]*NUM_BLOCKS[v];}
+ var ver=1;while(ver<=10&&(4+(ver<=9?8:16)+bytes.length*8)>capacity(ver)*8)ver++;
+ if(ver>10)throw new Error('too long');
+ var bb=[];
+ function pushBits(val,len){for(var i=len-1;i>=0;i--)bb.push((val>>>i)&1);}
+ pushBits(4,4);pushBits(bytes.length,ver<=9?8:16);
+ bytes.forEach(function(b){pushBits(b,8);});
+ var capBits=capacity(ver)*8;
+ pushBits(0,Math.min(4,capBits-bb.length));
+ while(bb.length%8)bb.push(0);
+ for(var pad=0xEC;bb.length<capBits;pad^=0xEC^0x11)pushBits(pad,8);
+ var data=[];for(var i2=0;i2<bb.length;i2+=8){var v2=0;for(var j=0;j<8;j++)v2=(v2<<1)|bb[i2+j];data.push(v2);}
+ /* split blocks + Reed-Solomon */
+ var numBlocks=NUM_BLOCKS[ver],eccLen=ECC_PER_BLOCK[ver];
+ var rawCodewords=Math.floor(numRaw(ver)/8);
+ var numShort=numBlocks-rawCodewords%numBlocks,shortLen=Math.floor(rawCodewords/numBlocks);
+ var blocks=[],k=0;
+ for(var bi=0;bi<numBlocks;bi++){
+   var datLen=shortLen-eccLen+(bi<numShort?0:1);
+   var block=data.slice(k,k+datLen);k+=datLen;
+   var ecc=wtRsEcc(block,eccLen);
+   blocks.push({data:block,ecc:ecc});
+ }
+ var result=[];
+ for(var i3=0;;i3++){var any=false;blocks.forEach(function(bl){if(i3<bl.data.length){result.push(bl.data[i3]);any=true;}});if(!any)break;}
+ for(var i4=0;i4<eccLen;i4++)blocks.forEach(function(bl){result.push(bl.ecc[i4]);});
+ return wtQrDraw(ver,result);
+}
+function wtRsEcc(data,eccLen){
+ var divisor=new Array(eccLen).fill(0);divisor[eccLen-1]=1;
+ var root=1;
+ for(var i=0;i<eccLen;i++){
+   for(var j=0;j<divisor.length;j++){
+     divisor[j]=wtGfMul(divisor[j],root);
+     if(j+1<divisor.length)divisor[j]^=divisor[j+1];
+   }
+   root=wtGfMul(root,2);
+ }
+ var rem=new Array(eccLen).fill(0);
+ data.forEach(function(b){
+   var factor=b^rem.shift();rem.push(0);
+   for(var j=0;j<eccLen;j++)rem[j]^=wtGfMul(divisor[j],factor);
+ });
+ return rem;
+}
+function wtGfMul(x,y){var z=0;for(var i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);if(((y>>>i)&1)!==0)z^=x;}return z&255;}
+function wtGfPow(x,p){var z=1;for(var i=0;i<p;i++)z=wtGfMul(z,x);return z;}
+function wtQrDraw(ver,data){
+ var size=ver*4+17,mod=[],fn=[];
+ for(var y=0;y<size;y++){mod.push(new Array(size).fill(false));fn.push(new Array(size).fill(false));}
+ function set(x,y,v){if(0<=x&&x<size&&0<=y&&y<size){mod[y][x]=v;fn[y][x]=true;}}
+ for(var i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0);}
+ function finder(x,y){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var d=Math.max(Math.abs(dx),Math.abs(dy));set(x+dx,y+dy,d!==2&&d!==4);}}
+ finder(3,3);finder(size-4,3);finder(3,size-4);
+ var align=[[],[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]][ver];
+ align.forEach(function(ay){align.forEach(function(ax){
+   if(!((ax===align[0]&&ay===align[0])||(ax===align[0]&&ay===align[align.length-1])||(ax===align[align.length-1]&&ay===align[0]))){
+     for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)set(ax+dx,ay+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);
+   }});});
+ for(var i2=0;i2<9;i2++){set(8,i2,true);set(i2,8,true);}
+ for(var i3=0;i3<8;i3++){set(size-1-i3,8,true);set(8,size-1-i3,true);}
+ set(8,size-8,true);
+ if(ver>=7){for(var i4=0;i4<18;i4++){var bit=wtVersionBit(ver,i4);set(Math.floor(i4/3),i4%3+size-11,bit);set(i4%3+size-11,Math.floor(i4/3),bit);}}
+ /* data placement with mask trial */
+ var best=null,bestScore=Infinity;
+ for(var mask=0;mask<8;mask++){
+   var m=mod.map(function(r){return r.slice();});
+   var bitIdx=0,total=data.length*8;
+   for(var right=size-1;right>=1;right-=2){
+     if(right===6)right=5;
+     for(var vert=0;vert<size;vert++){
+       for(var j=0;j<2;j++){
+         var x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;
+         if(!fn[y][x]){
+           var bit=false;
+           if(bitIdx<total)bit=((data[bitIdx>>>3]>>>(7-(bitIdx&7)))&1)!==0;
+           bitIdx++;
+           if(wtMaskBit(mask,x,y))bit=!bit;
+           m[y][x]=bit;
+         }
+       }
+     }
+   }
+   wtDrawFormat(m,size,mask);
+   var score=wtPenalty(m,size);
+   if(score<bestScore){bestScore=score;best=m;}
+ }
+ return best;
+}
+function wtVersionBit(ver,i){var rem=ver;for(var j=0;j<12;j++)rem=(rem<<1)^((rem>>>11)*0x1F25);var bits=(ver<<12)|rem;return ((bits>>>i)&1)!==0;}
+function wtDrawFormat(m,size,mask){
+ var dataFmt=mask; /* ECC level M format bits = 00 */
+ var rem=dataFmt;for(var i=0;i<10;i++)rem=(rem<<1)^((rem>>>9)*0x537);
+ var bits=((dataFmt<<10)|rem)^0x5412;
+ function bit(i){return ((bits>>>i)&1)!==0;}
+ for(var i2=0;i2<=5;i2++)m[i2][8]=bit(i2);
+ m[7][8]=bit(6);m[8][8]=bit(7);m[8][7]=bit(8);
+ for(var i3=9;i3<15;i3++)m[8][14-i3]=bit(i3);
+ for(var i4=0;i4<8;i4++)m[8][size-1-i4]=bit(i4);
+ for(var i5=8;i5<15;i5++)m[size-15+i5][8]=bit(i5);
+ m[size-8][8]=true;
+}
+function wtMaskBit(mask,x,y){
+ switch(mask){
+  case 0:return (x+y)%2===0;
+  case 1:return y%2===0;
+  case 2:return x%3===0;
+  case 3:return (x+y)%3===0;
+  case 4:return (Math.floor(y/2)+Math.floor(x/3))%2===0;
+  case 5:return (x*y)%2+(x*y)%3===0;
+  case 6:return ((x*y)%2+(x*y)%3)%2===0;
+  case 7:return ((x+y)%2+(x*y)%3)%2===0;
+ }
+ return false;
+}
+function wtPenalty(m,size){
+ var score=0,x,y;
+ for(y=0;y<size;y++){var run=1;for(x=1;x<size;x++){if(m[y][x]===m[y][x-1])run++;else{if(run>=5)score+=run-2;run=1;}}if(run>=5)score+=run-2;}
+ for(x=0;x<size;x++){var run2=1;for(y=1;y<size;y++){if(m[y][x]===m[y-1][x])run2++;else{if(run2>=5)score+=run2-2;run2=1;}}if(run2>=5)score+=run2-2;}
+ for(y=0;y<size-1;y++)for(x=0;x<size-1;x++)if(m[y][x]===m[y][x+1]&&m[y][x]===m[y+1][x]&&m[y][x]===m[y+1][x+1])score+=3;
+ function finderLike(row){var s=0;for(var i=0;i+7<=row.length;i++){var pat=[1,0,1,1,1,0,1],ok=true;for(var j=0;j<7;j++)if(!!row[i+j]!==!!pat[j])ok=false;if(ok){var before=i>=4&&!row[i-1]&&!row[i-2]&&!row[i-3]&&!row[i-4];var after=i+11<=row.length&&!row[i+7]&&!row[i+8]&&!row[i+9]&&!row[i+10];if(before||after)s+=40;}}return s;}
+ for(y=0;y<size;y++)score+=finderLike(m[y]);
+ for(x=0;x<size;x++){var col=[];for(y=0;y<size;y++)col.push(m[y][x]);score+=finderLike(col);}
+ var dark=0;m.forEach(function(r){r.forEach(function(c){if(c)dark++;});});
+ var total=size*size,per=dark*100/total;
+ score+=Math.floor(Math.abs(per-50)/5)*10;
+ return score;
+}
+
 render();
 </script>
 <script>
