@@ -117,3 +117,17 @@
 - [كول سلو أمريكي بالكرنب والجزر](https://wasfawtakka.github.io/recipes/american-coleslaw.html)
 - [سلطة نيسواز بالتونة والبطاطس والبيض](https://wasfawtakka.github.io/recipes/nicoise-tuna-potato-egg.html)
 - [سوم تام تايلاندية بالبابايا الخضراء والفول السوداني — نسخة مصرّحة بصوص الصويا الحلال](https://wasfawtakka.github.io/recipes/thai-som-tam.html)
+
+## المخللات
+
+- [المخللات](https://wasfawtakka.github.io/pickles.html)
+- [مخلل الخيار السريع](https://wasfawtakka.github.io/recipes/cucumber-pickles.html)
+- [مخلل اللفت الوردي](https://wasfawtakka.github.io/recipes/turnip-pickles.html)
+- [مخلل الجزر الحار](https://wasfawtakka.github.io/recipes/carrot-pickles.html)
+- [الباذنجان المخلل المحشي](https://wasfawtakka.github.io/recipes/eggplant-pickles.html)
+- [الزيتون الأخضر المخلل](https://wasfawtakka.github.io/recipes/green-olives.html)
+- [الليمون المخلل (المصيّر)](https://wasfawtakka.github.io/recipes/preserved-lemon.html)
+- [مخلل الفلفل الأخضر الحار](https://wasfawtakka.github.io/recipes/hot-pepper-pickles.html)
+- [مخلل القرنبيط بالكركم](https://wasfawtakka.github.io/recipes/cauliflower-pickles.html)
+- [البصل المخلل بالسماق](https://wasfawtakka.github.io/recipes/onion-pickles.html)
+- [الطرشي المشكل الأصفر](https://wasfawtakka.github.io/recipes/iraqi-turshi.html)
