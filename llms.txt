@@ -103,3 +103,17 @@
 - [الشاي المغربي بالنعناع](https://wasfawtakka.github.io/recipes/moroccan-tea.html)
 - [السحلب](https://wasfawtakka.github.io/recipes/sahlab.html)
 - [الشوكولاتة الساخنة بالبهارات](https://wasfawtakka.github.io/recipes/hot-chocolate.html)
+
+## السلطات
+
+- [السلطات](https://wasfawtakka.github.io/salads.html)
+- [تبولة لبنانية بالبقدونس والبرغل الناعم](https://wasfawtakka.github.io/recipes/tabbouleh.html)
+- [سلطة بلدي مصرية بالطماطم والخيار والبصل](https://wasfawtakka.github.io/recipes/egyptian-baladi-salad.html)
+- [خيار بلبن شامي بالنعناع المجفف والثوم](https://wasfawtakka.github.io/recipes/cucumber-yogurt.html)
+- [تكتوكة مغربية بالفلفل المشوي والطماطم](https://wasfawtakka.github.io/recipes/moroccan-taktouka.html)
+- [سلطة جرجير بالرمان والجوز وجبن الحلومي](https://wasfawtakka.github.io/recipes/arugula-pomegranate-walnut-halloumi.html)
+- [سلطة يونانية بالفيتا والزيتون](https://wasfawtakka.github.io/recipes/greek-feta-olive.html)
+- [سلطة سيزر بالدجاج المشوي](https://wasfawtakka.github.io/recipes/caesar-grilled-chicken.html)
+- [كول سلو أمريكي بالكرنب والجزر](https://wasfawtakka.github.io/recipes/american-coleslaw.html)
+- [سلطة نيسواز بالتونة والبطاطس والبيض](https://wasfawtakka.github.io/recipes/nicoise-tuna-potato-egg.html)
+- [سوم تام تايلاندية بالبابايا الخضراء والفول السوداني — نسخة مصرّحة بصوص الصويا الحلال](https://wasfawtakka.github.io/recipes/thai-som-tam.html)
