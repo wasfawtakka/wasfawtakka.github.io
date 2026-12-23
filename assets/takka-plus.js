@@ -454,7 +454,7 @@ menuBtn.addEventListener('click',function(){
     return t;
   }
   function applyScale(){
-    if(yieldEl)yieldEl.textContent=scaleServingsText(yieldBase);var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),servingNodes=[];while(walker.nextNode())servingNodes.push(walker.currentNode);servingNodes.forEach(function(n){if(!/(تكفي|يكفي|Serves|Makes|نحو\s+\d+\s*(?:جرام|جم|مل)|تصنع\s+\d+|\d+\s*(?:كيلو|kg))/.test(n.nodeValue))return;var el=n.parentElement;if(!el||/^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName)||el===yieldEl||el.closest(".ing-sec li,main ol li,.sim,a,[class*=similar],[class*=related]"))return;if(n.__wtServingsBase==null)n.__wtServingsBase=n.nodeValue;n.nodeValue=scaleServingsText(n.__wtServingsBase);});
+    if(yieldEl)yieldEl.textContent=scaleServingsText(yieldBase);var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),servingNodes=[];while(walker.nextNode())servingNodes.push(walker.currentNode);servingNodes.forEach(function(n){if(!/(تكفي|يكفي|Serves|Makes|نحو\s+\d+\s*(?:جرام|جم|مل)|تصنع\s+\d+|\d+\s*(?:كيلو|kg))/.test(n.nodeValue))return;var el=n.parentElement;if(!el||/^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName)||el===yieldEl||el.closest(".ing-sec li,main ol li,.sim,a,[class*=similar],[class*=related]"))return;if(n.__wtServingsBase==null)n.__wtServingsBase=n.nodeValue;var sv=scaleServingsText(n.__wtServingsBase);if(n.nodeValue!==sv)n.nodeValue=sv;});
     items.forEach(function(li){paintIngredient(li,scaleText(li.dataset.wtScaleBase||li.textContent,factor,false));});
     steps.forEach(function(li,i){var timers=Array.prototype.slice.call(li.querySelectorAll(".timer-btn"));li.textContent=scaleText(stepBases[i],factor,true);timers.forEach(function(timer){li.appendChild(timer);});});
   }
@@ -1195,21 +1195,23 @@ menuBtn.addEventListener('click',function(){
   var ratingText=w.textContent||"";
   if(/No ratings yet|No reviews yet|لسه مفيش تقييمات|لا تقييمات بعد/.test(ratingText)){
    nodes.forEach(function(node){
-    node.nodeValue=node.nodeValue
+    var cleaned=node.nodeValue
      .replace(/\(\s*0\s*(?:votes|تقييمات)\s*\)/g,"")
      .replace(/^\s*0\s*(?:votes|تقييمات)\s*$/g,"")
      .replace(/^\s*(?:Average:|المتوسط:)\s*$/g,"")
      .replace(/^\s*\(?\s*0\s*$/g,"")
+     .replace(/^\s*\(\s*$/g,"")
      .replace(/^\s*(?:votes?|تقييمات)\)?\s*$/g,"")
      .replace(/(?:Average:|المتوسط:)\s*(?=No ratings yet|No reviews yet|لسه مفيش تقييمات|لا تقييمات بعد)/g,"")
      .replace(/\s{2,}/g," ");
+    if(node.nodeValue!==cleaned)node.nodeValue=cleaned;
    });
   }
   // count and unit may be separate text nodes: "(1" + "votes)"
   for(var vi=0;vi<nodes.length;vi++){
    var prevText=vi>0?nodes[vi-1].nodeValue:'';
-   if(english&&/^\s*votes?\b/.test(nodes[vi].nodeValue)&&/(^|[^\d])1\s*$/.test(prevText)){nodes[vi-1].nodeValue=prevText.replace(/1\s*$/,'1 ');nodes[vi].nodeValue=nodes[vi].nodeValue.replace(/^\s*votes?\b/,'vote');}
-   if(!english&&/^\s*تقييمات\b/.test(nodes[vi].nodeValue)&&/(^|[^\d])1\s*$/.test(prevText)){nodes[vi-1].nodeValue=prevText.replace(/1\s*$/,'');nodes[vi].nodeValue=nodes[vi].nodeValue.replace(/^\s*تقييمات\b/,'تقييم واحد');}
+   if(english&&/^\s*votes?\b/.test(nodes[vi].nodeValue)&&/(^|[^\d])1\s*$/.test(prevText)){var pv=prevText.replace(/1\s*$/,'1 ');if(nodes[vi-1].nodeValue!==pv)nodes[vi-1].nodeValue=pv;var vv=nodes[vi].nodeValue.replace(/^\s*votes?\b/,'vote');if(nodes[vi].nodeValue!==vv)nodes[vi].nodeValue=vv;}
+   if(!english&&/^\s*تقييمات\b/.test(nodes[vi].nodeValue)&&/(^|[^\d])1\s*$/.test(prevText)){var pv2=prevText.replace(/1\s*$/,'');if(nodes[vi-1].nodeValue!==pv2)nodes[vi-1].nodeValue=pv2;var vv2=nodes[vi].nodeValue.replace(/^\s*تقييمات\b/,'تقييم واحد');if(nodes[vi].nodeValue!==vv2)nodes[vi].nodeValue=vv2;}
   }
  }
   function translateTextNode(node,toEnglish){
