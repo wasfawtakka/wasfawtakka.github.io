@@ -35,14 +35,14 @@ footer{text-align:center;color:#c9a86a}input,select{font-family:inherit;font-siz
 table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;padding:8px;text-align:right}th{color:#e8b84b}
 .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#171008;border:1px solid #3a2a12;border-radius:12px;padding:16px}
 @media print{.btns,.plat-nav{display:none!important}body{background:#fff;color:#111}section{background:#fff;border-color:#ccc}h1,h2{color:#111}}</style>
-<link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223av">
-<script src="assets/takka-mobile-nav.js?v=20261223av" defer></script>
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223av";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223av";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
+<link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223aw">
+<script src="assets/takka-mobile-nav.js?v=20261223aw" defer></script>
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223aw";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223aw";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
 <body class="wt-dark-page">
 <header><div class="top"><a class="brand" href="./">وصفة <b>وتكة</b></a><a href="./">كل الوصفات ←</a></div></header>
 <main>
 <h1>منيو وصفة وتكة</h1><p class="meta">اختار وصفاتك وشارك المنيو كله برابط واحد على واتساب، أو اطبعه وحط الـQR على الثلاجة.</p>
-<section><h2>اختار الوصفات</h2><p><a class="btn alt" href="weekly-menu.html">المنيو الأسبوعي</a> <a class="btn alt" href="sauces.html">الصوصات</a></p><div id="menuPick"></div></section>
+<section><h2>اختار الوصفات</h2><p><a class="btn alt" href="weekly-menu.html">المنيو الأسبوعي</a> <a class="btn alt" href="sauces.html">الصوصات</a></p><p><label class="sr-only" for="menuSearch">ابحث في المنيو</label><input id="menuSearch" type="search" inputmode="search" autocomplete="off" placeholder="ابحث في المنيو بالاسم…" style="width:100%;min-height:48px;border-radius:999px;padding:.6rem 1.2rem;font:inherit"></p><div id="menuPick"></div><p id="menuNoResults" hidden>ما لقيناش وصفة بالاسم ده في المنيو.</p></section>
 <section><h2>المنيو بتاعك</h2><ul id="menuList"></ul>
 <div class="btns"><a class="btn" id="menuWa" target="_top" rel="noopener" href="#">شارك على واتساب</a>
 <button class="btn alt" id="menuCopy" type="button">انسخ رابط المنيو</button>
@@ -55,19 +55,22 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;
 </main>
 <footer><p>وصفات مكتوبة بالمقادير وخطوات واضحة، وتابع أحدث وصفاتنا.</p><p>صلوا على النبي ﷺ</p><p>© 2026 وصفة وتكة — جميع الحقوق محفوظة.</p><p class="foot-links"><a href="about.html">من نحن</a> · <a href="contact.html">تواصل معنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="winter-soups.html">شوربات شتوية</a> · <a href="quick-dinner.html">عشاء سريع</a> · <a href="budget-recipes.html">وصفات اقتصادية</a></p>
 </footer>
-<script src="assets/takka-plus.js?v=20261223av" defer></script>
+<script src="assets/takka-plus.js?v=20261223aw" defer></script>
 <script>
 var CAT=[{"slug": "saleeg-taifi", "title": "السليق الطائفي"}, {"slug": "jareesh-najdi", "title": "الجريش النجدي"}, {"slug": "moroccan-pastilla", "title": "البسطيلة المغربية"}, {"slug": "kibbeh-bil-laban", "title": "الكبة باللبن"}, {"slug": "chicken-biryani", "title": "برياني الدجاج"}, {"slug": "salted-caramel-cheesecake", "title": "تشيز كيك الكراميل المملح"}, {"slug": "lentil-soup", "title": "شوربة العدس الأصفر"}, {"slug": "beef-onion-tagine", "title": "طاجن لحمة بالبصل"}, {"slug": "talbina", "title": "التلبينة النبوية"}, {"slug": "buffalo-wings", "title": "أجنحة البافلو"}, {"slug": "asian-beef-noodles", "title": "نودلز اللحم الآسيوية"}, {"slug": "chicken-maqluba", "title": "المقلوبة الملكية"}, {"slug": "chicken-quesadilla", "title": "كاساديا الدجاج"}, {"slug": "smash-burger", "title": "سماش برجر البيت"}, {"slug": "grilled-chicken-burger", "title": "برجر الدجاج المشوي"}, {"slug": "spinach-pasta", "title": "مكرونة بصوص السبانخ"}, {"slug": "crispy-chicken-burger", "title": "البرجر الكرسبي"}, {"slug": "philly-cheesesteak", "title": "فيلي تشيز ستيك"}, {"slug": "chicken-tandoori", "title": "دجاج تندوري"}, {"slug": "garlic-sauce", "title": "صوص الثوم"}, {"slug": "mango-sauce", "title": "صوص المانجو"}, {"slug": "bbq-garlic-sauce", "title": "صوص باربكيو بالثوم"}, {"slug": "coriander-mint-sauce", "title": "صوص الكزبرة والنعناع"}, {"slug": "sumac-sauce", "title": "صوص السماق"}, {"slug": "cheese-sauce", "title": "صوص الجبنة"}, {"slug": "shish-tawook", "title": "شيش طاووق"}, {"slug": "rotisserie-chicken", "title": "الدجاج الشواية"}, {"slug": "shish-kebab", "title": "شيش كباب"}, {"slug": "crispy-chicken-broast", "title": "دجاج بروست مقرمش"}, {"slug": "grilled-chicken-garlic-lemon", "title": "الدجاج المشوي بالثوم والليمون"}, {"slug": "haneeth-aseeri", "title": "الحنيذ العسيري"}, {"slug": "hasawi-rice-meat", "title": "الأرز الحساوي باللحم"}, {"slug": "hijazi-mutabbaq", "title": "المطبق الحجازي"}, {"slug": "kunafa-nabulsi-cheese", "title": "الكنافة النابلسية"}, {"slug": "lebanese-fattoush", "title": "الفتوش اللبناني"}, {"slug": "matazeez-najdi", "title": "المطازيز النجدية"}, {"slug": "moroccan-harira", "title": "الحريرة المغربية"}, {"slug": "potato-negresco", "title": "بطاطس النجريسكو"}, {"slug": "qursan-najdi", "title": "القرصان النجدي"}, {"slug": "sayadiya-fish-rice", "title": "صيادية السمك"}, {"slug": "iskender-kebab", "title": "إسكندر كباب التركي", "url": "https://youtube.com/shorts/xl1sbwvkVcI"}];
 var params=new URLSearchParams(location.search);
 var chosen=(params.get('menu')||'').split(',').filter(function(s){return CAT.some(function(c){return c.slug===s;});});
 if(!chosen.length){try{chosen=JSON.parse(localStorage.getItem('wt-menu')||'[]');}catch(e){chosen=[];}}
 var pick=document.getElementById('menuPick');
+var GROUPS={'salted-caramel-cheesecake':2,'kunafa-nabulsi-cheese':2,'lentil-soup':2,'talbina':2,'lebanese-fattoush':2,'moroccan-harira':2,'garlic-sauce':3,'mango-sauce':3,'bbq-garlic-sauce':3,'coriander-mint-sauce':3,'sumac-sauce':3,'cheese-sauce':3};
+CAT.sort(function(a,b){return (GROUPS[a.slug]||1)-(GROUPS[b.slug]||1);});
+var lastGroup=0;
 CAT.forEach(function(c){
  var label=document.createElement('label');label.style.display='block';label.style.padding='6px 0';
  var cb=document.createElement('input');cb.type='checkbox';cb.value=c.slug;cb.checked=chosen.indexOf(c.slug)>-1;
  cb.onchange=function(){chosen=Array.prototype.slice.call(pick.querySelectorAll('input:checked')).map(function(x){return x.value;});render();};
  label.appendChild(cb);var SOON={'chicken-quesadilla':['2026-12-24T12:00:00+03:00','24 ديسمبر'],'crispy-chicken-broast':['2026-12-25T20:00:00+03:00','25 ديسمبر'],'iskender-kebab':['2026-12-26T20:00:00+03:00','26 ديسمبر'],'sayadiya-fish-rice':['2026-12-27T20:00:00+03:00','27 ديسمبر']};window.__SOON=SOON;var soon=SOON[c.slug]&&Date.now()<new Date(SOON[c.slug][0]).getTime();var EN=document.documentElement.lang==='en';var ENT={'chicken-quesadilla':'Chicken Quesadilla','crispy-chicken-broast':'Crispy Broast Chicken','iskender-kebab':'Turkish Iskender Kebab','sayadiya-fish-rice':'Fish Sayadiya'};label.appendChild(document.createTextNode(' '+(EN&&ENT[c.slug]?ENT[c.slug]:c.title)+(soon?(EN?' — Video coming soon · '+SOON[c.slug][1].replace('ديسمبر','December')+(c.slug==='iskender-kebab'?'':' · Written recipe available'):' — الفيديو قريباً · '+SOON[c.slug][1]+(c.slug==='iskender-kebab'?'':' · الوصفة مكتوبة ومتاحة')):''))); if(c.slug==='iskender-kebab'&&soon){cb.disabled=true;label.style.opacity='.55';}
- if(c.slug==='saleeg-taifi'){var gh0=document.createElement('h3');gh0.textContent=document.documentElement.lang==='en'?'Main dishes':'أطباق رئيسية';pick.appendChild(gh0);} if(c.slug==='garlic-sauce'){var gh=document.createElement('h3');gh.textContent=document.documentElement.lang==='en'?'Sauces':'الصوصات';pick.appendChild(gh);} if(c.slug==='shish-tawook'){var gh2=document.createElement('h3');gh2.textContent=document.documentElement.lang==='en'?'More main dishes':'أطباق رئيسية تانية';pick.appendChild(gh2);}
+ var grp=GROUPS[c.slug]||1; if(grp!==lastGroup){lastGroup=grp;var gh=document.createElement('h3');gh.className='menu-group';gh.textContent=document.documentElement.lang==='en'?(grp===2?'Soups, salads and desserts':(grp===3?'Sauces':'Main dishes')):(grp===2?'شوربات وسلطات وحلويات':(grp===3?'الصوصات':'أطباق رئيسية'));pick.appendChild(gh);} label.dataset.group=grp;
  pick.appendChild(label);
 });
 function menuUrl(){var q=[];if(chosen.length)q.push('menu='+chosen.join(','));var lang=new URLSearchParams(location.search).get('lang');if(lang==='en'||lang==='ar')q.push('lang='+lang);return location.origin+location.pathname+(q.length?'?'+q.join('&'):'');}
@@ -96,6 +99,13 @@ document.getElementById('menuCopy').onclick=function(){
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(menuUrl()).then(done).catch(fallback);}
  else{fallback();}
 };
+var menuSearch=document.getElementById('menuSearch');
+if(menuSearch)menuSearch.addEventListener('input',function(){
+ var q=menuSearch.value.trim().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').toLowerCase(),visible=0;
+ pick.querySelectorAll('label').forEach(function(l){var show=!q||l.textContent.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').toLowerCase().indexOf(q)>-1;l.style.display=show?'flex':'none';if(show)visible++;});
+ pick.querySelectorAll('h3.menu-group').forEach(function(h){var n=h.nextElementSibling,any=false;while(n&&n.tagName!=='H3'){if(n.tagName==='LABEL'&&n.style.display!=='none')any=true;n=n.nextElementSibling;}h.style.display=any?'':'none';});
+ var nr=document.getElementById('menuNoResults');if(nr)nr.hidden=visible>0;
+});
 render();
 </script>
 <script>

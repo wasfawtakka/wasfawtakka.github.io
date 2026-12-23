@@ -577,3 +577,14 @@ html:not([data-theme="dark"]) body.wt-404 .brand{color:#2a1708!important}
 html:not([data-theme="dark"]) body.wt-404 footer{color:#5a3d1c!important;background:transparent!important}
 html:not([data-theme="dark"]) body.wt-404 .search404 input{background:#fffdf8!important;color:#2a1708!important;border-color:#d9b96a!important}
 html[data-theme="dark"] body.wt-404{background:#171008!important;color:#f5ead2!important}
+
+/* Device6: touch targets, shopping/menu rows */
+.scale-bar button{min-height:44px!important}
+.ing-sec li{min-height:44px}
+.ing-sec li .ing-check{width:24px;height:24px;flex:0 0 auto;vertical-align:middle}
+#shopList .shop-row label{min-height:44px}
+#shopList .shop-row input[type="checkbox"]{width:24px;height:24px;flex:0 0 auto}
+#menuPick label{min-height:44px;display:flex!important;align-items:center;gap:.5rem}
+#menuPick input[type="checkbox"]{width:24px;height:24px;flex:0 0 auto}
+.timer-btn{min-height:44px}
+.rating-box{min-height:7rem}
