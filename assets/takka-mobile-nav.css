@@ -375,7 +375,7 @@ body:has(main>.matazeez-actions-ar) header,body:has(main>.matazeez-actions-ar) f
  /* CLS reserve: generic recipe template injects actions+badge+tools+shopping
     details after the h1 (measured 349px mobile / 233px desktop, garlic/shish/
     lentil). Reserve that exact slot until .wt-recipe-actions is inserted. */
-main:has(>.ing-sec):not(:has(>article#ar)):not(:has(>.tools))>h1:not(.lang-ar)::after{
+main:has(>.ing-sec):not(:has(>article#ar)):not(:has(>.tools)):not(:has(>.recipe-actions-x))>h1:not(.lang-ar)::after{
   content:"";display:block;height:349px;
 }
 /* Tools+details land first (238px); shrink the reserve until actions+badge arrive. */
@@ -383,7 +383,7 @@ main:has(>.ing-sec):not(:has(>article#ar)):has(>.tools):not(:has(>.wt-recipe-act
   content:"";display:block;height:103px;
 }
 @media(min-width:761px){
-  main:has(>.ing-sec):not(:has(>article#ar)):not(:has(>.tools))>h1:not(.lang-ar)::after{height:233px}
+  main:has(>.ing-sec):not(:has(>article#ar)):not(:has(>.tools)):not(:has(>.recipe-actions-x))>h1:not(.lang-ar)::after{height:233px}
   main:has(>.ing-sec):not(:has(>article#ar)):has(>.tools):not(:has(>.wt-recipe-actions))>h1:not(.lang-ar)::after{height:78px}
 }
 @media print{
@@ -541,7 +541,7 @@ section.group li a{height:100%;box-sizing:border-box}
 .wt-quick-copy{flex:1;min-width:0}
 .feature>div{min-width:0}
 /* Uniform card images: same ratio, never stretched or cropped unevenly */
-.card img,.card .thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card img,.card .thumb img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
 .recent-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 /* Titles/descriptions wrap inside the card, never push it wider */
 .card h3,.card-body h3,.recipe-card h3,.group-card,.plat-card h3,.tip,.feature{
@@ -906,7 +906,7 @@ html:not([data-theme="dark"]) section.group nav>a{
   .recipe-actions,.recipe-actions-x,.wt-recipe-actions,.wt-print-share,.tp-btns,
   .btn,.btns,.hero-cta,.cook-bar,#cook-mode,.wt-install-btn,.tested-badge,.shop-add,
   #shopBox,.timer-btn,.ing-check,.marquee,.wt-recipe-of-day,#fridge-request,
-  section:has(>.plat-nav),p:has(>.plat-nav){display:none!important}
+  section:has(>.plat-nav),p:has(>.plat-nav),.cta,.shop-del{display:none!important}
   main,article,section{box-shadow:none!important;background:#fff!important;color:#111!important}
   section{border:1px solid #ddd!important;border-radius:10px!important;break-inside:avoid;margin:0 0 12px!important}
   h1,h2,h3{color:#111!important}
@@ -1085,3 +1085,16 @@ section>#menuQrWrap,#menuQrWrap{display:flex!important;flex-direction:column!imp
 #menuQrDownload{height:auto!important;min-height:60px!important;max-height:none!important}
 #menuQrTip{position:static!important;height:auto!important;min-height:0!important;max-height:none!important;display:block!important;margin:12px 0 0!important}
 #menuQrWrap[hidden],#menuQrTip[hidden]{display:none!important}
+
+/* fix-dec24: dark meta badges on new recipes (inline .meta span was light
+   cream, so light dark-theme text sat on it with weak contrast) */
+html[data-theme="dark"] main .meta span{
+  background:#2b1a0c!important;color:#f6ebd4!important;
+  border:1px solid #8a6428!important;
+}
+/* fix-dec24: new recipes carry both .related and .sim with the same links;
+   Arabic already hid .sim, English showed both. Hide .sim in English too,
+   scoped to the new template so bilingual legacy pages keep their sim. */
+html[lang="en"] main:has(>.recipe-actions-x):has(>.related)>.sim,
+body.en main:has(>.recipe-actions-x):has(>.related)>.sim,
+body.wt-english main:has(>.recipe-actions-x):has(>.related)>.sim{display:none!important}

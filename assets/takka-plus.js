@@ -1,5 +1,214 @@
 /* وصفة وتكة — ريمكس التكة + قراءة صوتية + منيو */
 window.__wtPlusVersion="20261223ah";
+
+/* fix-dec24: shared shopping-merge helper, legacy ing-sec tagging, and
+   shopBox delete sync. Runs first so every module below sees the same
+   ingredient section and the same merge rules. */
+(function(){
+"use strict";
+function asciiDigits(s){
+  return String(s||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);})
+    .replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);});
+}
+var UNITS=[
+  ["كيلو\\s*جرام|كيلوجرام|كيلو|كجم|kg","g",1000,"كيلو"],
+  ["جرامات|جراماً|جرام|غرامات|غراماً|غرام|جم|غ|grams?|g","g",1,"جرام"],
+  ["لترات|لتر|liters?|litres?|l","ml",1000,"لتر"],
+  ["ملليلترات|ملليلتر|مل|ml","ml",1,"مل"],
+  ["ملعقة\\s+كبيرة|ملاعق\\s+كبيرة|tablespoons?|tbsp","tbsp",1,"ملعقة كبيرة"],
+  ["ملعقة\\s+صغيرة|ملاعق\\s+صغيرة|teaspoons?|tsp","tsp",1,"ملعقة صغيرة"],
+  ["ملعقة|ملاعق","spoon",1,"ملعقة"],
+  ["أكواب|كوب|cups?","cup",1,"كوب"],
+  ["حبات|حبة","haba",1,"حبة"],
+  ["فصوص|فص|cloves?","clove",1,"فص"],
+  ["بيضات|بيضة|eggs?","egg",1,"بيضة"],
+  ["شرائح|شريحة|slices?","slice",1,"شريحة"],
+  ["قطع|قطعة|pieces?","piece",1,"قطعة"],
+  ["بصلات|بصلة","onion",1,"بصلة"],
+  ["ورقات|ورقة","leaf",1,"ورقة"],
+  ["ليمونات|ليمونة","lemon",1,"ليمونة"],
+  ["علب|علبة|cans?","can",1,"علبة"],
+  ["أكياس|كيس|bags?","bag",1,"كيس"],
+  ["أرغفة|رغيف","loaf",1,"رغيف"],
+  ["حزم|حزمة","bunch",1,"حزمة"],
+  ["أعواد|عود","stick",1,"عود"],
+  ["ثمرات|ثمرة","fruit",1,"ثمرة"],
+  ["قرون|قرن","pod",1,"قرن"],
+  ["رؤوس|رأس","head",1,"رأس"],
+  ["مثلثات|مثلث|triangles?","triangle",1,"مثلث"],
+  ["صدور|صدر","breast",1,"صدر"],
+  ["رشات|رشة","pinch",1,"رشة"],
+  ["عصرات|عصرة","squeeze",1,"عصرة"],
+  ["مكعبات|مكعب","cube",1,"مكعب"],
+  ["ظروف|ظرف","packet",1,"ظرف"],
+  ["حفنات|حفنة","handful",1,"حفنة"],
+  ["ساندويتشات|ساندويتش","sandwich",1,"ساندويتش"],
+  ["حصص|حصة|servings?","serving",1,"حصة"]
+];
+var unitAlt=UNITS.map(function(u){return "(?:"+u[0]+")";}).join("|");
+var NUM="\\d+(?:[.,]\\d+)?";
+var AMOUNT="(?:("+NUM+")\\s*(?:إلى|–|—|-)\\s*("+NUM+")|("+NUM+")\\s*\\/\\s*("+NUM+")|("+NUM+")\\s*([½¼¾])|([½¼¾])|(ثلاثة\\s+أرباع|نصف|ربع|ثلث)|("+NUM+"))";
+var amountRe=new RegExp(AMOUNT+"\\s*("+unitAlt+")(?=$|[\\s،,:؛).»\\]])","gi");
+function unitInfo(raw){
+  var u=String(raw||"").toLowerCase().replace(/\s+/g," ");
+  for(var i=0;i<UNITS.length;i++){
+    if(new RegExp("^(?:"+UNITS[i][0]+")$","i").test(u))
+      return {key:UNITS[i][1],factor:UNITS[i][2],display:UNITS[i][3]};
+  }
+  return null;
+}
+function glyphVal(g){return g==="½"?0.5:(g==="¼"?0.25:0.75);}
+function wordVal(w){
+  w=String(w||"").replace(/\s+/g," ");
+  return w==="نصف"?0.5:(w==="ربع"?0.25:(w==="ثلث"?1/3:0.75));
+}
+function parseAmounts(text){
+  var t=asciiDigits(text),out=[],m;
+  amountRe.lastIndex=0;
+  while((m=amountRe.exec(t))!==null){
+    var info=unitInfo(m[10]);
+    if(!info)continue;
+    var qty,qtyMax;
+    if(m[1]!==undefined){qty=parseFloat(m[1].replace(",","."));qtyMax=parseFloat(m[2].replace(",","."));}
+    else if(m[3]!==undefined){qty=qtyMax=parseFloat(m[3])/parseFloat(m[4]);}
+    else if(m[5]!==undefined){qty=qtyMax=parseFloat(m[5].replace(",","."))+glyphVal(m[6]);}
+    else if(m[7]!==undefined){qty=qtyMax=glyphVal(m[7]);}
+    else if(m[8]!==undefined){qty=qtyMax=wordVal(m[8]);}
+    else{qty=qtyMax=parseFloat(String(m[9]).replace(",","."));}
+    if(!isFinite(qty)||!isFinite(qtyMax))continue;
+    out.push({index:m.index,length:m[0].length,raw:m[0],qty:qty,qtyMax:qtyMax,
+      unitKey:info.key,factor:info.factor,display:info.display,
+      baseQty:qty*info.factor,baseQtyMax:qtyMax*info.factor});
+    if(m[0].length===0)amountRe.lastIndex++;
+  }
+  return out;
+}
+function fmtQty(n){
+  var v=Math.round(n*100)/100;
+  return String(v);
+}
+function amountText(total,totalMax,unitKey,firstDisplay){
+  var display=firstDisplay,div=1;
+  if(unitKey==="g"&&total>=1000){display="كيلو";div=1000;}
+  else if(unitKey==="ml"&&total>=1000){display="لتر";div=1000;}
+  if(Math.abs(totalMax-total)>0.001)
+    return fmtQty(total/div)+"–"+fmtQty(totalMax/div)+" "+display;
+  return fmtQty(total/div)+" "+display;
+}
+function keyFor(item,keyFn){
+  var parses=parseAmounts(item);
+  if(parses.length===1)return keyFn(item)+"|"+parses[0].unitKey;
+  if(parses.length>1)return "raw|"+String(item).replace(/\s+/g," ").trim().toLowerCase();
+  return keyFn(item)+"|noqty";
+}
+/* Same ingredient + same unit (after كيلو/لتر conversion) is summed, never
+   dropped; different units or unparseable lines are kept as their own row. */
+function mergeItems(items,keyFn){
+  var order=[],byKey={};
+  (items||[]).forEach(function(item){
+    item=String(item||"").replace(/\s+/g," ").trim();
+    if(!item)return;
+    var key=keyFor(item,keyFn),parses=parseAmounts(item);
+    if(!byKey[key]){
+      byKey[key]={first:item,parse:parses.length===1?parses[0]:null,count:0,total:0,totalMax:0};
+      order.push(byKey[key]);
+    }
+    var g=byKey[key];g.count++;
+    if(g.parse&&parses.length===1){g.total+=parses[0].baseQty;g.totalMax+=parses[0].baseQtyMax;}
+  });
+  return order.map(function(g){
+    if(g.count===1||!g.parse)return g.first;
+    var p=g.parse;
+    return g.first.slice(0,p.index)+
+      amountText(g.total,g.totalMax,p.unitKey,p.display)+
+      g.first.slice(p.index+p.length);
+  });
+}
+window.__wtShopMerge={parseAmounts:parseAmounts,mergeItems:mergeItems,keyFor:keyFor};
+
+/* Legacy recipes without .ing-sec (broast and friends): tag the first
+   Arabic ingredients section so scale/shopping/checklist modules find it.
+   The duplicated English section is never tagged. */
+try{
+  if(/\/recipes\/[^\/]+\.html$/i.test(location.pathname)&&
+     !document.querySelector(".ing-sec")){
+    var secs=Array.prototype.slice.call(document.querySelectorAll("main section"));
+    for(var i=0;i<secs.length;i++){
+      var sec=secs[i],h=sec.querySelector("h2,h3");
+      if(!h||!sec.querySelector("li"))continue;
+      if(sec.classList.contains("lang-en")||sec.classList.contains("matazeez-en"))continue;
+      if(sec.closest('[lang="en"],article#en'))continue;
+      if(!/المقادير|المكونات/.test(h.textContent))continue;
+      sec.classList.add("ing-sec");
+      sec.setAttribute("data-wt-ing-sec","legacy");
+      break;
+    }
+  }
+}catch(e){}
+
+/* Old shopBox delete/clear only touched wt-shop, so normalize() resurrected
+   the group from wasfa-shopping. Intercept the click (capture, before the
+   page handler), then prune the flat store to match what was deleted. */
+function cleanTitle(s){
+  return asciiDigits(s).toLowerCase().replace(/[\u064B-\u065F\u0670ـ]/g,"")
+    .replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+    .replace(/^طريقة عمل\s*/,"").replace(/[،,:؛()«»"'\/\\|—–-]+/g," ")
+    .replace(/\s+/g," ").trim();
+}
+document.addEventListener("click",function(ev){
+  var t=ev.target;
+  if(!t||!t.closest)return;
+  var box=t.closest("#shopBox");
+  if(!box)return;
+  var delBtn=t.closest("[data-del]");
+  var btn=t.closest("button");
+  var isClear=!delBtn&&btn&&/فضّي|فضي|تفريغ|امسح القائمة|Clear/.test(btn.textContent||"");
+  if(!delBtn&&!isClear)return;
+  var groups=[];
+  try{groups=JSON.parse(localStorage.getItem("wt-shop")||"[]");}catch(e){}
+  if(!Array.isArray(groups))groups=[];
+  var deleted=null;
+  if(delBtn){
+    var idx=parseInt(delBtn.getAttribute("data-del"),10);
+    if(groups[idx])deleted=groups[idx];
+    else{
+      var h3=delBtn.closest("h3");
+      deleted={title:h3?h3.textContent.replace(/احذف المجموعة|Delete group/g,"").trim():"",items:[]};
+    }
+  }
+  setTimeout(function(){
+    try{
+      var now=[];
+      try{now=JSON.parse(localStorage.getItem("wt-shop")||"[]");}catch(e){}
+      if(!Array.isArray(now))now=[];
+      if(isClear){
+        if(now.length)return; /* page handler did not clear; do not prune */
+        localStorage.setItem("wasfa-shopping","[]");
+      }else if(deleted){
+        var stillThere=now.some(function(g){
+          return g&&cleanTitle(g.title||"")===cleanTitle(deleted.title||"")&&
+            JSON.stringify(g.items||[])===JSON.stringify(deleted.items||[]);
+        });
+        if(stillThere)return;
+        var flat=[];
+        try{flat=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]");}catch(e){}
+        if(!Array.isArray(flat))flat=[];
+        var titleKey=cleanTitle(deleted.title||"");
+        var matched=flat.some(function(x){return x&&cleanTitle(x.recipe||"")===titleKey;});
+        var itemSet={};
+        (deleted.items||[]).forEach(function(it){itemSet[String(it).replace(/\s+/g," ").trim()]=1;});
+        flat=flat.filter(function(x){
+          if(!x)return false;
+          if(matched)return cleanTitle(x.recipe||"")!==titleKey;
+          return !itemSet[String(x.item||"").replace(/\s+/g," ").trim()];
+        });
+        localStorage.setItem("wasfa-shopping",JSON.stringify(flat));
+      }
+      window.dispatchEvent(new CustomEvent("wt:shopping-updated"));
+    }catch(e){}
+  },0);
+},true);
+})();
 (function(){
 "use strict";
 
@@ -335,6 +544,26 @@ menuBtn.addEventListener('click',function(){
   var slug=location.pathname.split("/").pop().replace(".html","");
   var items=[].slice.call(document.querySelectorAll(".ing-sec li"));
   var steps=[].slice.call(document.querySelectorAll("main ol li"));
+  /* fix-dec24: sandwich/new recipes put preparation in section paragraphs,
+     not ol li, so their step quantities never scaled. Add paragraphs from
+     preparation sections only (never tip/allergy/storage/related/sim). */
+  (function(){
+    var ing=document.querySelector(".ing-sec");
+    document.querySelectorAll("main section").forEach(function(sec){
+      if(sec===ing||sec.classList.contains("ing-sec")||sec.classList.contains("related")||
+         sec.classList.contains("sim")||sec.classList.contains("tip")||sec.classList.contains("takka-plus"))return;
+      if(sec.closest('[lang="en"],article#en,.matazeez-en'))return;
+      var h=sec.querySelector("h2,h3");
+      var title=h?h.textContent.trim():"";
+      if(!/تتبيل|تسوية|تركيب|تحضير|طريقة|تقديم|تجهيز|حشو|عجن|تشكيل|خبز|قلي|سلق|شوي|طهي/.test(title))return;
+      if(/مدة|حساسية|حفظ|سلامة|نسب|علامة/.test(title))return;
+      sec.querySelectorAll(":scope > p").forEach(function(par){
+        if(!par.textContent.trim())return;
+        par.classList.add("wt-step-p");
+        if(steps.indexOf(par)===-1)steps.push(par);
+      });
+    });
+  })();
   if(!items.length)return;
   var factor=1;
   window.__wtScaleFactor=1;
@@ -418,6 +647,32 @@ menuBtn.addEventListener('click',function(){
     return t.replace(/\u0001(\d+)\u0002/g,function(_,i){return ranges[parseInt(i,10)];});
   }
   function paintIngredient(li,text){
+    /* fix-dec24: never flatten span.amount; update the amount node (and the
+       name node) in place so the two-span layout survives opening/scaling. */
+    function paintStructured(container){
+      var amount=container.querySelector(".amount");
+      if(!amount||!window.__wtShopMerge)return false;
+      var parses=window.__wtShopMerge.parseAmounts(text);
+      if(!parses.length)return false;
+      var siblings=Array.prototype.slice.call(container.childNodes).filter(function(n){
+        return n.nodeType===1||n.textContent.trim();
+      });
+      var amountIsLast=siblings[siblings.length-1]===amount;
+      var chosen=amountIsLast?parses[parses.length-1]:parses[0];
+      amount.textContent=chosen.raw;
+      var rest=(text.slice(0,chosen.index)+" "+text.slice(chosen.index+chosen.length))
+        .replace(/\s+/g," ").trim();
+      var nameNode=null;
+      Array.prototype.slice.call(container.childNodes).forEach(function(n){
+        if(n!==amount&&n.nodeType===1&&!n.classList.contains("ing-check"))nameNode=nameNode||n;
+      });
+      if(nameNode){
+        /* keep the original colon style of the name span */
+        var hadColon=/[:：]\s*$/.test(nameNode.textContent);
+        nameNode.textContent=rest+(amountIsLast&&hadColon&&!/[:：]\s*$/.test(rest)?":":"");
+      }
+      return true;
+    }
     var check=li.querySelector(".ing-check");
     if(check){
       var label=li.querySelector(".wt-ingredient-label");
@@ -429,10 +684,10 @@ menuBtn.addEventListener('click',function(){
         });
         li.appendChild(label);
       }
-      label.textContent=text;
+      if(!paintStructured(label))label.textContent=text;
       check.setAttribute("aria-label","عندي "+text);
     }else{
-      li.textContent=text;
+      if(!paintStructured(li))li.textContent=text;
     }
   }
   var yieldEl=document.querySelector(".ing-sec p");
@@ -440,7 +695,21 @@ menuBtn.addEventListener('click',function(){
   function scaleServingsText(s){
     if(factor===1)return s;
     var t=String(s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);});
-    t=t.replace(/((?:تكفي|يكفي)(?:\s+(?:حوالي|تقريباً|تقريبا|لعدد|عدد))?\s*)(\d+(?:[.,]\d+)?)(\s*(?:إلى|-|–|—)\s*)?(\d+(?:[.,]\d+)?)?/g,function(m,p,a,sep,b){var out=p+fmt(parseFloat(a.replace(",","."))*factor);if(sep&&b)out+=sep+fmt(parseFloat(b.replace(",","."))*factor);return out;});
+    var protectedParts=[];
+    function protectPart(x){protectedParts.push(x);return "\u0001"+(protectedParts.length-1)+"\u0002";}
+    /* fix-dec24: yield lines like «الكمية: 4 ساندويتش» / «نحو 12 حصة» /
+       «الكمية: حصتان». Only the number tied to a serving unit scales;
+       pan sizes (23 × 33 سم), temperatures and minutes never do. */
+    t=t.replace(/(الكمية\s*:\s*(?:نحو\s+|حوالي\s+|تقريباً\s+)?)(\d+(?:[.,]\d+)?)(\s*(?:ساندويتشات|ساندويتش|حصص|حصة|أشخاص|شخصاً|شخص|أطباق(?:\s+فردية)?|طبق|قطع(?:\s+مطبق)?|قطعة|جراماً|جرام|جم|مل))/g,
+      function(m,p,a,u){return protectPart(p+fmt(parseFloat(a.replace(",","."))*factor)+u);});
+    t=t.replace(/((?:نحو|حوالي|تقريباً|تقريبا)\s+)(\d+(?:[.,]\d+)?)(\s*(?:حصص|حصة|ساندويتشات|ساندويتش|قطعة|قطع))/g,
+      function(m,p,a,u){return protectPart(p+fmt(parseFloat(a.replace(",","."))*factor)+u);});
+    t=t.replace(/(الكمية\s*:\s*)(حصتان|حصة\s+واحدة|ساندويتشان)/g,function(m,p,w){
+      var base=/حص/.test(w)?(w==="حصتان"?2:1):2;
+      var v=base*factor,unit=/حص/.test(w)?"حصة":"ساندويتش";
+      return protectPart(p+fmt(v)+" "+(unit==="حصة"&&v!==1?"حصص":unit));
+    });
+    t=t.replace(/((?:تكفي|يكفي)(?:\s+(?:حوالي|تقريباً|تقريبا|لعدد|عدد))?\s*:?\s*)(\d+(?:[.,]\d+)?)(\s*(?:إلى|-|–|—)\s*)?(\d+(?:[.,]\d+)?)?/g,function(m,p,a,sep,b){var out=p+fmt(parseFloat(a.replace(",","."))*factor);if(sep&&b)out+=sep+fmt(parseFloat(b.replace(",","."))*factor);return out;});
     t=t.replace(/(نحو\s+)(\d+(?:[.,]\d+)?)(\s*(?:جرام|جم|مل|شرائح|شريحة))/g,function(m,p,a,u){return p+fmt(parseFloat(a.replace(",","."))*factor)+u;});
     t=t.replace(/(تصنع\s+)(\d+)(\s+شرائح)/g,function(m,p,a,u){return p+fmt(parseFloat(a)*factor)+u;});
     t=t.replace(/(\d+(?:[.,]\d+)?)(\s+كيلو)(?=\s|·|$)/g,function(m,a,u){return fmt(parseFloat(a.replace(",","."))*factor)+u;});
@@ -451,10 +720,11 @@ menuBtn.addEventListener('click',function(){
     t=t.replace(/(\d+(?:\.\d+)?)(\s+kg)(?=\s|·|$)/g,function(m,a,u){return fmtEn(parseFloat(a)*factor)+u;});
     t=t.replace(/(^|·\s*)½(\s+kg)/g,function(m,p,u){return p+fmtEn(0.5*factor)+u;});
     t=t.replace(/((?:تكفي|يكفي)\s+)(\d+(?:[.,]\d+)?)\s+أشخاص/g,function(m,p,n){var v=parseFloat(n.replace(",","."));return p+n+" "+(v>=11?"شخصاً":(v===2?"شخصين":"أشخاص"));});
+    t=t.replace(/\u0001(\d+)\u0002/g,function(m,i){return protectedParts[parseInt(i,10)];});
     return t;
   }
   function applyScale(){
-    if(yieldEl)yieldEl.textContent=scaleServingsText(yieldBase);var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),servingNodes=[];while(walker.nextNode())servingNodes.push(walker.currentNode);servingNodes.forEach(function(n){if(!/(تكفي|يكفي|Serves|Makes|نحو\s+\d+\s*(?:جرام|جم|مل)|تصنع\s+\d+|\d+\s*(?:كيلو|kg))/.test(n.nodeValue))return;var el=n.parentElement;if(!el||/^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName)||el===yieldEl||el.closest(".ing-sec li,main ol li,.sim,a,[class*=similar],[class*=related]"))return;if(n.__wtServingsBase==null)n.__wtServingsBase=n.nodeValue;var sv=scaleServingsText(n.__wtServingsBase);if(n.nodeValue!==sv)n.nodeValue=sv;});
+    if(yieldEl)yieldEl.textContent=scaleServingsText(yieldBase);var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),servingNodes=[];while(walker.nextNode())servingNodes.push(walker.currentNode);servingNodes.forEach(function(n){if(!/(تكفي|يكفي|Serves|Makes|الكمية\s*:|الناتج\s*:|نحو\s+\d+\s*(?:جرام|جم|مل|حصة|حصص|ساندويتش|قطعة|قطع)|تصنع\s+\d+|\d+\s*(?:كيلو|kg))/.test(n.nodeValue))return;var el=n.parentElement;if(!el||/^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName)||el===yieldEl||el.closest(".ing-sec li,main ol li,.wt-step-p,.sim,a,[class*=similar],[class*=related],[lang=\"en\"],.lang-en,article#en,.matazeez-en"))return;if(n.__wtServingsBase==null)n.__wtServingsBase=n.nodeValue;var sv=scaleServingsText(n.__wtServingsBase);if(n.nodeValue!==sv)n.nodeValue=sv;});
     items.forEach(function(li){paintIngredient(li,scaleText(li.dataset.wtScaleBase||li.textContent,factor,false));});
     steps.forEach(function(li,i){var timers=Array.prototype.slice.call(li.querySelectorAll(".timer-btn"));li.textContent=scaleText(stepBases[i],factor,true);timers.forEach(function(timer){li.appendChild(timer);});});
   }
@@ -499,15 +769,27 @@ menuBtn.addEventListener('click',function(){
           .replace(/(^|\s)فصوص(?=\s|$)/g,"$1فص")
           .replace(/[،,:؛]/g," ").replace(/\s+/g," ").trim();
       }
+      var rawItems=[];
       document.querySelectorAll(".ing-sec li").forEach(function(li){
-        var item=li.textContent.trim();
+        var item=li.textContent.replace(/\s+/g," ").trim();
         var cb=li.querySelector(".ing-check");if(!item||(cb&&cb.checked)||li.classList.contains("done")||(/اختياري|حسب الرغبة/.test(item)&&!/\d/.test(item))){skipped++;return;}
-        var key=keyOf(item);
-        var existing=list.find(function(entry){return entry.recipe===recipeName&&keyOf(entry.item||"")===key;});
-        if(existing){
-          if(existing.item!==item){existing.item=item;updated++;}
-        }else{list.push({recipe:recipeName,item:item,done:false});added++;}
+        rawItems.push(item);
       });
+      /* fix-dec24: same ingredient+unit across layers is summed, not dropped */
+      function nameKeyOf(value){
+        var v=String(value||""),parses=window.__wtShopMerge?window.__wtShopMerge.parseAmounts(v):[];
+        if(parses.length===1)v=v.slice(0,parses[0].index)+" "+v.slice(parses[0].index+parses[0].length);
+        return keyOf(v.replace(/[،,:؛]/g," ").replace(/\s+/g," ").trim());
+      }
+      var mergedItems=window.__wtShopMerge?window.__wtShopMerge.mergeItems(rawItems,nameKeyOf):rawItems;
+      var incomingKeys={};
+      mergedItems.forEach(function(item){incomingKeys[nameKeyOf(item)]=1;});
+      var beforeCount=list.length;
+      list=list.filter(function(entry){
+        return !(entry.recipe===recipeName&&incomingKeys[nameKeyOf(entry.item||"")]);
+      });
+      updated=beforeCount-list.length;
+      mergedItems.forEach(function(item){list.push({recipe:recipeName,item:item,done:false});added++;});
       try{localStorage.setItem("wasfa-shopping",JSON.stringify(list))}catch(e){}
       btn.textContent=(added||updated)?"✓ اتحدثت قائمة المشتريات بالمقادير الحالية":"✓ مقادير الوصفة دي موجودة بالفعل في القائمة";
       if(skipped)btn.title="تم استبعاد المكونات الاختيارية فقط";
@@ -548,14 +830,43 @@ menuBtn.addEventListener('click',function(){
   return s.replace(/^\s*من\s+/,"").replace(/[،,:؛]/g," ").replace(/\s+/g," ").trim();
  }
  function excluded(s){s=String(s||"");return /اختياري|حسب الرغبة|optional|to taste/i.test(s)&&!/\d/.test(s);}
- function collect(){var out=[],seen={};var secs=Array.prototype.slice.call(document.querySelectorAll(".ing-sec,section")).filter(function(s){var h=s.querySelector("h2");return s.classList.contains("ing-sec")||(h&&/المقادير|المكونات|Ingredients/.test(h.textContent)&&s.querySelector("li"));});var vis=secs.filter(function(s){var cs=window.getComputedStyle(s);return cs.display!=="none"&&cs.visibility!=="hidden";});(vis.length?vis:secs.slice(0,1)).forEach(function(s){s.querySelectorAll("li").forEach(function(li){var item=li.textContent.replace(/\s+/g," ").trim().replace(/\s*\(اختياري\)\s*$/,""),key=ingredientKey(item);if(!item||!key||excluded(item)||seen[key])return;seen[key]=1;out.push(item);});});return out;}
+ function collect(){
+  var raw=[];
+  var secs=Array.prototype.slice.call(document.querySelectorAll(".ing-sec,section")).filter(function(s){var h=s.querySelector("h2");return s.classList.contains("ing-sec")||(h&&/المقادير|المكونات|Ingredients/.test(h.textContent)&&s.querySelector("li"));});
+  /* fix-dec24: when an .ing-sec exists (incl. tagged legacy Arabic section),
+     never also collect the duplicated English ingredients section. */
+  var ingSecs=secs.filter(function(s){return s.classList.contains("ing-sec");});
+  if(ingSecs.length)secs=ingSecs;
+  var vis=secs.filter(function(s){var cs=window.getComputedStyle(s);return cs.display!=="none"&&cs.visibility!=="hidden";});
+  (vis.length?vis:secs.slice(0,1)).forEach(function(s){
+    s.querySelectorAll("li").forEach(function(li){
+      var item=li.textContent.replace(/\s+/g," ").trim().replace(/\s*\(اختياري\)\s*$/,"");
+      if(!item||!ingredientKey(item)||excluded(item))return;
+      raw.push(item);
+    });
+  });
+  /* fix-dec24: duplicates across layers are summed by ingredient+unit,
+     so the «كل المقادير (N)» counter counts merged rows actually saved. */
+  return window.__wtShopMerge?window.__wtShopMerge.mergeItems(raw,ingredientKey):raw;
+ }
  function sameRecipe(entry){return entry&&(entry.recipeKey===slug||titleKey(canonicalTitle(entry.recipe||""))===titleKey(recipeName));}
  function saveCanonical(items){
   var list=[];try{list=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]")}catch(e){}if(!Array.isArray(list))list=[];
   list=list.filter(function(x){return x&&typeof x==="object"&&!excluded(x.item);});
-  items.forEach(function(item){var key=ingredientKey(item),existing=list.find(function(entry){return sameRecipe(entry)&&ingredientKey(entry.item||"")===key;});if(existing){existing.item=item;existing.done=false;existing.recipe=recipeName;existing.recipeKey=slug;}else list.push({recipe:recipeName,recipeKey:slug,item:item,done:false});});
-  var seen={};list=list.filter(function(entry){var r=sameRecipe(entry)?slug:(entry.recipeKey||titleKey(entry.recipe||"")),k=ingredientKey(entry.item||"");if(!k)return false;var id=r+"::"+k;if(seen[id])return false;seen[id]=1;return true;});
-  try{localStorage.setItem("wasfa-shopping",JSON.stringify(list));var check=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]");return Array.isArray(check)&&items.every(function(item){return check.some(function(entry){return sameRecipe(entry)&&ingredientKey(entry.item||"")===ingredientKey(item);});});}catch(e){return false;}
+  /* fix-dec24: incoming rows are already merged; drop every old row for the
+     same recipe+ingredient name (legacy split rows included), then push the
+     summed rows. Other recipes dedupe by ingredient+unit, never name alone. */
+  var incomingNames={};
+  items.forEach(function(item){incomingNames[ingredientKey(item)]=1;});
+  list=list.filter(function(entry){return !(sameRecipe(entry)&&incomingNames[ingredientKey(entry.item||"")]);});
+  items.forEach(function(item){list.push({recipe:recipeName,recipeKey:slug,item:item,done:false});});
+  var seen={};list=list.filter(function(entry){
+    var r=sameRecipe(entry)?slug:(entry.recipeKey||titleKey(entry.recipe||""));
+    var k=window.__wtShopMerge?window.__wtShopMerge.keyFor(entry.item||"",ingredientKey):ingredientKey(entry.item||"");
+    if(!ingredientKey(entry.item||""))return false;
+    var id=r+"::"+k;if(seen[id])return false;seen[id]=1;return true;
+  });
+  try{localStorage.setItem("wasfa-shopping",JSON.stringify(list));var check=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]");return Array.isArray(check)&&items.every(function(item){var mk=window.__wtShopMerge?window.__wtShopMerge.keyFor(item,ingredientKey):ingredientKey(item);return check.some(function(entry){return sameRecipe(entry)&&(window.__wtShopMerge?window.__wtShopMerge.keyFor(entry.item||"",ingredientKey):ingredientKey(entry.item||""))===mk;});});}catch(e){return false;}
  }
  function saveGrouped(items){
   var groups=[];try{groups=JSON.parse(localStorage.getItem("wt-shop")||"[]")}catch(e){}if(!Array.isArray(groups))groups=[];
@@ -597,8 +908,9 @@ menuBtn.addEventListener('click',function(){
   var list=[];try{list=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]");}catch(e){}
   var groups=[];try{groups=JSON.parse(localStorage.getItem("wt-shop")||"[]");}catch(e){}
   var group=Array.isArray(groups)?groups.find(function(g){return g&&titleKey(canonicalTitle(g.title||""))===titleKey(recipeName);}):null;
-  var present=items.filter(function(item){var k=ingredientKey(item);return list.some(function(e){return sameRecipe(e)&&ingredientKey(e.item||"")===k;})&&group&&group.items.some(function(x){return ingredientKey(x)===k;});}).length;
-  var partial=items.filter(function(item){var k=ingredientKey(item);return list.some(function(e){return sameRecipe(e)&&ingredientKey(e.item||"")===k;})||(group&&group.items.some(function(x){return ingredientKey(x)===k;}));}).length;
+  function mergeKeyOf(v){return window.__wtShopMerge?window.__wtShopMerge.keyFor(v,ingredientKey):ingredientKey(v);}
+  var present=items.filter(function(item){var k=mergeKeyOf(item);return list.some(function(e){return sameRecipe(e)&&mergeKeyOf(e.item||"")===k;})&&group&&group.items.some(function(x){return mergeKeyOf(x)===k;});}).length;
+  var partial=items.filter(function(item){var k=mergeKeyOf(item);return list.some(function(e){return sameRecipe(e)&&mergeKeyOf(e.item||"")===k;})||(group&&group.items.some(function(x){return mergeKeyOf(x)===k;}));}).length;
   var msg;
   if(items.length&&present===items.length)msg=en?"✓ All ingredients are in my shopping list ("+items.length+")":"✓ كل المقادير موجودة في قائمة مشترياتي ("+items.length+")";
   else if(partial)msg=en?"Complete the missing ingredients ("+partial+" of "+items.length+")":"أكمل المقادير الناقصة لقائمة التسوق ("+partial+" من "+items.length+")";
@@ -611,7 +923,7 @@ menuBtn.addEventListener('click',function(){
   var beforeFlat=[],beforeGroups=[];try{beforeFlat=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]");}catch(e){}try{beforeGroups=JSON.parse(localStorage.getItem("wt-shop")||"[]");}catch(e){}
   if(!Array.isArray(beforeFlat))beforeFlat=[];if(!Array.isArray(beforeGroups))beforeGroups=[];
   var beforeGroup=beforeGroups.find(function(g){return g&&titleKey(canonicalTitle(g.title||""))===titleKey(recipeName);});
-  var already=items.filter(function(item){var k=ingredientKey(item);return beforeFlat.some(function(entry){return sameRecipe(entry)&&ingredientKey(entry.item||"")===k;})||(beforeGroup&&Array.isArray(beforeGroup.items)&&beforeGroup.items.some(function(x){return ingredientKey(x)===k;}));}).length;
+  var already=items.filter(function(item){var k=window.__wtShopMerge?window.__wtShopMerge.keyFor(item,ingredientKey):ingredientKey(item);return beforeFlat.some(function(entry){return sameRecipe(entry)&&(window.__wtShopMerge?window.__wtShopMerge.keyFor(entry.item||"",ingredientKey):ingredientKey(entry.item||""))===k;})||(beforeGroup&&Array.isArray(beforeGroup.items)&&beforeGroup.items.some(function(x){return (window.__wtShopMerge?window.__wtShopMerge.keyFor(x,ingredientKey):ingredientKey(x))===k;}));}).length;
   var added=Math.max(0,items.length-already);
   var ok=saveCanonical(items)&&saveGrouped(items);window.dispatchEvent(new CustomEvent("wt:shopping-updated"));refreshBox(items);
   var total=0;try{var afterFlat=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]");if(Array.isArray(afterFlat))total=afterFlat.length;}catch(e){}
@@ -984,7 +1296,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261223ax"):"assets/takka-dict.js?v=20261223ax";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261224bq"):"assets/takka-dict.js?v=20261224bq";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -1630,7 +1942,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   }
  }
  if(window.WT_TRANSLATIONS)migrate();
- else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261223ax";s.onload=migrate;document.head.appendChild(s);}
+ else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261224bq";s.onload=migrate;document.head.appendChild(s);}
 })();
 
 /* Device-final: dedupe/sync shopping stores, count badge, English leftovers */
@@ -1654,18 +1966,63 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   try{flat=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]");}catch(e){}
   try{groups=JSON.parse(localStorage.getItem("wt-shop")||"[]");}catch(e){}
   if(!Array.isArray(flat))flat=[];if(!Array.isArray(groups))groups=[];
-  var seen={},out=[];
-  function push(recipe,recipeKey,item,done){
-   item=arabicItem(item);recipe=displayTitle(recipe);
-   if(!item||(/اختياري|حسب الرغبة|optional|to taste/i.test(item)&&!/\d/.test(item)))return;
-   var id=(recipeKey||titleToKey[titleCanon(recipe)]||titleCanon(recipe))+"::"+canon(item);
-   if(seen[id]){var ex=out[seen[id]-1];if(done)ex.done=true;return;}
-   seen[id]=out.length+1;out.push({recipe:recipe,recipeKey:recipeKey||"",item:item,done:!!done});
+  /* fix-dec24: duplicates are summed, never dropped by a quantity-less key.
+     Each store is merged on its own first (split layer rows add up), then
+     the two stores are reconciled per ingredient+unit keeping the larger
+     total, so an identical summed copy in both stores is not double-counted
+     and a legacy split row in one store is not lost. */
+  var M=window.__wtShopMerge;
+  function keep(item){
+   item=arabicItem(item);
+   if(!item||(/اختياري|حسب الرغبة|optional|to taste/i.test(item)&&!/\d/.test(item)))return "";
+   return item;
   }
+  function mergeKeyOf(v){return M?M.keyFor(v,canon):canon(v);}
   var titleToKey={};
   flat.forEach(function(x){if(x&&typeof x==="object"&&x.recipeKey)titleToKey[titleCanon(x.recipe)]=x.recipeKey;});
-  flat.forEach(function(x){if(x&&typeof x==="object")push(x.recipe,x.recipeKey,x.item,x.done);});
-  groups.forEach(function(g){if(g&&Array.isArray(g.items))g.items.forEach(function(it){push(g.title,titleToKey[titleCanon(g.title)]||"",it,false);});});
+  var recipes={},recipeOrder=[];
+  function recipeFor(title,recipeKey){
+   var display=displayTitle(title);
+   var key=recipeKey||titleToKey[titleCanon(display)]||titleCanon(display);
+   if(!recipes[key]){
+     recipes[key]={title:display,recipeKey:recipeKey||titleToKey[titleCanon(display)]||"",flatItems:[],groupItems:[]};
+     recipeOrder.push(recipes[key]);
+   }
+   if(recipeKey&&!recipes[key].recipeKey)recipes[key].recipeKey=recipeKey;
+   return recipes[key];
+  }
+  flat.forEach(function(x){
+   if(!x||typeof x!=="object")return;
+   var item=keep(x.item);if(!item)return;
+   recipeFor(x.recipe,x.recipeKey).flatItems.push({item:item,done:!!x.done});
+  });
+  groups.forEach(function(g){
+   if(!g||!Array.isArray(g.items))return;
+   var rec=recipeFor(g.title,"");
+   g.items.forEach(function(it){var item=keep(it);if(item)rec.groupItems.push(item);});
+  });
+  var out=[];
+  recipeOrder.forEach(function(rec){
+   var doneByKey={};
+   rec.flatItems.forEach(function(x){if(x.done)doneByKey[mergeKeyOf(x.item)]=true;});
+   var mergedFlat=M?M.mergeItems(rec.flatItems.map(function(x){return x.item;}),canon)
+                    :rec.flatItems.map(function(x){return x.item;});
+   var mergedGroup=M?M.mergeItems(rec.groupItems,canon):rec.groupItems.slice();
+   var rows=mergedFlat.map(function(item){return {item:item,done:!!doneByKey[mergeKeyOf(item)]};});
+   mergedGroup.forEach(function(item){
+     var k=mergeKeyOf(item),found=null;
+     rows.forEach(function(r){if(!found&&mergeKeyOf(r.item)===k)found=r;});
+     if(!found){rows.push({item:item,done:false});return;}
+     if(M){
+       var a=M.parseAmounts(found.item),b=M.parseAmounts(item);
+       if(a.length===1&&b.length===1&&a[0].unitKey===b[0].unitKey&&
+          b[0].baseQty>a[0].baseQty+0.001)found.item=item;
+     }
+   });
+   rows.forEach(function(r){
+     out.push({recipe:rec.title,recipeKey:rec.recipeKey,item:r.item,done:!!r.done});
+   });
+  });
   var byTitle={},order=[];
   out.forEach(function(x){var k=x.recipe;if(!byTitle[k]){byTitle[k]={title:k,items:[]};order.push(byTitle[k]);}byTitle[k].items.push(x.item);});
   var before=JSON.stringify(flat)+"|"+JSON.stringify(groups);

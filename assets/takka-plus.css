@@ -720,7 +720,7 @@ body .cook-bar ~ .cook-bar{
 .blessing{text-align:center!important}
 
 @media print{
-  .wt-navbar,.takka-plus,.tools,#shopBox,.cook-bar,.mobile-bar,.wt-mobile-dock{display:none!important}
+  .wt-navbar,.takka-plus,.tools,#shopBox,.cook-bar,.mobile-bar,.wt-mobile-dock,.cta,.shop-del{display:none!important}
   body,body.wt-subpage{background:#fff!important;color:#111!important}
   body.wt-subpage section{background:#fff!important;border-color:#ccc!important;box-shadow:none!important}
 }
@@ -802,4 +802,4 @@ body:not(.en):not(.wt-english) main:has(>.related)>.sim{display:none!important}
 /* Card grids: equal-height rows, footer pinned, images keep ratio */
 .grid{align-items:stretch}
 .grid>.card{height:100%}
-.card .thumb img,.recipe-card img{aspect-ratio:4/3;object-fit:cover}
+.card .thumb img,.recipe-card img{height:auto;aspect-ratio:4/3;object-fit:cover}
