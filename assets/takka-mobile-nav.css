@@ -930,3 +930,51 @@ html:not([data-theme="dark"]) body .scale-bar{background:#fff3d6!important;color
 html:not([data-theme="dark"]) body .cook-bar{background:rgba(255,248,234,.98)!important}
 html:not([data-theme="dark"]) body.cooking li.current{background:#ffedb8!important;color:#2a1708!important}
 @media print{.proof,h2:has(+.sim),h2:has(+.related),.plat-strip{display:none!important}}
+
+
+/* عيوب جهاز: عداد تصفية/حلويات، مشابهة صور عمودين، طباعة */
+/* عداد التصفية مقروء في النهاري والليلي، والاسم والعداد في سطر واحد.
+   على الجوال عمودان للتصفية فلا تقف «حلويات» وحدها في سطر أخير. */
+.filters button{flex-wrap:nowrap!important;white-space:nowrap!important}
+.filters button .n{
+  background:#2a1708!important;color:#ffe7a6!important;font-weight:900!important;
+  font-size:.82rem!important;line-height:1.5!important;padding:.08rem .55rem!important;
+  border:1px solid #c9a227!important;flex:0 0 auto!important;
+}
+.filters button[aria-pressed="true"] .n{background:#fff3d6!important;color:#2a1708!important;border-color:#2a1708!important}
+html[data-theme="dark"] .filters button .n{background:#ffe7a6!important;color:#2a1708!important}
+html[data-theme="dark"] .filters button[aria-pressed="true"] .n{background:#2a1708!important;color:#ffe7a6!important;border-color:#ffe7a6!important}
+@media(max-width:760px){
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+/* مشابهة بصور: عمودان متساويان على الجوال، صورة 4/3 فوق الاسم،
+   وارتفاع الصف واحد مهما اختلف طول الاسم. */
+.sim,.related{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr!important;align-items:stretch!important}
+.sim>a,.related>a,.sim ul>li>a{
+  height:auto!important;min-height:0!important;max-height:none!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:.55rem!important;padding:.55rem!important;
+  overflow:hidden!important;text-align:center!important;
+}
+.sim ul{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;list-style:none!important;padding:0!important;margin:0!important}
+.sim ul>li{display:flex!important;margin:0!important;min-width:0!important}
+.sim ul>li>a{flex:1!important}
+.sim-img{width:100%!important;aspect-ratio:4/3!important;object-fit:cover!important;border-radius:12px!important;display:block!important}
+.sim>a .meta,.related>a .meta{display:block!important}
+@media(min-width:761px){
+  .sim,.related{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .sim ul{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+/* طباعة: لا أزرار حفظ/قفز ولا مشابهة بصورها ولا تنقل */
+@media print{
+  .fav-btn,.wt-fav-btn,.jump-btn,.sim,.related,header,nav{display:none!important}
+}
+
+/* تثبيت المظبوط: زر الحفظ الجديد ظاهر، و«حلويات» لا تتمدد لسطر كامل */
+body:has(main .ing-sec) .wt-fav-btn{display:flex!important}
+.filters>:last-child,.filters>:last-child:nth-child(3n+1):not(:only-child){grid-column:auto!important}
+.sim ul>li,.related ul>li{grid-column:auto!important}
+.sim>:last-child,.related>:last-child,
+.sim:has(>h2)>:last-child:nth-child(even),.related:has(>h2)>:last-child:nth-child(even),
+.sim:not(:has(>h2))>:last-child:nth-child(odd),.related:not(:has(>h2))>:last-child:nth-child(odd){grid-column:auto!important}
+.sim>h2,.related>h2{grid-column:1/-1!important}

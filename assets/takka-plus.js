@@ -92,7 +92,7 @@ var speakBtn=panel.querySelector('#tpSpeak'),stopBtn=panel.querySelector('#tpSto
     if(off)note.textContent=enNow()?'Listening is not available in this browser — no matching voice was found. Try another browser.':'الاستماع مش متاح في المتصفح ده — مفيش صوت مناسب. جرّب متصفح تاني.';
   }
   function checkVoices(){
-    if(!('speechSynthesis' in window)){setDisabled(true);return;}
+    if(!('speechSynthesis' in window)){setDisabled(false);return;}
     var vs=speechSynthesis.getVoices();
     if(!vs.length)return false;
     var want=enNow()?'en':'ar';
@@ -121,7 +121,7 @@ speakBtn.addEventListener('click',function(){
     u.lang=en?'en-US':'ar-SA';u.rate=0.95;
     var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(en?'en':'ar')===0;})[0];
     if(v)u.voice=v;
-    if(i===texts.length-1)u.onend=function(){stopBtn.hidden=true;speakBtn.hidden=false;};
+    u.onerror=function(){stopBtn.hidden=true;speakBtn.hidden=false;note.textContent=en?'Listening could not start in this browser. Try again or use another browser.':'الاستماع ما بدأش في المتصفح ده. جرّب تاني أو متصفح تاني.';};if(i===texts.length-1)u.onend=function(){stopBtn.hidden=true;speakBtn.hidden=false;};
     speechSynthesis.speak(u);
   });
   speakBtn.hidden=true;stopBtn.hidden=false;
@@ -1498,4 +1498,45 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
  });}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();
  setTimeout(fix,800);setTimeout(fix,2000);
+})();
+
+
+/* عيوب جهاز: محفوظة/مفضلات + مشابهة بصور عمودين */
+(function(){
+ function run(){
+  var m=location.pathname.match(/\/recipes\/([a-z0-9-]+)\.html$/i);
+  if(!m||m[1]==='index'||m[1]==='kofta-skewer')return;
+  var slug=m[1];
+  /* مشابهة: صورة لكل رابط من صورة الوصفة نفسها، بلا تكرار عند إعادة التشغيل */
+  document.querySelectorAll('.sim a[href*=".html"],.related a[href*=".html"]').forEach(function(a){
+    if(a.querySelector('img.sim-img'))return;
+    var sm=(a.getAttribute('href')||'').match(/([a-z0-9-]+)\.html(?:[?#].*)?$/i);if(!sm)return;
+    var img=document.createElement('img');img.className='sim-img';img.loading='lazy';img.decoding='async';
+    img.alt='';img.setAttribute('aria-hidden','true');
+    img.src='images/'+sm[1]+'-320.webp';
+    img.onerror=function(){img.onerror=null;img.src='images/'+sm[1]+'.jpg';};
+    a.insertBefore(img,a.firstChild);a.classList.add('sim-card');
+  });
+  /* مفضلة للوصفات التي لا تحمل زر حفظ أصلاً؛ الموجود لا يُلمس */
+  var hasFav=Array.prototype.slice.call(document.querySelectorAll('button')).some(function(b){return /احفظ الوصفة|محفوظة في مفضلتي|Save recipe|Saved to favorites/i.test(b.textContent||'');});
+  if(hasFav)return;
+  var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
+  function favs(){try{var v=JSON.parse(localStorage.getItem('wt-favs')||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
+  function isSaved(){return favs().some(function(p){return String(p).replace(/\/+$/,'').endsWith('/recipes/'+slug+'.html')||String(p)==='recipes/'+slug+'.html';});}
+  var btn=document.createElement('button');btn.type='button';btn.className='fav-btn wt-fav-btn';
+  function paint(){var on=isSaved();btn.textContent=on?(en?'Saved to favorites ♥':'محفوظة في مفضلتي ♥'):(en?'Save recipe ♡':'احفظ الوصفة ♡');btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');}
+  paint();
+  btn.addEventListener('click',function(){
+    var list=favs().filter(function(p){return !(String(p).replace(/\/+$/,'').endsWith('/recipes/'+slug+'.html')||String(p)==='recipes/'+slug+'.html');});
+    if(!isSaved())list.push(location.pathname);
+    try{localStorage.setItem('wt-favs',JSON.stringify(list));}catch(e){}
+    paint();
+    if(typeof gtag==='function')gtag('event','save_recipe',{page_path:location.pathname});
+  });
+  var host=document.querySelector('.tools,.recipe-actions,.recipe-actions-x,.actions,.wt-recipe-actions,.wt-print-share,.btns');
+  if(host)host.appendChild(btn);
+  else{var h=document.querySelector('h1');if(h&&h.parentNode)h.parentNode.insertBefore(btn,h.nextSibling);}
+  window.addEventListener('wt:language-changed',function(){en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;setTimeout(paint,0);});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
