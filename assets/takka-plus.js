@@ -527,7 +527,7 @@ menuBtn.addEventListener('click',function(){
  var oldTop=toolsBox?Array.prototype.slice.call(toolsBox.querySelectorAll("button")).find(function(b){return /ضيف لقائمة التسوق/.test(b.textContent);}):null;
  var bottomBtn=document.querySelector(".shop-add");if(!oldTop&&!bottomBtn)return;
  function ascii(s){return String(s||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);});}
- function clean(s){return ascii(s).toLowerCase().replace(/[\u064B-\u065F\u0670ـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/\s+/g," ").trim();}
+ function clean(s){return ascii(s).toLowerCase().replace(/[\u064B-\u065F\u0670ـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/[-–—]/g," ").replace(/\s+/g," ").trim();}
  function titleKey(s){return clean(s).replace(/^طريقة عمل\s*/,"").replace(/^وصفة\s*/,"");}
  function reverseDictText(value){
   var dict=window.WT_TRANSLATIONS||{},target=clean(value);
@@ -536,7 +536,11 @@ menuBtn.addEventListener('click',function(){
  }
  function canonicalTitle(value){
   var v=String(value||"").trim();
-  if(slug==="saleeg-taifi"&&/saleeg|سليق/i.test(v))return "السليق الطائفي بالدجاج المحمّر";
+  /* This page IS the saleeg recipe whatever language/title variant is shown
+     ("Taif-Style Rice with Roasted Chicken" has no "saleeg" in it), so the
+     canonical name is unconditional here; otherwise EN entries never match
+     Arabic ones and the missing counter reads 1 of 10 forever. */
+  if(slug==="saleeg-taifi")return "السليق الطائفي بالدجاج المحمّر";
   return reverseDictText(v).replace(/^طريقة عمل\s*/,"").trim();
  }
  recipeName=canonicalTitle(recipeName);
@@ -655,7 +659,13 @@ menuBtn.addEventListener('click',function(){
  if(oldTop){var cleanTop=oldTop.cloneNode(true);oldTop.parentNode.replaceChild(cleanTop,oldTop);oldTop=cleanTop;oldTop.addEventListener("click",addAll);}
  if(bottomBtn){bottomBtn.onclick=null;bottomBtn.addEventListener("click",addAll);}
  paintState();
+ /* Counter must be deterministic: the store normalizer (later IIFE) merges
+    grouped items into the flat store after this first paint, and the EN
+    dictionary may arrive late. Repaint once both have settled so the
+    X-of-10 count never depends on load timing. */
+ setTimeout(paintState,0);setTimeout(paintState,350);setTimeout(paintState,1200);
  window.addEventListener("wt:scale-changed",paintState);
+ window.addEventListener("wt:language-changed",function(){setTimeout(paintState,60);setTimeout(paintState,600);});
  window.addEventListener("wt:shopping-updated",function(){setTimeout(paintState,80);});
 })();
  
@@ -1667,7 +1677,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
 /* Device-final: dedupe/sync shopping stores, count badge, English leftovers */
 (function(){
  function ascii(s){return String(s||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);});}
- function clean(s){return ascii(s).toLowerCase().replace(/[ً-ٰٟـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/\s+/g," ").trim();}
+ function clean(s){return ascii(s).toLowerCase().replace(/[ً-ٰٟـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/[-–—]/g," ").replace(/\s+/g," ").trim();}
  var EN2AR={salt:"ملح",garlic:"ثوم",oil:"زيت",lemon:"ليمون",juice:"عصير",vinegar:"خل",yogurt:"زبادي",plain:"سادة",mayonnaise:"مايونيز",fresh:"فريش",onion:"بصل",tomato:"طماطم",chicken:"دجاج",cheese:"جبنة",butter:"زبدة",sugar:"سكر",flour:"دقيق",milk:"حليب",egg:"بيض",eggs:"بيض",water:"ماء",pepper:"فلفل",black:"أسود",spinach:"سبانخ",pasta:"مكرونة",sauce:"صوص",rice:"أرز",meat:"لحم",parsley:"بقدونس",coriander:"كزبرة",mint:"نعناع",potato:"بطاطس",bread:"خبز",cream:"كريمة",honey:"عسل",cinnamon:"قرفة",ginger:"زنجبيل",cumin:"كمون",paprika:"بابريكا",powder:"بودر",cooking:"طبخ",triangles:"مثلثات",triangle:"مثلث",nesto:"نيستو",or:"أو",about:"حوالي",white:"أبيض",kofta:"كفتة",bulgur:"برغل",pine:"صنوبر",nuts:"مكسرات",pistachio:"فستق",ghee:"سمن",olive:"زيتون",vegetable:"نباتي",soy:"صويا",mustard:"مستردة",ketchup:"كاتشب",pickles:"مخلل",cheddar:"شيدر",mozzarella:"موزاريلا",parmesan:"بارميزان",feta:"فيتا",labneh:"لبنة",tahini:"طحينة",molasses:"دبس",pomegranate:"رمان",sumac:"سماق",zaatar:"زعتر",thyme:"زعتر",basil:"ريحان",dill:"شبت",bay:"غار",leaves:"ورق",stock:"مرق",paste:"معجون",zest:"قشر",pinch:"رشة",can:"علبة",bag:"كيس",bunch:"حزمة",stick:"عود",large:"كبير",small:"صغير",medium:"متوسط",dried:"مجفف",frozen:"مجمد",canned:"معلب",crushed:"مهروس",grated:"مبشور",thin:"رفيعة",slices:"شرائح",minced:"مفروم",ground:"مطحون",wings:"أجنحة",breast:"صدر",breasts:"صدور",thighs:"أفخاذ",whole:"كامله",fish:"سمك",shrimp:"جمبري",tuna:"تونة",lettuce:"خس",cucumber:"خيار",carrots:"جزر",celery:"كرفس",lentils:"عدس",chickpeas:"حمص",barley:"شعير",wheat:"قمح",dates:"تمر",almonds:"لوز",walnuts:"جوز",raisins:"زبيب",cardamom:"هيل",mastic:"مستكة",saffron:"زعفران",turmeric:"كركم",ginger:"زنجبيل",cloves:"فصوص",clove:"فص",pieces:"قطع",piece:"قطعة",fresh:"فريش",boneless:"مخلي",skinless:"بدون جلد",lamb:"لحم غنم",beef:"لحم بقري",salmon:"سلمون",rosemary:"روزماري",oregano:"أوريجانو",broth:"مرق",puree:"مهروس",cooked:"مطبوخ",raw:"ني",warm:"دافئ",cold:"بارد",with:"مع",and:"و",for:"لـ",whole:"كامله",full:"كامل",fat:"الدسم",baladi:"بلدي",egyptian:"مصري",roasted:"محمر",to:"حسب",taste:"الذوق",daqoos:"دقوس",handful:"حفنة",handfuls:"حفنة",squeeze:"عصرة",squeezes:"عصرة",pinch:"رشة",pinches:"رشة",tomatoes:"طماطم",peppers:"فلفل",each:"",a:"",an:"",of:""};
  function canon(s){var x=clean(s);if(/daqoos|دقوس/.test(x))return "دقوس";x=x.replace(/[—–\-،,:؛()«»"'\/\\|]+/g," ");x=x.replace(/\d+(?:[.,]\d+)?/g," ").replace(/\b(g|kg|ml|l|tbsp|tsp)\b/g," ").replace(/(^|\s)(جرام|كيلو|كيلوجرام|مل|لتر|ملعقة|ملاعق|كوب|أكواب|حبة|حبات|فص|فصوص|رشة|علبة|كيس|حزمة|عود|قطعة|قطع|شريحة|شرائح)(?=\s|$)/g," ");
   x=x.split(/\s+/).map(function(w){return EN2AR[w]!==undefined?EN2AR[w]:w;}).filter(Boolean).join(" ");
@@ -1682,9 +1692,13 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
      .replace(/طبخ كريمة/g,"كريمة طبخ").replace(/نيستو جبنة مثلثات/g,"مثلثات جبنة نيستو").replace(/جبنة مثلثات/g,"مثلثات جبنة");
    if(document.documentElement.lang==="en"){
      var d=window.WT_TRANSLATIONS||{};if(d[t])return d[t];
-     return t.replace(/كريمة طبخ/g,"cooking cream").replace(/مثلثات جبنة نيستو/g,"Nesto cheese triangles").replace(/مثلثات جبنة/g,"cheese triangles")
-       .replace(/حوالي/g,"about").replace(/جرام/g,"g").replace(/(^|\s)مل(?=\s|$)/g,"$1ml").replace(/كيلو/g,"kg").replace(/لتر/g,"l")
-       .replace(/\s+أو\s+/g," or ").replace(/[\u0600-\u06FF]+/g,"").replace(/\s+/g," ").replace(/,\s*$/,"").trim()||t;
+     var ar2en={"دجاجة كاملة":"whole chicken","دجاجة":"chicken","دجاج":"chicken","مرق دجاج":"chicken stock","مرق":"stock","أرز مصري":"Egyptian rice","أرز":"rice","رز":"rice","حليب كامل الدسم":"whole milk","حليب":"milk","بصل":"onion","هيل صحيح":"whole cardamom","هيل":"cardamom","مستكة":"mastic","سمن بلدي":"baladi ghee","سمن":"ghee","ملح حسب الذوق":"salt, to taste","ملح":"salt","حسب الذوق":"to taste","ثوم":"garlic","زيت":"oil","ليمون":"lemon","طماطم":"tomatoes","فلفل حار":"hot peppers","فلفل أسود":"black pepper","فلفل":"pepper","كزبرة":"coriander","بقدونس":"parsley","نعناع":"mint","زبدة":"butter","سكر":"sugar","دقيق":"flour","بيض":"eggs","ماء":"water","لحم":"meat","جبنة":"cheese","كريمة":"cream","عسل":"honey","حفنة":"a handful of","حفنات":"handfuls of","عصرة":"a squeeze of","رشة":"a pinch of","فص":"clove","فصوص":"cloves","حبة":"piece","حبات":"pieces","قرن":"pod","قرون":"pods","للدقوس":"For the daqoos","دقوس":"daqoos","كاملة":"whole","كامل":"whole","صحيح":"whole","بلدي":"baladi","مصري":"Egyptian","محمّر":"roasted","محمر":"roasted","طازج":"fresh","مفروم":"minced","مطحون":"ground","شرائح":"slices","و":"and"};
+     var out=t.replace(/كريمة طبخ/g,"cooking cream").replace(/مثلثات جبنة نيستو/g,"Nesto cheese triangles").replace(/مثلثات جبنة/g,"cheese triangles");
+     Object.keys(ar2en).sort(function(a,b){return b.length-a.length;}).forEach(function(k){out=out.split(k).join(ar2en[k]);});
+     out=out.replace(/حوالي/g,"about").replace(/جرام/g,"g").replace(/(^|\s)مل(?=\s|$)/g,"$1ml").replace(/كيلو/g,"kg").replace(/لتر/g,"l")
+       .replace(/\s+أو\s+/g," or ").replace(/[\u0600-\u06FF]+/g,"").replace(/\s+/g," ").replace(/,\s*$/,"").trim();
+     /* Never leave a nameless quantity ("1,400 g"): keep the original. */
+     return /[A-Za-z]{2,}/.test(out)?out:t;
    }
    return t.replace(/\bNesto cheese triangles\b/gi,"مثلثات جبنة نيستو").replace(/\bcheese triangles\b/gi,"مثلثات جبنة")
      .replace(/\bcooking cream\b/gi,"كريمة طبخ").replace(/\bhot sauce\b/gi,"صوص حار").replace(/\bkebab marinade\b/gi,"تتبيلة كباب").replace(/\bdaqoos\b/gi,"دقوس")
@@ -1701,6 +1715,8 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
    item=arabicItem(item);recipe=displayTitle(recipe);
    if(/milk|حليب/i.test(item))item=item.replace(/\bml\b/gi,"g").replace(/(^|\s)مل(?=\s|$)/g,"$1جرام");
    if(!item||(/اختياري|حسب الرغبة|optional/i.test(item)&&!/\d/.test(item)))return;
+   if(!canon(item))return; /* nameless quantity leftovers ("1,400 g") */
+   if(/saleeg|taif style|سليق/i.test(recipe||""))recipe="السليق الطائفي بالدجاج المحمّر";
    var id=(recipeKey||titleToKey[titleCanon(recipe)]||titleCanon(recipe))+"::"+canon(item);
    if(seen[id]){var ex=out[seen[id]-1];
      function qty(v){var m=String(v).replace(/,/g,"").match(/\d+(?:\.\d+)?/);var n=m?parseFloat(m[0]):0;if(/\bkg\b|كيلو/.test(v))n*=1000;return n;}
@@ -1733,16 +1749,31 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   var box=document.getElementById("shopBox");
   if(box){var s=box.querySelector("summary");if(s)s.textContent=document.documentElement.lang==="en"?"Shopping list ("+count+" items) — tap to show or hide":"قائمة التسوق ("+count+" صنف) — اضغط للعرض أو الإخفاء";}
  }
+ var dispatching=false;
  function run(){
   var r=normalize();
   if(/\/shopping\.html$/.test(location.pathname)&&typeof window.render==="function"){try{window.render();}catch(e){}}
   badge(r.count);
+  /* If normalization rewrote the stores (merged groups, larger Triple
+     quantities, milk ml->g), tell every listener once so the drawer,
+     badge and missing-ingredients counter all read the same state.
+     The follow-up run sees no change, so this cannot loop. */
+  if(r.changed&&!dispatching){dispatching=true;window.dispatchEvent(new CustomEvent("wt:shopping-updated"));setTimeout(function(){dispatching=false;},120);}
  }
  document.addEventListener("click",function(ev){
   var del=ev.target&&ev.target.closest?ev.target.closest("#shopBox [data-del]"):null;
   var clearBtn=!del&&ev.target&&ev.target.closest?ev.target.closest("#shopBox button"):null;
-  var isClear=clearBtn&&/فضّي القائمة|Clear the list/.test(clearBtn.textContent||"");
+  var isClear=clearBtn&&(/فضّي القائمة|Clear the list/.test(clearBtn.textContent||"")||clearBtn.dataset.wtArmed==="1");
   if(!del&&!isClear)return;
+  if(isClear&&clearBtn.dataset.wtArmed!=="1"){
+    ev.preventDefault();ev.stopPropagation();
+    clearBtn.dataset.wtArmed="1";
+    var origClear=clearBtn.textContent;
+    clearBtn.textContent=document.documentElement.lang==="en"?"Tap again to clear all":"دوس تاني لمسح الكل";
+    setTimeout(function(){if(clearBtn.isConnected){clearBtn.dataset.wtArmed="";clearBtn.textContent=origClear;}},5000);
+    return;
+  }
+  if(isClear)clearBtn.dataset.wtArmed="";
   ev.preventDefault();ev.stopPropagation();
   var en=document.documentElement.lang==="en";
   var flatBefore=localStorage.getItem("wasfa-shopping"),groupsBefore=localStorage.getItem("wt-shop");
@@ -1765,7 +1796,17 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
    var gi=parseInt(del.getAttribute("data-del"),10);
    var group=merged[gi]||null;
    if(!group)return;
-   if(!confirm(en?("Remove the whole \u201c"+group.title+"\u201d group ("+group.items.length+" items)?"):("تحذف مجموعة «"+group.title+"» كلها ("+group.items.length+" صنف)؟")))return;
+   /* Two-tap inline confirm: native confirm() is auto-dismissed inside the
+      in-app browser, which silently cancelled every group delete. */
+   if(del.dataset.wtArmed!=="1"){
+     del.dataset.wtArmed="1";
+     var origLabel=del.textContent;
+     del.textContent=en?("Tap again to delete ("+group.items.length+")"):("دوس تاني لحذف المجموعة ("+group.items.length+")");
+     del.style.background="#b3261e";del.style.color="#fff";
+     setTimeout(function(){if(del.isConnected){del.dataset.wtArmed="";del.textContent=origLabel;del.style.background="";del.style.color="";}},5000);
+     return;
+   }
+   del.dataset.wtArmed="";
    var itemKeys={},itemExact={};
    group.items.forEach(function(it){itemKeys[canon(it)]=1;itemExact[clean(it)]=1;});
    var gKey=titleCanon(group.title);
@@ -1961,7 +2002,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
    var old=document.getElementById('wt-print-overlay');if(old)old.remove();
    var ov=document.createElement('div');ov.id='wt-print-overlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
    ov.setAttribute('aria-label',en?'Print preview':'معاينة الطباعة');
-   ov.style.cssText='position:fixed;inset:0;z-index:10050;overflow:auto;background:var(--bg,#fff8ec);color:var(--text,#241605);padding:96px 20px 40px;box-sizing:border-box';
+   ov.style.cssText='position:fixed;inset:0;z-index:2147483000;overflow:auto;background:var(--bg,#fff8ec);color:var(--text,#241605);padding:120px 20px 40px;box-sizing:border-box;scroll-padding-top:120px';
    var inner=document.createElement('div');
    inner.style.cssText='max-width:720px;margin:auto;line-height:1.9;text-align:start';
    var h=document.querySelector('h1');
@@ -1970,9 +2011,13 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
    inner.appendChild(title);
    /* servings + times meta, exactly as shown on the page */
    var metaTexts=[];
-   document.querySelectorAll('.ing-sec > p,.meta,.recipe-meta,.times,.time-box').forEach(function(el){
+   /* Only this recipe's own servings/times line (main > p.meta before the
+      title). Similar-recipe cards also carry .meta (cuisine/serves lines)
+      and must never leak into the preview. */
+   document.querySelectorAll('main > p.meta').forEach(function(el){
      var t=el.textContent.replace(/\s+/g,' ').trim();
-     if(t&&metaTexts.indexOf(t)===-1&&t.length<220)metaTexts.push(t);
+     var keep=t.split('·').map(function(x){return x.trim();}).filter(function(x){return /تكفي|يكفي|Serves|تحضير|طهي|Prep|Cook|دقيقة|minutes|ساعة|hour/i.test(x);}).join(' · ');
+     if(keep&&metaTexts.indexOf(keep)===-1)metaTexts.push(keep);
    });
    metaTexts.slice(0,4).forEach(function(t){
      var mp=document.createElement('p');mp.textContent=t;mp.style.cssText='margin:4px 0;font-weight:700';inner.appendChild(mp);
@@ -1993,6 +2038,15 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
      });
      if(list.children.length)inner.appendChild(list);
    });
+   if(!inner.querySelector('ol')){
+     var stepLis=document.querySelectorAll('main ol li');
+     if(stepLis.length){
+       var sh2=document.createElement('h3');sh2.textContent=en?'Method':'طريقة التحضير';inner.appendChild(sh2);
+       var ol2=document.createElement('ol');
+       stepLis.forEach(function(li){var c=li.cloneNode(true);c.querySelectorAll('button,input,.timer-btn,.ing-check').forEach(function(x){x.remove();});var t=c.textContent.replace(/\s+/g,' ').trim();if(t){var it=document.createElement('li');it.textContent=t;ol2.appendChild(it);}});
+       if(ol2.children.length)inner.appendChild(ol2);
+     }
+   }
    var close=document.createElement('button');close.type='button';close.textContent=en?'Close preview':'اقفل المعاينة';
    close.style.cssText='display:block;margin:22px auto 0;min-height:48px;padding:10px 24px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer';
    close.addEventListener('click',function(){ov.remove();});
