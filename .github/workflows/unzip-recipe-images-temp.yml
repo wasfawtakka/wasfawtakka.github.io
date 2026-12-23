@@ -20,6 +20,9 @@ jobs:
         run: |
           set -e
           ls -l incoming-images
+          n=$(ls incoming-images/*.zip | wc -l)
+          echo "ZIP_COUNT=$n"
+          if [ "$n" -ne 7 ]; then echo "Waiting for all 7 ZIPs"; exit 0; fi
           total=0
           for z in incoming-images/*.zip; do
             count=$(unzip -Z1 "$z" | grep -v '/$' | wc -l)
