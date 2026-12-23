@@ -568,3 +568,12 @@ section.group li a{height:100%;box-sizing:border-box}
 footer a{min-height:44px;display:inline-flex;align-items:center}
 .similar a,.similar-links a{min-height:44px}
 a[href*="glossary"]{min-height:44px;display:inline-flex;align-items:center}
+
+/* Device5: shopping badge pinned, dock alignment */
+.wt-mobile-dock a{position:relative!important}
+.wt-mobile-dock .wt-shop-count{position:absolute!important;top:.15rem!important;inset-inline-end:.35rem!important;margin:0!important}
+html:not([data-theme="dark"]) body.wt-404{background:#fdf6ea!important;color:#2a1708!important}
+html:not([data-theme="dark"]) body.wt-404 .brand{color:#2a1708!important}
+html:not([data-theme="dark"]) body.wt-404 footer{color:#5a3d1c!important;background:transparent!important}
+html:not([data-theme="dark"]) body.wt-404 .search404 input{background:#fffdf8!important;color:#2a1708!important;border-color:#d9b96a!important}
+html[data-theme="dark"] body.wt-404{background:#171008!important;color:#f5ead2!important}

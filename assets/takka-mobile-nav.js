@@ -3,9 +3,9 @@
   if(document.querySelector('.wt-mobile-dock'))return;
   var inRecipes=location.pathname.indexOf('/recipes/')!==-1;
   var isRecipeIndex=inRecipes&&(/\/recipes\/?$|\/recipes\/index\.html$/i).test(location.pathname);
-  var root=inRecipes?'../':'./';
+  var root=window.__wtBase||(inRecipes?'../':(location.pathname.indexOf('/wasfa-takka-preview/')===0?'/wasfa-takka-preview/':'/'));
   var langQ=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')return '?lang='+q;try{return localStorage.getItem('wt-language')==='en'?'?lang=en':'';}catch(e){return '';}})();
-  var searchTarget=isRecipeIndex?'#recipeSearch':(inRecipes?'../index.html'+langQ+'#searchBox':((location.pathname==='/'||/\/index\.html$/i.test(location.pathname))?'#searchBox':'index.html'+langQ+'#searchBox'));
+  var searchTarget=isRecipeIndex?'#recipeSearch':(inRecipes?'../index.html'+langQ+'#searchBox':((location.pathname==='/'||/\/index\.html$/i.test(location.pathname))?'#searchBox':root+'index.html'+langQ+'#searchBox'));
   var dock=document.createElement('nav');
   dock.className='wt-mobile-dock';
   dock.innerHTML=
@@ -43,7 +43,7 @@
 (function(){
   var html=document.documentElement;
   var inRecipes=location.pathname.indexOf('/recipes/')!==-1;
-  var root=inRecipes?'../':'./';
+  var root=window.__wtBase||(inRecipes?'../':(location.pathname.indexOf('/wasfa-takka-preview/')===0?'/wasfa-takka-preview/':'/'));
   function savedTheme(){try{return localStorage.getItem('wt-theme')||'light';}catch(e){return 'light';}}
   function applyTheme(t){
     t=(t==='dark')?'dark':'light';

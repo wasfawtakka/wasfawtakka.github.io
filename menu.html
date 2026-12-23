@@ -35,9 +35,9 @@ footer{text-align:center;color:#c9a86a}input,select{font-family:inherit;font-siz
 table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;padding:8px;text-align:right}th{color:#e8b84b}
 .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#171008;border:1px solid #3a2a12;border-radius:12px;padding:16px}
 @media print{.btns,.plat-nav{display:none!important}body{background:#fff;color:#111}section{background:#fff;border-color:#ccc}h1,h2{color:#111}}</style>
-<link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223au">
-<script src="assets/takka-mobile-nav.js?v=20261223au" defer></script>
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223at";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223at";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
+<link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223av">
+<script src="assets/takka-mobile-nav.js?v=20261223av" defer></script>
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223av";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223av";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
 <body class="wt-dark-page">
 <header><div class="top"><a class="brand" href="./">وصفة <b>وتكة</b></a><a href="./">كل الوصفات ←</a></div></header>
 <main>
@@ -46,7 +46,7 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;
 <section><h2>المنيو بتاعك</h2><ul id="menuList"></ul>
 <div class="btns"><a class="btn" id="menuWa" target="_top" rel="noopener" href="#">شارك على واتساب</a>
 <button class="btn alt" id="menuCopy" type="button">انسخ رابط المنيو</button>
-<button class="btn alt" type="button" onclick="window.print()">اطبع المنيو</button></div>
+<button class="btn alt" type="button" onclick="window.print()">اطبع المنيو</button><button class="btn alt" id="menuShop" type="button">ضيف مقادير المختار لقائمة المشتريات</button><a class="btn alt" href="shopping.html">قائمة المشتريات</a></div><p id="menuShopMsg" aria-live="polite"></p>
 <p><img id="menuQr" width="240" height="240" alt="رمز QR لرابط المنيو"></p>
 <p class="tip">امسح الـQR بالموبايل وهيفتح المنيو ده على طول.</p></section>
 <div class="btns"><a class="btn" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في يوتيوب</a><a class="btn alt" href="./">شوف الوصفات</a></div>
@@ -55,9 +55,9 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;
 </main>
 <footer><p>وصفات مكتوبة بالمقادير وخطوات واضحة، وتابع أحدث وصفاتنا.</p><p>صلوا على النبي ﷺ</p><p>© 2026 وصفة وتكة — جميع الحقوق محفوظة.</p><p class="foot-links"><a href="about.html">من نحن</a> · <a href="contact.html">تواصل معنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="winter-soups.html">شوربات شتوية</a> · <a href="quick-dinner.html">عشاء سريع</a> · <a href="budget-recipes.html">وصفات اقتصادية</a></p>
 </footer>
-<script src="assets/takka-plus.js?v=20261223at" defer></script>
+<script src="assets/takka-plus.js?v=20261223av" defer></script>
 <script>
-var CAT=[{"slug": "saleeg-taifi", "title": "السليق الطائفي"}, {"slug": "jareesh-najdi", "title": "الجريش النجدي"}, {"slug": "moroccan-pastilla", "title": "البسطيلة المغربية"}, {"slug": "kibbeh-bil-laban", "title": "الكبة باللبن"}, {"slug": "chicken-biryani", "title": "برياني الدجاج"}, {"slug": "salted-caramel-cheesecake", "title": "تشيز كيك الكراميل المملح"}, {"slug": "lentil-soup", "title": "شوربة العدس الأصفر"}, {"slug": "beef-onion-tagine", "title": "طاجن لحمة بالبصل"}, {"slug": "talbina", "title": "التلبينة النبوية"}, {"slug": "buffalo-wings", "title": "أجنحة البافلو"}, {"slug": "asian-beef-noodles", "title": "نودلز اللحم الآسيوية"}, {"slug": "chicken-maqluba", "title": "المقلوبة الملكية"}, {"slug": "chicken-quesadilla", "title": "كاساديا الدجاج"}, {"slug": "smash-burger", "title": "سماش برجر البيت"}, {"slug": "grilled-chicken-burger", "title": "برجر الدجاج المشوي"}, {"slug": "spinach-pasta", "title": "مكرونة بصوص السبانخ"}, {"slug": "crispy-chicken-burger", "title": "البرجر الكرسبي"}, {"slug": "philly-cheesesteak", "title": "فيلي تشيز ستيك"}, {"slug": "chicken-tandoori", "title": "دجاج تندوري"}, {"slug": "garlic-sauce", "title": "صوص الثوم"}, {"slug": "mango-sauce", "title": "صوص المانجو"}, {"slug": "bbq-garlic-sauce", "title": "صوص باربكيو بالثوم"}, {"slug": "coriander-mint-sauce", "title": "صوص الكزبرة والنعناع"}, {"slug": "sumac-sauce", "title": "صوص السماق"}, {"slug": "cheese-sauce", "title": "صوص الجبنة"}, {"slug": "shish-tawook", "title": "شيش طاووق"}, {"slug": "rotisserie-chicken", "title": "دجاج مشوي"}, {"slug": "shish-kebab", "title": "شيش كباب"}, {"slug": "crispy-chicken-broast", "title": "دجاج بروست مقرمش"}, {"slug": "grilled-chicken-garlic-lemon", "title": "الدجاج المشوي بالثوم والليمون"}, {"slug": "haneeth-aseeri", "title": "الحنيذ العسيري"}, {"slug": "hasawi-rice-meat", "title": "الأرز الحساوي باللحم"}, {"slug": "hijazi-mutabbaq", "title": "المطبق الحجازي"}, {"slug": "kunafa-nabulsi-cheese", "title": "الكنافة النابلسية"}, {"slug": "lebanese-fattoush", "title": "الفتوش اللبناني"}, {"slug": "matazeez-najdi", "title": "المطازيز النجدية"}, {"slug": "moroccan-harira", "title": "الحريرة المغربية"}, {"slug": "potato-negresco", "title": "بطاطس النجريسكو"}, {"slug": "qursan-najdi", "title": "القرصان النجدي"}, {"slug": "sayadiya-fish-rice", "title": "صيادية السمك"}, {"slug": "iskender-kebab", "title": "إسكندر كباب التركي", "url": "https://youtube.com/shorts/xl1sbwvkVcI"}];
+var CAT=[{"slug": "saleeg-taifi", "title": "السليق الطائفي"}, {"slug": "jareesh-najdi", "title": "الجريش النجدي"}, {"slug": "moroccan-pastilla", "title": "البسطيلة المغربية"}, {"slug": "kibbeh-bil-laban", "title": "الكبة باللبن"}, {"slug": "chicken-biryani", "title": "برياني الدجاج"}, {"slug": "salted-caramel-cheesecake", "title": "تشيز كيك الكراميل المملح"}, {"slug": "lentil-soup", "title": "شوربة العدس الأصفر"}, {"slug": "beef-onion-tagine", "title": "طاجن لحمة بالبصل"}, {"slug": "talbina", "title": "التلبينة النبوية"}, {"slug": "buffalo-wings", "title": "أجنحة البافلو"}, {"slug": "asian-beef-noodles", "title": "نودلز اللحم الآسيوية"}, {"slug": "chicken-maqluba", "title": "المقلوبة الملكية"}, {"slug": "chicken-quesadilla", "title": "كاساديا الدجاج"}, {"slug": "smash-burger", "title": "سماش برجر البيت"}, {"slug": "grilled-chicken-burger", "title": "برجر الدجاج المشوي"}, {"slug": "spinach-pasta", "title": "مكرونة بصوص السبانخ"}, {"slug": "crispy-chicken-burger", "title": "البرجر الكرسبي"}, {"slug": "philly-cheesesteak", "title": "فيلي تشيز ستيك"}, {"slug": "chicken-tandoori", "title": "دجاج تندوري"}, {"slug": "garlic-sauce", "title": "صوص الثوم"}, {"slug": "mango-sauce", "title": "صوص المانجو"}, {"slug": "bbq-garlic-sauce", "title": "صوص باربكيو بالثوم"}, {"slug": "coriander-mint-sauce", "title": "صوص الكزبرة والنعناع"}, {"slug": "sumac-sauce", "title": "صوص السماق"}, {"slug": "cheese-sauce", "title": "صوص الجبنة"}, {"slug": "shish-tawook", "title": "شيش طاووق"}, {"slug": "rotisserie-chicken", "title": "الدجاج الشواية"}, {"slug": "shish-kebab", "title": "شيش كباب"}, {"slug": "crispy-chicken-broast", "title": "دجاج بروست مقرمش"}, {"slug": "grilled-chicken-garlic-lemon", "title": "الدجاج المشوي بالثوم والليمون"}, {"slug": "haneeth-aseeri", "title": "الحنيذ العسيري"}, {"slug": "hasawi-rice-meat", "title": "الأرز الحساوي باللحم"}, {"slug": "hijazi-mutabbaq", "title": "المطبق الحجازي"}, {"slug": "kunafa-nabulsi-cheese", "title": "الكنافة النابلسية"}, {"slug": "lebanese-fattoush", "title": "الفتوش اللبناني"}, {"slug": "matazeez-najdi", "title": "المطازيز النجدية"}, {"slug": "moroccan-harira", "title": "الحريرة المغربية"}, {"slug": "potato-negresco", "title": "بطاطس النجريسكو"}, {"slug": "qursan-najdi", "title": "القرصان النجدي"}, {"slug": "sayadiya-fish-rice", "title": "صيادية السمك"}, {"slug": "iskender-kebab", "title": "إسكندر كباب التركي", "url": "https://youtube.com/shorts/xl1sbwvkVcI"}];
 var params=new URLSearchParams(location.search);
 var chosen=(params.get('menu')||'').split(',').filter(function(s){return CAT.some(function(c){return c.slug===s;});});
 if(!chosen.length){try{chosen=JSON.parse(localStorage.getItem('wt-menu')||'[]');}catch(e){chosen=[];}}
@@ -66,8 +66,8 @@ CAT.forEach(function(c){
  var label=document.createElement('label');label.style.display='block';label.style.padding='6px 0';
  var cb=document.createElement('input');cb.type='checkbox';cb.value=c.slug;cb.checked=chosen.indexOf(c.slug)>-1;
  cb.onchange=function(){chosen=Array.prototype.slice.call(pick.querySelectorAll('input:checked')).map(function(x){return x.value;});render();};
- label.appendChild(cb);var SOON={'chicken-quesadilla':['2026-12-24T12:00:00+03:00','24 ديسمبر'],'crispy-chicken-broast':['2026-12-25T20:00:00+03:00','25 ديسمبر'],'iskender-kebab':['2026-12-26T20:00:00+03:00','26 ديسمبر'],'sayadiya-fish-rice':['2026-12-27T20:00:00+03:00','27 ديسمبر']};window.__SOON=SOON;var soon=SOON[c.slug]&&Date.now()<new Date(SOON[c.slug][0]).getTime();var EN=document.documentElement.lang==='en';var ENT={'chicken-quesadilla':'Chicken Quesadilla','crispy-chicken-broast':'Crispy Broast Chicken','iskender-kebab':'Turkish Iskender Kebab','sayadiya-fish-rice':'Fish Sayadiya'};label.appendChild(document.createTextNode(' '+(EN&&ENT[c.slug]?ENT[c.slug]:c.title)+(soon?(EN?' — Coming soon · '+SOON[c.slug][1].replace('ديسمبر','December'):' — قريباً · '+SOON[c.slug][1]):'')));
- if(c.slug==='garlic-sauce'){var gh=document.createElement('h3');gh.textContent=document.documentElement.lang==='en'?'Sauces':'الصوصات';pick.appendChild(gh);}
+ label.appendChild(cb);var SOON={'chicken-quesadilla':['2026-12-24T12:00:00+03:00','24 ديسمبر'],'crispy-chicken-broast':['2026-12-25T20:00:00+03:00','25 ديسمبر'],'iskender-kebab':['2026-12-26T20:00:00+03:00','26 ديسمبر'],'sayadiya-fish-rice':['2026-12-27T20:00:00+03:00','27 ديسمبر']};window.__SOON=SOON;var soon=SOON[c.slug]&&Date.now()<new Date(SOON[c.slug][0]).getTime();var EN=document.documentElement.lang==='en';var ENT={'chicken-quesadilla':'Chicken Quesadilla','crispy-chicken-broast':'Crispy Broast Chicken','iskender-kebab':'Turkish Iskender Kebab','sayadiya-fish-rice':'Fish Sayadiya'};label.appendChild(document.createTextNode(' '+(EN&&ENT[c.slug]?ENT[c.slug]:c.title)+(soon?(EN?' — Video coming soon · '+SOON[c.slug][1].replace('ديسمبر','December')+(c.slug==='iskender-kebab'?'':' · Written recipe available'):' — الفيديو قريباً · '+SOON[c.slug][1]+(c.slug==='iskender-kebab'?'':' · الوصفة مكتوبة ومتاحة')):''))); if(c.slug==='iskender-kebab'&&soon){cb.disabled=true;label.style.opacity='.55';}
+ if(c.slug==='saleeg-taifi'){var gh0=document.createElement('h3');gh0.textContent=document.documentElement.lang==='en'?'Main dishes':'أطباق رئيسية';pick.appendChild(gh0);} if(c.slug==='garlic-sauce'){var gh=document.createElement('h3');gh.textContent=document.documentElement.lang==='en'?'Sauces':'الصوصات';pick.appendChild(gh);} if(c.slug==='shish-tawook'){var gh2=document.createElement('h3');gh2.textContent=document.documentElement.lang==='en'?'More main dishes':'أطباق رئيسية تانية';pick.appendChild(gh2);}
  pick.appendChild(label);
 });
 function menuUrl(){var q=[];if(chosen.length)q.push('menu='+chosen.join(','));var lang=new URLSearchParams(location.search).get('lang');if(lang==='en'||lang==='ar')q.push('lang='+lang);return location.origin+location.pathname+(q.length?'?'+q.join('&'):'');}
@@ -97,6 +97,28 @@ document.getElementById('menuCopy').onclick=function(){
  else{fallback();}
 };
 render();
+</script>
+<script>
+(function(){
+ function ingredientsFrom(html){var d=new DOMParser().parseFromString(html,'text/html');var secs=Array.prototype.slice.call(d.querySelectorAll('.ing-sec,section')).filter(function(s){var h=s.querySelector('h2');return s.classList.contains('ing-sec')||(h&&/المقادير|المكونات/.test(h.textContent)&&s.querySelector('li'));});var out=[],seen={};secs.forEach(function(s){if(s.classList.contains('recipe-en'))return;s.querySelectorAll('li').forEach(function(li){var x=li.textContent.replace(/\s+/g,' ').trim().replace(/\s*\(اختياري\)\s*$/,'');if(x&&!seen[x]&&!(/اختياري|حسب الرغبة/.test(x)&&!/\d/.test(x))){seen[x]=1;out.push(x);}});});return out;}
+ var btn=document.getElementById('menuShop');
+ if(btn)btn.onclick=function(){
+  var slugs=(typeof chosen!=='undefined'?chosen:[]).filter(function(s){return s!=='iskender-kebab';});
+  var en=document.documentElement.lang==='en',msg=document.getElementById('menuShopMsg');
+  if(!slugs.length){msg.textContent=en?'Choose at least one recipe first.':'اختار وصفة واحدة على الأقل الأول.';return;}
+  btn.disabled=true;
+  Promise.all(slugs.map(function(slug){var c=CAT.filter(function(x){return x.slug===slug;})[0];return fetch('recipes/'+slug+'.html').then(function(r){return r.ok?r.text():'';}).then(function(html){return {slug:slug,title:c?c.title:slug,items:html?ingredientsFrom(html):[]};}).catch(function(){return {slug:slug,title:slug,items:[]};});})).then(function(recipes){
+   var flat=[];try{flat=JSON.parse(localStorage.getItem('wasfa-shopping')||'[]');}catch(e){}
+   var groups=[];try{groups=JSON.parse(localStorage.getItem('wt-shop')||'[]');}catch(e){}
+   var added=0;
+   recipes.forEach(function(r){if(!r.items.length)return;var g=groups.filter(function(x){return x.title===r.title;})[0];if(!g){g={title:r.title,items:[]};groups.push(g);}r.items.forEach(function(item){if(g.items.indexOf(item)===-1)g.items.push(item);if(!flat.some(function(x){return x.recipe===r.title&&x.item===item;})){flat.push({recipe:r.title,recipeKey:r.slug,item:item,done:false});added++;}});});
+   try{localStorage.setItem('wasfa-shopping',JSON.stringify(flat));localStorage.setItem('wt-shop',JSON.stringify(groups));}catch(e){}
+   window.dispatchEvent(new CustomEvent('wt:shopping-updated'));
+   msg.textContent=en?('Added '+added+' ingredients to your shopping list ✓'):('اتضافت '+added+' مقادير لقائمة مشترياتك ✓');
+   btn.disabled=false;
+  });
+ };
+})();
 </script>
 </body>
 </html>
