@@ -63,9 +63,9 @@ footer p{margin:.35rem auto;max-width:36rem}
 @media(max-width:760px){.btn:disabled{opacity:.38;filter:grayscale(1);cursor:not-allowed;box-shadow:none}}
 #shopList .shop-row{display:flex;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid rgba(232,184,75,.18)}#shopList .shop-row label{flex:1;min-width:0;display:flex;align-items:center;gap:.5rem}#shopList .shop-row span{overflow-wrap:anywhere}#shopList .shop-del{flex:0 0 auto;min-height:44px;padding:.3rem .9rem;border-radius:999px}
 </style>
-<link rel="stylesheet" href="assets/takka-plus.css?v=20261222ao">  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223bq">
-  <script src="assets/takka-mobile-nav.js?v=20261223bq" defer></script>
-<script id="wt-early-dict">(function(){try{if(localStorage.getItem("wt-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{visibility:hidden}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223bq";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223bq";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head><body>
+<link rel="stylesheet" href="assets/takka-plus.css?v=20261222ao">  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223br">
+  <script src="assets/takka-mobile-nav.js?v=20261223br" defer></script>
+<script id="wt-early-dict">(function(){try{if(localStorage.getItem("wt-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{visibility:hidden}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223br";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223br";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head><body>
 <header><div class="top"><a class="brand" href="./">وصفة <b>وتكة</b></a><a href="./">كل الوصفات ←</a></div></header>
 <main><h1>قائمة مشترياتي</h1><p class="meta">المقادير اللي ضفتها من صفحات الوصفات، علّم على اللي اشتريته.</p>
 <section><div id="shopList"></div>
@@ -76,7 +76,7 @@ footer p{margin:.35rem auto;max-width:36rem}
 <nav class="plat-nav" aria-label="تابع وصفة وتكة على كل المنصات"><a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">قناة تيليجرام</a>
     <a href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24" rel="noopener">قناة واتساب</a><a href="https://x.com/wasfawtakka" target="_top" rel="noopener"><bdi>X</bdi></a><a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener"><bdi>Pinterest</bdi></a></nav></main><footer><div class="brandline"><span>وصفة</span> <b>وتكة</b></div><p>صلوا على النبي ﷺ</p><p>للتواصل مع البراند، تابعنا عبر منصات «وصفة وتكة» الرسمية في الروابط اللي فوق، وانضم لقناة تيليجرام.</p><p>© 2026 وصفة وتكة — جميع الحقوق محفوظة.</p><p class="foot-links"><a href="about.html">من نحن</a> · <a href="contact.html">تواصل معنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="winter-soups.html">شوربات شتوية</a> · <a href="quick-dinner.html">عشاء سريع</a> · <a href="budget-recipes.html">وصفات اقتصادية</a></p>
 </footer>
-<script src="assets/takka-plus.js?v=20261223bq" defer></script>
+<script src="assets/takka-plus.js?v=20261223br" defer></script>
 <script>
 var KEY="wasfa-shopping";
 function canonTitle(s){var t=String(s||"وصفة").trim().replace(/^طريقة عمل\s*/,"").replace(/^\d+(?:[.,]\d+)?\s*(?:جرام|كيلو(?:جرام)?|مل|لتر|g|kg|ml|l)\s+/i,"").trim();
@@ -86,17 +86,22 @@ function load(){
  var flat=[];try{var raw=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(raw))flat=raw;}catch(e){}
  /* Merge grouped recipe-page storage, matching ingredients independently of amount/unit. */
  function ingredientKey(value){
-  return String(value||"").toLowerCase()
+  if(/daqoos|دقوس/i.test(String(value||"")))return "دقوس";
+  return String(value||"").toLowerCase().replace(/-/g," ")
    .replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);})
    .replace(/[ً-ٰٟـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي")
    .replace(/^(?:نصف|ربع|ثلاثة\s+أرباع|\d+(?:[.,]\d+)?(?:\s*(?:إلى|–|-)\s*\d+(?:[.,]\d+)?)?)\s*(?:كيلو\s*جرام|كيلوجرام|كيلو|كجم|جرام|جم|ملليلتر|مل|لتر|ملعقة\s+(?:كبيرة|صغيرة|طعام|شاي)|ملاعق(?:\s+(?:كبيرة|صغيرة))?|ملعقة|ملاعق|أكواب|كوب|فصوص|فص|ورقات|ورقة|بصلات|بصلة|بيضات|بيضة|شرائح|شريحة|قطع|قطعة|حبات|حبة|رشة|ليمونات|ليمونة|علب|علبة|أكياس|كيس|أرغفة|رغيف|أشخاص|شخص|حزم|حزمة|أعواد|عود|ثمرات|ثمرة)\s*/,"")
    .replace(/^\s*من\s+/,"").replace(/[—–\-،,:؛()]/g," ")
-   .replace(/\b(salt|garlic|oil|lemon|yogurt|plain|spinach|pasta|sauce|cooking|cream|triangles|nesto|or|about|white|pepper|black|bulgur|fine|soaked|flour|barley|beef|lean|minced|cooked|onion|pine|nuts|honey|milk|water|cheese|lettuce|tomato|slices|ghee|mint|dried|crushed|toasted|filling|egg|starch|dissolved|cold)\b/g,function(w){return {salt:"ملح",garlic:"ثوم",oil:"زيت",lemon:"ليمون",yogurt:"زبادي",plain:"سادة",spinach:"سبانخ",pasta:"مكرونة",sauce:"صوص",cooking:"طبخ",cream:"كريمة",triangles:"مثلثات",nesto:"نيستو",or:"أو",about:"حوالي",white:"أبيض",pepper:"فلفل",black:"أسود",bulgur:"برغل",fine:"ناعم",soaked:"منقوع",flour:"دقيق",barley:"شعير",beef:"لحم",lean:"هبرة",minced:"مفروم",cooked:"معصج",onion:"بصل",pine:"صنوبر",nuts:"صنوبر",honey:"عسل",milk:"حليب",water:"ماء",cheese:"جبنة",lettuce:"خس",tomato:"طماطم",slices:"شرائح",ghee:"سمن",mint:"نعناع",dried:"ناشف",crushed:"مهروس",toasted:"محمص",filling:"حشوة",yogurt:"زبادي",egg:"بيض",starch:"نشا",dissolved:"مذاب",cold:"بارد"}[w]||w;})
+   .replace(/\b(salt|garlic|oil|lemon|yogurt|plain|spinach|pasta|sauce|cooking|cream|triangles|nesto|or|about|white|pepper|black|bulgur|fine|soaked|flour|barley|beef|lean|minced|cooked|onion|pine|nuts|honey|milk|water|cheese|lettuce|tomato|slices|ghee|mint|dried|crushed|toasted|filling|egg|starch|dissolved|cold|cardamom|mastic|whole|full|fat|baladi|stock|broth|egyptian|roasted|to|taste|daqoos|handfuls?|squeezes?|pinch(?:es)?|tomatoes|peppers|chicken|rice|each|a|an|of)\b/g,function(w){var m={salt:"ملح",garlic:"ثوم",oil:"زيت",lemon:"ليمون",yogurt:"زبادي",plain:"سادة",spinach:"سبانخ",pasta:"مكرونة",sauce:"صوص",cooking:"طبخ",cream:"كريمة",triangles:"مثلثات",nesto:"نيستو",or:"أو",about:"حوالي",white:"أبيض",pepper:"فلفل",black:"أسود",bulgur:"برغل",fine:"ناعم",soaked:"منقوع",flour:"دقيق",barley:"شعير",beef:"لحم",lean:"هبرة",minced:"مفروم",cooked:"معصج",onion:"بصل",pine:"صنوبر",nuts:"صنوبر",honey:"عسل",milk:"حليب",water:"ماء",cheese:"جبنة",lettuce:"خس",tomato:"طماطم",slices:"شرائح",ghee:"سمن",mint:"نعناع",dried:"ناشف",crushed:"مهروس",toasted:"محمص",filling:"حشوة",egg:"بيض",starch:"نشا",dissolved:"مذاب",cold:"بارد",whole:"كامله",full:"كامل",fat:"الدسم",baladi:"بلدي",stock:"مرق",broth:"مرق",egyptian:"مصري",roasted:"محمر",to:"حسب",taste:"الذوق",daqoos:"دقوس",handful:"حفنة",handfuls:"حفنة",squeeze:"عصرة",squeezes:"عصرة",pinch:"رشة",pinches:"رشة",tomatoes:"طماطم",peppers:"فلفل",cardamom:"هيل",mastic:"مستكة",chicken:"دجاج",rice:"ارز",each:"",a:"",an:"",of:""};return m[w]!==undefined?m[w]:w;})
    .replace(/\d+(?:[.,]\d+)?/g," ").replace(/(^|\s)(جرام|كيلو|كيلوجرام|مل|لتر|g|kg|ml|l)(?=\s|$)/g," ")
+   .replace(/ة/g,"ه").replace(/(^|\s)(كامله|كامل|صحيح|الدسم|دجاجه)(?=\s|$)/g,function(m,p,w){return w==="دجاجه"?p+"دجاج":" ";})
    .split(/\s+/).filter(Boolean).sort().join(" ").trim();
  }
- try{var groups=JSON.parse(localStorage.getItem("wt-shop")||"[]");if(!flat.length&&Array.isArray(groups))groups.forEach(function(g){if(!g||!Array.isArray(g.items))return;g.items.forEach(function(item){item=String(item||"").trim();if(!item)return;var key=ingredientKey(item),existing=flat.find(function(x){return x&&canonTitle(x.recipe)===canonTitle(g.title)&&ingredientKey(x.item||"")===key;});if(existing){if(existing.item!==item){existing.item=item;existing.done=false;}}else flat.push({recipe:canonTitle(g.title),recipeKey:"",item:item,done:false});});});}catch(e){}
- var seenKeys={};flat=flat.filter(function(entry){if(!entry||typeof entry!=="object")return false;entry.recipe=canonTitle(entry.recipe);var k=entry.recipe+"::"+ingredientKey(entry.item||"");if(seenKeys[k])return false;seenKeys[k]=1;return true;});
+ try{var groups=JSON.parse(localStorage.getItem("wt-shop")||"[]");if(Array.isArray(groups))groups.forEach(function(g){if(!g||!Array.isArray(g.items))return;g.items.forEach(function(item){item=String(item||"").trim();if(!item)return;var key=ingredientKey(item),existing=flat.find(function(x){return x&&canonTitle(x.recipe)===canonTitle(g.title)&&ingredientKey(x.item||"")===key;});if(existing){function qv(v){var m=String(v).replace(/,/g,"").match(/\d+(?:\.\d+)?/);var n=m?parseFloat(m[0]):0;if(/\bkg\b|كيلو/.test(String(v)))n*=1000;return n;}if(qv(item)>qv(existing.item)){existing.item=item;existing.done=false;}}else flat.push({recipe:canonTitle(g.title),recipeKey:"",item:item,done:false});});});}catch(e){}
+ var seenKeys={},deduped=[];flat.forEach(function(entry){if(!entry||typeof entry!=="object")return;entry.recipe=canonTitle(entry.recipe);if(/milk|حليب/i.test(entry.item||""))entry.item=String(entry.item).replace(/\bml\b/gi,"g").replace(/(^|\s)مل(?=\s|$)/g,"$1جرام");var k=entry.recipe+"::"+ingredientKey(entry.item||"");
+  function qty(v){var m=String(v||"").replace(/,/g,"").match(/\d+(?:\.\d+)?/);var n=m?parseFloat(m[0]):0;if(/\bkg\b|كيلو/.test(String(v)))n*=1000;return n;}
+  if(seenKeys[k]){var ex=seenKeys[k];if(qty(entry.item)>qty(ex.item)){ex.item=entry.item;ex.done=!!entry.done;}return;}
+  seenKeys[k]=entry;deduped.push(entry);});flat=deduped;
  flat=flat.filter(function(entry){var item=String(entry&&entry.item||"");return entry&&typeof entry==="object"&&!(/اختياري|حسب الرغبة/.test(item)&&!/\d/.test(item));});
  try{localStorage.setItem(KEY,JSON.stringify(flat));}catch(e){}
  return flat;
@@ -107,7 +112,23 @@ function render(){
  ["copyBtn","shareBtn","clearBtn"].forEach(function(id){var btn=document.getElementById(id);if(btn){btn.disabled=!l.length;btn.setAttribute("aria-disabled",l.length?"false":"true");}});
  if(!l.length){box.innerHTML="<p>القائمة فاضية. افتح أي وصفة واضغط «ضيف المقادير لقائمة مشترياتي».</p>";return;}
  var order=[],byRecipe={};l.forEach(function(it,i){it._i=i;if(!byRecipe[it.recipe]){byRecipe[it.recipe]=[];order.push(it.recipe);}byRecipe[it.recipe].push(it);});
- order.forEach(function(recipe){var h=document.createElement("h3");h.textContent=(document.documentElement.lang==="en"&&window.WT_TRANSLATIONS&&window.WT_TRANSLATIONS[recipe])||recipe;box.appendChild(h);byRecipe[recipe].forEach(function(it){var i=it._i;
+ order.forEach(function(recipe){var h=document.createElement("h3");var enH=document.documentElement.lang==="en";h.textContent=(enH&&window.WT_TRANSLATIONS&&window.WT_TRANSLATIONS[recipe])||recipe;
+  var gdel=document.createElement("button");gdel.type="button";gdel.className="shop-group-del";gdel.textContent=enH?"Remove group":"احذف المجموعة";
+  gdel.setAttribute("aria-label",(enH?"Remove group ":"احذف مجموعة ")+h.textContent);
+  gdel.style.cssText="margin-inline-start:.6rem;min-height:44px;padding:.3rem .9rem;border-radius:999px;font:inherit;font-weight:700;cursor:pointer";
+  gdel.onclick=function(){
+    var cur=load(),mine=cur.filter(function(x){return x.recipe===recipe;});
+    if(!confirm(enH?("Remove the whole group ("+mine.length+" items)?"):("تحذف المجموعة كلها ("+mine.length+" صنف)؟")))return;
+    var snapshot=cur.slice();
+    save(cur.filter(function(x){return x.recipe!==recipe;}));render();
+    window.dispatchEvent(new CustomEvent("wt:shopping-updated"));
+    var m=document.getElementById("shopMsg");if(m&&m.parentNode!==document.body)document.body.appendChild(m);
+    m.textContent=enH?("Group removed ("+mine.length+" items). "):("اتحذفت المجموعة ("+mine.length+" صنف). ");
+    var u=document.createElement("button");u.type="button";u.textContent=enH?"Undo":"تراجع";
+    u.onclick=function(){save(snapshot);render();window.dispatchEvent(new CustomEvent("wt:shopping-updated"));m.textContent=enH?"Group restored ✓":"رجعت المجموعة ✓";};
+    m.appendChild(u);clearTimeout(window.__wtShopMsgTimer);window.__wtShopMsgTimer=setTimeout(function(){m.textContent="";},8000);
+  };
+  h.appendChild(gdel);box.appendChild(h);byRecipe[recipe].forEach(function(it){var i=it._i;
   var row=document.createElement("div");row.className="shop-row";
   var label=document.createElement("label");
   var en=document.documentElement.lang==="en";
