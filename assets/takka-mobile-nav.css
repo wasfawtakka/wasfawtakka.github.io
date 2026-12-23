@@ -1056,3 +1056,9 @@ html[data-theme="dark"] #tpListenBar{background:rgba(33,22,9,.98)!important;colo
 .tp-listen-controls button:not(:disabled){opacity:1!important;cursor:pointer!important}
 footer .plat-nav{margin:0 auto 14px!important}
 @media print{#tpListenBar{display:none!important}}
+
+#menuPick label[hidden],#menuPick h3[hidden]{display:none!important}
+#menuQr{width:180px!important;height:180px!important;max-width:60vw}
+.toast{top:calc(4.5rem + env(safe-area-inset-top,0px))!important;bottom:auto!important;pointer-events:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+.rating-stars{font-size:1.6rem;letter-spacing:.2rem;color:#c9a227}
