@@ -599,8 +599,8 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
 <link rel="stylesheet" href="assets/takka-plus.css?v=20261222ao">
-  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223ar">
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223ar";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223ar";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
+  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223as">
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223as";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223as";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
 <body>
 <a class="skip" href="#recipes">تخطَّ إلى الوصفات</a>
 
@@ -691,7 +691,7 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
     <div class="sec-head reveal">
       <div class="orn">من مطبخنا لبيتك</div>
       <h2 id="recipes-title">وصفات نزلت ووصفات جاية<span class="dot">.</span></h2>
-      <p>المنشور الأحدث أولاً، وبعده القادم الأقرب في معاده بتوقيت السعودية. دوّر على أكلة بالاسم أو بالمكون، أو صفّي حسب المطبخ، ودوس على أي بطاقة عشان تشاهد الفيديو مباشرة، واللي عليه شارة «قريباً» جاي في معاده.</p>
+      <p>الترتيب: الأحدث نشراً أولاً، وبعده القادم الأقرب في معاده بتوقيت السعودية. البطاقات الظاهرة فوق، وتحت قسم «وصفات مكتوبة» فيه وصفات مطوية دوس عليها تفتح مقاديرها. دوّر على أكلة بالاسم أو بالمكون، أو صفّي حسب المطبخ، ودوس على أي بطاقة عشان تشاهد الفيديو مباشرة، واللي عليه شارة «قريباً» جاي في معاده.</p>
     </div>
 
     <div class="toolbar">
@@ -1950,8 +1950,9 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
     searchBox.classList.toggle("has-text",input.value.length>0);
     emptyEl.classList.toggle("show",visible===0&&(!!q||activeFilter!=="all"));
     var en=document.documentElement.lang==="en", gridVisible=cards.filter(function(c){return !c.hidden;}), videoVisible=gridVisible.filter(function(c){var w=c.querySelector(".watch");return c.classList.contains("soon")||(w&&/youtube|instagram/.test(w.getAttribute("href")||""));}).length, gridWritten=gridVisible.length-videoVisible; writtenVisible=writtenVisible+gridWritten;
+    var foldedVisible=written.filter(function(c){return !c.hidden;}).length;
     if(!q&&activeFilter==="all"){
-      countEl.innerHTML=en?"Showing <strong>"+(videoVisible+writtenVisible)+" cards</strong> ("+videoVisible+" video + "+writtenVisible+" written) for <strong>41 unique recipes</strong> (some as both video and written); the full written index has <strong>40 recipes</strong> (Iskender is video-only for now)":"بنعرض <strong>"+(videoVisible+writtenVisible)+" بطاقة</strong> ("+videoVisible+" فيديو + "+writtenVisible+" مكتوبة) لـ<strong>41 وصفة فريدة</strong> (بعضها فيديو ومكتوبة معاً)، والفهرس المكتوب الكامل 40 وصفة (إسكندر فيديو بس حالياً)";
+      countEl.innerHTML=en?"Showing <strong>"+gridVisible.length+" cards</strong> ("+videoVisible+" video + "+gridWritten+" written) plus <strong>"+foldedVisible+" folded written recipes</strong> below (tap to open) = "+(gridVisible.length+foldedVisible)+" entries for <strong>41 unique recipes</strong>, newest first then upcoming; the full written index has <strong>40 recipes</strong> (Iskender is video-only for now)":"بنعرض <strong>"+gridVisible.length+" بطاقة ظاهرة</strong> ("+videoVisible+" فيديو + "+gridWritten+" مكتوبة) وتحت <strong>"+foldedVisible+" وصفات مكتوبة مطوية</strong> (دوس عليها تفتح) = "+(gridVisible.length+foldedVisible)+" عنصر لـ<strong>41 وصفة فريدة</strong>، مرتبة الأحدث أولاً وبعده القادم، والفهرس المكتوب الكامل 40 وصفة (إسكندر فيديو بس حالياً)";
     }else if(visible>0){
       countEl.innerHTML=en?"Found <strong>"+visible+" recipes</strong>"+(q?" matching your search":"")+(activeFilter!=="all"?" in this category":"")+" — "+videoVisible+" video cards and "+writtenVisible+" written cards shown below":"لقينا <strong>"+recipeWord(visible)+"</strong>"+(q?" مطابقة لبحثك":"")+(activeFilter!=="all"?" في التصنيف ده":"")+" — "+videoVisible+" بطاقة فيديو و"+writtenVisible+" بطاقة مكتوبة معروضة تحتها مباشرة";
     }else{
@@ -2213,6 +2214,6 @@ document.addEventListener("click",function(e){
 })();
 </script>
 <script src="assets/takka-mobile-nav.js?v=20261222aj" defer></script>
-<script src="assets/takka-plus.js?v=20261223ar" defer></script>
+<script src="assets/takka-plus.js?v=20261223as" defer></script>
 </body>
 </html>
