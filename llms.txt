@@ -131,3 +131,17 @@
 - [مخلل القرنبيط بالكركم](https://wasfawtakka.github.io/recipes/cauliflower-pickles.html)
 - [البصل المخلل بالسماق](https://wasfawtakka.github.io/recipes/onion-pickles.html)
 - [الطرشي المشكل الأصفر](https://wasfawtakka.github.io/recipes/iraqi-turshi.html)
+
+## الدايت
+
+- [الدايت](https://wasfawtakka.github.io/diet.html)
+- [صدر دجاج مشوي بالليمون والأعشاب مع كينوا وخضار ملونة](https://wasfawtakka.github.io/recipes/chicken-lemon-quinoa.html)
+- [سلمون مشوي بالفرن مع بروكلي وبطاطا حلوة](https://wasfawtakka.github.io/recipes/salmon-broccoli-sweet-potato.html)
+- [كرات دجاج بالفرن بصوص طماطم خفيف مع مكرونة قمح كامل](https://wasfawtakka.github.io/recipes/chicken-meatballs-pasta.html)
+- [سلطة تونة بالفاصوليا البيضاء والبيض والخضار المقرمشة](https://wasfawtakka.github.io/recipes/tuna-white-bean-salad.html)
+- [جمبري بالثوم والليمون مع أرز القرنبيط والبازلاء](https://wasfawtakka.github.io/recipes/shrimp-cauliflower-rice.html)
+- [شكشوكة بيض بالسبانخ والجبن القريش](https://wasfawtakka.github.io/recipes/spinach-shakshuka.html)
+- [دجاج تندوري خفيف بالزبادي مع أرز بني وخيار بالنعناع](https://wasfawtakka.github.io/recipes/tandoori-chicken-brown-rice.html)
+- [صينية فيليه سمك أبيض بالخضار والليمون والزيتون](https://wasfawtakka.github.io/recipes/white-fish-vegetable-tray.html)
+- [كينوا بالعدس والخضار المشوية والبيض المسلوق وصوص الطحينة بالليمون](https://wasfawtakka.github.io/recipes/quinoa-lentil-egg-bowl.html)
+- [شرائح لحم بقري قليل الدهن بالفطر والفاصوليا الخضراء](https://wasfawtakka.github.io/recipes/beef-mushroom-green-beans.html)
