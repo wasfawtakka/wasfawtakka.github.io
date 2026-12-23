@@ -371,3 +371,717 @@ details.recipe-card p>a,details.recipe-card summary a{display:inline-flex;align-
    sizing, so padding pushed it 38px past the viewport (horizontal
    scroll at 1280 and 390, both languages). */
 body:has(main>.matazeez-actions-ar) header,body:has(main>.matazeez-actions-ar) footer{box-sizing:border-box}
+
+ /* CLS reserve: generic recipe template injects actions+badge+tools+shopping
+    details after the h1 (measured 349px mobile / 233px desktop, garlic/shish/
+    lentil). Reserve that exact slot until .wt-recipe-actions is inserted. */
+main:has(>.ing-sec):not(:has(>article#ar)):not(:has(>.tools))>h1:not(.lang-ar)::after{
+  content:"";display:block;height:349px;
+}
+/* Tools+details land first (238px); shrink the reserve until actions+badge arrive. */
+main:has(>.ing-sec):not(:has(>article#ar)):has(>.tools):not(:has(>.wt-recipe-actions))>h1:not(.lang-ar)::after{
+  content:"";display:block;height:103px;
+}
+@media(min-width:761px){
+  main:has(>.ing-sec):not(:has(>article#ar)):not(:has(>.tools))>h1:not(.lang-ar)::after{height:233px}
+  main:has(>.ing-sec):not(:has(>article#ar)):has(>.tools):not(:has(>.wt-recipe-actions))>h1:not(.lang-ar)::after{height:78px}
+}
+@media print{
+  main:has(>.ing-sec)>h1::after{display:none}
+}
+
+/* Bilingual recipe template (.recipe-en): JS inserts only actions+badge
+   after the Arabic h1 and never a direct-child .tools, so the generic
+   349px/233px reserve above never cleared and left a large blank gap
+   under the title in Arabic. Reserve only the measured actions+badge
+   slot for this template, and clear it once actions are inserted. */
+main:has(>.recipe-en):has(>.ing-sec):not(:has(>article#ar)):not(:has(>.wt-recipe-actions))>h1:not(.lang-ar)::after{height:154px}
+main:has(>.recipe-en):has(>.ing-sec):not(:has(>article#ar)):has(>.wt-recipe-actions)>h1:not(.lang-ar)::after{display:none}
+@media(min-width:641px) and (max-width:760px){
+  main:has(>.recipe-en):has(>.ing-sec):not(:has(>article#ar)):not(:has(>.wt-recipe-actions))>h1:not(.lang-ar)::after{height:123px}
+}
+@media(min-width:761px){
+  main:has(>.recipe-en):has(>.ing-sec):not(:has(>article#ar)):not(:has(>.wt-recipe-actions))>h1:not(.lang-ar)::after{height:163px}
+}
+
+
+/* Targeted top-control repair for the two legacy recipe pages.
+   This file loads after takka-plus.css, so these are the final authoritative rules. */
+body.wt-recipe-controls-fix .wt-navbar-inner{
+  width:min(1160px,calc(100% - 1rem))!important;
+  min-height:62px;box-sizing:border-box;gap:6px!important;
+}
+body.wt-recipe-controls-fix .wt-nav-brand{
+  flex:0 1 auto!important;min-width:0!important;
+  font-size:clamp(.94rem,4vw,1.12rem)!important;
+  white-space:nowrap!important;
+}
+body.wt-recipe-controls-fix .wt-nav-actions{
+  display:flex!important;flex:0 0 auto!important;align-items:center!important;
+  justify-content:flex-end!important;gap:6px!important;min-width:0!important;
+}
+body.wt-recipe-controls-fix .wt-theme-btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:5px!important;min-width:44px!important;min-height:44px!important;
+  padding:8px 10px!important;box-sizing:border-box!important;
+  line-height:1.2!important;white-space:nowrap!important;flex:0 0 auto!important;
+}
+body.wt-recipe-controls-fix .wt-theme-btn .wt-theme-icon{
+  display:inline-block!important;flex:0 0 auto!important;line-height:1!important;
+}
+body.wt-recipe-controls-fix .wt-theme-btn .wt-theme-label{
+  display:inline!important;visibility:visible!important;opacity:1!important;
+  white-space:nowrap!important;line-height:1.2!important;
+}
+body.wt-recipe-controls-fix .wt-navbar #wasfa-translate{
+  display:inline-flex!important;position:relative!important;flex:0 0 auto!important;
+  width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;
+}
+body.wt-recipe-controls-fix .wt-navbar #wasfa-translate .wt-globe{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:44px!important;min-height:44px!important;padding:8px 10px!important;
+  box-sizing:border-box!important;line-height:1.2!important;white-space:nowrap!important;
+}
+body.wt-recipe-controls-fix .wt-navbar #wasfa-translate .wt-panel{
+  max-width:calc(100vw - 24px)!important;box-sizing:border-box!important;
+}
+@media(max-width:360px){
+  body.wt-recipe-controls-fix .wt-navbar-inner{width:calc(100% - 12px)!important}
+  body.wt-recipe-controls-fix .wt-nav-brand{font-size:.9rem!important}
+  body.wt-recipe-controls-fix .wt-nav-actions{gap:4px!important}
+  body.wt-recipe-controls-fix .wt-theme-btn{padding-inline:7px!important}
+  body.wt-recipe-controls-fix .wt-navbar #wasfa-translate .wt-globe{padding-inline:7px!important}
+}
+.wt-navbar{position:relative;z-index:10060!important;pointer-events:auto!important}
+.wt-navbar .wt-theme-btn{position:relative;z-index:10061!important;pointer-events:auto!important;touch-action:manipulation;min-height:44px;min-width:44px}
+
+/* Device final: logo never clipped, nav never covers content */
+.wt-navbar-inner{width:min(1160px,calc(100% - 12px))!important;gap:6px!important;box-sizing:border-box}
+.wt-nav-brand{flex:0 1 auto!important;min-width:0!important;font-size:clamp(.92rem,4.2vw,1.35rem)!important;white-space:nowrap!important}
+.wt-nav-actions{gap:5px!important;flex:0 1 auto!important;min-width:0!important}
+.wt-theme-btn,#wasfa-translate .wt-globe{padding-inline:8px!important;white-space:nowrap!important}
+html{scroll-padding-top:84px}
+@media(max-width:420px){.wt-nav-brand{font-size:.95rem!important}.wt-theme-btn .wt-theme-label{display:inline!important}}
+
+/* Device3: light theme header/footer/dock (were dark/cream-on-cream) */
+html:not([data-theme="dark"]) .wt-navbar{background:rgba(255,248,234,.96)!important;border-bottom:1px solid #e3cfa3!important}
+html:not([data-theme="dark"]) .wt-nav-brand,html:not([data-theme="dark"]) .wt-nav-brand span{color:#2a1708!important}
+html:not([data-theme="dark"]) .wt-nav-brand b{color:#9a6206!important}
+html:not([data-theme="dark"]) .wt-nav-links a{color:#4a2c10!important}
+html:not([data-theme="dark"]) footer{background:#f7ecd4!important;color:#5a3d1c!important}
+html:not([data-theme="dark"]) footer a{color:#7a4d08!important}
+html:not([data-theme="dark"]) footer .brandline,html:not([data-theme="dark"]) footer .brand{color:#2a1708!important}
+html:not([data-theme="dark"]) footer .brandline b,html:not([data-theme="dark"]) footer .brand b{color:#9a6206!important}
+@media(max-width:760px){html:not([data-theme="dark"]) .wt-mobile-dock{background:rgba(255,248,234,.97)!important;border-color:#e3cfa3!important}
+html:not([data-theme="dark"]) .wt-mobile-dock a{color:#4a2c10!important}
+html:not([data-theme="dark"]) .wt-mobile-dock a[aria-current="page"]{background:rgba(232,184,75,.35);color:#7a4d08!important}}
+
+/* Device4: light contrast (theme/lang buttons, footer), balanced platforms, wide menu buttons */
+html:not([data-theme="dark"]) .wt-theme-btn,html:not([data-theme="dark"]) #wasfa-translate .wt-globe{background:#fff3d6!important;color:#6b3d05!important;border:1px solid #b97f16!important}
+html:not([data-theme="dark"]) .wt-theme-btn:hover,html:not([data-theme="dark"]) #wasfa-translate .wt-globe:hover{background:#ffe6ae!important;color:#4a2c10!important}
+html:not([data-theme="dark"]) footer p,html:not([data-theme="dark"]) footer .contact-note,html:not([data-theme="dark"]) footer .copyright,html:not([data-theme="dark"]) footer .handles,html:not([data-theme="dark"]) footer .latin{color:#5a3d1c!important}
+html:not([data-theme="dark"]) footer a{color:#7a4d08!important}
+html:not([data-theme="dark"]) .plat-nav a{background:#fffdf8!important;color:#6b3d05!important;border:1px solid #d9b96a!important}
+.plat-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;justify-content:center;max-width:760px;margin-inline:auto!important}
+.plat-nav a{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 6px!important;border-radius:12px;overflow-wrap:anywhere;box-sizing:border-box}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px;max-width:900px;margin-inline:auto}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.35rem}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btns .btn{flex:1 1 150px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
+#shopList .shop-row{display:flex;align-items:center;gap:.6rem}
+#shopList .shop-row label{flex:1;min-width:0}
+#shopList .shop-del{flex:0 0 auto;min-height:44px!important;min-width:64px}
+@media(max-width:560px){.plat-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.6rem!important}.plat-card{padding:.9rem .35rem!important}.plat-card .pic{width:2.6rem!important;height:2.6rem!important}.plat-card h3{font-size:.95rem!important}.plat-card .handle{font-size:.72rem!important;overflow-wrap:anywhere}.plat-card .go{font-size:.78rem!important}}
+
+/* Cards unified (Mohamed 23 Dec): every card in a row has the same width
+   and the same height, in sequence, however many/few words it holds.
+   auto-fill (not auto-fit) keeps last-row cards the same width instead of
+   stretching them; grid stretch + height:100% + flex body with the footer
+   pinned to the bottom keeps heights equal per row without clipping text. */
+.grid,.card-grid,.groups-grid,.plat-grid,.wt-quick-grid,.recent-grid,.sim,
+.g-meanings,.tips,.features,.written-grid,#fridge-chips,#fridge-results{
+  display:grid!important;align-items:stretch!important;
+}
+.grid:not(#grid):not(:has(>.metric)){grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))!important}
+#grid{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))!important}
+.card-grid{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))!important}
+.groups-grid{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))!important}
+.sim{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))!important}
+.g-meanings{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))!important}
+.recent-grid{grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr))!important}
+#fridge-chips{grid-template-columns:repeat(auto-fill,minmax(min(96px,100%),1fr))!important}
+#fridge-results{grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr))!important}
+/* Written recipes were CSS columns (masonry): unequal heights and the
+   sequence ran down each column. A real grid keeps row order. */
+.written-grid{display:grid!important;columns:auto!important;grid-template-columns:minmax(0,1fr)!important;gap:1.3rem!important}
+@media(min-width:900px){.written-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.written-grid .recipe-card{margin-bottom:0!important}
+/* Recipe info boxes (serves/prep/cook): always one row of three equals. */
+.grid:has(>.metric){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+.metric{height:100%;box-sizing:border-box;overflow-wrap:anywhere}
+@media(max-width:560px){.grid:has(>.metric) .metric{padding:10px 8px!important;font-size:.92rem}}
+/* Recipes index list cards: same width in the last row too. */
+section.group ul{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))!important;align-items:stretch!important}
+section.group li{height:100%}
+section.group li a{height:100%;box-sizing:border-box}
+/* The cards themselves */
+.card,.recipe-card,.group-card,.plat-card,.wt-quick-card,.recent-card,
+.feature,.tip,.g-unit,.fridge-chip,.fridge-result{
+  height:100%;box-sizing:border-box;min-width:0;
+}
+.card,.group-card,.plat-card,.recent-card,.tip,.g-unit{
+  display:flex;flex-direction:column;
+}
+.card .body,.card-body{flex:1;display:flex;flex-direction:column;min-width:0}
+.card .body .btns,.card-foot{margin-top:auto;padding-top:.9rem}
+.plat-card .go{margin-top:auto;padding-top:.9rem}
+.group-card .group-count{margin-top:auto;padding-top:.35rem}
+.recent-card span{flex:1}
+.sim a{display:flex;align-items:center;height:100%;box-sizing:border-box;min-height:56px;overflow-wrap:anywhere;border-radius:14px!important}
+.wt-quick-copy{flex:1;min-width:0}
+.feature>div{min-width:0}
+/* Uniform card images: same ratio, never stretched or cropped unevenly */
+.card img,.card .thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.recent-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+/* Titles/descriptions wrap inside the card, never push it wider */
+.card h3,.card-body h3,.recipe-card h3,.group-card,.plat-card h3,.tip,.feature{
+  overflow-wrap:anywhere;
+}
+@media(max-width:899px){.written-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:560px){
+  /* keep the 3-across platform cards and 2-across groups equal on phones */
+  .plat-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .groups-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .g-meanings{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:380px){
+  .groups-grid{grid-template-columns:minmax(0,1fr)!important}
+  .g-meanings{grid-template-columns:minmax(0,1fr)!important}
+}
+@media print{
+  .written-grid{display:block!important}
+  .card,.recipe-card{height:auto!important}
+}
+
+/* audit dec23: touch targets >=44 */
+.wt-nav-brand{min-height:44px;display:inline-flex;align-items:center}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+.similar a,.similar-links a{min-height:44px}
+a[href*="glossary"]{min-height:44px;display:inline-flex;align-items:center}
+
+/* Device5: shopping badge pinned, dock alignment */
+.wt-mobile-dock a{position:relative!important}
+.wt-mobile-dock .wt-shop-count{position:absolute!important;top:.15rem!important;inset-inline-end:.35rem!important;margin:0!important}
+html:not([data-theme="dark"]) body.wt-404{background:#fdf6ea!important;color:#2a1708!important}
+html:not([data-theme="dark"]) body.wt-404 .brand{color:#2a1708!important}
+html:not([data-theme="dark"]) body.wt-404 footer{color:#5a3d1c!important;background:transparent!important}
+html:not([data-theme="dark"]) body.wt-404 .search404 input{background:#fffdf8!important;color:#2a1708!important;border-color:#d9b96a!important}
+html[data-theme="dark"] body.wt-404{background:#171008!important;color:#f5ead2!important}
+
+/* Device6: touch targets, shopping/menu rows */
+.scale-bar button{min-height:44px!important}
+.ing-sec li{min-height:44px}
+.ing-sec li .ing-check{width:24px;height:24px;flex:0 0 auto;vertical-align:middle}
+#shopList .shop-row label{min-height:44px}
+#shopList .shop-row input[type="checkbox"]{width:24px;height:24px;flex:0 0 auto}
+#menuPick label{min-height:44px;display:flex!important;align-items:center;gap:.5rem}
+#menuPick input[type="checkbox"]{width:24px;height:24px;flex:0 0 auto}
+.timer-btn{min-height:44px}
+.rating-box{min-height:7rem}
+
+/* الشريط السفلي لا يحجب آخر المحتوى ولا الفوتر */
+@media(max-width:760px){
+  html{scroll-padding-bottom:calc(6.5rem + env(safe-area-inset-bottom,0px))}
+  body{padding-bottom:calc(6.5rem + env(safe-area-inset-bottom,0px))!important}
+  footer{padding-bottom:1rem}
+}
+
+/* أزرار وبطاقات متناسقة متساوية في الموقع كله (طلب محمد 23 ديسمبر، من لقطاته):
+   كل مجموعة أزرار شبكة بأعمدة متساوية العرض وصفوف متساوية الطول، مهما
+   اختلف طول الكلام، بدل عرض حسب النص ومحاذاة يمين رثة. !important لأن
+   صفحات وصفات قديمة تحمل ستايل داخلي .tools{display:flex} بعد الروابط. */
+.tools,.wt-recipe-actions,.recipe-actions,.recipe-actions-x,.actions,
+.wt-print-share,.tp-btns,.btns,.hero-cta,.scale-bar,.card-foot,
+.search-chips,.filters,.related,.sim,.cook-nav,.wt-languages{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;align-items:stretch!important;justify-content:stretch!important;
+  width:100%;box-sizing:border-box;
+}
+.tools>*,.wt-recipe-actions>*,.recipe-actions>*,.recipe-actions-x>*,.actions>*,
+.wt-print-share>*,.tp-btns>*,.btns>*,.hero-cta>*,.scale-bar>button,.card-foot>*,
+.search-chips>*,.filters>*,.related>a,.sim>a,.cook-nav>*,.wt-languages>*{
+  width:100%!important;max-width:100%!important;min-width:0!important;height:100%;
+  min-height:48px!important;margin:0!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;white-space:normal!important;overflow-wrap:anywhere;
+  line-height:1.45!important;padding:.6rem .7rem!important;
+}
+/* مجموعة فيها زر واحد: ياخد العرض كله بدل نصفه */
+.tools:has(>:only-child),.wt-recipe-actions:has(>:only-child),
+.recipe-actions:has(>:only-child),.wt-print-share:has(>:only-child),
+.tp-btns:has(>:only-child),.btns:has(>:only-child),.hero-cta:has(>:only-child),
+.actions:has(>:only-child),.related:has(>:only-child),.sim:has(>:only-child){
+  grid-template-columns:minmax(0,1fr)!important;
+}
+.hero-cta .btn:first-child{grid-column:auto!important}
+.scale-bar>span{grid-column:1/-1;text-align:center}
+.card-foot .platform-tag{grid-column:1/-1;min-height:0!important;padding:0!important}
+.sim>h2,.related>h2{grid-column:1/-1;min-height:0!important;padding:0!important;justify-content:flex-start!important}
+.search-chips,.filters{grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow:visible!important}
+.search-chips>*,.filters>*{min-height:44px!important;font-size:.92rem}
+.cook-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(min-width:761px){
+  .tools,.wt-recipe-actions,.recipe-actions,.recipe-actions-x,.actions,
+  .wt-print-share,.tp-btns,.btns,.hero-cta,.related,.sim{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  }
+  .tools:has(>:only-child),.wt-recipe-actions:has(>:only-child),
+  .recipe-actions:has(>:only-child),.wt-print-share:has(>:only-child),
+  .tp-btns:has(>:only-child),.btns:has(>:only-child),.hero-cta:has(>:only-child),
+  .actions:has(>:only-child),.related:has(>:only-child),.sim:has(>:only-child){
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .card-foot{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .scale-bar{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .search-chips{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  .filters{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
+/* أزرار منفردة بعرض كامل متناسق: تثبيت التطبيق، شارة الأرشيف، إضافة التسوق */
+.wt-install-btn,.tested-badge,.shop-add{
+  display:flex!important;width:100%!important;max-width:100%!important;
+  min-height:52px!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;box-sizing:border-box!important;margin:.6rem 0!important;
+  white-space:normal!important;line-height:1.45!important;
+}
+/* بطاقات: تأكيد أخير — نفس العرض والطول في الصف في كل الشبكات */
+.grid,.card-grid,.groups-grid,.plat-grid,.wt-quick-grid,.recent-grid,
+.g-meanings,.tips,.features,.written-grid,section.group ul{
+  align-items:stretch!important;
+}
+.card,.recipe-card,.group-card,.plat-card,.wt-quick-card,.recent-card,
+.feature,.tip,.g-unit{height:100%!important;box-sizing:border-box!important;min-width:0!important}
+@media print{
+  .tools,.wt-recipe-actions,.recipe-actions,.wt-print-share,.tp-btns{display:none!important}
+}
+/* بقايا المسح الشامل: مطازيز، أزرار منيو داخل فقرة، مؤقتات الخطوات */
+.matazeez-actions-ar,.matazeez-actions-en,section>p:has(>.btn){
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;align-items:stretch!important;width:100%;box-sizing:border-box;
+}
+.matazeez-actions-ar>*,.matazeez-actions-en>*,section>p:has(>.btn)>.btn{
+  width:100%!important;max-width:100%!important;min-width:0!important;height:100%;
+  min-height:48px!important;margin:0!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;white-space:normal!important;line-height:1.45!important;
+  padding:.6rem .7rem!important;
+}
+section>p:has(>.btn):has(>.btn:only-child){grid-template-columns:minmax(0,1fr)!important}
+.timer-btn{
+  display:inline-flex!important;width:176px!important;max-width:100%!important;
+  min-height:48px!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;box-sizing:border-box!important;white-space:normal!important;
+  line-height:1.4!important;padding:.5rem .6rem!important;vertical-align:middle;
+}
+.tp-btns>a{grid-column:1/-1;min-height:44px!important}
+html:not([data-theme="dark"]) #shopBox summary{color:#7a4d08!important}
+
+/* عيوب جهاز: English أعرض/أطول نهاراً، وزر منيو/طباعة منفرد بنصف العرض.
+   الهيدر: زر الثيم وزر اللغة عمودان متساويان تماماً عرضاً وطولاً في
+   النهاري والليلي، فلا English أعرض من الليلي ولا أطول منه. */
+.wt-nav-actions{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:5px!important;flex:0 0 178px!important;width:178px!important;min-width:0!important;
+}
+.wt-nav-actions:has(>.wt-nav-lang:empty){grid-template-columns:minmax(0,1fr)!important}
+.wt-nav-lang{min-width:0!important}
+.wt-nav-actions #wasfa-translate{margin:0!important;width:100%!important;max-width:100%!important}
+.wt-theme-btn,#wasfa-translate .wt-globe{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  height:48px!important;min-height:48px!important;max-height:48px!important;
+  padding:0 6px!important;margin:0!important;box-sizing:border-box!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:.35rem!important;font-size:.92rem!important;line-height:1!important;white-space:nowrap!important;
+}
+.wt-theme-btn .wt-theme-icon{line-height:1!important}
+@media(min-width:761px){.wt-nav-actions{flex-basis:190px!important;width:190px!important}}
+@media(max-width:360px){.wt-nav-actions{flex-basis:170px!important;width:170px!important}}
+
+/* زر مخفي بـhidden كان يظهر في الشبكة لأن أبناء مجموعات الأزرار
+   display:flex!important: زر «وقف الصوت» كان يحجز خانة فيدفع زر
+   المنيو وحده لصف بنصف العرض. المخفي يختفي فعلاً. */
+.tools>[hidden],.wt-recipe-actions>[hidden],.recipe-actions>[hidden],
+.recipe-actions-x>[hidden],.actions>[hidden],.wt-print-share>[hidden],
+.tp-btns>[hidden],.btns>[hidden],.hero-cta>[hidden],.scale-bar>[hidden],
+.card-foot>[hidden],.search-chips>[hidden],.filters>[hidden],
+.related>[hidden],.sim>[hidden],.cook-nav>[hidden],.wt-languages>[hidden],
+button[hidden],a.btn[hidden]{display:none!important}
+
+/* زر منفرد في آخر صف على الجوال (طباعة بعد نسخ/مشاركة مثلاً) ياخد
+   العرض كله بدل ما يقف بنصف العرض وجنبه فراغ. */
+@media(max-width:760px){
+  .tools>:last-child:nth-child(odd),.wt-recipe-actions>:last-child:nth-child(odd),
+  .recipe-actions>:last-child:nth-child(odd),.recipe-actions-x>:last-child:nth-child(odd),
+  .actions>:last-child:nth-child(odd),.wt-print-share>:last-child:nth-child(odd),
+  .btns>:last-child:nth-child(odd),.hero-cta>:last-child:nth-child(odd),
+  .matazeez-actions-ar>:last-child:nth-child(odd),
+  .matazeez-actions-en>:last-child:nth-child(odd),
+  section>p:has(>.btn)>.btn:last-child:nth-child(odd){
+    grid-column:1/-1!important;
+  }
+  /* مجموعات أولها عنوان/شارة بعرض كامل: المنفرد هو آخر زوجي */
+  .card-foot:has(>.platform-tag)>:last-child:nth-child(2),
+  .sim:has(>h2)>:last-child:nth-child(even),
+  .related:has(>h2)>:last-child:nth-child(even),
+  .scale-bar:has(>span:first-child)>button:last-child:nth-child(even){
+    grid-column:1/-1!important;
+  }
+  .sim:not(:has(>h2))>:last-child:nth-child(odd),
+  .related:not(:has(>h2))>:last-child:nth-child(odd),
+  .card-foot:not(:has(>.platform-tag))>:last-child:nth-child(odd){
+    grid-column:1/-1!important;
+  }
+  /* شبكات ثلاثية: آخر زر وحيد في صفه ياخد العرض كله */
+  .filters>:last-child:nth-child(3n+1):not(:only-child),
+  .search-chips>:last-child:nth-child(3n+1):not(:only-child),
+  .cook-nav>:last-child:nth-child(3n+1):not(:only-child){
+    grid-column:1/-1!important;
+  }
+}
+@media(max-width:760px){
+  /* وصفات قديمة: زر لغة مخفي أول المجموعة، فالطباعة والمشاركة زوج
+     متساوٍ في صف واحد لا مشاركة بعرض كامل وطباعة منفردة بنصف العرض */
+  .actions:has(>#langToggle)>:last-child{grid-column:auto!important}
+  /* بطاقة فيها زر واحد وشارة منصة أخيرة: الزر بعرض كامل لا نصف */
+  .card-foot:has(>.platform-tag:last-child)>:first-child:nth-last-child(2){
+    grid-column:1/-1!important;
+  }
+}
+
+/* ===== عيوب جهاز: وضع طبخ نهاري/أسهم/شريط، أزرار موحدة الارتفاع والشكل،
+   جزر داكنة نهاراً، شريط سفلي يغطي، بطاقات فهرس فارغة، اتخطى، طباعة ===== */
+
+/* أزرار: ارتفاع واحد وشكل واحد في كل مجموعة (وصفة/منيو/هيرو/ريمكس...)،
+   فلا صف أطول من صف عشان كلمة لفت سطرين، ولا شكل بيضاوي جنب مستطيل. */
+.tools,.wt-recipe-actions,.recipe-actions,.recipe-actions-x,.actions,
+.wt-print-share,.tp-btns,.btns,.hero-cta,.scale-bar,.card-foot,
+.related,.sim,.matazeez-actions-ar,.matazeez-actions-en,
+section>p:has(>.btn){
+  grid-auto-rows:60px!important;
+}
+.tools>*,.wt-recipe-actions>*,.recipe-actions>*,.recipe-actions-x>*,.actions>*,
+.wt-print-share>*,.tp-btns>*,.btns>*,.hero-cta>*,.scale-bar>button,.card-foot>*,
+.related>a,.sim>a,.matazeez-actions-ar>*,.matazeez-actions-en>*,
+section>p:has(>.btn)>.btn,.btn,.jump-btn,.cook-btn,.fav-btn,.ra-btn{
+  height:60px!important;min-height:60px!important;max-height:60px!important;
+  border-radius:16px!important;font-size:.95rem!important;line-height:1.35!important;
+  padding:.45rem .55rem!important;overflow:hidden!important;
+}
+.scale-bar>span{height:auto!important;min-height:0!important;max-height:none!important}
+.card-foot .platform-tag{height:auto!important;min-height:0!important;max-height:none!important}
+.sim>h2,.related>h2{height:auto!important;min-height:0!important;max-height:none!important}
+.tp-btns>a{height:60px!important;min-height:60px!important;max-height:60px!important}
+.search-chips,.filters{grid-auto-rows:48px!important}
+.search-chips>*,.filters>*{
+  height:48px!important;min-height:48px!important;max-height:48px!important;
+  border-radius:14px!important;font-size:.92rem!important;padding:.35rem .4rem!important;
+}
+/* آخر شريحة تصفية لا تتمدد بعرض كامل فتكسر تساوي الشكل */
+.filters>:last-child,.search-chips>:last-child{grid-column:auto!important}
+.wt-install-btn,.tested-badge,.shop-add{height:56px!important;min-height:56px!important;border-radius:16px!important}
+@media(min-width:761px){
+  .tools,.wt-recipe-actions,.recipe-actions,.recipe-actions-x,.actions,
+  .wt-print-share,.tp-btns,.btns,.hero-cta,.related,.sim{grid-auto-rows:56px!important}
+  .tools>*,.wt-recipe-actions>*,.recipe-actions>*,.recipe-actions-x>*,.actions>*,
+  .wt-print-share>*,.tp-btns>*,.btns>*,.hero-cta>*,.related>a,.sim>a{
+    height:56px!important;min-height:56px!important;max-height:56px!important;
+  }
+}
+
+/* جزر داكنة في النهاري: فوتر، شريط كمية، زر تصفية نشط، زر طلب، بحث فهرس */
+html:not([data-theme="dark"]) footer,html:not([data-theme="dark"]) .site-footer{
+  background:#fff3d6!important;color:#4a2c10!important;border-top:1px solid #e3cfa3!important;
+}
+html:not([data-theme="dark"]) footer a,html:not([data-theme="dark"]) .site-footer a{color:#7a4d08!important}
+html:not([data-theme="dark"]) footer p,html:not([data-theme="dark"]) .site-footer p,
+html:not([data-theme="dark"]) .foot-brand,html:not([data-theme="dark"]) .foot-copy{color:#4a2c10!important}
+html:not([data-theme="dark"]) .scale-bar{
+  background:#fff3d6!important;color:#4a2c10!important;border:1px solid #e3cfa3!important;
+}
+html:not([data-theme="dark"]) .scale-bar>span{color:#4a2c10!important}
+html:not([data-theme="dark"]) .scale-bar button{
+  background:#fffdf8!important;color:#6b3d05!important;border:1px solid #d9b96a!important;
+}
+html:not([data-theme="dark"]) .scale-bar button.on{
+  background:#e8b84b!important;color:#2a1708!important;border-color:#c9a227!important;
+}
+html:not([data-theme="dark"]) .filters button.on,html:not([data-theme="dark"]) .filters button[aria-pressed="true"],
+html:not([data-theme="dark"]) .search-chips button.on{
+  background:#e8b84b!important;color:#2a1708!important;border-color:#c9a227!important;
+}
+html:not([data-theme="dark"]) .jump-btn,html:not([data-theme="dark"]) .cook-btn,
+html:not([data-theme="dark"]) .fav-btn{
+  background:#fff3d6!important;color:#6b3d05!important;border:1px solid #d9b96a!important;
+}
+html:not([data-theme="dark"]) .tools input,html:not([data-theme="dark"]) input[type="search"]{
+  background:#fffdf8!important;color:#2a1708!important;border-color:#d9b96a!important;
+}
+html:not([data-theme="dark"]) .fridge-chip.on{background:#e8b84b!important;color:#2a1708!important}
+
+/* وضع الطبخ: الشريط شبكة متناسقة (عداد فوق، 3 أزرار متساوية تحت)،
+   نهاري فاتح مقروء، والدوك السفلي يختفي فلا يغطي الشريط ولا الخطوة. */
+.cook-bar{
+  display:none;z-index:9500!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;
+  align-items:stretch!important;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom,0px))!important;
+  box-sizing:border-box!important;
+}
+body.cooking .cook-bar{display:grid!important}
+.cook-bar .cook-count{
+  grid-column:1/-1!important;order:-1;text-align:center!important;
+  font-size:1rem!important;line-height:1.4!important;
+}
+.cook-bar button{
+  width:100%!important;min-width:0!important;height:56px!important;min-height:56px!important;
+  border-radius:16px!important;font-size:.95rem!important;line-height:1.35!important;
+  padding:.4rem .35rem!important;white-space:normal!important;overflow-wrap:anywhere;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;box-sizing:border-box!important;margin:0!important;
+}
+body.cooking{padding-bottom:calc(9.5rem + env(safe-area-inset-bottom,0px))!important}
+body.cooking .wt-mobile-dock{display:none!important}
+html:not([data-theme="dark"]) .cook-bar{
+  background:rgba(255,248,234,.98)!important;border-top:2px solid #d9b96a!important;
+}
+html:not([data-theme="dark"]) .cook-bar button{
+  background:#fff3d6!important;color:#6b3d05!important;border:1px solid #d9b96a!important;
+}
+html:not([data-theme="dark"]) .cook-bar .cook-count{color:#4a2c10!important}
+html:not([data-theme="dark"]) body.cooking li.current{
+  background:#ffedb8!important;color:#2a1708!important;outline:2px solid #c9a227!important;
+}
+html:not([data-theme="dark"]) #cook-mode{background:#fff8ea!important;color:#2a1708!important}
+html:not([data-theme="dark"]) #cook-mode .cook-nav button{
+  background:#fff3d6!important;color:#6b3d05!important;border:1px solid #d9b96a!important;
+}
+#cook-mode .cook-nav{grid-auto-rows:56px!important}
+#cook-mode .cook-nav button{height:56px!important;border-radius:16px!important}
+
+/* الشريط السفلي لا يغطي: طبقة تحت شريط الطبخ، وحشوة/تمرير آمن لآخر المحتوى */
+.wt-mobile-dock{z-index:900!important}
+@media(max-width:760px){
+  html{scroll-padding-bottom:calc(7rem + env(safe-area-inset-bottom,0px))!important}
+  body:not(.cooking){padding-bottom:calc(7rem + env(safe-area-inset-bottom,0px))!important}
+  footer{padding-bottom:1.25rem!important;margin-bottom:0!important}
+}
+section[id],.ing-sec,h2[id]{scroll-margin-top:92px!important}
+
+/* بطاقات فهرس الوصفات: عمودان بطاقات مدمجة متساوية بدل عمود واحد
+   وروابط نصية بينها فراغ كبير، والمجموعات بنفس الشكل. */
+section.group ul{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:76px!important;gap:10px!important;list-style:none!important;
+  padding:0!important;margin:0!important;
+}
+section.group ul>li{display:flex!important;margin:0!important;min-width:0!important}
+section.group ul>li>a,section.group nav>a{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:1!important;width:100%!important;min-height:56px!important;height:100%!important;
+  padding:.55rem .6rem!important;border-radius:14px!important;text-align:center!important;
+  line-height:1.45!important;box-sizing:border-box!important;overflow-wrap:anywhere;
+}
+html:not([data-theme="dark"]) section.group ul>li>a,
+html:not([data-theme="dark"]) section.group nav>a{
+  background:#fffdf8!important;color:#6b3d05!important;border:1px solid #e3cfa3!important;
+}
+@media(min-width:761px){
+  section.group ul{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+
+/* طباعة نظيفة: الوصفة بس، بلا اشتراك/منصات/مشابهة/تقييم/تعليقات/فوتر داكن */
+@media print{
+  @page{margin:14mm}
+  html,body{background:#fff!important;color:#111!important;padding:0!important}
+  .wt-navbar,.wt-mobile-dock,.mobile-bar,footer,.site-footer,.plat-nav,.sim,.related,
+  .rating-box,.comments-section,#disqus_thread,.scale-bar,.takka-plus,.tools,
+  .recipe-actions,.recipe-actions-x,.wt-recipe-actions,.wt-print-share,.tp-btns,
+  .btn,.btns,.hero-cta,.cook-bar,#cook-mode,.wt-install-btn,.tested-badge,.shop-add,
+  #shopBox,.timer-btn,.ing-check,.marquee,.wt-recipe-of-day,#fridge-request,
+  section:has(>.plat-nav),p:has(>.plat-nav){display:none!important}
+  main,article,section{box-shadow:none!important;background:#fff!important;color:#111!important}
+  section{border:1px solid #ddd!important;border-radius:10px!important;break-inside:avoid;margin:0 0 12px!important}
+  h1,h2,h3{color:#111!important}
+  a{color:#111!important;text-decoration:none!important}
+  img{max-height:62mm!important;width:auto!important;max-width:100%!important}
+  li.current{background:#fff!important;color:#111!important;outline:none!important}
+}
+
+section.group ul>li>a{font-size:.95rem!important;overflow:hidden!important}
+
+/* تقوية محددات النهاري: صفحات تحمل takka-plus.css بعد هذا الملف */
+html:not([data-theme="dark"]) body footer,html:not([data-theme="dark"]) body .site-footer,
+html:not([data-theme="dark"]) body.wt-subpage footer,html:not([data-theme="dark"]) body.wt-subpage .site-footer{
+  background:#fff3d6!important;color:#4a2c10!important;
+}
+html:not([data-theme="dark"]) body footer a,html:not([data-theme="dark"]) body .site-footer a,
+html:not([data-theme="dark"]) body.wt-subpage footer a,html:not([data-theme="dark"]) body.wt-subpage .site-footer a{color:#7a4d08!important}
+html:not([data-theme="dark"]) body footer p,html:not([data-theme="dark"]) body .site-footer p,
+html:not([data-theme="dark"]) body.wt-subpage footer p,html:not([data-theme="dark"]) body.wt-subpage .site-footer p{color:#4a2c10!important}
+html:not([data-theme="dark"]) body .scale-bar{background:#fff3d6!important;color:#4a2c10!important}
+html:not([data-theme="dark"]) body .cook-bar{background:rgba(255,248,234,.98)!important}
+html:not([data-theme="dark"]) body.cooking li.current{background:#ffedb8!important;color:#2a1708!important}
+@media print{.proof,h2:has(+.sim),h2:has(+.related),.plat-strip{display:none!important}}
+
+
+/* عيوب جهاز: عداد تصفية/حلويات، مشابهة صور عمودين، طباعة */
+/* عداد التصفية مقروء في النهاري والليلي، والاسم والعداد في سطر واحد.
+   على الجوال عمودان للتصفية فلا تقف «حلويات» وحدها في سطر أخير. */
+.filters button{flex-wrap:nowrap!important;white-space:nowrap!important}
+.filters button .n{
+  background:#2a1708!important;color:#ffe7a6!important;font-weight:900!important;
+  font-size:.82rem!important;line-height:1.5!important;padding:.08rem .55rem!important;
+  border:1px solid #c9a227!important;flex:0 0 auto!important;
+}
+.filters button[aria-pressed="true"] .n{background:#fff3d6!important;color:#2a1708!important;border-color:#2a1708!important}
+html[data-theme="dark"] .filters button .n{background:#ffe7a6!important;color:#2a1708!important}
+html[data-theme="dark"] .filters button[aria-pressed="true"] .n{background:#2a1708!important;color:#ffe7a6!important;border-color:#ffe7a6!important}
+@media(max-width:760px){
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+/* مشابهة بصور: عمودان متساويان على الجوال، صورة 4/3 فوق الاسم،
+   وارتفاع الصف واحد مهما اختلف طول الاسم. */
+.sim,.related{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr!important;align-items:stretch!important}
+.sim>a,.related>a,.sim ul>li>a{
+  height:auto!important;min-height:0!important;max-height:none!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:.55rem!important;padding:.55rem!important;
+  overflow:hidden!important;text-align:center!important;
+}
+.sim ul{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;list-style:none!important;padding:0!important;margin:0!important}
+.sim ul>li{display:flex!important;margin:0!important;min-width:0!important}
+.sim ul>li>a{flex:1!important}
+.sim-img{width:100%!important;aspect-ratio:4/3!important;object-fit:cover!important;border-radius:12px!important;display:block!important}
+.sim>a .meta,.related>a .meta{display:block!important}
+@media(min-width:761px){
+  .sim,.related{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .sim ul{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+/* طباعة: لا أزرار حفظ/قفز ولا مشابهة بصورها ولا تنقل */
+@media print{
+  .fav-btn,.wt-fav-btn,.jump-btn,.sim,.related,header,nav{display:none!important}
+}
+
+/* تثبيت المظبوط: زر الحفظ الجديد ظاهر، و«حلويات» لا تتمدد لسطر كامل */
+body:has(main .ing-sec) .wt-fav-btn{display:flex!important}
+.filters>:last-child,.filters>:last-child:nth-child(3n+1):not(:only-child){grid-column:auto!important}
+.sim ul>li,.related ul>li{grid-column:auto!important}
+.sim>:last-child,.related>:last-child,
+.sim:has(>h2)>:last-child:nth-child(even),.related:has(>h2)>:last-child:nth-child(even),
+.sim:not(:has(>h2))>:last-child:nth-child(odd),.related:not(:has(>h2))>:last-child:nth-child(odd){grid-column:auto!important}
+.sim>h2,.related>h2{grid-column:1/-1!important}
+
+/* عيوب جهاز: استماع ثابت داخل الشاشة، بحث فهرس، نقطة فوتر يتيمة */
+/* أثناء الاستماع/البديل البصري تبقى الرسالة والأزرار ثابتة فوق الشريط
+   السفلي، فلا يخرج السابق/التالي/الإيقاف من الشاشة عند تمرير الخطوة. */
+.takka-plus.tp-listening .tp-listen-btns{
+  position:fixed!important;z-index:10040!important;
+  inset-inline:12px!important;bottom:calc(5.35rem + env(safe-area-inset-bottom,0px))!important;
+  width:auto!important;max-width:560px!important;margin-inline:auto!important;
+  padding:10px!important;border:1px solid #c9a227!important;border-radius:18px!important;
+  background:rgba(255,248,234,.98)!important;box-shadow:0 14px 38px rgba(42,23,8,.32)!important;
+  box-sizing:border-box!important;
+}
+html[data-theme="dark"] .takka-plus.tp-listening .tp-listen-btns{
+  background:rgba(33,22,9,.98)!important;
+}
+.takka-plus.tp-listening .tp-listen-extra{display:none!important}
+.takka-plus.tp-audio-active .tp-listen-btns{grid-template-columns:minmax(0,1fr)!important}
+.takka-plus.tp-listening #tpNote{
+  position:fixed!important;z-index:10039!important;
+  inset-inline:12px!important;bottom:calc(15.15rem + env(safe-area-inset-bottom,0px))!important;
+  width:auto!important;max-width:560px!important;margin:0 auto!important;
+  max-height:7.5rem!important;overflow:auto!important;box-sizing:border-box!important;
+  padding:.65rem .8rem!important;border:1px solid #c9a227!important;border-radius:14px!important;
+  background:rgba(255,248,234,.98)!important;color:#4a2c10!important;
+  box-shadow:0 10px 28px rgba(42,23,8,.24)!important;line-height:1.65!important;
+}
+html[data-theme="dark"] .takka-plus.tp-listening #tpNote{
+  background:rgba(33,22,9,.98)!important;color:#ffe7a6!important;
+}
+.takka-plus.tp-audio-active #tpNote{bottom:calc(10.65rem + env(safe-area-inset-bottom,0px))!important}
+/* المعطّل شكله معطّل فعلاً، والمفعّل واضح وقابل للضغط */
+.takka-plus .tp-listen-btns button:disabled{
+  opacity:.42!important;filter:grayscale(.75)!important;cursor:not-allowed!important;
+  border-style:dashed!important;box-shadow:none!important;
+}
+.takka-plus .tp-listen-btns button:not(:disabled){opacity:1!important;cursor:pointer!important}
+@media(max-width:380px){
+  .takka-plus.tp-listening #tpNote{bottom:calc(15.15rem + env(safe-area-inset-bottom,0px))!important;font-size:.92rem!important}
+}
+/* فهرس الوصفات: المخفي لا يحجز بطاقة فارغة، وحقل البحث بعرض كامل */
+section.group[hidden],section.group li[hidden]{display:none!important}
+.tools:has(#recipeSearch){display:block!important;width:100%!important}
+.tools:has(#recipeSearch)>.row{
+  display:flex!important;width:100%!important;gap:10px!important;align-items:stretch!important;
+  margin-top:8px!important;box-sizing:border-box!important;
+}
+.tools:has(#recipeSearch) #recipeSearch{
+  flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:100%!important;
+  height:52px!important;min-height:52px!important;padding:.65rem .8rem!important;
+  box-sizing:border-box!important;font-size:16px!important;text-overflow:ellipsis!important;
+}
+.tools:has(#recipeSearch) #clearRecipeSearch{
+  flex:0 0 auto!important;width:auto!important;min-width:104px!important;height:52px!important;
+  min-height:52px!important;max-height:52px!important;white-space:nowrap!important;
+}
+.tools:has(#recipeSearch) #searchCount{margin-top:10px!important}
+/* فوتر: روابط بلا نقاط فاصلة يتيمة عند الالتفاف */
+footer .wt-footer-links-clean,footer .foot-links{
+  display:flex!important;flex-wrap:wrap!important;justify-content:center!important;
+  align-items:center!important;gap:2px 14px!important;max-width:900px!important;margin-inline:auto!important;
+}
+footer .wt-footer-links-clean a,footer .foot-links a{
+  display:inline-flex!important;align-items:center!important;min-height:44px!important;
+}
+@media print{.takka-plus.tp-listening .tp-listen-btns,.takka-plus.tp-listening #tpNote{display:none!important}}
+
+/* شريط استماع مستقل خارج الريمكس — ثابت مرئي */
+#tpListenBar{position:fixed!important;z-index:10050!important;inset-inline:12px!important;bottom:calc(5.35rem + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-width:560px!important;margin-inline:auto!important;padding:10px!important;border:1px solid #c9a227!important;border-radius:18px!important;background:rgba(255,248,234,.98)!important;color:#4a2c10!important;box-shadow:0 14px 38px rgba(42,23,8,.32)!important;box-sizing:border-box!important}
+#tpListenBar[hidden]{display:none!important}
+html[data-theme="dark"] #tpListenBar{background:rgba(33,22,9,.98)!important;color:#ffe7a6!important}
+#tpListenStatus{margin:0 0 8px!important;line-height:1.6!important;font-weight:700!important}
+.tp-listen-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.tp-listen-controls button{min-height:52px!important}
+.tp-listen-controls button[hidden]{display:none!important}
+.tp-listen-controls button:disabled{opacity:.42!important;filter:grayscale(.75)!important;cursor:not-allowed!important;border-style:dashed!important;box-shadow:none!important}
+.tp-listen-controls button:not(:disabled){opacity:1!important;cursor:pointer!important}
+footer .plat-nav{margin:0 auto 14px!important}
+@media print{#tpListenBar{display:none!important}}
+
+#menuPick label[hidden],#menuPick h3[hidden]{display:none!important}
+#menuQr{width:180px!important;height:180px!important;max-width:60vw}
+.toast{top:auto!important;bottom:calc(5.9rem + env(safe-area-inset-bottom,0px))!important;pointer-events:none;z-index:10060!important}
+#menuCopyMsg:not(:empty){position:fixed!important;left:50%!important;transform:translateX(-50%)!important;bottom:calc(5.9rem + env(safe-area-inset-bottom,0px))!important;z-index:10060!important;margin:0!important;padding:10px 18px!important;border-radius:999px!important;background:#2a1708!important;color:#ffe7a6!important;font-weight:800!important;box-shadow:0 10px 28px rgba(42,23,8,.35)!important;pointer-events:none!important;white-space:nowrap!important}
+button:disabled{opacity:.45;cursor:not-allowed}
+.rating-stars{font-size:1.6rem;letter-spacing:.2rem;color:#c9a227}
+
+/* Toasts: always in viewport above bottom dock */
+.wt-toast,#menuCopyMsg:not(:empty),#shopMsg:not(:empty),#menuShopMsg:not(:empty){
+ position:fixed!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+ bottom:calc(5.9rem + env(safe-area-inset-bottom,0px))!important;z-index:10070!important;
+ margin:0!important;padding:10px 18px!important;border-radius:18px!important;
+ background:#2a1708!important;color:#ffe7a6!important;font-weight:800!important;
+ box-shadow:0 10px 28px rgba(42,23,8,.35)!important;max-width:min(92vw,560px)!important;
+ width:max-content!important;white-space:normal!important;text-align:center!important;line-height:1.6!important}
+#menuCopyMsg:not(:empty),#menuShopMsg:not(:empty){pointer-events:none!important}
+#shopMsg:not(:empty){pointer-events:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;flex-wrap:wrap!important}
+#shopMsg button{min-height:44px!important;padding:8px 18px!important;border-radius:999px!important;font:inherit!important;font-weight:800!important;cursor:pointer!important}
+.wt-toast{pointer-events:none!important}
+@media print{.wt-toast,#menuCopyMsg,#shopMsg,#menuShopMsg{display:none!important}}
+
+/* QR المنيو: حاوية عمودية مستقلة، الزر والنص أسفل الرمز بلا تراكب */
+section>#menuQrWrap,#menuQrWrap{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;height:auto!important;min-height:0!important;max-height:none!important;grid-template-rows:none!important;grid-auto-rows:auto!important;position:static!important;overflow:visible!important}
+#menuQrWrap>*{position:static!important;flex:0 0 auto!important;margin:0!important}
+#menuQrWrap canvas{display:block!important;width:180px!important;height:180px!important;max-width:60vw!important}
+#menuQrDownload{height:auto!important;min-height:60px!important;max-height:none!important}
+#menuQrTip{position:static!important;height:auto!important;min-height:0!important;max-height:none!important;display:block!important;margin:12px 0 0!important}
+#menuQrWrap[hidden],#menuQrTip[hidden]{display:none!important}

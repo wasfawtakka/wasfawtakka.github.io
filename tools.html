@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<link rel="stylesheet" href="assets/takka-plus.css?v=20261223aa">
+<link rel="stylesheet" href="assets/takka-plus.css?v=20261222ao">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "أدوات التكة", "url": "https://wasfawtakka.github.io/tools.html", "inLanguage": "ar"}</script>
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#171008;color:#f5ead2;line-height:1.9}
 a{color:#e8b84b}header,main,footer{max-width:860px;margin:auto;padding:20px}
@@ -34,23 +34,23 @@ h2{color:#e8b84b}li{margin:.35em 0}.tip{border-inline-start:4px solid #e8b84b;pa
 footer{text-align:center;color:#c9a86a}input,select{font-family:inherit;font-size:1rem;padding:10px 14px;border-radius:10px;border:1px solid #e8b84b;background:#171008;color:#f5ead2}.tool-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end;margin:12px 0}.tool-field{display:flex;flex-direction:column;gap:7px;min-width:0;font-weight:700;line-height:1.6}.tool-field input,.tool-field select{width:100%;min-width:0;max-width:100%}.tool-input-row{display:flex;align-items:center;gap:8px;min-width:0}.tool-input-row input{flex:1 1 auto}.tool-input-row span{white-space:nowrap;color:#f1dfbd}@media(max-width:480px){.tool-controls{grid-template-columns:minmax(0,1fr);gap:12px}.tool-field{width:100%}}
 table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;padding:8px;text-align:right}th{color:#e8b84b}
 .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#171008;border:1px solid #3a2a12;border-radius:12px;padding:16px}
-@media print{.btns,.plat-nav{display:none!important}body{background:#fff;color:#111}section{background:#fff;border-color:#ccc}h1,h2{color:#111}}</style>
-<link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261222ai">
-<script src="assets/takka-mobile-nav.js?v=20261222ai" defer></script>
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261222ai";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261222ai";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
+@media print{.btns,.plat-nav{display:none!important}body{background:#fff;color:#111}section{background:#fff;border-color:#ccc}h1,h2{color:#111}}input[type=number]{direction:ltr!important;text-align:left;font-family:Arial,sans-serif!important;font-variant-numeric:lining-nums tabular-nums!important}</style>
+<link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223bo">
+<script src="assets/takka-mobile-nav.js?v=20261223bo" defer></script>
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{visibility:hidden}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223bo";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223bo";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
 <body class="wt-dark-page">
 <header><div class="top"><a class="brand" href="./">وصفة <b>وتكة</b></a><a href="./">كل الوصفات ←</a></div></header>
 <main>
 <h1>أدوات التكة</h1><p class="meta">حاسبة بدائل مقاسة، وتحويل فرن لقلاية هوائية، وأكواب لجرام.</p>
 <section><h2>حاسبة البدائل</h2>
-<div class="tool-controls"><label class="tool-field">المكون الناقص<select id="subSel"></select></label><label class="tool-field">الكمية<span class="tool-input-row"><input id="subQty" type="number" value="1" min="0.25" max="1000" step="0.25" inputmode="decimal"><span id="subUnit"></span></span></label></div>
+<div class="tool-controls"><label class="tool-field">المكون الناقص<select id="subSel"></select></label><label class="tool-field">الكمية<span class="tool-input-row"><input id="subQty" type="number" lang="en" dir="ltr" style="direction:ltr;font-variant-numeric:lining-nums tabular-nums" value="1" min="0.25" max="1000" step="0.25" inputmode="decimal"><span id="subUnit"></span></span></label></div>
 <p class="tip" id="subOut" aria-live="polite"></p></section>
 <section><h2>من الفرن للقلاية الهوائية</h2>
-<div class="tool-controls"><label class="tool-field">حرارة الفرن بالدرجة (°م)<input id="afTemp" type="number" value="200" min="80" max="250" step="1"></label><label class="tool-field">الوقت بالدقيقة<input id="afTime" type="number" value="30" min="1" max="300" step="1"></label></div>
+<div class="tool-controls"><label class="tool-field">حرارة الفرن بالدرجة (°م)<input id="afTemp" type="number" lang="en" dir="ltr" style="direction:ltr;font-variant-numeric:lining-nums tabular-nums" value="200" min="80" max="250" step="1"></label><label class="tool-field">الوقت بالدقيقة<input id="afTime" type="number" lang="en" dir="ltr" style="direction:ltr;font-variant-numeric:lining-nums tabular-nums" value="30" min="1" max="300" step="1"></label></div>
 <p class="tip" id="afOut" aria-live="polite"></p>
 <p>مفيش تحويل ثابت يناسب كل الأكلات والقلايات. النتيجة الحسابية مجرد نقطة بداية تقريبية؛ ابدأ بفحص الأكل بدري، وراقب اللون والنضج، وقلّب أو رجّ السلة عند الحاجة. استخدم ميزان حرارة للطعام عند الحاجة للتأكد من وصوله لدرجة الأمان المناسبة.</p></section>
 <section><h2>أكواب لجرام</h2>
-<div class="tool-controls"><label class="tool-field">المكون<select id="cupSel"></select></label><label class="tool-field">أكواب<input id="cupQty" type="number" value="1" min="0.25" max="1000" step="0.25" inputmode="decimal"></label></div>
+<div class="tool-controls"><label class="tool-field">المكون<select id="cupSel"></select></label><label class="tool-field">أكواب<input id="cupQty" type="number" lang="en" dir="ltr" style="direction:ltr;font-variant-numeric:lining-nums tabular-nums" value="1" min="0.25" max="1000" step="0.25" inputmode="decimal"></label></div>
 <p class="tip" id="cupOut" aria-live="polite"></p></section>
 <div class="btns"><a class="btn" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في يوتيوب</a><a class="btn alt" href="./">شوف الوصفات</a></div>
 <nav class="plat-nav" aria-label="تابع وصفة وتكة على كل المنصات"><a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">تيليجرام</a>
@@ -58,7 +58,7 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;
 </main>
 <footer><p>وصفات مكتوبة بالمقادير وخطوات واضحة، وتابع أحدث وصفاتنا.</p><p>صلوا على النبي ﷺ</p><p>© 2026 وصفة وتكة — جميع الحقوق محفوظة.</p><p class="foot-links"><a href="about.html">من نحن</a> · <a href="contact.html">تواصل معنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="winter-soups.html">شوربات شتوية</a> · <a href="quick-dinner.html">عشاء سريع</a> · <a href="budget-recipes.html">وصفات اقتصادية</a></p>
 </footer>
-<script src="assets/takka-plus.js?v=20261223aa" defer></script>
+<script src="assets/takka-plus.js?v=20261223bo" defer></script>
 <script>
 var SUBS=[
  {name:'لبن رائب',unit:'كوب',make:function(q){var n=fmtQty(q);return 'بديل '+n+' كوب لبن رائب: '+n+' كوب حليب ناقص '+n+' ملعقة كبيرة، وزوّد '+n+' ملعقة كبيرة عصير ليمون أو خل، وسيبه 5–10 دقائق لحد ما يروب خفيف.';},warn:'مناسب غالباً للكيك والتتبيلات؛ أضف الحمض للحليب واتركه 5–10 دقائق قبل الاستخدام.'},
@@ -110,5 +110,5 @@ function updCup(){var input=document.getElementById('cupQty'),q=Number(input.val
  out.textContent=en?fmtQty(q)+' cup(s) of '+CUPS_EN[cs.value]+' ≈ '+Math.round(q*CUPS[cs.value])+' g. Approximate weight; results vary with the ingredient and how the cup is filled.':fmtQty(q)+' كوب '+cs.value+' = '+Math.round(q*CUPS[cs.value])+' جرام تقريباً. الوزن تقريبي وقد يختلف حسب نوع المكون وطريقة ملء الكوب.';}
 cs.onchange=updCup;document.getElementById('cupQty').oninput=updCup;updCup();
 </script>
-</body>
+<script>(function(){function norm(v){return String(v).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);}).replace('٫','.');}document.querySelectorAll('input[type=number]').forEach(function(i){i.setAttribute('lang','en');i.setAttribute('dir','ltr');i.addEventListener('input',function(){var n=norm(i.value);if(n!==i.value)i.value=n;});});})();</script></body>
 </html>

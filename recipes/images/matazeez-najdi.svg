@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Najdi matazeez stew in a clay bowl">
+<defs><radialGradient id="bg" cx="50%" cy="35%"><stop offset="0" stop-color="#5a3a24"/><stop offset="1" stop-color="#241407"/></radialGradient><radialGradient id="stew" cx="45%" cy="40%"><stop offset="0" stop-color="#c96a2c"/><stop offset="1" stop-color="#7e2f12"/></radialGradient><radialGradient id="bowl" cx="50%" cy="35%"><stop offset="0" stop-color="#a05a33"/><stop offset="1" stop-color="#5d2f16"/></radialGradient></defs>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<g opacity=".25" stroke="#d9a05b" stroke-width="3"><path d="M0 650 Q300 610 600 650 T1200 650" fill="none"/><path d="M0 710 Q300 670 600 710 T1200 710" fill="none"/></g>
+<ellipse cx="600" cy="690" rx="430" ry="55" fill="#160a02" opacity=".55"/>
+<ellipse cx="600" cy="430" rx="455" ry="255" fill="url(#bowl)"/>
+<ellipse cx="600" cy="405" rx="420" ry="228" fill="#3c1d0c"/>
+<ellipse cx="600" cy="400" rx="395" ry="208" fill="url(#stew)"/>
+<g fill="#e8c07a" stroke="#b97e35" stroke-width="4">
+<ellipse cx="410" cy="330" rx="92" ry="48" transform="rotate(-12 410 330)"/><ellipse cx="600" cy="300" rx="100" ry="52" transform="rotate(6 600 300)"/><ellipse cx="790" cy="340" rx="95" ry="50" transform="rotate(14 790 340)"/><ellipse cx="500" cy="450" rx="105" ry="55" transform="rotate(9 500 450)"/><ellipse cx="720" cy="470" rx="100" ry="52" transform="rotate(-8 720 470)"/></g>
+<g><circle cx="350" cy="430" r="34" fill="#d9822b"/><circle cx="860" cy="450" r="36" fill="#d9822b"/><circle cx="620" cy="400" r="30" fill="#b63a1e"/><circle cx="470" cy="540" r="28" fill="#b63a1e"/><rect x="760" y="520" width="95" height="42" rx="20" fill="#5d7d35" transform="rotate(-18 760 520)"/><rect x="300" y="520" width="90" height="40" rx="20" fill="#5d7d35" transform="rotate(15 300 520)"/><ellipse cx="660" cy="545" rx="62" ry="34" fill="#6e3b1f"/><ellipse cx="420" cy="250" rx="55" ry="30" fill="#6e3b1f"/></g>
+<g fill="none" stroke="#fff3dd" stroke-width="10" stroke-linecap="round" opacity=".75"><path d="M470 190 q-35-55 0-95 q35-40 0-80"/><path d="M620 175 q-35-55 0-95 q35-40 0-80"/><path d="M770 190 q-35-55 0-95 q35-40 0-80"/></g>
+<g fill="#8fbf5a"><circle cx="540" cy="360" r="9"/><circle cx="700" cy="330" r="8"/><circle cx="820" cy="410" r="9"/><circle cx="430" cy="480" r="8"/><circle cx="610" cy="500" r="9"/></g>
+</svg>

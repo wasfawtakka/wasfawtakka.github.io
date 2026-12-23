@@ -19,10 +19,15 @@
 - [كاساديا الدجاج](https://wasfawtakka.github.io/recipes/chicken-quesadilla.html)
 - [سماش برجر البيت](https://wasfawtakka.github.io/recipes/smash-burger.html)
 - [برجر الدجاج المشوي](https://wasfawtakka.github.io/recipes/grilled-chicken-burger.html)
-- [كفتة لا تفك من السيخ](https://wasfawtakka.github.io/recipes/kofta-skewer.html)
 - [مكرونة بصوص السبانخ](https://wasfawtakka.github.io/recipes/spinach-pasta.html)
 - [البرجر الكرسبي](https://wasfawtakka.github.io/recipes/crispy-chicken-burger.html)
 - [فيلي تشيز ستيك](https://wasfawtakka.github.io/recipes/philly-cheesesteak.html)
+- [صيادية السمك على طريقة الساحل السعودي](https://wasfawtakka.github.io/recipes/sayadiya-fish-rice.html)
+- [المطبق الحجازي باللحم والكراث والبيض](https://wasfawtakka.github.io/recipes/hijazi-mutabbaq.html)
+- [الأرز الحساوي الأصلي باللحم](https://wasfawtakka.github.io/recipes/hasawi-rice-meat.html)
+- [الكنافة النابلسية بالجبنة](https://wasfawtakka.github.io/recipes/kunafa-nabulsi-cheese.html)
+- [الفتوش اللبناني بالسماق ودبس الرمان](https://wasfawtakka.github.io/recipes/lebanese-fattoush.html)
+- [الحريرة المغربية باللحم والحمص والعدس](https://wasfawtakka.github.io/recipes/moroccan-harira.html)
 
 ## أقسام الموقع
 

@@ -3,15 +3,16 @@
   if(document.querySelector('.wt-mobile-dock'))return;
   var inRecipes=location.pathname.indexOf('/recipes/')!==-1;
   var isRecipeIndex=inRecipes&&(/\/recipes\/?$|\/recipes\/index\.html$/i).test(location.pathname);
-  var root=inRecipes?'../':'./';
-  var searchTarget=isRecipeIndex?'#recipeSearch':(inRecipes?'../index.html#searchBox':((location.pathname==='/'||/\/index\.html$/i.test(location.pathname))?'#searchBox':'index.html#searchBox'));
+  var root=window.__wtBase||(inRecipes?'../':(location.pathname.indexOf('/wasfa-takka-preview/')===0?'/wasfa-takka-preview/':'/'));
+  var langQ=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')return '?lang='+q;try{return localStorage.getItem('wt-language')==='en'?'?lang=en':'';}catch(e){return '';}})();
+  var searchTarget=isRecipeIndex?'#recipeSearch':(inRecipes?'../index.html'+langQ+'#searchBox':((location.pathname==='/'||/\/index\.html$/i.test(location.pathname))?'#searchBox':root+'index.html'+langQ+'#searchBox'));
   var dock=document.createElement('nav');
   dock.className='wt-mobile-dock';
   dock.innerHTML=
-    '<a href="'+root+'" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span></span></a>'+
-    '<a href="'+root+'recipes/" data-nav="recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg><span></span></a>'+
+    '<a href="'+root+langQ+'" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span></span></a>'+
+    '<a href="'+root+'recipes/'+langQ+'" data-nav="recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg><span></span></a>'+
     '<a href="'+searchTarget+'" data-nav="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span></span></a>'+
-    '<a href="'+root+'shopping.html" data-nav="shopping"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l1 17H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M8 12h8"/></svg><span></span></a>';
+    '<a href="'+root+'shopping.html'+langQ+'" data-nav="shopping"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l1 17H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M8 12h8"/></svg><span></span></a>';
   document.body.appendChild(dock);
   function updateLanguage(){
     var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
@@ -42,7 +43,7 @@
 (function(){
   var html=document.documentElement;
   var inRecipes=location.pathname.indexOf('/recipes/')!==-1;
-  var root=inRecipes?'../':'./';
+  var root=window.__wtBase||(inRecipes?'../':(location.pathname.indexOf('/wasfa-takka-preview/')===0?'/wasfa-takka-preview/':'/'));
   function savedTheme(){try{return localStorage.getItem('wt-theme')||'light';}catch(e){return 'light';}}
   function applyTheme(t){
     t=(t==='dark')?'dark':'light';
@@ -137,4 +138,27 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(syncLegacyLanguage,0);});
   else setTimeout(syncLegacyLanguage,0);
+})();
+
+/* وضع الطبخ: أسهم السابق/التالي حسب اتجاه اللغة (RTL عكس LTR)،
+   ونص «اتخطى للمقادير» سليم في الصفحات القديمة. */
+(function(){
+  function fixCookArrows(){
+    var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
+    document.querySelectorAll('.cook-bar button').forEach(function(b){
+      var t=b.textContent||'';
+      if(/قبلها|Previous/.test(t)) b.textContent=en?'← Previous':'→ اللي قبلها';
+      else if(/بعدها|Next/.test(t)) b.textContent=en?'Next →':'اللي بعدها ←';
+      else if(/اخرج من وضع الطبخ|Exit cooking/.test(t)) b.textContent=en?'Exit':'خروج';
+    });
+    document.querySelectorAll('a,button').forEach(function(b){
+      if(b.children.length===0&&/اتخطى لـالم/.test(b.textContent)) b.textContent=b.textContent.replace('اتخطى لـالم','اتخطى للم');
+    });
+  }
+  fixCookArrows();
+  if(window.MutationObserver){
+    new MutationObserver(function(){fixCookArrows();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir','class']});
+    if(document.body) new MutationObserver(function(){fixCookArrows();}).observe(document.body,{childList:true,subtree:false});
+  }
+  window.addEventListener('wt:language-changed',function(){setTimeout(fixCookArrows,60);});
 })();

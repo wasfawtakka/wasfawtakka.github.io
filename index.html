@@ -54,24 +54,18 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "طريقة عمل كفتة لا تفك من السيخ",
-      "url": "https://wasfawtakka.github.io/recipes/kofta-skewer.html"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
       "name": "طريقة عمل مكرونة بصوص السبانخ",
       "url": "https://wasfawtakka.github.io/recipes/spinach-pasta.html"
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 4,
       "name": "طريقة عمل البرجر الكرسبي",
       "url": "https://wasfawtakka.github.io/recipes/crispy-chicken-burger.html"
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 5,
       "name": "طريقة عمل فيلي تشيز ستيك",
       "url": "https://wasfawtakka.github.io/recipes/philly-cheesesteak.html"
     }
@@ -244,6 +238,9 @@ section{padding:3.6rem 0 1rem;scroll-margin-top:1rem}
   place-items:center;background:var(--line);color:var(--ink)}
 .search .clear svg{position:static;translate:none;width:1rem;height:1rem;color:inherit}
 .search.has-text .clear{display:grid}
+.search-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
+.search-chips button{border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:.42rem .85rem;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;min-height:2.5rem}
+.search-chips button:hover,.search-chips button:focus-visible{border-color:var(--gold);outline:none}
 .filters{display:flex;gap:.5rem;flex-wrap:wrap}
 @media(min-width:820px){.filters{justify-content:flex-end}}
 .filters button{min-height:2.9rem;padding:.45rem 1.2rem;border-radius:999px;cursor:pointer;
@@ -261,6 +258,7 @@ section{padding:3.6rem 0 1rem;scroll-margin-top:1rem}
 
 .result-count{color:var(--muted);font-size:.95rem;margin:0 0 1.1rem}
 .result-count strong{color:var(--ink)}
+.match-note{display:inline-block;margin:.35rem 0;padding:.1rem .6rem;border-radius:999px;background:rgba(240,165,0,.16);color:var(--muted);font-size:.82rem;font-weight:700}
 
 /* recipe cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:1.5rem}
@@ -522,12 +520,15 @@ footer .handles{margin-top:1.1rem;font-size:.92rem;color:#b89368;direction:ltr;u
 .group-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.3rem;color:var(--ink);line-height:1.7;box-shadow:var(--shadow-sm);transition:transform .2s,border-color .2s}
 .group-card:hover{transform:translateY(-4px);border-color:var(--gold)}
 .group-card strong{color:var(--saffron);font-family:"Cairo",sans-serif;font-size:1.15rem}
+.group-name{display:block;color:var(--saffron);font-family:"Cairo",sans-serif;font-size:1.15rem;font-weight:800;line-height:1.5}
+.group-count{display:block}
 .favs{padding-top:2.2rem;padding-bottom:.6rem;min-height:13.5rem}
 .fav-box{min-height:4.6rem;display:flex;align-items:center;justify-content:center}
 .fav-empty{color:var(--muted);text-align:center;margin:0;max-width:34rem}
 .fav-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
 .fav-list a{display:inline-flex;align-items:center;min-height:2.9rem;padding:.45rem 1.2rem;border-radius:999px;background:var(--surface);border:1.5px solid var(--gold);color:var(--ink);font-family:"Cairo",sans-serif;font-weight:800;white-space:nowrap}
 .fav-list a:hover{background:var(--gold-grad);color:#2a1500}
+.fav-wrap{width:100%}.fav-count{text-align:center;font-weight:800;margin:0 0 .8rem}.fav-list li{display:inline-flex;align-items:stretch;gap:.35rem}.fav-remove{min-height:2.9rem;padding:.45rem .9rem;border-radius:999px;background:transparent;border:1.5px solid var(--gold);color:var(--ink);font-family:"Cairo",sans-serif;font-weight:800;cursor:pointer}.fav-remove:hover{background:#bc3418;color:#fff;border-color:#bc3418}
 .written-grid{display:block;columns:2;column-gap:1.3rem}
 .written-grid .recipe-card{break-inside:avoid;margin-bottom:1.3rem}
 .recipe-card[hidden],.written[hidden]{display:none}
@@ -574,6 +575,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
   .groups-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
   .group-card{padding:1rem;overflow-wrap:anywhere}
   .group-card strong{font-size:1.02rem}
+  .group-name{font-size:1.02rem}
   .plat-card{padding:1.5rem 1rem}
 }
 @media(max-width:380px){
@@ -590,12 +592,16 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
   .card:hover,.tip:hover,.plat-card:hover,.group-card:hover{transform:none}
   .card:hover .thumb img{transform:none}
 }
+html:not([data-theme="dark"]) .hero{--hero-bg:radial-gradient(1100px 520px at 85% -10%,rgba(240,165,0,.28),transparent 60%),linear-gradient(160deg,#fff8ea,#f7e3bd);color:var(--ink)}
+html:not([data-theme="dark"]) .hero .hook{color:#5a3410}html:not([data-theme="dark"]) .hero p.lead{color:#6b4a2a}
+html:not([data-theme="dark"]) .hero-note{color:#7c5c40}html:not([data-theme="dark"]) .btn-ghost{border-color:#b98a4a;color:#5a3410;background:rgba(255,255,255,.55)}
+html:not([data-theme="dark"]) .hero h1{text-shadow:none}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
-<link rel="stylesheet" href="assets/takka-plus.css?v=20261223aa">
-  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261222ai">
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261222ai";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261222ai";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
+<link rel="stylesheet" href="assets/takka-plus.css?v=20261222ao">
+  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223bo">
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{visibility:hidden}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223bo";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223bo";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
 <body>
 <a class="skip" href="#recipes">تخطَّ إلى الوصفات</a>
 
@@ -605,15 +611,15 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
       <div class="hero-copy">
         <div class="latin">Wasfa w Takka</div>
         <h1>وصفة <span class="w">وتكة</span></h1>
-        <p class="hook">الطعم الحلو له سر… <span class="hl">والتكه عندنا</span></p>
+        <p class="hook">الطعم الحلو له سر… <span class="hl">والتكة عندنا</span></p>
         <p class="lead">وصفات سعودية وعربية وعالمية مكتوبة بالمقادير بالجرام: سليق وجريش وحنيذ ومطازيز، ومشويات ودجاج وصوصات وحلويات، وكل وصفة فيها تكة صغيرة تفرق في الطعم.</p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="#recipes">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             شاهد أحدث الوصفات</a>
-          <a class="btn btn-ghost" href="#follow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-            تابعنا</a>
+          <a class="btn btn-ghost" href="#follow" aria-label="تابعنا على المنصات">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.6 15.4c1.5.8 2.5 2.3 2.9 4.6"/></svg>
+            تابعنا على المنصات</a>
           <a class="btn btn-ghost" href="recipes/">كل الوصفات المكتوبة</a>
         </div>
         <p class="hero-note"><span class="pulse" aria-hidden="true"></span> تابع أحدث فيديوهاتنا على يوتيوب وتيك توك وإنستجرام وفيسبوك، وانضم لقناتي تيليجرام وواتساب، وتابعنا كمان على <bdi>Threads</bdi> و <bdi>X</bdi> و <bdi>Pinterest</bdi></p>
@@ -685,8 +691,8 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 <section class="wrap" id="recipes" aria-labelledby="recipes-title">
     <div class="sec-head reveal">
       <div class="orn">من مطبخنا لبيتك</div>
-      <h2 id="recipes-title">أحدث الوصفات والقادمة<span class="dot">.</span></h2>
-      <p>المنشور الأحدث أولاً، وبعده القادم الأقرب في معاده بتوقيت السعودية. دوّر على أكلة بالاسم أو بالمكون، أو صفّي حسب المطبخ، ودوس على أي بطاقة عشان تشاهد الفيديو مباشرة، واللي عليه شارة «قريباً» جاي في معاده.</p>
+      <h2 id="recipes-title">وصفات نزلت ووصفات جاية<span class="dot">.</span></h2>
+      <p>الترتيب: الأحدث نشراً أولاً، وبعده القادم الأقرب في معاده بتوقيت السعودية. البطاقات الظاهرة فوق، وتحت قسم «وصفات مكتوبة» فيه وصفات مطوية دوس عليها تفتح مقاديرها. دوّر على أكلة بالاسم أو بالمكون، أو صفّي حسب المطبخ أو النوع، ودوس على أي بطاقة عشان تشاهد الفيديو مباشرة، واللي عليه شارة «قريباً» جاي في معاده.</p>
     </div>
 
     <div class="toolbar">
@@ -698,12 +704,21 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
-      <div class="filters" role="group" aria-label="تصفية حسب المطبخ">
+      <div class="search-chips" aria-label="كلمات بحث شائعة">
+        <button type="button" data-q="فتوش">فتوش</button>
+        <button type="button" data-q="حريرة">حريرة</button>
+        <button type="button" data-q="كنافة">كنافة</button>
+        <button type="button" data-q="دجاج">دجاج</button>
+        <button type="button" data-q="صوص">صوص</button>
+        <button type="button" data-q="حلويات">حلويات</button>
+      </div>
+      <div class="filters" role="group" aria-label="تصفية حسب المطبخ أو النوع">
         <button type="button" data-filter="all" aria-pressed="true">الكل <span class="n" data-count="all"></span></button>
         <button type="button" data-filter="saudi" aria-pressed="false">سعودي <span class="n" data-count="saudi"></span></button>
         <button type="button" data-filter="maghrebi" aria-pressed="false">مغربي <span class="n" data-count="maghrebi"></span></button>
         <button type="button" data-filter="shami" aria-pressed="false">شامي <span class="n" data-count="shami"></span></button>
         <button type="button" data-filter="egyptian" aria-pressed="false">مصري <span class="n" data-count="egyptian"></span></button>
+        <button type="button" data-filter="turkish" aria-pressed="false">تركي <span class="n" data-count="turkish"></span></button>
         <button type="button" data-filter="indian" aria-pressed="false">هندي <span class="n" data-count="indian"></span></button>
         <button type="button" data-filter="world" aria-pressed="false">عالمي <span class="n" data-count="world"></span></button>
         <button type="button" data-filter="chicken" aria-pressed="false">دجاج <span class="n" data-count="chicken"></span></button>
@@ -717,7 +732,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal" data-publish="2026-12-17T12:00:00+03:00" data-kitchen="shami" data-search="الكبة باللبن كبة برغل لحم لبن زبادي شامي ثوم نعناع صنوبر">
         <a class="thumb" href="https://www.youtube.com/watch?v=w2XEgyMsX5c" target="_top" rel="noopener" aria-label="شاهد فيديو الكبة باللبن">
-          <picture><source type="image/webp" srcset="recipes/images/kibbeh-bil-laban.webp"><picture><source type="image/webp" srcset="recipes/images/kibbeh-bil-laban.webp"><img src="recipes/images/kibbeh-bil-laban.jpg" alt="كبة ذهبية محشية باللحم تُقدَّم مع اللبن" width="720" height="540" loading="lazy" decoding="async" /></picture></picture>
+          <picture><source type="image/webp" srcset="recipes/images/kibbeh-bil-laban-320.webp 320w, recipes/images/kibbeh-bil-laban-400.webp 400w, recipes/images/kibbeh-bil-laban-640.webp 640w, recipes/images/kibbeh-bil-laban.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/kibbeh-bil-laban.jpg" alt="كبة ذهبية محشية باللحم تُقدَّم مع اللبن" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ شامي</span>
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
         </a>
@@ -727,7 +742,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p>كبة برغل محشية لحم متبل، مطبوخة في صوص لبن كريمي بالثوم والنعناع.</p>
           <div class="card-foot">
             <a class="watch" href="https://www.youtube.com/watch?v=w2XEgyMsX5c" target="_top" rel="noopener">شاهد الفيديو <span class="arrow" aria-hidden="true">←</span></a>
-            <a class="watch" href="recipes/kibbeh-bil-laban.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/kibbeh-bil-laban.html">الوصفة مكتوبة</a>
             <span class="platform-tag">يوتيوب</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -736,7 +751,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal d1" data-tags="chicken" data-publish="2026-12-16T12:00:00+03:00" data-kitchen="maghrebi" data-search="البسطيلة المغربية بسطيلة دجاج لوز قرفة سكر بودرة بيض زعفران مغربي حلو مالح ورق">
         <a class="thumb" href="https://www.youtube.com/watch?v=8yjhA-htyRM" target="_top" rel="noopener" aria-label="شاهد فيديو البسطيلة المغربية">
-          <img src="recipes/images/moroccan-pastilla.jpg" alt="بسطيلة مغربية ذهبية مقطوعة يظهر حشو الدجاج واللوز، مرشوشة بالسكر البودرة والقرفة" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/moroccan-pastilla-320.webp 320w, recipes/images/moroccan-pastilla-400.webp 400w, recipes/images/moroccan-pastilla-640.webp 640w, recipes/images/moroccan-pastilla.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/moroccan-pastilla.jpg" alt="بسطيلة مغربية ذهبية مقطوعة يظهر حشو الدجاج واللوز، مرشوشة بالسكر البودرة والقرفة" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ مغربي</span>
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
         </a>
@@ -746,16 +761,34 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p>حلو ومالح في لقمة واحدة: دجاج ولوز وقرفة جوه ورق مقرمش ذهبي.</p>
           <div class="card-foot">
             <a class="watch" href="https://www.youtube.com/watch?v=8yjhA-htyRM" target="_top" rel="noopener">شاهد الفيديو <span class="arrow" aria-hidden="true">←</span></a>
-            <a class="watch" href="recipes/moroccan-pastilla.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/moroccan-pastilla.html">الوصفة مكتوبة</a>
             <span class="platform-tag">يوتيوب</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
         </div>
       </article>
 
-      <article class="card reveal d1" data-tags="chicken indian" data-publish="2026-12-16T13:47:00+03:00" data-kitchen="world" data-search="برياني الدجاج برياني أرز رز بسمتي زعفران هندي بهارات دجاج بصل محمر">
+      <article class="card reveal" data-kitchen="maghrebi" data-search="حريرة مغربية لحم حمص عدس طماطم تدويرة شعيرية شوربة harira">
+        <a class="thumb" href="recipes/moroccan-harira.html" aria-label="الحريرة المغربية باللحم والحمص والعدس">
+          <picture><source type="image/webp" srcset="recipes/images/moroccan-harira-320.webp 320w, recipes/images/moroccan-harira-400.webp 400w, recipes/images/moroccan-harira-640.webp 640w, recipes/images/moroccan-harira.webp 960w, recipes/images/moroccan-harira-1600.webp 1600w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/moroccan-harira.jpg" alt="طبق حريرة مغربية حمراء كثيفة فيه حمص وعدس ولحم وشعيرية وأعشاب، وبجانبه تمر وليمون" width="960" height="720" loading="lazy" decoding="async" /></picture>
+          <span class="kitchen">مطبخ مغربي</span>
+        </a>
+        <div class="card-body">
+          <h3>الحريرة المغربية باللحم والحمص والعدس</h3>
+          <p class="card-meta">مطبخ مغربي · شوربة رمضانية</p>
+          <p>شوربة طماطم كثيفة باللحم والحمص والعدس والأعشاب، تكثف بالتدويرة وتنهى بالشعيرية والليمون.</p>
+          <div class="card-foot">
+            <a class="watch written-watch" href="recipes/moroccan-harira.html">الوصفة مكتوبة</a>
+            <span class="platform-tag">وصفة مكتوبة</span>
+          </div>
+          <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
+        </div>
+      </article>
+
+
+      <article class="card reveal d1" data-tags="chicken" data-publish="2026-12-16T13:47:00+03:00" data-kitchen="indian" data-search="برياني الدجاج برياني أرز رز بسمتي زعفران هندي بهارات دجاج بصل محمر">
         <a class="thumb" href="https://www.instagram.com/wasfawtakka/reel/DhAbu5jBCxY/" target="_top" rel="noopener" aria-label="شاهد برياني الدجاج على إنستجرام">
-          <img src="recipes/images/chicken-biryani.jpg" alt="برياني دجاج بالرز البسمتي والزعفران والبصل المحمّر" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/chicken-biryani-320.webp 320w, recipes/images/chicken-biryani-400.webp 400w, recipes/images/chicken-biryani-640.webp 640w, recipes/images/chicken-biryani.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/chicken-biryani.jpg" alt="برياني دجاج بالرز البسمتي والزعفران والبصل المحمّر" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ هندي</span>
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
         </a>
@@ -765,16 +798,16 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p>طبقات رز بسمتي متعطرة بالزعفران والبهارات، وكل حبة رز لوحدها.</p>
           <div class="card-foot">
             <a class="watch" href="https://www.instagram.com/wasfawtakka/reel/DhAbu5jBCxY/" target="_top" rel="noopener">شاهد على إنستجرام <span class="arrow" aria-hidden="true">←</span></a>
-            <a class="watch" href="recipes/chicken-biryani.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/chicken-biryani.html">الوصفة مكتوبة</a>
             <span class="platform-tag">إنستجرام</span>
           </div>
-          <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
+          <a class="subscribe-link ig-follow" href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">تابعنا على إنستجرام <span class="arrow" aria-hidden="true">←</span></a>
         </div>
       </article>
 
       <article class="card reveal" data-tags="chicken" data-publish="2026-12-15T12:00:00+03:00" data-kitchen="saudi" data-search="السليق الطائفي سليق أرز رز حليب دجاج سعودي طائف هيل مستكة سمن">
         <a class="thumb" href="https://www.youtube.com/watch?v=DkinmAYnUJg" target="_top" rel="noopener" aria-label="شاهد فيديو السليق الطائفي">
-          <img src="recipes/images/saleeg-taifi.jpg" alt="سليق طائفي: رز كريمي بالحليب فوقه دجاج محمّر" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/saleeg-taifi-320.webp 320w, recipes/images/saleeg-taifi-400.webp 400w, recipes/images/saleeg-taifi-640.webp 640w, recipes/images/saleeg-taifi.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/saleeg-taifi.jpg" alt="سليق طائفي: رز كريمي بالحليب فوقه دجاج محمّر" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ سعودي</span>
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
         </a>
@@ -784,8 +817,8 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p>رز كريمي بالحليب والدجاج المحمّر، وتكته في الهيل والمستكة بس… من غير بهارات زيادة.</p>
           <div class="card-foot">
             <a class="watch" href="https://www.youtube.com/watch?v=DkinmAYnUJg" target="_top" rel="noopener">شاهد الفيديو <span class="arrow" aria-hidden="true">←</span></a>
-            <a class="watch" href="recipes/saleeg-taifi.html">الوصفة مكتوبة</a>
-            <span class="platform-tag">يوتيوب</span>
+            <a class="watch written-watch" href="recipes/saleeg-taifi.html">الوصفة مكتوبة</a>
+            <span class="platform-tag">إنستجرام</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
         </div>
@@ -793,7 +826,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal d2" data-tags="chicken" data-publish="2026-12-15T08:00:00+03:00" data-kitchen="saudi" data-search="الجريش النجدي بالدجاج والمسمنة جريش قمح مجروش دجاج مسمنة لبن رائب قشطة لومي كمون بصل سمن زبدة سعودي نجدي أرز مصري">
         <a class="thumb" href="https://www.youtube.com/watch?v=oGeLoKlMS9w" target="_top" rel="noopener" aria-label="شاهد فيديو الجريش النجدي">
-          <img src="recipes/images/jareesh-najdi.jpg" alt="جريش نجدي بالدجاج والمسمنة، قوامه كريمي ووشه مسمنة بالبصل والسمن" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/jareesh-najdi-320.webp 320w, recipes/images/jareesh-najdi-400.webp 400w, recipes/images/jareesh-najdi-640.webp 640w, recipes/images/jareesh-najdi.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/jareesh-najdi.jpg" alt="جريش نجدي بالدجاج والمسمنة، قوامه كريمي ووشه مسمنة بالبصل والسمن" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ سعودي</span>
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
         </a>
@@ -803,7 +836,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p>قمح مجروش مطبوخ على مهله مع الدجاج المفتت واللبن الرائب والقشطة، ووشه مسمنة بالبصل والسمن.</p>
           <div class="card-foot">
             <a class="watch" href="https://www.youtube.com/watch?v=oGeLoKlMS9w" target="_top" rel="noopener">شاهد الفيديو <span class="arrow" aria-hidden="true">←</span></a>
-            <a class="watch" href="recipes/jareesh-najdi.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/jareesh-najdi.html">الوصفة مكتوبة</a>
             <span class="platform-tag">يوتيوب</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -812,7 +845,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal" data-tags="desserts" data-publish="2026-12-15T08:00:00+03:00" data-kitchen="world" data-search="تشيز كيك كراميل مملح بيكان حلويات من غير فرن كيك جبنة كريمية بسكويت">
         <a class="thumb" href="https://www.youtube.com/watch?v=PFK8wrfHtYY" target="_top" rel="noopener" aria-label="شاهد فيديو تشيز كيك الكراميل المملح">
-          <img src="recipes/images/salted-caramel-cheesecake.jpg" alt="تشيز كيك بالكراميل المملح والبيكان" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/salted-caramel-cheesecake-320.webp 320w, recipes/images/salted-caramel-cheesecake-400.webp 400w, recipes/images/salted-caramel-cheesecake-640.webp 640w, recipes/images/salted-caramel-cheesecake.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/salted-caramel-cheesecake.jpg" alt="تشيز كيك بالكراميل المملح والبيكان" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">حلويات عالمية</span>
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
         </a>
@@ -822,16 +855,52 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p>تشيز كيك بالبيكان ومن غير فرن، قوام كريمي وصوص كراميل يلمع.</p>
           <div class="card-foot">
             <a class="watch" href="https://www.youtube.com/watch?v=PFK8wrfHtYY" target="_top" rel="noopener">شاهد الفيديو <span class="arrow" aria-hidden="true">←</span></a>
-            <a class="watch" href="recipes/salted-caramel-cheesecake.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/salted-caramel-cheesecake.html">الوصفة مكتوبة</a>
             <span class="platform-tag">يوتيوب</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
         </div>
       </article>
 
-      <article class="card reveal d2" data-tags="chicken" data-publish="2026-12-14T12:00:00+03:00" data-kitchen="world" data-search="الدجاج المشوي دجاج مشوي فرن جلد مقرمش مشويات ثوم ليمون">
+      <article class="card reveal" data-tags="desserts" data-kitchen="shami" data-search="كنافة نابلسية جبنة فرك فستق قطر حلويات شامية kunafa">
+        <a class="thumb" href="recipes/kunafa-nabulsi-cheese.html" aria-label="الكنافة النابلسية بالجبنة">
+          <picture><source type="image/webp" srcset="recipes/images/kunafa-nabulsi-cheese-320.webp 320w, recipes/images/kunafa-nabulsi-cheese-400.webp 400w, recipes/images/kunafa-nabulsi-cheese-640.webp 640w, recipes/images/kunafa-nabulsi-cheese.webp 960w, recipes/images/kunafa-nabulsi-cheese-1600.webp 1600w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/kunafa-nabulsi-cheese.jpg" alt="صينية كنافة نابلسية ذهبية بفرك ناعم وقطعة مرفوعة يمط منها الجبن الأبيض وعليها فستق حلبي" width="960" height="720" loading="lazy" decoding="async" /></picture>
+          <span class="kitchen">مطبخ شامي</span>
+        </a>
+        <div class="card-body">
+          <h3>الكنافة النابلسية بالجبنة</h3>
+          <p class="card-meta">حلويات شامية · كنافة بالجبنة</p>
+          <p>فرك كنافة ناعم بالسمن فوق جبنة نابلسية حقيقية، تُقلب ساخنة ويُسكب عليها القطر والفستق.</p>
+          <div class="card-foot">
+            <a class="watch written-watch" href="recipes/kunafa-nabulsi-cheese.html">الوصفة مكتوبة</a>
+            <span class="platform-tag">وصفة مكتوبة</span>
+          </div>
+          <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-kitchen="shami" data-search="فتوش لبناني سماق دبس رمان خبز محمص سلطة لبنانية fattoush">
+        <a class="thumb" href="recipes/lebanese-fattoush.html" aria-label="الفتوش اللبناني بالسماق ودبس الرمان">
+          <picture><source type="image/webp" srcset="recipes/images/lebanese-fattoush-320.webp 320w, recipes/images/lebanese-fattoush-400.webp 400w, recipes/images/lebanese-fattoush-640.webp 640w, recipes/images/lebanese-fattoush.webp 960w, recipes/images/lebanese-fattoush-1600.webp 1600w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/lebanese-fattoush.jpg" alt="طبق فتوش لبناني بخضار ملونة وخبز عربي ذهبي محمص وسماق وحبوب رمان وبقلة" width="960" height="720" loading="lazy" decoding="async" /></picture>
+          <span class="kitchen">مطبخ شامي</span>
+        </a>
+        <div class="card-body">
+          <h3>الفتوش اللبناني بالسماق ودبس الرمان</h3>
+          <p class="card-meta">مطبخ شامي · سلطة لبنانية</p>
+          <p>خضار طازجة وخبز عربي محمص بالفرن مع تتبيلة سماق وليمون ودبس رمان خفيف.</p>
+          <div class="card-foot">
+            <a class="watch written-watch" href="recipes/lebanese-fattoush.html">الوصفة مكتوبة</a>
+            <span class="platform-tag">وصفة مكتوبة</span>
+          </div>
+          <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
+        </div>
+      </article>
+
+
+
+      <article class="card reveal d2" data-slug="grilled-chicken-garlic-lemon" data-tags="chicken" data-publish="2026-12-14T12:00:00+03:00" data-kitchen="world" data-search="الدجاج المشوي دجاج مشوي فرن جلد مقرمش مشويات ثوم ليمون">
         <a class="thumb" href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener" aria-label="شاهد الدجاج المشوي على إنستجرام">
-          <img src="assets/grilled-chicken.jpg" alt="دجاجة مشوية كاملة بجلد ذهبي محمّر" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="assets/grilled-chicken-320.webp 320w, assets/grilled-chicken-400.webp 400w, assets/grilled-chicken-640.webp 640w, assets/grilled-chicken.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="assets/grilled-chicken.jpg" alt="دجاجة مشوية كاملة بجلد ذهبي محمّر" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مشويات</span>
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
         </a>
@@ -841,15 +910,16 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p>جلد ذهبي مقرمش ولحم طري من جوه، من غير ما ينشف منك في الفرن.</p>
           <div class="card-foot">
             <a class="watch" href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">شاهد على إنستجرام <span class="arrow" aria-hidden="true">←</span></a>
+            <a class="watch written-watch" href="recipes/grilled-chicken-garlic-lemon.html">الوصفة مكتوبة</a>
             <span class="platform-tag">إنستجرام</span>
           </div>
-          <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
+          <a class="subscribe-link ig-follow" href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">تابعنا على إنستجرام <span class="arrow" aria-hidden="true">←</span></a>
         </div>
       </article>
 
       <article class="card reveal d1" data-publish="2026-12-18T12:00:00+03:00" data-kitchen="egyptian" data-search="شوربة العدس الأصفر عدس شوربة شتوية خضار جزر بطاطس بصل ثوم كمون مصري">
         <a class="thumb" href="https://www.youtube.com/watch?v=gjaVvXAdlaI" target="_top" rel="noopener" aria-label="شاهد فيديو شوربة العدس الأصفر">
-          <img src="recipes/images/lentil-soup.jpg" alt="شوربة عدس أصفر كريمية بالخضار تُرفع بالملعقة" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/lentil-soup-320.webp 320w, recipes/images/lentil-soup-400.webp 400w, recipes/images/lentil-soup-640.webp 640w, recipes/images/lentil-soup.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/lentil-soup.jpg" alt="شوربة عدس أصفر كريمية بالخضار تُرفع بالملعقة" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ مصري</span>
           <span class="status live">نزلت · شاهدها دلوقتي</span>
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
@@ -860,8 +930,8 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p>شوربة كريمية بالخضار تدفّي في الشتا، وطعمها غني من أول معلقة.</p>
           <div class="card-foot">
             <a class="watch" href="https://www.youtube.com/watch?v=gjaVvXAdlaI" target="_top" rel="noopener">شاهد الفيديو <span class="arrow" aria-hidden="true">←</span></a>
-            <a class="watch" href="recipes/lentil-soup.html">الوصفة مكتوبة</a>
-            <span class="platform-tag">يوتيوب</span>
+            <a class="watch written-watch" href="recipes/lentil-soup.html">الوصفة مكتوبة</a>
+            <span class="platform-tag">إنستجرام</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
         </div>
@@ -869,7 +939,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal d2" data-publish="2026-12-19T12:00:00+03:00" data-kitchen="egyptian" data-search="طاجن لحمة بالبصل لحم بصل طاجن فخار مصري">
         <a class="thumb" href="https://www.youtube.com/watch?v=M_KFQOXoZ6U" target="_top" rel="noopener" aria-label="شاهد فيديو طاجن لحمة بالبصل">
-          <img src="recipes/images/beef-onion-tagine.jpg" alt="طاجن لحمة بالبصل في فخار، قطع لحم طرية بصوص غني" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/beef-onion-tagine-320.webp 320w, recipes/images/beef-onion-tagine-400.webp 400w, recipes/images/beef-onion-tagine-640.webp 640w, recipes/images/beef-onion-tagine.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/beef-onion-tagine.jpg" alt="طاجن لحمة بالبصل في فخار، قطع لحم طرية بصوص غني" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ مصري</span>
           <span class="status live">نزلت · شاهدها دلوقتي</span>
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
@@ -880,7 +950,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p>طعم زمان في طاجن فخار: لحمة طرية وبصل متكرمل وصوص غني.</p>
           <div class="card-foot">
             <a class="watch" href="https://www.youtube.com/watch?v=M_KFQOXoZ6U" target="_top" rel="noopener">شاهد الفيديو <span class="arrow" aria-hidden="true">←</span></a>
-            <a class="watch" href="recipes/beef-onion-tagine.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/beef-onion-tagine.html">الوصفة مكتوبة</a>
             <span class="platform-tag">يوتيوب</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -889,7 +959,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal" data-publish="2026-12-20T12:00:00+03:00" data-kitchen="saudi" data-search="التلبينة النبوية تلبينة شعير حليب عسل تمر تراثي">
         <a class="thumb" href="https://www.youtube.com/watch?v=abOnh-cBFw8" target="_top" rel="noopener" aria-label="شاهد فيديو التلبينة النبوية">
-          <img src="recipes/images/talbina.jpg" alt="طبق تلبينة نبوية دافية بجانبه تمر" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/talbina-320.webp 320w, recipes/images/talbina-400.webp 400w, recipes/images/talbina-640.webp 640w, recipes/images/talbina.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/talbina.jpg" alt="طبق تلبينة نبوية دافية بجانبه تمر" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">أكلة تراثية</span>
           <span class="status live">نزلت · شاهدها دلوقتي</span>
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
@@ -900,7 +970,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p>بساطة وبركة في طبق دافي ومشبع، على الطريقة النبوية.</p>
           <div class="card-foot">
             <a class="watch" href="https://www.youtube.com/watch?v=abOnh-cBFw8" target="_top" rel="noopener">شاهد الفيديو <span class="arrow" aria-hidden="true">←</span></a>
-            <a class="watch" href="recipes/talbina.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/talbina.html">الوصفة مكتوبة</a>
             <span class="platform-tag">يوتيوب</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -909,7 +979,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal d1" data-tags="chicken" data-publish="2026-12-21T12:00:00+03:00" data-kitchen="world" data-search="أجنحة البافلو بافلو دجاج حار أمريكي أجنحة صوص حار زبدة كرفس">
         <a class="thumb" href="https://www.youtube.com/watch?v=GAD6to0mMR8" target="_top" rel="noopener" aria-label="شاهد فيديو أجنحة البافلو">
-          <img src="recipes/images/buffalo-wings.jpg" alt="أجنحة بافلو حارة لامعة مع صوص وكرفس" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/buffalo-wings-320.webp 320w, recipes/images/buffalo-wings-400.webp 400w, recipes/images/buffalo-wings-640.webp 640w, recipes/images/buffalo-wings.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/buffalo-wings.jpg" alt="أجنحة بافلو حارة لامعة مع صوص وكرفس" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ أمريكي</span>
           <span class="status live">نزلت · شاهدها دلوقتي</span>
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
@@ -920,7 +990,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p>أجنحة أمريكية حارة بصوص يلمع، للي بيحبوا الحرارة والطعم القوي.</p>
           <div class="card-foot">
             <a class="watch" href="https://www.youtube.com/watch?v=GAD6to0mMR8" target="_top" rel="noopener">شاهد الفيديو <span class="arrow" aria-hidden="true">←</span></a>
-            <a class="watch" href="recipes/buffalo-wings.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/buffalo-wings.html">الوصفة مكتوبة</a>
             <span class="platform-tag">يوتيوب</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -929,7 +999,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal d2" data-publish="2026-12-22T12:00:00+03:00" data-kitchen="world" data-search="نودلز اللحم الآسيوية نودلز لحم آسيوي صوص صويا زنجبيل ثوم خضار">
         <a class="thumb" href="https://www.youtube.com/watch?v=1cFGR8xZhHE" target="_top" rel="noopener" aria-label="شاهد فيديو نودلز اللحم الآسيوية">
-          <img src="recipes/images/asian-beef-noodles.jpg" alt="نودلز لحم آسيوية بشرائح لحم وخضار ملونة" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/asian-beef-noodles-320.webp 320w, recipes/images/asian-beef-noodles-400.webp 400w, recipes/images/asian-beef-noodles-640.webp 640w, recipes/images/asian-beef-noodles.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/asian-beef-noodles.jpg" alt="نودلز لحم آسيوية بشرائح لحم وخضار ملونة" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ آسيوي</span>
           <span class="status live">نزلت · شاهدها دلوقتي</span>
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
@@ -940,7 +1010,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p>نودلز بصوص زي المطاعم وشرائح لحم وخضار ملونة في طبق واحد.</p>
           <div class="card-foot">
             <a class="watch" href="https://www.youtube.com/watch?v=1cFGR8xZhHE" target="_top" rel="noopener">شاهد الفيديو <span class="arrow" aria-hidden="true">←</span></a>
-            <a class="watch" href="recipes/asian-beef-noodles.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/asian-beef-noodles.html">الوصفة مكتوبة</a>
             <span class="platform-tag">يوتيوب</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -949,7 +1019,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal" data-tags="chicken" data-publish="2026-12-23T12:00:00+03:00" data-kitchen="shami" data-search="المقلوبة الملكية مقلوبة دجاج باذنجان بطاطس أرز رز شامي">
         <a class="thumb" href="https://www.youtube.com/watch?v=PB2HmlIAars" target="_top" rel="noopener" aria-label="شاهد فيديو المقلوبة الملكية">
-          <img src="recipes/images/chicken-maqluba.jpg" alt="مقلوبة ملكية بالدجاج والباذنجان بعد قلبها" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/chicken-maqluba-320.webp 320w, recipes/images/chicken-maqluba-400.webp 400w, recipes/images/chicken-maqluba-640.webp 640w, recipes/images/chicken-maqluba.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/chicken-maqluba.jpg" alt="مقلوبة ملكية بالدجاج والباذنجان بعد قلبها" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ شامي</span>
           <span class="status">قريباً · 23 ديسمبر</span>
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
@@ -960,7 +1030,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p>مقلوبة بالدجاج والباذنجان تنقلب قدامك بشكل يشهي وطعم أغنى.</p>
           <div class="card-foot">
             <a class="watch" href="https://www.youtube.com/watch?v=PB2HmlIAars" target="_top" rel="noopener">شاهد الفيديو <span class="arrow" aria-hidden="true">←</span></a>
-            <a class="watch" href="recipes/chicken-maqluba.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/chicken-maqluba.html">الوصفة مكتوبة</a>
             <span class="platform-tag">يوتيوب · 23 ديسمبر</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -969,7 +1039,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal d1" data-tags="chicken" data-publish="2026-12-24T12:00:00+03:00" data-kitchen="world" data-search="كاساديا الدجاج المكسيكية كاساديا دجاج جبنة فلفل مكسيكي تورتيلا">
         <a class="thumb" href="https://www.youtube.com/watch?v=G0J1oYUJHsw" target="_top" rel="noopener" aria-label="شاهد فيديو كاساديا الدجاج المكسيكية">
-          <img src="recipes/images/chicken-quesadilla.jpg" alt="كاساديا دجاج مكسيكية بجبنة سايحة وحشوة متبلة" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/chicken-quesadilla-320.webp 320w, recipes/images/chicken-quesadilla-400.webp 400w, recipes/images/chicken-quesadilla-640.webp 640w, recipes/images/chicken-quesadilla.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/chicken-quesadilla.jpg" alt="كاساديا دجاج مكسيكية بجبنة سايحة وحشوة متبلة" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ مكسيكي</span>
           <span class="status">قريباً · 24 ديسمبر</span>
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
@@ -980,44 +1050,8 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p>كاساديا بالجبنة السايحة وحشوة دجاج متبلة، مقرمشة من بره وطرية من جوه.</p>
           <div class="card-foot">
             <a class="watch" href="https://www.youtube.com/watch?v=G0J1oYUJHsw" target="_top" rel="noopener">شاهد الفيديو <span class="arrow" aria-hidden="true">←</span></a>
-            <a class="watch" href="recipes/chicken-quesadilla.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/chicken-quesadilla.html">الوصفة مكتوبة</a>
             <span class="platform-tag">يوتيوب · 24 ديسمبر</span>
-          </div>
-          <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
-        </div>
-      </article>
-
-
-
-      <article class="card reveal" data-kitchen="world" data-tags="chicken" data-search="دجاج بروست مقرمش بروست دجاج قلي لبن بهارات بطاطس broast crispy chicken">
-        <a class="thumb" href="recipes/crispy-chicken-broast.html" aria-label="طريقة عمل دجاج بروست مقرمش">
-          <picture><source type="image/webp" srcset="assets/broast-chicken.webp"><img src="assets/broast-chicken.jpg" alt="دجاج بروست مقرمش ذهبي مع بطاطس" width="720" height="540" loading="lazy" decoding="async" /></picture>
-          <span class="kitchen">مطبخ عالمي</span>
-        </a>
-        <div class="card-body">
-          <h3>طريقة عمل دجاج بروست مقرمش</h3>
-          <p class="card-meta">مطبخ عالمي · دجاج مقرمش</p>
-          <p>بروست مقرمش بتتبيلة اللبن والبهارات وقشرة ذهبية، بالمقادير بالجرام.</p>
-          <div class="card-foot">
-            <a class="watch" href="recipes/crispy-chicken-broast.html">الوصفة مكتوبة</a>
-            <span class="platform-tag">وصفة مكتوبة</span>
-          </div>
-          <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
-        </div>
-      </article>
-
-      <article class="card reveal" data-kitchen="world" data-tags="chicken" data-search="دجاج مشوي ثوم ليمون زبادي مشويات grilled chicken garlic lemon">
-        <a class="thumb" href="recipes/grilled-chicken-garlic-lemon.html" aria-label="طريقة عمل الدجاج المشوي">
-          <picture><source type="image/webp" srcset="assets/grilled-chicken.webp"><img src="assets/grilled-chicken.jpg" alt="دجاجة مشوية كاملة بجلد ذهبي محمّر" width="720" height="540" loading="lazy" decoding="async" /></picture>
-          <span class="kitchen">مشويات</span>
-        </a>
-        <div class="card-body">
-          <h3>طريقة عمل الدجاج المشوي</h3>
-          <p class="card-meta">مشويات · دجاج</p>
-          <p>دجاج مشوي بتتبيلة الزبادي والثوم والليمون، على الفحم أو في الفرن.</p>
-          <div class="card-foot">
-            <a class="watch" href="recipes/grilled-chicken-garlic-lemon.html">الوصفة مكتوبة</a>
-            <span class="platform-tag">وصفة مكتوبة</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
         </div>
@@ -1025,7 +1059,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal" data-kitchen="saudi" data-search="قرصان نجدي لحم خضار سعودي تراثي qursan">
         <a class="thumb" href="recipes/qursan-najdi.html" aria-label="القرصان النجدي باللحم والخضار">
-          <picture><source type="image/webp" srcset="recipes/images/qursan-najdi.webp"><picture><source type="image/webp" srcset="recipes/images/qursan-najdi.webp"><img src="recipes/images/qursan-najdi.jpg" alt="القرصان النجدي باللحم والخضار" width="720" height="540" loading="lazy" decoding="async" /></picture></picture>
+          <picture><source type="image/webp" srcset="recipes/images/qursan-najdi-320.webp 320w, recipes/images/qursan-najdi-400.webp 400w, recipes/images/qursan-najdi-640.webp 640w, recipes/images/qursan-najdi-720.webp 720w, recipes/images/qursan-najdi.webp 960w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/qursan-najdi.jpg" alt="القرصان النجدي باللحم والخضار" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ سعودي</span>
         </a>
         <div class="card-body">
@@ -1033,7 +1067,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p class="card-meta">مطبخ سعودي · نجدي</p>
           <p>قرصان نجدي باللحم والخضار وكشنة البصل بالسمن، أكلة تراثية مشبعة.</p>
           <div class="card-foot">
-            <a class="watch" href="recipes/qursan-najdi.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/qursan-najdi.html">الوصفة مكتوبة</a>
             <span class="platform-tag">وصفة مكتوبة</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -1042,7 +1076,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal" data-kitchen="saudi" data-search="حنيذ عسيري لحم أرز سعودي تراثي haneeth">
         <a class="thumb" href="recipes/haneeth-aseeri.html" aria-label="الحنيذ العسيري باللحم">
-          <picture><source type="image/webp" srcset="recipes/images/haneeth.webp"><picture><source type="image/webp" srcset="recipes/images/haneeth.webp"><img src="recipes/images/haneeth.jpg" alt="الحنيذ العسيري باللحم" width="720" height="540" loading="lazy" decoding="async" /></picture></picture>
+          <picture><source type="image/webp" srcset="recipes/images/haneeth-320.webp 320w, recipes/images/haneeth-400.webp 400w, recipes/images/haneeth-640.webp 640w, recipes/images/haneeth-720.webp 720w, recipes/images/haneeth.webp 960w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/haneeth.jpg" alt="الحنيذ العسيري باللحم" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ سعودي</span>
         </a>
         <div class="card-body">
@@ -1050,7 +1084,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p class="card-meta">مطبخ سعودي · عسيري</p>
           <p>حنيذ عسيري باللحم بطهي بطيء في الفرن المنزلي مع الأرز.</p>
           <div class="card-foot">
-            <a class="watch" href="recipes/haneeth-aseeri.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/haneeth-aseeri.html">الوصفة مكتوبة</a>
             <span class="platform-tag">وصفة مكتوبة</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -1059,7 +1093,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal" data-kitchen="saudi" data-search="مطازيز نجدية لحم خضار عجين سعودي matazeez">
         <a class="thumb" href="recipes/matazeez-najdi.html" aria-label="المطازيز النجدية باللحم والخضار">
-          <picture><source type="image/webp" srcset="recipes/images/matazeez-najdi.webp"><picture><source type="image/webp" srcset="recipes/images/matazeez-najdi.webp"><img src="recipes/images/matazeez-najdi.jpg" alt="المطازيز النجدية باللحم والخضار" width="720" height="540" loading="lazy" decoding="async" /></picture></picture>
+          <picture><source type="image/webp" srcset="recipes/images/matazeez-najdi-320.webp 320w, recipes/images/matazeez-najdi-400.webp 400w, recipes/images/matazeez-najdi-640.webp 640w, recipes/images/matazeez-najdi-720.webp 720w, recipes/images/matazeez-najdi.webp 960w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/matazeez-najdi.jpg" alt="المطازيز النجدية باللحم والخضار" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ سعودي</span>
         </a>
         <div class="card-body">
@@ -1067,16 +1101,68 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p class="card-meta">مطبخ سعودي · نجدي</p>
           <p>أقراص عجين القمح تستوي في مرق اللحم والطماطم والخضار.</p>
           <div class="card-foot">
-            <a class="watch" href="recipes/matazeez-najdi.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/matazeez-najdi.html">الوصفة مكتوبة</a>
             <span class="platform-tag">وصفة مكتوبة</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
         </div>
       </article>
 
+      <article class="card reveal" data-kitchen="saudi" data-search="صيادية سمك أرز بني بصل محمر ساحلي سعودي sayadiya fish">
+        <a class="thumb" href="recipes/sayadiya-fish-rice.html" aria-label="صيادية السمك على طريقة الساحل السعودي">
+          <picture><source type="image/webp" srcset="recipes/images/sayadiya-fish-rice-320.webp 320w, recipes/images/sayadiya-fish-rice-400.webp 400w, recipes/images/sayadiya-fish-rice-640.webp 640w, recipes/images/sayadiya-fish-rice.webp 960w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/sayadiya-fish-rice.jpg" alt="طبق صيادية سمك سعودية: أرز بني فوقه قطع سمك مقلية وبصل محمر وليمون" width="960" height="720" loading="lazy" decoding="async" /></picture>
+          <span class="kitchen">مطبخ سعودي</span>
+        </a>
+        <div class="card-body">
+          <h3>صيادية السمك على طريقة الساحل السعودي</h3>
+          <p class="card-meta">مطبخ ساحلي سعودي · سمك وأرز</p>
+          <p>أرز بني من كشنة البصل المحمر ومرق السمك، فوقه سمك متبل ومقلي وبصل مقرمش.</p>
+          <div class="card-foot">
+            <a class="watch written-watch" href="recipes/sayadiya-fish-rice.html">الوصفة مكتوبة</a>
+            <span class="platform-tag">وصفة مكتوبة</span>
+          </div>
+          <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-kitchen="saudi" data-search="مطبق حجازي لحم مفروم كراث بيض عجينة صاج سعودي mutabbaq">
+        <a class="thumb" href="recipes/hijazi-mutabbaq.html" aria-label="المطبق الحجازي باللحم والكراث والبيض">
+          <picture><source type="image/webp" srcset="recipes/images/hijazi-mutabbaq-320.webp 320w, recipes/images/hijazi-mutabbaq-400.webp 400w, recipes/images/hijazi-mutabbaq-640.webp 640w, recipes/images/hijazi-mutabbaq.webp 960w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/hijazi-mutabbaq.jpg" alt="مطبق حجازي ذهبي مقطع يُظهر حشوة اللحم والكراث والبيض" width="960" height="720" loading="lazy" decoding="async" /></picture>
+          <span class="kitchen">مطبخ سعودي</span>
+        </a>
+        <div class="card-body">
+          <h3>المطبق الحجازي باللحم والكراث والبيض</h3>
+          <p class="card-meta">مطبخ حجازي · معجنات على الصاج</p>
+          <p>عجينة رقيقة تُمد باليد وحشوة لحم مفروم وكراث وبيض، ذهبية ومقرمشة على الصاج.</p>
+          <div class="card-foot">
+            <a class="watch written-watch" href="recipes/hijazi-mutabbaq.html">الوصفة مكتوبة</a>
+            <span class="platform-tag">وصفة مكتوبة</span>
+          </div>
+          <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-kitchen="saudi" data-search="أرز حساوي لحم غنم أحساء شرقي سعودي hasawi rice">
+        <a class="thumb" href="recipes/hasawi-rice-meat.html" aria-label="الأرز الحساوي الأصلي باللحم">
+          <picture><source type="image/webp" srcset="recipes/images/hasawi-rice-meat-320.webp 320w, recipes/images/hasawi-rice-meat-400.webp 400w, recipes/images/hasawi-rice-meat-640.webp 640w, recipes/images/hasawi-rice-meat.webp 960w, recipes/images/hasawi-rice-meat-1600.webp 1600w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/hasawi-rice-meat.jpg" alt="طبق أرز حساوي أحمر داكن قصير الحبة فوقه لحم غنم بالعظم وبصل محمر" width="960" height="720" loading="lazy" decoding="async" /></picture>
+          <span class="kitchen">مطبخ سعودي</span>
+        </a>
+        <div class="card-body">
+          <h3>الأرز الحساوي الأصلي باللحم</h3>
+          <p class="card-meta">مطبخ شرقي سعودي · أرز ولحم</p>
+          <p>أرز أحمر داكن قصير الحبة من الأحساء يُطهى مع لحم غنم بالعظم وكشنة طماطم وبهارات.</p>
+          <div class="card-foot">
+            <a class="watch written-watch" href="recipes/hasawi-rice-meat.html">الوصفة مكتوبة</a>
+            <span class="platform-tag">وصفة مكتوبة</span>
+          </div>
+          <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
+        </div>
+      </article>
+
+
       <article class="card reveal" data-kitchen="egyptian" data-search="بطاطس نجريسكو لحمة مفرومة بشاميل موزاريلا مصري negresco">
         <a class="thumb" href="recipes/potato-negresco.html" aria-label="بطاطس النجريسكو باللحمة والبشاميل">
-          <picture><source type="image/webp" srcset="recipes/images/potato-negresco.webp"><picture><source type="image/webp" srcset="recipes/images/potato-negresco.webp"><img src="recipes/images/potato-negresco.jpg" alt="بطاطس النجريسكو باللحمة والبشاميل" width="720" height="540" loading="lazy" decoding="async" /></picture></picture>
+          <picture><source type="image/webp" srcset="recipes/images/potato-negresco-320.webp 320w, recipes/images/potato-negresco-400.webp 400w, recipes/images/potato-negresco-640.webp 640w, recipes/images/potato-negresco-720.webp 720w, recipes/images/potato-negresco.webp 960w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/potato-negresco.jpg" alt="بطاطس النجريسكو باللحمة والبشاميل" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ مصري</span>
         </a>
         <div class="card-body">
@@ -1084,7 +1170,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p class="card-meta">مطبخ مصري · صينية فرن</p>
           <p>بطاطس باللحمة المفرومة والبشاميل والموزاريلا، صينية غنية ومحبوبة.</p>
           <div class="card-foot">
-            <a class="watch" href="recipes/potato-negresco.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/potato-negresco.html">الوصفة مكتوبة</a>
             <span class="platform-tag">وصفة مكتوبة</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -1093,7 +1179,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal" data-kitchen="shami" data-search="صوص الثوم ثومية صوص شاورما مايونيز زبادي ليمون خل ثوم فريش صوصات garlic sauce">
         <a class="thumb" href="recipes/garlic-sauce.html" aria-label="افتح وصفة صوص الثوم مكتوبة">
-          <img src="recipes/images/garlic-sauce.jpg" alt="صوص الثوم الأبيض الكريمي في طبق" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/garlic-sauce-320.webp 320w, recipes/images/garlic-sauce-400.webp 400w, recipes/images/garlic-sauce-640.webp 640w, recipes/images/garlic-sauce.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/garlic-sauce.jpg" alt="صوص الثوم الأبيض الكريمي في طبق" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">صوصات</span>
         </a>
         <div class="card-body">
@@ -1101,7 +1187,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p class="card-meta">مطبخ شامي · صوصات</p>
           <p>صوص ثوم كريمي زي المطاعم بالمقادير بالجرام، للشاورما والمشويات وكل ساندويتش.</p>
           <div class="card-foot">
-            <a class="watch" href="recipes/garlic-sauce.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/garlic-sauce.html">الوصفة مكتوبة</a>
             <span class="platform-tag">وصفة مكتوبة</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -1111,7 +1197,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal" data-kitchen="world" data-search="صوص المانجو مانجو صوص حلو حار كاري خل تفاح صوصات mango sauce">
         <a class="thumb" href="recipes/mango-sauce.html" aria-label="افتح وصفة صوص المانجو مكتوبة">
-          <img src="recipes/images/mango-sauce.jpg" alt="صوص المانجو الذهبي اللامع في طبق" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/mango-sauce-320.webp 320w, recipes/images/mango-sauce-400.webp 400w, recipes/images/mango-sauce-640.webp 640w, recipes/images/mango-sauce.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/mango-sauce.jpg" alt="صوص المانجو الذهبي اللامع في طبق" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">صوصات</span>
         </a>
         <div class="card-body">
@@ -1119,7 +1205,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p class="card-meta">مطبخ عالمي · صوصات</p>
           <p>صوص مانجو حلو وحار بالمقادير بالجرام، لامع ومتوازن للمشويات والدجاج المقرمش.</p>
           <div class="card-foot">
-            <a class="watch" href="recipes/mango-sauce.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/mango-sauce.html">الوصفة مكتوبة</a>
             <span class="platform-tag">وصفة مكتوبة</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -1128,7 +1214,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal" data-kitchen="world" data-search="صوص ثوم باربكيو باربكيو ثوم صوص مدخن سموكي كاتشب عسل صوصات bbq garlic sauce">
         <a class="thumb" href="recipes/bbq-garlic-sauce.html" aria-label="افتح وصفة صوص ثوم باربكيو مكتوبة">
-          <img src="recipes/images/bbq-garlic-sauce.jpg" alt="صوص ثوم باربكيو الكريمي اللامع في طبق" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/bbq-garlic-sauce-320.webp 320w, recipes/images/bbq-garlic-sauce-400.webp 400w, recipes/images/bbq-garlic-sauce-640.webp 640w, recipes/images/bbq-garlic-sauce.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/bbq-garlic-sauce.jpg" alt="صوص ثوم باربكيو الكريمي اللامع في طبق" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">صوصات</span>
         </a>
         <div class="card-body">
@@ -1136,7 +1222,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p class="card-meta">مطبخ عالمي · صوصات</p>
           <p>صوص ثوم باربكيو مدخن بالمقادير بالجرام، حلو وحامض ولامع للمشويات والبرجر.</p>
           <div class="card-foot">
-            <a class="watch" href="recipes/bbq-garlic-sauce.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/bbq-garlic-sauce.html">الوصفة مكتوبة</a>
             <span class="platform-tag">وصفة مكتوبة</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -1146,7 +1232,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal" data-kitchen="world" data-search="صوص مايونيز كزبرة ونعناع كزبرة نعناع مايونيز صوص أخضر ليمون صوصات coriander mint mayo sauce">
         <a class="thumb" href="recipes/coriander-mint-sauce.html" aria-label="افتح وصفة صوص مايونيز كزبرة ونعناع مكتوبة">
-          <img src="recipes/images/coriander-mint-sauce.jpg" alt="صوص مايونيز كزبرة ونعناع الأخضر الكريمي في طبق" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/coriander-mint-sauce-320.webp 320w, recipes/images/coriander-mint-sauce-400.webp 400w, recipes/images/coriander-mint-sauce-640.webp 640w, recipes/images/coriander-mint-sauce.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/coriander-mint-sauce.jpg" alt="صوص مايونيز كزبرة ونعناع الأخضر الكريمي في طبق" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">صوصات</span>
         </a>
         <div class="card-body">
@@ -1154,7 +1240,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p class="card-meta">مطبخ عالمي · صوصات</p>
           <p>صوص أخضر كريمي منعش بالمقادير بالجرام، للمشويات والشاورما والسندويتشات.</p>
           <div class="card-foot">
-            <a class="watch" href="recipes/coriander-mint-sauce.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/coriander-mint-sauce.html">الوصفة مكتوبة</a>
             <span class="platform-tag">وصفة مكتوبة</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -1164,7 +1250,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal" data-kitchen="world" data-search="صوص السماق سماق مايونيز صوص وردي لون أحمر صوصات sumac sauce">
         <a class="thumb" href="recipes/sumac-sauce.html" aria-label="افتح وصفة صوص السماق مكتوبة">
-          <img src="recipes/images/sumac-sauce.jpg" alt="صوص السماق الوردي الخفيف وحبات السماق ظاهرة فيه في طبق" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/sumac-sauce-320.webp 320w, recipes/images/sumac-sauce-400.webp 400w, recipes/images/sumac-sauce-640.webp 640w, recipes/images/sumac-sauce.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/sumac-sauce.jpg" alt="صوص السماق الوردي الخفيف وحبات السماق ظاهرة فيه في طبق" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">صوصات</span>
         </a>
         <div class="card-body">
@@ -1172,7 +1258,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p class="card-meta">مطبخ عالمي · صوصات</p>
           <p>صوص كريمي وردي خفيف بالمقادير بالجرام، وحبات السماق ظاهرة فيه، للمشويات والشاورما.</p>
           <div class="card-foot">
-            <a class="watch" href="recipes/sumac-sauce.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/sumac-sauce.html">الوصفة مكتوبة</a>
             <span class="platform-tag">وصفة مكتوبة</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -1182,7 +1268,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal" data-kitchen="world" data-search="صوص الجبنة جبنة شيدر مايونيز صوص ذهبي برجر بطاطس صوصات cheese sauce">
         <a class="thumb" href="recipes/cheese-sauce.html" aria-label="افتح وصفة صوص الجبنة مكتوبة">
-          <img src="recipes/images/cheese-sauce.jpg" alt="صوص الجبنة الشيدر الذهبي الكريمي في طبق" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="recipes/images/cheese-sauce-320.webp 320w, recipes/images/cheese-sauce-400.webp 400w, recipes/images/cheese-sauce-640.webp 640w, recipes/images/cheese-sauce.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/cheese-sauce.jpg" alt="صوص الجبنة الشيدر الذهبي الكريمي في طبق" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">صوصات</span>
         </a>
         <div class="card-body">
@@ -1190,7 +1276,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p class="card-meta">مطبخ عالمي · صوصات</p>
           <p>صوص جبنة شيدر ذهبي كريمي بالمقادير بالجرام، يمط مع البرجر والبطاطس المقلية.</p>
           <div class="card-foot">
-            <a class="watch" href="recipes/cheese-sauce.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/cheese-sauce.html">الوصفة مكتوبة</a>
             <span class="platform-tag">وصفة مكتوبة</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -1200,7 +1286,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <article class="card reveal" data-tags="chicken" data-kitchen="shami" data-search="الشيش طاووق شيش طاووق دجاج مشوي أسياخ تتبيلة زبادي ليمون شامي مشويات shish tawook">
         <a class="thumb" href="recipes/shish-tawook.html" aria-label="افتح وصفة الشيش طاووق مكتوبة">
-          <picture><source type="image/webp" srcset="recipes/images/shish-tawook.webp"><picture><source type="image/webp" srcset="recipes/images/shish-tawook.webp"><img src="recipes/images/shish-tawook.jpg" alt="أسياخ شيش طاووق دجاج ذهبية فاتحة محمّرة مع صوص ثوم وبقدونس" width="720" height="540" loading="lazy" decoding="async" /></picture></picture>
+          <picture><source type="image/webp" srcset="recipes/images/shish-tawook-320.webp 320w, recipes/images/shish-tawook-400.webp 400w, recipes/images/shish-tawook-640.webp 640w, recipes/images/shish-tawook.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/shish-tawook.jpg" alt="أسياخ شيش طاووق دجاج ذهبية فاتحة محمّرة مع صوص ثوم وبقدونس" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ شامي</span>
         </a>
         <div class="card-body">
@@ -1208,7 +1294,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p class="card-meta">مطبخ شامي · مشويات دجاج</p>
           <p>أسياخ دجاج متبلة بالزبادي والليمون وبهارات الشيش طاووق بالمقادير بالجرام على كيلو دجاج.</p>
           <div class="card-foot">
-            <a class="watch" href="recipes/shish-tawook.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/shish-tawook.html">الوصفة مكتوبة</a>
             <span class="platform-tag">وصفة مكتوبة</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -1217,7 +1303,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
 <article class="card reveal" data-tags="chicken" data-kitchen="world" data-search="الدجاج الشواية دجاج شواية مشوي فرن سيخ برتقال ليمون روزماري مشويات rotisserie chicken">
         <a class="thumb" href="recipes/rotisserie-chicken.html" aria-label="افتح وصفة الدجاج الشواية مكتوبة">
-          <picture><source type="image/webp" srcset="recipes/images/rotisserie-chicken.webp"><picture><source type="image/webp" srcset="recipes/images/rotisserie-chicken.webp"><img src="recipes/images/rotisserie-chicken.jpg" alt="دجاجة شواية كاملة بجلد دهبي محمّر ولامع مع شرائح برتقال وليمون وروزماري" width="720" height="540" loading="lazy" decoding="async" /></picture></picture>
+          <picture><source type="image/webp" srcset="recipes/images/rotisserie-chicken-320.webp 320w, recipes/images/rotisserie-chicken-400.webp 400w, recipes/images/rotisserie-chicken-480.webp 480w, recipes/images/rotisserie-chicken-640.webp 640w, recipes/images/rotisserie-chicken.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/rotisserie-chicken.jpg" alt="دجاجة شواية كاملة بجلد دهبي محمّر ولامع مع شرائح برتقال وليمون وروزماري" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مشويات</span>
         </a>
         <div class="card-body">
@@ -1225,7 +1311,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p class="card-meta">مشويات · دجاج شواية</p>
           <p>دجاج شواية متبل ليلة كاملة بعصير البرتقال والليمون الفريش وبهارات الشواية بالمقادير بالجرام على 2 كيلو دجاج.</p>
           <div class="card-foot">
-            <a class="watch" href="recipes/rotisserie-chicken.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/rotisserie-chicken.html">الوصفة مكتوبة</a>
             <span class="platform-tag">وصفة مكتوبة</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -1235,7 +1321,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
 <article class="card reveal" data-tags="chicken" data-kitchen="world" data-search="الدجاج التندوري دجاج تندوري هندي مشويات فحم فرن زبادي تندوري ماسالا تيكا ماسالا chicken tandoori">
         <a class="thumb" href="recipes/chicken-tandoori.html" aria-label="افتح وصفة الدجاج التندوري مكتوبة">
-          <picture><source type="image/webp" srcset="recipes/images/chicken-tandoori.webp"><picture><source type="image/webp" srcset="recipes/images/chicken-tandoori.webp"><img src="recipes/images/chicken-tandoori.jpg" alt="قطع دجاج تندوري حمراء محمّرة ولامعة تُرفع بملقط من الشواية مع لهب خفيف وخبز نان وبصل وليمون" width="720" height="540" loading="lazy" decoding="async" /></picture></picture>
+          <picture><source type="image/webp" srcset="recipes/images/chicken-tandoori-320.webp 320w, recipes/images/chicken-tandoori-400.webp 400w, recipes/images/chicken-tandoori-640.webp 640w, recipes/images/chicken-tandoori.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/chicken-tandoori.jpg" alt="قطع دجاج تندوري حمراء محمّرة ولامعة تُرفع بملقط من الشواية مع لهب خفيف وخبز نان وبصل وليمون" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مشويات</span>
         </a>
         <div class="card-body">
@@ -1243,7 +1329,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p class="card-meta">مشويات · دجاج تندوري</p>
           <p>دجاج تندوري متبل ليلة كاملة بالزبادي وتندوري ماسالا وتيكا ماسالا بالمقادير بالجرام على كيلو دجاج.</p>
           <div class="card-foot">
-            <a class="watch" href="recipes/chicken-tandoori.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/chicken-tandoori.html">الوصفة مكتوبة</a>
             <span class="platform-tag">وصفة مكتوبة</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
@@ -1251,7 +1337,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
       </article>
       <article class="card reveal" data-kitchen="shami" data-search="الشيش كباب شيش كباب كباب كفتة لحم بقري دهن ضأن مشويات فحم بهارات باربكيو بابريكا مدخنة shish kebab">
         <a class="thumb" href="recipes/shish-kebab.html" aria-label="افتح وصفة الشيش كباب مكتوبة">
-          <picture><source type="image/webp" srcset="recipes/images/shish-kebab.webp"><picture><source type="image/webp" srcset="recipes/images/shish-kebab.webp"><img src="recipes/images/shish-kebab.jpg" alt="أسياخ كباب لحم مفروم محمّرة ولامعة على الفحم مع دخان خفيف وجمر متوهج" width="720" height="540" loading="lazy" decoding="async" /></picture></picture>
+          <picture><source type="image/webp" srcset="recipes/images/shish-kebab-320.webp 320w, recipes/images/shish-kebab-400.webp 400w, recipes/images/shish-kebab-640.webp 640w, recipes/images/shish-kebab.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/shish-kebab.jpg" alt="أسياخ كباب لحم مفروم محمّرة ولامعة على الفحم مع دخان خفيف وجمر متوهج" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مشويات</span>
         </a>
         <div class="card-body">
@@ -1259,16 +1345,16 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p class="card-meta">مشويات · شيش كباب</p>
           <p>شيش كباب متبل ليلة كاملة بدهن الضأن وبهارات الباربكيو وتتبيلة الكباب بالمقادير بالجرام على كيلو لحم بقري.</p>
           <div class="card-foot">
-            <a class="watch" href="recipes/shish-kebab.html">الوصفة مكتوبة</a>
+            <a class="watch written-watch" href="recipes/shish-kebab.html">الوصفة مكتوبة</a>
             <span class="platform-tag">وصفة مكتوبة</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
         </div>
       </article>
 
-      <article class="card soon reveal d2" data-tags="chicken" data-kitchen="world" data-search="دجاج البروست المقرمش بروست دجاج مقلي مقرمش بطاطس">
+      <article class="card soon reveal d2" data-publish="2026-12-25T20:00:00+03:00" data-slug="crispy-chicken-broast" data-tags="chicken" data-kitchen="world" data-search="دجاج البروست المقرمش بروست دجاج مقلي مقرمش بطاطس">
         <div class="thumb">
-          <img src="assets/broast-chicken.jpg" alt="دجاج بروست مقرمش ذهبي مع بطاطس" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="assets/broast-chicken-320.webp 320w, assets/broast-chicken-400.webp 400w, assets/broast-chicken-640.webp 640w, assets/broast-chicken.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="assets/broast-chicken.jpg" alt="دجاج بروست مقرمش ذهبي مع بطاطس" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">دجاج مقرمش</span>
           <span class="status">قريباً</span>
           <span class="play"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
@@ -1279,15 +1365,16 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p>بروست مقرمش زي المطاعم: قشرة ذهبية تقرمش ولحم طري من جوه.</p>
           <div class="card-foot">
             <span class="watch disabled" aria-disabled="true">قريباً</span>
+            <a class="watch written-watch" href="recipes/crispy-chicken-broast.html">الوصفة مكتوبة</a>
             <span class="platform-tag">قريباً على يوتيوب</span>
           </div>
           <a class="subscribe-link" href="https://www.youtube.com/@WasfaWTakka?sub_confirmation=1" target="_top" rel="noopener">اشترك في القناة <span class="arrow" aria-hidden="true">←</span></a>
         </div>
       </article>
 
-      <article class="card soon reveal" data-kitchen="world" data-search="إسكندر كباب التركي اسكندر كباب تركي لحم زبدة صوص طماطم خبز زبادي">
+      <article class="card soon reveal" data-publish="2026-12-26T20:00:00+03:00" data-slug="iskender-kebab" data-kitchen="turkish" data-search="إسكندر كباب التركي اسكندر كباب تركي لحم زبدة صوص طماطم خبز زبادي">
         <div class="thumb">
-          <img src="assets/iskender-kebab.jpg" alt="إسكندر كباب تركي بصوص الطماطم والزبدة" width="720" height="540" loading="lazy" decoding="async" />
+          <picture><source type="image/webp" srcset="assets/iskender-kebab-320.webp 320w, assets/iskender-kebab-400.webp 400w, assets/iskender-kebab-640.webp 640w, assets/iskender-kebab.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="assets/iskender-kebab.jpg" alt="إسكندر كباب تركي بصوص الطماطم والزبدة" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ تركي</span>
           <span class="status">قريباً</span>
           <span class="play"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
@@ -1323,14 +1410,14 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
   </section>
   <script>
   (function(){
-    var NAMES={"saleeg-taifi":"السليق الطائفي","moroccan-pastilla":"البسطيلة المغربية","jareesh-najdi":"الجريش النجدي بالدجاج والمسمنة","kibbeh-bil-laban":"الكبة باللبن","chicken-biryani":"برياني الدجاج","salted-caramel-cheesecake":"تشيز كيك الكراميل المملح","lentil-soup":"شوربة العدس الأصفر","beef-onion-tagine":"طاجن لحمة بالبصل","talbina":"التلبينة النبوية","buffalo-wings":"أجنحة البافلو","asian-beef-noodles":"نودلز اللحم الآسيوية","chicken-maqluba":"المقلوبة الملكية","chicken-quesadilla":"كاساديا الدجاج المكسيكية","smash-burger":"سماش برجر البيت","grilled-chicken-burger":"برجر الدجاج المشوي الاقتصادي","kofta-skewer":"كفتة لا تفك من السيخ","spinach-pasta":"مكرونة بصوص السبانخ بالدجاج","crispy-chicken-burger":"البرجر الكرسبي","philly-cheesesteak":"فيلي تشيز ستيك","garlic-sauce":"صوص الثوم","mango-sauce":"صوص المانجو","bbq-garlic-sauce":"صوص ثوم باربكيو","coriander-mint-sauce":"صوص مايونيز كزبرة ونعناع","sumac-sauce":"صوص السماق","cheese-sauce":"صوص الجبنة","shish-tawook":"الشيش طاووق","rotisserie-chicken":"الدجاج الشواية","chicken-tandoori":"الدجاج التندوري","shish-kebab":"الشيش كباب"};
+    var NAMES={"saleeg-taifi":"السليق الطائفي","moroccan-pastilla":"البسطيلة المغربية","jareesh-najdi":"الجريش النجدي بالدجاج والمسمنة","kibbeh-bil-laban":"الكبة باللبن","chicken-biryani":"برياني الدجاج","salted-caramel-cheesecake":"تشيز كيك الكراميل المملح","lentil-soup":"شوربة العدس الأصفر","beef-onion-tagine":"طاجن لحمة بالبصل","talbina":"التلبينة النبوية","buffalo-wings":"أجنحة البافلو","asian-beef-noodles":"نودلز اللحم الآسيوية","chicken-maqluba":"المقلوبة الملكية","chicken-quesadilla":"كاساديا الدجاج المكسيكية","smash-burger":"سماش برجر البيت","grilled-chicken-burger":"برجر الدجاج المشوي الاقتصادي","spinach-pasta":"مكرونة بصوص السبانخ بالدجاج","crispy-chicken-burger":"البرجر الكرسبي","philly-cheesesteak":"فيلي تشيز ستيك","garlic-sauce":"صوص الثوم","mango-sauce":"صوص المانجو","bbq-garlic-sauce":"صوص ثوم باربكيو","coriander-mint-sauce":"صوص مايونيز كزبرة ونعناع","sumac-sauce":"صوص السماق","cheese-sauce":"صوص الجبنة","shish-tawook":"الشيش طاووق","rotisserie-chicken":"الدجاج الشواية","chicken-tandoori":"الدجاج التندوري","shish-kebab":"الشيش كباب","crispy-chicken-broast":"دجاج بروست مقرمش","grilled-chicken-garlic-lemon":"الدجاج المشوي بالثوم والليمون","haneeth-aseeri":"الحنيذ العسيري","hasawi-rice-meat":"الأرز الحساوي باللحم","hijazi-mutabbaq":"المطبق الحجازي","kunafa-nabulsi-cheese":"الكنافة النابلسية بالجبنة","lebanese-fattoush":"الفتوش اللبناني","matazeez-najdi":"المطازيز النجدية","moroccan-harira":"الحريرة المغربية","potato-negresco":"بطاطس النجريسكو","qursan-najdi":"القرصان النجدي","sayadiya-fish-rice":"صيادية السمك"};
     var box=document.getElementById("favBox");
     function render(){
       var raw=[]; try{raw=JSON.parse(localStorage.getItem("wt-favs")||"[]");}catch(_){raw=[];}
       if(!Array.isArray(raw))raw=[];
       var seen={},items=[];
       raw.forEach(function(p){
-        var m=String(p).match(/^\/?recipes\/([a-z0-9-]+)\.html$/);
+        var m=String(p).match(/(?:^|\/)recipes\/([a-z0-9-]+)\.html$/);
         if(m&&NAMES[m[1]]&&!seen[m[1]]){seen[m[1]]=1;items.push(m[1]);}
       });
       box.innerHTML="";
@@ -1339,13 +1426,27 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
         p.textContent="لسه ما حفظتش وصفات. افتح أي وصفة مكتوبة ودوس «حفظ»، وهتلاقيها هنا على طول.";
         box.appendChild(p);return;
       }
+      var en=(document.documentElement.lang||"").toLowerCase().indexOf("en")===0||/[?&]lang=en(?:&|$)/.test(location.search);
+      var wrap=document.createElement("div");wrap.className="fav-wrap";
+      var count=document.createElement("p");count.className="fav-count";
+      count.textContent=en?("Saved recipes: "+items.length):("عدد الوصفات المحفوظة: "+items.length);
+      wrap.appendChild(count);
       var ul=document.createElement("ul");ul.className="fav-list";
       items.forEach(function(slug){
-        var li=document.createElement("li"),a=document.createElement("a");
+        var li=document.createElement("li"),a=document.createElement("a"),rm=document.createElement("button");
         a.href="recipes/"+slug+".html";a.textContent=NAMES[slug];
-        li.appendChild(a);ul.appendChild(li);
+        rm.type="button";rm.className="fav-remove";rm.textContent=en?"Remove":"إزالة";
+        rm.setAttribute("aria-label",en?("Remove "+slug.replace(/-/g," ")+" from saved recipes"):("إزالة "+NAMES[slug]+" من الوصفات المحفوظة"));
+        rm.addEventListener("click",function(){
+          var cur=[];try{cur=JSON.parse(localStorage.getItem("wt-favs")||"[]");}catch(_){cur=[];}
+          if(!Array.isArray(cur))cur=[];
+          cur=cur.filter(function(p){var m=String(p).match(/(?:^|\/)recipes\/([a-z0-9-]+)\.html$/);return !(m&&m[1]===slug);});
+          try{localStorage.setItem("wt-favs",JSON.stringify(cur));}catch(_){}
+          render();
+        });
+        li.appendChild(a);li.appendChild(rm);ul.appendChild(li);
       });
-      box.appendChild(ul);
+      wrap.appendChild(ul);box.appendChild(wrap);
     }
     render();
     window.addEventListener("storage",function(e){if(e.key==="wt-favs")render();});
@@ -1357,8 +1458,8 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
   <div class="groups-grid">
     <a class="group-card" href="saudi.html"><strong>أكلات سعودية</strong><br>سليق وجريش وتلبينة</a>
     <a class="group-card" href="egyptian.html"><strong>أكلات مصرية</strong><br>شوربة عدس وطاجن لحمة بالبصل</a>
-    <a class="group-card" href="chicken.html"><strong>وصفات دجاج</strong><br>12 وصفة من مطابخ العالم</a>
-    <a class="group-card" href="desserts.html"><strong>حلويات</strong><br>تشيز كيك الكراميل المملح وقريباً المزيد</a>
+    <a class="group-card" href="chicken.html"><strong>وصفات دجاج</strong><br>15 وصفة من مطابخ العالم</a>
+    <a class="group-card" href="desserts.html"><strong>حلويات</strong><br>تشيز كيك الكراميل المملح والكنافة النابلسية</a>
     <a class="group-card" href="sauces.html"><strong>الصوصات</strong><br>6 صوصات بالمقادير بالجرام</a>
     <a class="group-card" href="grills.html"><strong>المشويات</strong><br>5 وصفات بالمقادير بالجرام</a>
   </div>
@@ -1367,7 +1468,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     <div class="sec-head reveal">
       <div class="orn">المقادير والطريقة خطوة بخطوة</div>
       <h2 id="written-title">وصفات مكتوبة بالمقادير<span class="dot">.</span></h2>
-      <p>طريقة عمل وصفات وصفة وتكة مكتوبة بالمقادير الدقيقة والخطوات. لدينا 35 وصفة مكتوبة فريدة؛ وقد تظهر بعض الوصفات أيضًا ضمن بطاقات الفيديو. دوس على أي وصفة لفتح مقاديرها وطريقتها كاملة.</p>
+      <p>طريقة عمل وصفات وصفة وتكة مكتوبة بالمقادير الدقيقة والخطوات. لدينا 40 وصفة مكتوبة فريدة، ووصفة إسكندر فيديو بس حالياً، فالمجموع الفريد في الرئيسية 41 وصفة؛ وقد تظهر بعض الوصفات أيضًا ضمن بطاقات الفيديو. دوس على أي وصفة لفتح مقاديرها وطريقتها كاملة.</p>
     </div>
 
     <div class="written-grid">
@@ -1453,42 +1554,9 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p><a href="recipes/grilled-chicken-burger.html">افتح صفحة الوصفة كاملة ←</a></p>
       </details>
 
-      <details class="recipe-card reveal" id="kofta" data-kitchen="shami" data-search="كفتة سيخ كباب لحمة مشويات بصل فلفل أحمر بقدونس دهون kofta">
-        <summary>
-          <span class="rnum" aria-hidden="true">3</span>
-          <span class="rhead">
-            <h3>طريقة عمل كفتة لا تفك من السيخ</h3>
-            <p>المقادير المضبوطة والدعك والتصفية الصح، عشان الكفتة تمسك على السيخ.</p>
-          </span>
-          <span class="toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </summary>
-        <div class="recipe-body">
-          <h4>المقادير</h4>
-          <ul>
-            <li>كيلو لحمة و200 جرام دهون</li>
-            <li>بصلتان متوسطتان</li>
-            <li>فلفلان أحمران باردان</li>
-            <li>فلفل أحمر حار وبقدونس مفروم ناعم حسب الرغبة</li>
-            <li>10 جرامات ملح و10 جرامات بهارات كفتة</li>
-          </ul>
-          <h4>الطريقة</h4>
-          <ol>
-            <li>افرم الخضروات وصفّيها من الماء كويس.</li>
-            <li>اخلطها مع اللحم والدهون والتوابل وادعك الخليط جيداً جداً.</li>
-            <li>سيب الكفتة بالثلاجة 2–3 ساعات.</li>
-            <li>سيّخها واشوِها على نار متوسطة.</li>
-          </ol>
-          <div class="recipe-note">
-            <strong>تكة الشيف — ليه الكفتة بتفك من السيخ؟</strong>
-            <p>أسباب فكّها: زيادة الدهن أو البصل، عدم الدعك الجيد، عدم تصفية التتبيلة من مائها، والنار الضعيفة.</p>
-          </div>
-        </div>
-          <p><a href="recipes/kofta-skewer.html">افتح صفحة الوصفة كاملة ←</a></p>
-      </details>
-
       <details class="recipe-card reveal d1" id="spinach-pasta" data-kitchen="world" data-tags="chicken" data-search="مكرونة سبانخ صوص باستا دجاج كريمة حليب جبنة نيستو زبدة دقيق pasta chicken">
         <summary>
-          <span class="rnum" aria-hidden="true">4</span>
+          <span class="rnum" aria-hidden="true">3</span>
           <span class="rhead">
             <h3>طريقة عمل مكرونة بصوص السبانخ</h3>
             <p>صوص سبانخ كريمي أخضر زاهي مع قطع الدجاج، والمكرونة تتقلب فيه.</p>
@@ -1519,9 +1587,9 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p><a href="recipes/spinach-pasta.html">افتح صفحة الوصفة كاملة ←</a></p>
       </details>
 
-      <details class="recipe-card reveal" id="crispy-burger" data-kitchen="world" data-tags="chicken" data-search="برجر كرسبي دجاج مقرمش صدر دجاج نشا كولسلو ملفوف جزر جبنة شيدر مخلل crispy chicken burger">
+      <details class="recipe-card reveal" id="crispy-burger" data-slug="crispy-chicken-burger" data-kitchen="world" data-tags="chicken" data-search="برجر كرسبي دجاج مقرمش صدر دجاج نشا كولسلو ملفوف جزر جبنة شيدر مخلل crispy chicken burger">
         <summary>
-          <span class="rnum" aria-hidden="true">5</span>
+          <span class="rnum" aria-hidden="true">4</span>
           <span class="rhead">
             <h3>طريقة عمل البرجر الكرسبي</h3>
             <p>غلاف مقرمش ما يفكش بعد القلي، وكولسلو بيتي، وترتيب طبقات مضبوط.</p>
@@ -1562,7 +1630,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
       <details class="recipe-card reveal d1" id="philly-cheesesteak" data-kitchen="world" data-search="فيلي تشيز ستيك لحمة ريب آي ساندويتش بصل فلفل جبنة بروفولون شيدر philly cheesesteak">
         <summary>
-          <span class="rnum" aria-hidden="true">6</span>
+          <span class="rnum" aria-hidden="true">5</span>
           <span class="rhead">
             <h3>طريقة عمل فيلي تشيز ستيك</h3>
             <p>ريب آي شرائح كالورق مع بصل متكرمل وجبنة سايحة، وتكفي 2–3.</p>
@@ -1709,7 +1777,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
   <nav aria-label="روابط سريعة">
     <a href="#recipes">أحدث الوصفات</a>
     <a href="#written-recipes">وصفات مكتوبة بالمقادير</a>
-    <a href="recipes/">فهرس الوصفات المكتوبة (35 وصفة فريدة)</a>
+    <a href="recipes/">فهرس الوصفات المكتوبة (40 وصفة فريدة)</a>
     <a href="saudi.html">أكلات سعودية</a>
     <a href="egyptian.html">أكلات مصرية</a>
     <a href="chicken.html">وصفات دجاج</a>
@@ -1782,11 +1850,12 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
       .replace(/[ً-ٰٟـ]/g,"")          /* diacritics */
       .replace(/[إأآا]/g,"ا")
       .replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
-      .replace(/\s+/g," ").trim();
+      .replace(/[،,.;:!?؟"'()\[\]{}|/\\_-]+/g," ").replace(/\s+/g," ").trim();
   }
   cards.forEach(function(c){ c._hay=normalize(c.getAttribute("data-search")+" "+c.textContent); });
   written.forEach(function(c){ c._hay=normalize((c.getAttribute("data-search")||"")+" "+c.textContent); });
-  var SYN={"صنوبره":"صنوبر","حبوب الصنوبر":"صنوبر","فراخ":"دجاج","فرخه":"دجاج","رز":"ارز","ارز":"رز","لحمه":"لحم","لحم":"لحمه","حلو":"حلويات","كيك":"تشيز","garlic":"ثوم","chicken":"دجاج","beef":"لحم","burger":"برجر","sauce":"صوص","cheese":"جبن","lentil":"عدس","spinach":"سبانخ","mango":"مانجو","sumac":"سماق","kebab":"كباب","kofta":"كفتة","biryani":"برياني","maqluba":"مقلوبة","quesadilla":"كاساديا","buffalo":"بافلو","noodles":"نودلز","tagine":"طاجن","saleeg":"سليق","jareesh":"جريش","kibbeh":"كبة","pastilla":"بسطيلة","talbina":"تلبينة","cheesecake":"تشيز","caramel":"كراميل","tandoori":"تندوري","tawook":"طاووق","rotisserie":"شواية","crispy":"كرسبي","grilled":"مشوي","philly":"فيلي","smash":"سماش","rice":"ارز","soup":"شوربة","dessert":"حلويات","onion":"بصل","yogurt":"زبادي","coriander":"كزبرة","mint":"نعناع"};
+  var SYN={"صنوبره":"صنوبر","حبوب الصنوبر":"صنوبر","فراخ":"دجاج","فرخه":"دجاج","رز":"ارز","ارز":"رز","لحمه":"لحم","لحم":"لحمه","حلو":"حلويات","كيك":"تشيز","garlic":"ثوم","chicken":"دجاج","beef":"لحم","burger":"برجر","sauce":"صوص","cheese":"جبن","lentil":"عدس","spinach":"سبانخ","mango":"مانجو","sumac":"سماق","kebab":"كباب","kofta":"كفتة","biryani":"برياني","maqluba":"مقلوبة","quesadilla":"كاساديا","buffalo":"بافلو","noodles":"نودلز","tagine":"طاجن","saleeg":"سليق","jareesh":"جريش","kibbeh":"كبة","pastilla":"بسطيلة","talbina":"تلبينة","cheesecake":"تشيز","caramel":"كراميل","tandoori":"تندوري","tawook":"طاووق","rotisserie":"شواية","crispy":"كرسبي","grilled":"مشوي","philly":"فيلي","smash":"سماش","rice":"ارز","soup":"شوربة","dessert":"حلويات","onion":"بصل","yogurt":"زبادي","coriander":"كزبرة","mint":"نعناع","harira":"حريرة","fattoush":"فتوش","kunafa":"كنافة","hasawi":"حساوي","mutabbaq":"مطبق","sayadiya":"صيادية","negresco":"نجريسكو","iskender":"اسكندر","broast":"بروست","broasted":"بروست","mutabbaq":"مطبق","fish":"سمك","lamb":"لحم","salad":"سلطة","جبنه":"جبن","طماطم":"طماطم","بندورة":"طماطم","بطاطا":"بطاطس","توم":"ثوم","حبهان":"هيل","طحين":"دقيق","روب":"زبادي","معدنوس":"بقدونس"};
+  Object.keys(SYN).forEach(function(k){var nk=normalize(k);if(nk!==k&&!SYN[nk])SYN[nk]=SYN[k];SYN[k]=normalize(SYN[k]);if(SYN[nk])SYN[nk]=normalize(SYN[nk]);});
 
   function matches(el,k){return k==="all"||el.getAttribute("data-kitchen")===k||(el.getAttribute("data-tags")||"").split(" ").indexOf(k)>-1;}
   function recipeWord(n){
@@ -1795,26 +1864,24 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     if(n>=3&&n<=10)return n+" وصفات";
     return n+" وصفة";
   }
-  /* counts inside filter pills: video cards + matching written recipes */
+  function slugOf(c){if(c.getAttribute("data-slug"))return c.getAttribute("data-slug");if(c.id&&c.classList.contains("recipe-card"))return c.id;var a=c.querySelector('a[href*="recipes/"][href$=".html"]');if(a){var m=a.getAttribute("href").match(/recipes\/([^\/]+)\.html/);if(m)return m[1];}var h=c.querySelector("h3");return normalize(h?h.textContent:"");}
+  function uniqueCount(list){var seen={},n=0;list.forEach(function(c){var k=slugOf(c);if(k&&seen[k])return;seen[k]=1;n++;});return n;}
   document.querySelectorAll("[data-count]").forEach(function(el){
     var k=el.getAttribute("data-count");
-    var n=cards.filter(function(c){return matches(c,k);}).length+written.filter(function(c){return matches(c,k);}).length;
-    el.textContent=String(n);
+    el.textContent=String(uniqueCount(cards.concat(written).filter(function(c){return matches(c,k);})));
   });
 
   var writtenSection=document.getElementById("written-recipes");
+  var writtenHome=writtenSection?writtenSection.parentNode:null, writtenNext=writtenSection?writtenSection.nextSibling:null;
   function apply(){
+    try{var u=new URL(location.href);var raw=input.value.trim();if(raw)u.searchParams.set("q",raw);else u.searchParams.delete("q");if(activeFilter!=="all")u.searchParams.set("filter",activeFilter);else u.searchParams.delete("filter");history.replaceState(history.state,"",u.toString());}catch(_){}
     var q=normalize(input.value);
     var visible=0, writtenVisible=0;
     function okSearch(c){return !q||q.split(" ").every(function(w){return c._hay.indexOf(w)>-1||(SYN[w]&&c._hay.indexOf(SYN[w])>-1);});}
-    document.querySelectorAll("[data-count]").forEach(function(el){
-      var key=el.getAttribute("data-count");
-      var n=cards.filter(function(c){return matches(c,key)&&okSearch(c);}).length+
-        written.filter(function(c){return matches(c,key)&&okSearch(c);}).length;
-      el.textContent=String(n);
-    });
+    /* filter badges always show category totals, not search-narrowed counts */
     /* Rank search results: recipe titles before ingredient-only matches. */
     var grid=document.getElementById("grid");
+    function scheduleOrder(list){var now=Date.now();return list.slice().sort(function(a,b){var ta=a.getAttribute("data-publish")?new Date(a.getAttribute("data-publish")).getTime():null,tb=b.getAttribute("data-publish")?new Date(b.getAttribute("data-publish")).getTime():null;var ga=ta===null?2:(ta<=now?0:1),gb=tb===null?2:(tb<=now?0:1);if(ga!==gb)return ga-gb;if(ta===null||tb===null)return cards.indexOf(a)-cards.indexOf(b);return ga===0?tb-ta:ta-tb;});}
     if(grid&&q){
       var terms=q.split(" ");
       cards.slice().sort(function(a,b){
@@ -1824,34 +1891,62 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           var exactTitle=title===q?100:0;
           var startsTitle=title.indexOf(q)===0?70:0;
           var containsTitle=title.indexOf(q)>-1?45:0;
-          var titleWords=terms.reduce(function(n,w){return n+(title.indexOf(w)>-1?12:0);},0);
+          var titleWords=terms.reduce(function(n,w){return n+((title.indexOf(w)>-1||(SYN[w]&&title.indexOf(SYN[w])>-1))?12:0);},0);
           var hayWords=terms.reduce(function(n,w){return n+(hay.indexOf(w)>-1?1:0);},0);
           return exactTitle+startsTitle+containsTitle+titleWords+hayWords;
         }
-        return score(b)-score(a)||cards.indexOf(a)-cards.indexOf(b);
+        var ord=scheduleOrder(cards);return score(b)-score(a)||ord.indexOf(a)-ord.indexOf(b);
       }).forEach(function(card){grid.appendChild(card);});
     }else if(grid){
-      cards.forEach(function(card){grid.appendChild(card);});
+      scheduleOrder(cards).forEach(function(card){grid.appendChild(card);});
     }
+    var seenCard={};
     cards.forEach(function(c){
       var show=matches(c,activeFilter)&&okSearch(c);
       c.hidden=!show;
-      if(show){visible++;c.classList.add("in");}
+      if(show){c.classList.add("in");var sk=slugOf(c);if(!seenCard[sk]){seenCard[sk]=1;visible++;}}
     });
+    var shownSlugs={};cards.forEach(function(c){if(!c.hidden)shownSlugs[slugOf(c)]=1;});
     written.forEach(function(c){
+      var duplicate=!!shownSlugs[slugOf(c)];
       var show=matches(c,activeFilter)&&okSearch(c);
       c.hidden=!show;
-      if(show){writtenVisible++;if(q||activeFilter!=="all")visible++;}
+      if(show){writtenVisible++;if(!shownSlugs[slugOf(c)]){visible++;shownSlugs[slugOf(c)]=1;}}
     });
-    if(writtenSection)writtenSection.hidden=(writtenVisible===0);
+    if(writtenSection){
+      writtenSection.hidden=(writtenVisible===0);
+      var recipesSection=document.getElementById("recipes");
+      if((q||activeFilter!=="all")&&recipesSection&&writtenSection.previousElementSibling!==recipesSection)recipesSection.after(writtenSection);
+      if(!q&&activeFilter==="all"&&writtenHome)writtenHome.insertBefore(writtenSection,writtenNext);
+    }
+    cards.concat(written).forEach(function(c){
+      var note=c.querySelector(".match-note");
+      if(!q||c.hidden){if(note)note.remove();return;}
+      var title=normalize((c.querySelector("h3")||{}).textContent||"");
+      var terms=q.split(" ").filter(function(w){return (c._hay.indexOf(w)>-1||(SYN[w]&&c._hay.indexOf(SYN[w])>-1));});
+      if(!terms.length){if(note)note.remove();return;}
+      if(!note){note=document.createElement("span");note.className="match-note";var h3=c.querySelector("h3");if(h3)h3.after(note);else c.prepend(note);}
+      var enNote=document.documentElement.lang==="en";
+      var ENW={"ثوم":"garlic","جبنة":"cheese","جبن":"cheese","دجاج":"chicken","لحم":"meat","لحمة":"meat","بطاطس":"potatoes","طماطم":"tomato","بصل":"onion","ليمون":"lemon","زيت":"oil","زبدة":"butter","سكر":"sugar","دقيق":"flour","حليب":"milk","بيض":"eggs","أرز":"rice","رز":"rice","مكرونة":"pasta","سبانخ":"spinach","عدس":"lentils","حمص":"chickpeas","سمك":"fish","جمبري":"shrimp","تونة":"tuna","خس":"lettuce","خيار":"cucumber","جزر":"carrots","فلفل":"pepper","كمون":"cumin","قرفة":"cinnamon","هيل":"cardamom","زعفران":"saffron","كركم":"turmeric","زنجبيل":"ginger","سماق":"sumac","طحينة":"tahini","عسل":"honey","تمر":"dates","فستق":"pistachio","لوز":"almonds","صنوبر":"pine nuts","خبز":"bread","زبادي":"yogurt","لبن":"yogurt","كريمة":"cream","شوكولاتة":"chocolate","قهوة":"coffee","شاي":"tea","نعناع":"mint","بقدونس":"parsley","كزبرة":"coriander","ريحان":"basil","زعتر":"thyme","شبت":"dill","ملح":"salt","خل":"vinegar","مايونيز":"mayonnaise","مستردة":"mustard","كاتشب":"ketchup","شيدر":"cheddar","موزاريلا":"mozzarella","فيتا":"feta","لبنة":"labneh","برغل":"bulgur","قمح":"wheat","شعير":"barley","سمن":"ghee","زيتون":"olive","رمان":"pomegranate","دبس":"molasses","كرفس":"celery","باذنجان":"eggplant","كوسة":"zucchini","قرنبيط":"cauliflower","بروكلي":"broccoli","فطر":"mushrooms","مشروم":"mushrooms","ذرة":"corn","بازيلاء":"peas","بسلة":"peas","فاصوليا":"beans","لوبيا":"cowpeas"};
+      var shown=terms.map(function(w){var t=SYN[w]&&c._hay.indexOf(w)===-1?SYN[w]:w;if(!enNote)return t;var d=window.WT_TRANSLATIONS||{};return ENW[t]||d[t]||t.replace(/[\u0600-\u06FF]+/g,"").trim()||"ingredient";}).join(enNote?", ":"، ");
+      note.textContent=(enNote?"Matches: ":"طابقت: ")+shown;
+    });
     searchBox.classList.toggle("has-text",input.value.length>0);
     emptyEl.classList.toggle("show",visible===0&&(!!q||activeFilter!=="all"));
+    var en=document.documentElement.lang==="en", gridVisible=cards.filter(function(c){return !c.hidden;}); var foldedCount=written.filter(function(c){return !c.hidden;}).length; var shownCards=gridVisible.length+foldedCount; var withWritten=gridVisible.filter(function(c){return !!c.querySelector('.written-watch');}).length+foldedCount;
+    var foldedVisible=written.filter(function(c){return !c.hidden;}).length;
+    function cardWord(n){return n===1?"بطاقة واحدة":n===2?"بطاقتان":n+" بطاقة";}
+    function foldedWord(n){return n===1?"وصفة مكتوبة مطوية واحدة":n===2?"وصفتان مكتوبتان مطويتان":n+" وصفات مكتوبة مطوية";}
+    var parts=[];
+    if(gridVisible.length)parts.push(en?gridVisible.length+(gridVisible.length===1?" card":" cards")+" directly below":cardWord(gridVisible.length)+" مباشرة تحت");
+    if(foldedVisible)parts.push(en?foldedVisible+" folded written "+(foldedVisible===1?"recipe":"recipes")+" in the section underneath (tap to open)":foldedWord(foldedVisible)+" في القسم اللي تحتها (دوس عليها تفتح)");
+    var partsText=parts.length?(en?" — "+parts.join(" + "):" — "+parts.join(" + ")):"";
     if(!q&&activeFilter==="all"){
-      countEl.innerHTML="بنعرض <strong>"+recipeWord(cards.length)+" بطاقة فيديو</strong> من المنشور والمجدول واللي جاي قريباً، و<strong>"+recipeWord(written.length)+" بطاقات مكتوبة مختارة</strong> تحت، والفهرس الكامل 35 وصفة";
+      var uniqueVisible=uniqueCount(cards.concat(written).filter(function(c){return !c.hidden;}));countEl.innerHTML=en?"Showing <strong>"+uniqueVisible+(uniqueVisible===1?" unique recipe":" unique recipes")+"</strong>"+partsText+", newest first then upcoming; the full written index has <strong>40 recipes</strong> (Iskender is video-only for now)":"بنعرض <strong>"+recipeWord(uniqueVisible)+(uniqueVisible===2?" فريدتان":" فريدة")+"</strong>"+partsText+"، مرتبة الأحدث أولاً وبعده القادم، والفهرس المكتوب الكامل 40 وصفة (إسكندر فيديو بس حالياً)";
     }else if(visible>0){
-      countEl.innerHTML="لقينا <strong>"+recipeWord(visible)+"</strong>"+(q?" مطابقة لبحثك":"")+(activeFilter!=="all"?" في التصنيف ده":"");
+      countEl.innerHTML=en?"Found <strong>"+visible+(visible===1?" unique recipe":" unique recipes")+"</strong>"+(q?" matching your search":"")+(activeFilter!=="all"?" in this category":"")+partsText+"; "+withWritten+" with a written recipe":"لقينا <strong>"+recipeWord(visible)+(visible===2?" فريدتان":" فريدة")+"</strong>"+(q?" مطابقة لبحثك":"")+(activeFilter!=="all"?" في التصنيف ده":"")+partsText+"، منها "+withWritten+" ليها وصفة مكتوبة";
     }else{
-      countEl.textContent="ما لقيناش وصفات مطابقة — جرّب كلمة تانية أو امسح البحث.";
+      countEl.hidden=false;countEl.style.display="block";countEl.textContent=en?"0 recipes match your search — try another word or clear the search.":"0 وصفة مطابقة لبحثك — جرّب كلمة تانية أو امسح البحث.";
     }
   }
 
@@ -1863,6 +1958,9 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
       apply();
     });
   });
+  document.querySelectorAll(".search-chips button").forEach(function(btn){
+    btn.addEventListener("click",function(){input.value=btn.getAttribute("data-q");apply();input.focus();});
+  });
   input.addEventListener("input",apply);
   clearBtn.addEventListener("click",function(){ input.value=""; apply(); input.focus(); });
   resetBtn.addEventListener("click",function(){
@@ -1871,8 +1969,9 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     buttons.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-filter")==="all"?"true":"false");});
     apply();
   });
-  var qParam=null;
-  try{qParam=new URLSearchParams(location.search).get("q");}catch(_){}
+  var qParam=null,fParam=null;
+  try{var sp=new URLSearchParams(location.search);qParam=sp.get("q");fParam=sp.get("filter");}catch(_){}
+  if(fParam&&buttons.some(function(b){return b.getAttribute("data-filter")===fParam;})){activeFilter=fParam;buttons.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-filter")===fParam?"true":"false");});}
   if(qParam){input.value=qParam;}
   apply();
   if(qParam){
@@ -2049,14 +2148,18 @@ function applySchedule(){
     if(!s.card)return;
     var st=s.card.querySelector(".status,.badge");
     var tag=s.card.querySelector(".platform-tag");
+    var watch=s.card.querySelector("a.watch[href]");
+    var plat=watch&&/instagram\.com/.test(watch.href)?"إنستجرام":watch&&/tiktok\.com/.test(watch.href)?"تيك توك":"يوتيوب";
     if(now>=s.t){
-      if(st){st.textContent="نزلت · شاهدها دلوقتي";st.classList.add("live");}
+      s.card.querySelectorAll("a.watch:not(.written-watch),a.thumb:not(.written-thumb)").forEach(function(a){if(a.dataset.href&&!a.getAttribute("href"))a.setAttribute("href",a.dataset.href);a.removeAttribute("aria-disabled");a.style.pointerEvents="";a.style.opacity="";});
+      if(st){st.textContent=document.documentElement.lang==="en"?"Out now · Watch it":"نزلت · شاهدها دلوقتي";st.classList.add("live");}
       s.card.classList.remove("soon");
-      if(tag)tag.textContent="يوتيوب";
+      if(tag)tag.textContent=plat;
       if(s.video&&(!latest||s.t>latest.t))latest=s;
     }else{
-      if(st){st.textContent="قريباً · "+dateLabelAr(s.t);st.classList.remove("live");}
-      if(tag)tag.textContent="يوتيوب · "+dateLabelAr(s.t);
+      s.card.querySelectorAll("a.watch:not(.written-watch),a.thumb:not(.written-thumb)").forEach(function(a){if(!a.dataset.href)a.dataset.href=a.getAttribute("href");a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.style.pointerEvents="none";a.style.opacity=".75";});
+      if(st){st.textContent=document.documentElement.lang==="en"?("Coming soon · "+dateLabelAr(s.t).replace("ديسمبر","December").replace("يناير","January")):("قريباً · "+dateLabelAr(s.t));st.classList.remove("live");}
+      if(tag)tag.textContent=document.documentElement.lang==="en"?((plat==="إنستجرام"?"Instagram":plat==="تيك توك"?"TikTok":"YouTube")+" · "+dateLabelAr(s.t).replace("ديسمبر","December").replace("يناير","January")):(plat+" · "+dateLabelAr(s.t));
       if(!next||s.t<next.t)next=s;
     }
   });
@@ -2100,7 +2203,7 @@ document.addEventListener("click",function(e){
 });
 })();
 </script>
-<script src="assets/takka-mobile-nav.js?v=20261222ai" defer></script>
-<script src="assets/takka-plus.js?v=20261223aa" defer></script>
-</body>
+<script src="assets/takka-mobile-nav.js?v=20261223bo" defer></script>
+<script src="assets/takka-plus.js?v=20261223bo" defer></script>
+<script id="wt-hide-written-subscribe">document.querySelectorAll("article.card").forEach(function(c){var hasVideo=c.querySelector('a[href*="youtube.com/watch"],a[href*="youtube.com/shorts"],a[href*="instagram.com/reel"]');var written=/وصفة مكتوبة الآن|Written recipe now/.test(c.textContent);if(written&&!hasVideo){var s=c.querySelector(".subscribe-link");if(s)s.remove();}});</script></body>
 </html>

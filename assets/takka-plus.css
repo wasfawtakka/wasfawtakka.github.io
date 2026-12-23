@@ -733,7 +733,39 @@ body:has(.tools) .jump-btn,body:has(.tools) .cook-btn{display:none!important}
 body:not(:has(.tools)) .wt-recipe-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem;margin:14px auto}
 body:not(:has(.tools)) .wt-recipe-actions .jump-btn,body:not(:has(.tools)) .wt-recipe-actions .cook-btn{display:inline-flex;flex:1 1 140px;align-items:center;justify-content:center;text-align:center;margin:0;padding:10px 12px;font-size:.95rem;line-height:1.5;border:1px solid var(--wt-gold);border-radius:999px;background:var(--wt-surface);color:var(--wt-gold-deep);font:inherit;font-weight:800;cursor:pointer;max-width:100%}
 
-/* Language/dark selective package 2026-12-23: 44px touch, theme label visible on phones */
+/* UX audit 2026-12-22: contrast + touch fixes (light theme cream surfaces) */
+html:not([data-theme="dark"]) body.wt-dark-page main p,
+html:not([data-theme="dark"]) body.wt-dark-page main li,
+html:not([data-theme="dark"]) body.wt-dark-page main td,
+html:not([data-theme="dark"]) body.wt-dark-page main .meta,
+html:not([data-theme="dark"]) body.wt-dark-page main .tip,
+html:not([data-theme="dark"]) body.wt-dark-page main .card p,
+html:not([data-theme="dark"]) body.wt-dark-page main .section-sub{color:var(--wt-ink)!important}
+html:not([data-theme="dark"]) body.wt-dark-page main .tip{background:var(--wt-surface-alt)!important}
+html:not([data-theme="dark"]) #recent-recipes p{color:var(--wt-muted)!important}
+.related a,.cta{color:#fff!important}
+.timer-btn{color:var(--wt-gold-deep)!important;border-color:var(--wt-gold-deep)!important;min-height:34px;padding:5px 12px!important}
+html[data-theme="dark"] .timer-btn{color:#ffd35c!important;border-color:#ffd35c!important}
+html:not([data-theme="dark"]) .scale-bar button{color:var(--wt-gold-deep)!important}
+.scale-bar>span{color:var(--wt-ink);background:var(--wt-surface-alt);border-radius:999px;padding:.35rem .8rem}
+select{min-height:44px}
+input[type="checkbox"]{width:22px;height:22px;accent-color:var(--wt-gold-deep)}
+.sim li a{display:inline-block;padding-block:6px}
+footer a{padding-inline:.4rem}
+html:not([data-theme="dark"]) body.wt-dark-page main .tool-field span{color:var(--wt-muted)!important}
+
+/* Recipe reading/tools UX 2026-12-22 */
+.timer-btn{min-height:44px!important;padding:8px 14px!important}
+.jump-btn,.fav-btn,.cook-btn,.print-btn,.share-btn{min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--wt-gold-deep,#9a6a00);outline-offset:2px}
+.wt-print-share{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:12px auto}
+.wt-print-share button{flex:1 1 140px;max-width:260px;padding:10px 12px;border-radius:999px;border:1px solid var(--wt-gold);background:var(--wt-surface);color:var(--wt-gold-deep);font:inherit;font-weight:800;cursor:pointer}
+main ol>li{margin-block:.7rem;line-height:1.9}
+.ing-sec li .ing-check{flex-basis:24px;width:24px;height:24px}
+@media print{.wt-print-share,.wt-recipe-actions,.jump-btn,.timer-btn{display:none!important}}
+
+/* Cards + language/theme buttons unification 2026-12-22 */
+/* Top-bar controls: full 44px touch target, theme label stays visible on phones */
 .wt-theme-btn,#wasfa-translate .wt-globe{min-height:44px!important;box-sizing:border-box}
 .wt-theme-btn{gap:6px}
 @media(max-width:420px){
@@ -742,3 +774,32 @@ body:not(:has(.tools)) .wt-recipe-actions .jump-btn,body:not(:has(.tools)) .wt-r
   .wt-nav-brand{font-size:1.05rem}
   #wasfa-translate .wt-globe{padding:6px 10px!important}
 }
+/* Similar/related links: one pill system, no bullets, no underline, no edge clipping */
+.sim ul{list-style:none!important;padding:0!important;margin:0!important;display:flex;flex-wrap:wrap;gap:10px}
+.sim li{margin:0!important}
+.sim{display:flex;flex-wrap:wrap;gap:10px}
+.sim>h2{flex-basis:100%}
+.sim a,.related a{
+  display:inline-flex!important;align-items:center;min-height:44px;box-sizing:border-box;
+  padding:9px 16px!important;margin:0!important;border-radius:999px!important;
+  border:1px solid var(--wt-line)!important;background:var(--wt-surface-alt)!important;
+  color:var(--wt-ink)!important;text-decoration:none!important;font-weight:700;line-height:1.5;
+  max-width:100%;overflow-wrap:anywhere;
+}
+.related{display:block}
+.related a{margin:0 4px 8px!important;background:#23402f!important;color:#fff!important;border-color:#23402f!important}
+html[data-theme="dark"] .related a{background:#2e5c40!important;border-color:#2e5c40!important}
+.sim a .meta{margin-inline-start:8px;font-weight:600}
+/* Bilingual pages carry both a related card (Arabic) and a similar section:
+   in Arabic they duplicate the same links, so show only the related card;
+   in English the related card is hidden by the template and similar shows. */
+body:not(.en):not(.wt-english) main:has(>.related)>.sim{display:none!important}
+/* Buttons never overflow their container in either language */
+.btns{display:flex;flex-wrap:wrap;gap:12px;max-width:100%}
+.btn{white-space:normal!important;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.plat-nav{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+.plat-nav a{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+/* Card grids: equal-height rows, footer pinned, images keep ratio */
+.grid{align-items:stretch}
+.grid>.card{height:100%}
+.card .thumb img,.recipe-card img{aspect-ratio:4/3;object-fit:cover}
