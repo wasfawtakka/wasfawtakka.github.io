@@ -709,3 +709,6 @@ Object.assign(window.WT_TRANSLATIONS,{
 "فيلي تشيز ستيك بالجبنة السايحة":"Philly cheesesteak with melted cheese",
 "مكرونة بصوص السبانخ الكريمي الأخضر":"Pasta in creamy green spinach sauce"
 });
+
+Object.assign(window.WT_TRANSLATIONS,{"ثوم، وثومة لرأس الثوم":"Thawm; thouma for a head of garlic","الخليج والمغرب":"Gulf and Morocco","وصفة مرتبطة":"Related recipe","صوص الثوم":"Garlic Sauce","كل الصوصات":"All sauces","فهرس الوصفات المكتوبة":"Written recipes index","وصفات الصوصات":"Sauce recipes"});
+Object.assign(window.WT_TRANSLATIONS,{"خطط غداء وعشاء الأسبوع من 40 وصفة مكتوبة من وصفة وتكة، واختياراتك بتتحفظ على جهازك.":"Plan the week's lunch and dinner from 40 written Wasfa w Takka recipes; your choices are saved on your device.","دجاج بروست مقرمش":"Crispy Broast Chicken","صوص الكزبرة والنعناع":"Coriander Mint Sauce","الدجاج المشوي بالثوم والليمون":"Grilled Chicken with Garlic and Lemon","الحنيذ العسيري":"Aseeri Haneeth","الأرز الحساوي باللحم":"Hasawi Rice with Meat","المطبق الحجازي":"Hijazi Mutabbaq","الكنافة النابلسية":"Nablus Kunafa","الفتوش اللبناني":"Lebanese Fattoush","المطازيز النجدية":"Najdi Matazeez","الحريرة المغربية":"Moroccan Harira","بطاطس النجريسكو":"Potato Negresco","القرصان النجدي":"Najdi Qursan","صيادية السمك":"Fish Sayadiya"});

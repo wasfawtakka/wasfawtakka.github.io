@@ -391,7 +391,7 @@ menuBtn.addEventListener('click',function(){
     btn.textContent="🛒 ضيف المقادير لقائمة مشترياتي";
     btn.onclick=function(){
       var list=[];try{list=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]")}catch(e){}
-      list=list.filter(function(entry){var item=String(entry&&entry.item||"");return entry&&typeof entry==="object"&&item.indexOf("ملح")===-1&&item.indexOf("اختياري")===-1&&item.indexOf("حسب الرغبة")===-1;});
+      list=list.filter(function(entry){var item=String(entry&&entry.item||"");return entry&&typeof entry==="object"&&item.indexOf("اختياري")===-1&&item.indexOf("حسب الرغبة")===-1;});
       var recipeName=h.textContent.trim(),added=0,updated=0,skipped=0;
       function keyOf(value){
         return value.toLowerCase()
@@ -403,7 +403,7 @@ menuBtn.addEventListener('click',function(){
       }
       document.querySelectorAll(".ing-sec li").forEach(function(li){
         var item=li.textContent.trim();
-        var cb=li.querySelector(".ing-check");if(!item||(cb&&cb.checked)||li.classList.contains("done")||/(?:^|[\s،])ملح(?=$|[\s،,:؛])|اختياري|حسب الرغبة/.test(item)){skipped++;return;}
+        var cb=li.querySelector(".ing-check");if(!item||(cb&&cb.checked)||li.classList.contains("done")||/اختياري|حسب الرغبة/.test(item)){skipped++;return;}
         var key=keyOf(item);
         var existing=list.find(function(entry){return entry.recipe===recipeName&&keyOf(entry.item||"")===key;});
         if(existing){
@@ -412,7 +412,7 @@ menuBtn.addEventListener('click',function(){
       });
       try{localStorage.setItem("wasfa-shopping",JSON.stringify(list))}catch(e){}
       btn.textContent=(added||updated)?"✓ اتحدثت قائمة المشتريات بالمقادير الحالية":"✓ مقادير الوصفة دي موجودة بالفعل في القائمة";
-      if(skipped)btn.title="تم استبعاد الملح والمكونات الاختيارية";
+      if(skipped)btn.title="تم استبعاد المكونات الاختيارية فقط";
     };
     first.parentNode.insertBefore(btn,first);
   }
@@ -457,7 +457,7 @@ menuBtn.addEventListener('click',function(){
   var groups=[];try{groups=JSON.parse(localStorage.getItem("wt-shop")||"[]")}catch(e){}if(!Array.isArray(groups))groups=[];
   var count=groups.reduce(function(n,g){return n+(Array.isArray(g.items)?g.items.length:0);},0);
   var summary=box.querySelector("summary");
-  if(summary)summary.textContent="قائمة التسوق ("+count+" صنف) — اضغط للعرض أو الإخفاء";
+  if(summary)summary.textContent=document.documentElement.lang==="en"?"Shopping list ("+count+" items) — tap to show or hide":"قائمة التسوق ("+count+" صنف) — اضغط للعرض أو الإخفاء";
   var group=groups.find(function(g){return g&&titleKey(g.title||"")===titleKey(recipeName);});
   var heading=Array.prototype.slice.call(box.querySelectorAll("h3")).find(function(el){
     var t=el.firstChild&&el.firstChild.nodeType===3?el.firstChild.textContent.trim():el.textContent.replace("احذف المجموعة","").trim();
@@ -478,16 +478,31 @@ menuBtn.addEventListener('click',function(){
   ul.textContent="";
   group.items.forEach(function(item){var li=document.createElement("li");li.textContent=item;ul.appendChild(li);});
  }
+ function paintState(){
+  var items=collect(),en=document.documentElement.lang==="en";
+  var list=[];try{list=JSON.parse(localStorage.getItem("wasfa-shopping")||"[]");}catch(e){}
+  var groups=[];try{groups=JSON.parse(localStorage.getItem("wt-shop")||"[]");}catch(e){}
+  var group=Array.isArray(groups)?groups.find(function(g){return g&&titleKey(g.title||"")===titleKey(recipeName);}):null;
+  var present=items.filter(function(item){var k=ingredientKey(item);return list.some(function(e){return sameRecipe(e)&&ingredientKey(e.item||"")===k;})&&group&&group.items.some(function(x){return ingredientKey(x)===k;});}).length;
+  var partial=items.filter(function(item){var k=ingredientKey(item);return list.some(function(e){return sameRecipe(e)&&ingredientKey(e.item||"")===k;})||(group&&group.items.some(function(x){return ingredientKey(x)===k;}));}).length;
+  var msg;
+  if(items.length&&present===items.length)msg=en?"✓ All ingredients are in my shopping list ("+items.length+")":"✓ كل المقادير موجودة في قائمة مشترياتي ("+items.length+")";
+  else if(partial)msg=en?"Complete the missing ingredients ("+partial+" of "+items.length+")":"أكمل المقادير الناقصة لقائمة التسوق ("+partial+" من "+items.length+")";
+  else msg=en?"Add ingredients to shopping list":"ضيف المقادير لقائمة التسوق";
+  if(oldTop)oldTop.textContent=msg;if(bottomBtn)bottomBtn.textContent=msg;
+ }
  function addAll(e){
   if(e){e.preventDefault();e.stopPropagation();}
-  var items=collect();if(!items.length){if(oldTop)oldTop.textContent="لا توجد مقادير قابلة للإضافة";if(bottomBtn)bottomBtn.textContent="لا توجد مقادير قابلة للإضافة";return;}
+  var items=collect(),en=document.documentElement.lang==="en";if(!items.length){var none=en?"No ingredients to add":"لا توجد مقادير قابلة للإضافة";if(oldTop)oldTop.textContent=none;if(bottomBtn)bottomBtn.textContent=none;return;}
   var ok=saveCanonical(items)&&saveGrouped(items);window.dispatchEvent(new CustomEvent("wt:shopping-updated"));refreshBox(items);
-  var msg=ok?"✓ اتضافت كل المقادير لقائمة مشترياتي":"تعذر حفظ القائمة؛ حاول مرة أخرى";
+  var msg=ok?(en?"✓ All ingredients added to my shopping list ("+items.length+")":"✓ اتضافت كل المقادير لقائمة مشترياتي ("+items.length+")"):(en?"Could not save the list; please try again":"تعذر حفظ القائمة؛ حاول مرة أخرى");
   if(oldTop)oldTop.textContent=msg;if(bottomBtn)bottomBtn.textContent=msg;
   if(typeof gtag==="function")gtag("event","shopping_list_add",{page_path:location.pathname,items_count:items.length});
  }
+ if(oldTop&&bottomBtn){bottomBtn.remove();bottomBtn=null;}
  if(oldTop){var cleanTop=oldTop.cloneNode(true);oldTop.parentNode.replaceChild(cleanTop,oldTop);oldTop=cleanTop;oldTop.addEventListener("click",addAll);}
  if(bottomBtn){bottomBtn.onclick=null;bottomBtn.addEventListener("click",addAll);}
+ paintState();
 })();
  
 /* Tiklocker star ratings (20 recipes; 9 pending email verification) */
@@ -823,7 +838,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261223an"):"assets/takka-dict.js?v=20261223an";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261223ao"):"assets/takka-dict.js?v=20261223ao";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -1298,16 +1313,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   nav.innerHTML='<a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">قناة تيليجرام</a><a href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24" rel="noopener">قناة واتساب</a><a href="https://x.com/wasfawtakka" target="_top" rel="noopener"><bdi>X</bdi></a><a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener"><bdi>Pinterest</bdi></a>';
   f.parentNode.insertBefore(nav,f);
  }
- function shopState(){
-  if(location.pathname.indexOf('/recipes/')===-1)return;
-  var slug=location.pathname.split('/').pop().replace(/\.html$/i,'');
-  var list=[];try{list=JSON.parse(localStorage.getItem('wasfa-shopping')||'[]');}catch(e){}
-  var mine=list.filter(function(e){return e&&e.recipeKey===slug;});
-  if(!mine.length)return;
-  document.querySelectorAll('.shop-add,.tools button').forEach(function(b){
-   if(/ضيف|قائمة|مشترياتي|shopping/i.test(b.textContent))b.textContent='✓ مقادير الوصفة دي موجودة في قائمة مشترياتي ('+mine.length+')';
-  });
- }
- function run(){platforms();shopState();}
+ function imageFallback(){document.querySelectorAll('picture img').forEach(function(img){img.addEventListener('error',function(){var pic=img.closest('picture');if(pic)pic.querySelectorAll('source').forEach(function(x){x.remove();});if(img.dataset.fallback!==img.src){img.dataset.fallback=img.src;img.src=img.src.replace(/\.webp(\?.*)?$/,'.jpg$1');}});if(img.complete&&img.naturalWidth===0)img.dispatchEvent(new Event('error'));});}
+ function run(){platforms();imageFallback();}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();

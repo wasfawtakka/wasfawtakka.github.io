@@ -54,7 +54,7 @@ footer{text-align:center;color:#c9a86a}</style>
   <link rel="stylesheet" href="../assets/takka-mobile-nav.css?v=20261222aj">
   <script src="../assets/takka-mobile-nav.js?v=20261222aj" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://wasfawtakka.github.io/"}, {"@type": "ListItem", "position": 2, "name": "كل الوصفات", "item": "https://wasfawtakka.github.io/recipes/"}, {"@type": "ListItem", "position": 3, "name": "طريقة عمل دجاج شواية مثل المطاعم", "item": "https://wasfawtakka.github.io/recipes/rotisserie-chicken.html"}]}</script>
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="../assets/takka-dict.js?v=20261223an";document.head.appendChild(l);var s=document.createElement("script");s.src="../assets/takka-dict.js?v=20261223an";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="../assets/takka-dict.js?v=20261223ao";document.head.appendChild(l);var s=document.createElement("script");s.src="../assets/takka-dict.js?v=20261223ao";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
 <body>
 <header><div class="top"><a class="brand" href="../index.html">وصفة <b>وتكة</b></a><a href="../index.html">→ كل الوصفات</a></div></header>
 <main>
@@ -259,7 +259,7 @@ if(h1){h1.after(tools);tools.after(shopBox);}
 function ingredientItems(){
   var items=[];
   ingSecs.forEach(function(s){
-    s.querySelectorAll("li").forEach(function(li){var t=li.textContent.trim();if(t&&!/(?:^|\s)ملح(?=\s|[،,:؛]|$)|اختياري|حسب الرغبة/.test(t)&&items.indexOf(t)===-1)items.push(t);});
+    s.querySelectorAll("li").forEach(function(li){var t=li.textContent.trim();if(t&&!/اختياري|حسب الرغبة/.test(t)&&items.indexOf(t)===-1)items.push(t);});
   });
   return items;
 }
@@ -276,7 +276,7 @@ ingSecs.forEach(function(s){
 /* shopping list: grouped {title,items}; old flat "title: item" strings migrated */
 function normalize(raw){
   var groups=[];
-  function keepIngredient(it){return !!it&&!/(?:^|[\s،])ملح(?=$|[\s،,:؛])|اختياري|حسب الرغبة/.test(String(it));}
+  function keepIngredient(it){return !!it&&!/اختياري|حسب الرغبة/.test(String(it));}
   function groupFor(t){
     for(var i=0;i<groups.length;i++)if(groups[i].title===t)return groups[i];
     var g={title:t,items:[]};groups.push(g);return g;
@@ -385,6 +385,6 @@ exitBtn.addEventListener("click",function(){setCook(false);});
 try{localStorage.setItem("wt-last",JSON.stringify({path:path,title:title}));}catch(e){}
 })();
 </script>
-<script src="../assets/takka-plus.js?v=20261223aj" defer></script>
+<script src="../assets/takka-plus.js?v=20261223al" defer></script>
 </body>
 </html>
