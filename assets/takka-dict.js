@@ -696,3 +696,16 @@ Object.assign(window.WT_TRANSLATIONS,{
 "دجاج مشوي كامل بجلد ذهبي محمر":"Whole grilled chicken with golden browned skin",
 "قطع دجاج بروست مقرمشة ذهبية مع البطاطس":"Golden crispy broast chicken pieces with potatoes"
 });
+
+Object.assign(window.WT_TRANSLATIONS,{
+"التلبينة النبوية بالعسل والتمر في طبق":"Prophetic talbina with honey and dates in a bowl",
+"الجريش النجدي بالدجاج والمسمنة في طبق":"Najdi jareesh with chicken and musammanah in a bowl",
+"السليق الطائفي بالدجاج المحمر في طبق":"Taifi saleeg with browned chicken in a bowl",
+"كاساديا الدجاج المكسيكية بالجبنة السايحة":"Mexican chicken quesadilla with melted cheese",
+"نودلز اللحم الآسيوية بالخضار الملون":"Asian beef noodles with colorful vegetables",
+"سماش برجر البيت بالجبنة السايحة":"Homemade smash burger with melted cheese",
+"برجر الدجاج المشوي الاقتصادي في خبز":"Budget grilled chicken burger in a bun",
+"البرجر الكرسبي بالدجاج المقرمش":"Crispy chicken burger",
+"فيلي تشيز ستيك بالجبنة السايحة":"Philly cheesesteak with melted cheese",
+"مكرونة بصوص السبانخ الكريمي الأخضر":"Pasta in creamy green spinach sauce"
+});
