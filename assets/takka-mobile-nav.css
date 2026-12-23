@@ -1077,3 +1077,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #shopMsg button{min-height:44px!important;padding:8px 18px!important;border-radius:999px!important;font:inherit!important;font-weight:800!important;cursor:pointer!important}
 .wt-toast{pointer-events:none!important}
 @media print{.wt-toast,#menuCopyMsg,#shopMsg,#menuShopMsg{display:none!important}}
+
+/* QR المنيو: حاوية عمودية مستقلة، الزر والنص أسفل الرمز بلا تراكب */
+section>#menuQrWrap,#menuQrWrap{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;height:auto!important;min-height:0!important;max-height:none!important;grid-template-rows:none!important;grid-auto-rows:auto!important;position:static!important;overflow:visible!important}
+#menuQrWrap>*{position:static!important;flex:0 0 auto!important;margin:0!important}
+#menuQrWrap canvas{display:block!important;width:180px!important;height:180px!important;max-width:60vw!important}
+#menuQrDownload{height:auto!important;min-height:60px!important;max-height:none!important}
+#menuQrTip{position:static!important;height:auto!important;min-height:0!important;max-height:none!important;display:block!important;margin:12px 0 0!important}
+#menuQrWrap[hidden],#menuQrTip[hidden]{display:none!important}
