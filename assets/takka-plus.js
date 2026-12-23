@@ -22,13 +22,13 @@ panel.innerHTML='<h2>ريمكس التكة</h2><p>عدّل الوصفة على �
 +'<button type="button" data-remix="airfryer">في القلاية الهوائية</button>'
 +'<button type="button" data-remix="reset">ارجع للأصل</button></div>'
 +'<p class="tp-note" id="tpNote" aria-live="polite">اختار تعديل وهنظبط لك المقادير والخطوات.</p>'
-+'<div class="tp-btns"><button type="button" id="tpSpeak">اسمع الخطوات</button>'
++'<div class="tp-btns tp-listen-btns"><button type="button" id="tpSpeak">اسمع الخطوات</button>'
 +'<button type="button" id="tpPrev" hidden>السابق</button>'
 +'<button type="button" id="tpNext" hidden>التالي</button>'
 +'<button type="button" id="tpPause" hidden>إيقاف مؤقت</button>'
 +'<button type="button" id="tpStop" hidden>إيقاف</button>'
-+'<button type="button" id="tpMenu">ضيف الوصفة دي للمنيو</button>'
-+'<a href="../glossary.html" style="align-self:center;font-weight:800">مكون مش فاهمه؟ شوف معجم اللهجات</a></div>';
++'<button type="button" id="tpMenu" class="tp-listen-extra">ضيف الوصفة دي للمنيو</button>'
++'<a class="tp-listen-extra" href="../glossary.html" style="align-self:center;font-weight:800">مكون مش فاهمه؟ شوف معجم اللهجات</a></div>';
 ingSec.parentNode.insertBefore(panel,ingSec.nextSibling);panel.appendChild(panel.querySelector('#tpNote'));
 var note=panel.querySelector('#tpNote');
 var stepOriginals=steps.map(function(li){return li.innerHTML;});
@@ -122,19 +122,21 @@ function paintVisualControls(){
   pauseBtn.setAttribute('aria-pressed',visualPaused?'true':'false');
 }
 function hideVisualControls(){[prevBtn,nextBtn,pauseBtn].forEach(function(b){if(b)b.hidden=true;});}
-function stopVisual(){if(visualTimer){clearTimeout(visualTimer);visualTimer=null;}steps.forEach(function(li){li.style.outline='';li.style.background='';});visualIdx=-1;visualShow=null;visualPaused=false;hideVisualControls();}
+function setListeningActive(mode){panel.classList.add('tp-listening');panel.classList.toggle('tp-visual-active',mode==='visual');panel.classList.toggle('tp-audio-active',mode==='audio');document.body.classList.add('tp-listening-open');}
+function clearListeningActive(){panel.classList.remove('tp-listening','tp-visual-active','tp-audio-active');document.body.classList.remove('tp-listening-open');}
+function stopVisual(){if(visualTimer){clearTimeout(visualTimer);visualTimer=null;}steps.forEach(function(li){li.style.outline='';li.style.background='';});visualIdx=-1;visualShow=null;visualPaused=false;hideVisualControls();prevBtn.disabled=false;nextBtn.disabled=false;pauseBtn.setAttribute('aria-pressed','false');}
 function visualFallback(en,reason){
   stopVisual();visualEn=!!en;
   var visibleSteps=steps.filter(function(li){var st=window.getComputedStyle(li);return st.display!=='none'&&st.visibility!=='hidden'&&li.offsetParent!==null;});
   if(!visibleSteps.length){note.textContent=en?'No written steps to read on this page.':'مفيش خطوات مكتوبة تتقري في الصفحة دي.';return;}
-  speakBtn.hidden=true;stopBtn.hidden=false;prevBtn.hidden=false;nextBtn.hidden=false;pauseBtn.hidden=false;visualTotal=visibleSteps.length;visualPaused=false;
+  speakBtn.hidden=true;stopBtn.hidden=false;prevBtn.hidden=false;nextBtn.hidden=false;pauseBtn.hidden=false;visualTotal=visibleSteps.length;visualPaused=false;setListeningActive('visual');
   function schedule(k){
     if(visualTimer){clearTimeout(visualTimer);visualTimer=null;}
     if(visualPaused)return;
     var words=visibleSteps[k].textContent.trim().split(/\s+/).length;
     visualTimer=setTimeout(function(){
       if(k+1<visibleSteps.length)show(k+1);
-      else{stopVisual();stopBtn.hidden=true;speakBtn.hidden=false;note.textContent=en?'Visual steps finished.':'خلصت الخطوات البصرية.';}
+      else{stopVisual();clearListeningActive();stopBtn.hidden=true;speakBtn.hidden=false;note.textContent=en?'Visual steps finished.':'خلصت الخطوات البصرية.';}
     },Math.max(3500,Math.min(12000,words*450)));
   }
   function show(k){
@@ -169,10 +171,10 @@ speakBtn.addEventListener('click',function(){
       u.lang=en?'en-US':'ar-SA';u.rate=0.95;u.voice=voice;
       u.onstart=function(){started=true;};
       u.onerror=function(){if(!failed){failed=true;speechSynthesis.cancel();visualFallback(en);}};
-      if(idx===texts.length-1)u.onend=function(){if(!failed){stopBtn.hidden=true;speakBtn.hidden=false;}};
+      if(idx===texts.length-1)u.onend=function(){if(!failed){clearListeningActive();stopBtn.hidden=true;speakBtn.hidden=false;note.textContent=en?'Finished reading the steps.':'خلصنا قراءة الخطوات.';}};
       speechSynthesis.speak(u);
     });
-    speakBtn.hidden=true;stopBtn.hidden=false;hideVisualControls();stopBtn.textContent=en?'Stop':'إيقاف';
+    speakBtn.hidden=true;stopBtn.hidden=false;hideVisualControls();setListeningActive('audio');stopBtn.textContent=en?'Stop':'إيقاف';
     note.textContent=en?'Reading the steps aloud; voice quality depends on your device.':'بنقرأ الخطوات، وجودة الصوت بتختلف حسب جهازك.';
     setTimeout(function(){
       if(!started&&!failed&&!speechSynthesis.speaking){failed=true;speechSynthesis.cancel();visualFallback(en);}
@@ -187,7 +189,7 @@ speakBtn.addEventListener('click',function(){
   }
   attempt();
 });
-stopBtn.addEventListener('click',function(){if(window.speechSynthesis&&speechSynthesis.cancel)speechSynthesis.cancel();stopVisual();stopBtn.hidden=true;speakBtn.hidden=false;});
+stopBtn.addEventListener('click',function(){var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;if(window.speechSynthesis&&speechSynthesis.cancel)speechSynthesis.cancel();stopVisual();clearListeningActive();stopBtn.hidden=true;speakBtn.hidden=false;note.textContent=en?'Stopped. Choose a remix or listen to the steps again.':'وقفنا. اختار تعديل أو اسمع الخطوات من جديد.';});
 /* منيو */
 var menuBtn=panel.querySelector('#tpMenu');
 function getMenu(){try{return JSON.parse(localStorage.getItem('wt-menu')||'[]');}catch(e){return[];}}
@@ -1407,8 +1409,17 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
  var st=document.createElement('style');st.id='wt-full-audit-fixes';
  st.textContent='#gSearch{width:100%!important;box-sizing:border-box}input[type=number]{direction:ltr!important;font-variant-numeric:lining-nums tabular-nums!important}body:has(>.wt-navbar) header .top{display:none!important}#shopList h3{overflow-wrap:anywhere;line-height:1.5}#shopList label{padding:.45rem 0;line-height:1.7}body{padding-bottom:calc(9.5rem + env(safe-area-inset-bottom,0px))}html:not([data-theme=dark]) .wt-quick-heading h2{color:#2a1708!important}html:not([data-theme=dark]) .wt-quick-heading p,html:not([data-theme=dark]) .wt-quick-copy small{color:#7c5c40!important}html:not([data-theme=dark]) .wt-quick-kicker{color:#984f00!important}html:not([data-theme=dark]) .wt-quick-card{color:#2a1708!important;background:#fffdf8!important}html:not([data-theme=dark]) .wt-quick-copy strong{color:#2a1708!important}html:not([data-theme=dark]) .wt-quick-icon,html:not([data-theme=dark]) .wt-quick-arrow{color:#984f00!important}';
  document.head.appendChild(st);
+ function cleanFooterSeparators(f){
+  f.querySelectorAll('p,nav,div').forEach(function(el){
+   var changed=false;
+   Array.prototype.slice.call(el.childNodes).forEach(function(n){
+    if(n.nodeType===3&&/^\s*[·•|]+\s*$/.test(n.textContent)&&n.previousSibling&&n.nextSibling){n.remove();changed=true;}
+   });
+   if(changed&&el.querySelectorAll('a').length>1)el.classList.add('wt-footer-links-clean');
+  });
+ }
  function platforms(){
-  var f=document.querySelector('footer');if(!f)return;
+  var f=document.querySelector('footer');if(!f)return;cleanFooterSeparators(f);
   /* بقايا فوتر: روابط منصات مكررة (5) داخل الفوتر بعد شبكة المنصات التسع فوقه؛ تتشال ويبقى الفوتر للروابط الداخلية بس */
   function cleanFooterDupes(){
    if(!document.querySelector('.plat-nav'))return;
@@ -1424,14 +1435,14 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
     else if(el.childNodes.length&&/^\s*(تواصل وتابعنا:?|Contact and follow us:?|Follow us:?)\s*$/.test(el.childNodes[0].textContent||''))el.childNodes[0].remove();
    });
   }
-  if(document.querySelector('.wt-platforms-injected')){cleanFooterDupes();return;}
+  if(document.querySelector('.wt-platforms-injected')){cleanFooterDupes();cleanFooterSeparators(f);return;}
   var links=[].slice.call(document.querySelectorAll('a[href]')).filter(function(a){return /youtube\.com|tiktok\.com|instagram\.com|facebook\.com|threads\.com|t\.me|whatsapp|x\.com|pinterest/.test(a.href);});
   var hosts={};links.forEach(function(a){try{hosts[new URL(a.href).hostname]=1;}catch(e){}});
-  if(Object.keys(hosts).length>=5){cleanFooterDupes();return;}
+  if(Object.keys(hosts).length>=5){cleanFooterDupes();cleanFooterSeparators(f);return;}
   var nav=document.createElement('nav');nav.className='plat-nav wt-platforms-injected';
   nav.setAttribute('aria-label','تابع وصفة وتكة على كل المنصات');
   nav.innerHTML='<a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">قناة تيليجرام</a><a href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24" rel="noopener">قناة واتساب</a><a href="https://x.com/wasfawtakka" target="_top" rel="noopener"><bdi>X</bdi></a><a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener"><bdi>Pinterest</bdi></a>';
-  f.parentNode.insertBefore(nav,f);cleanFooterDupes();
+  f.parentNode.insertBefore(nav,f);cleanFooterDupes();cleanFooterSeparators(f);
  }
  function imageFallback(){document.querySelectorAll('picture img').forEach(function(img){img.addEventListener('error',function(){var pic=img.closest('picture');if(pic)pic.querySelectorAll('source').forEach(function(x){x.remove();});if(img.dataset.fallback!==img.src){img.dataset.fallback=img.src;img.src=img.src.replace(/\.webp(\?.*)?$/,'.jpg$1');}});if(img.complete&&img.naturalWidth===0)img.dispatchEvent(new Event('error'));});}
  function run(){platforms();imageFallback();}
