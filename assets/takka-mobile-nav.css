@@ -454,3 +454,11 @@ body.wt-recipe-controls-fix .wt-navbar #wasfa-translate .wt-panel{
 }
 .wt-navbar{position:relative;z-index:10060!important;pointer-events:auto!important}
 .wt-navbar .wt-theme-btn{position:relative;z-index:10061!important;pointer-events:auto!important;touch-action:manipulation;min-height:44px;min-width:44px}
+
+/* Device final: logo never clipped, nav never covers content */
+.wt-navbar-inner{width:min(1160px,calc(100% - 12px))!important;gap:6px!important;box-sizing:border-box}
+.wt-nav-brand{flex:0 1 auto!important;min-width:0!important;font-size:clamp(.92rem,4.2vw,1.35rem)!important;white-space:nowrap!important}
+.wt-nav-actions{gap:5px!important;flex:0 1 auto!important;min-width:0!important}
+.wt-theme-btn,#wasfa-translate .wt-globe{padding-inline:8px!important;white-space:nowrap!important}
+html{scroll-padding-top:84px}
+@media(max-width:420px){.wt-nav-brand{font-size:.95rem!important}.wt-theme-btn .wt-theme-label{display:inline!important}}

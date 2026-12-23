@@ -591,11 +591,15 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
   .card:hover,.tip:hover,.plat-card:hover,.group-card:hover{transform:none}
   .card:hover .thumb img{transform:none}
 }
+html:not([data-theme="dark"]) .hero{--hero-bg:radial-gradient(1100px 520px at 85% -10%,rgba(240,165,0,.28),transparent 60%),linear-gradient(160deg,#fff8ea,#f7e3bd);color:var(--ink)}
+html:not([data-theme="dark"]) .hero .hook{color:#5a3410}html:not([data-theme="dark"]) .hero p.lead{color:#6b4a2a}
+html:not([data-theme="dark"]) .hero-note{color:#7c5c40}html:not([data-theme="dark"]) .btn-ghost{border-color:#b98a4a;color:#5a3410;background:rgba(255,255,255,.55)}
+html:not([data-theme="dark"]) .hero h1{text-shadow:none}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
 <link rel="stylesheet" href="assets/takka-plus.css?v=20261222ao">
-  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223aq">
+  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223ar">
 <script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223ar";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223ar";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
 <body>
 <a class="skip" href="#recipes">تخطَّ إلى الوصفات</a>
@@ -1473,7 +1477,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
   <div class="groups-grid">
     <a class="group-card" href="saudi.html"><strong>أكلات سعودية</strong><br>سليق وجريش وتلبينة</a>
     <a class="group-card" href="egyptian.html"><strong>أكلات مصرية</strong><br>شوربة عدس وطاجن لحمة بالبصل</a>
-    <a class="group-card" href="chicken.html"><strong>وصفات دجاج</strong><br>12 وصفة من مطابخ العالم</a>
+    <a class="group-card" href="chicken.html"><strong>وصفات دجاج</strong><br>15 وصفة من مطابخ العالم</a>
     <a class="group-card" href="desserts.html"><strong>حلويات</strong><br>تشيز كيك الكراميل المملح وقريباً المزيد</a>
     <a class="group-card" href="sauces.html"><strong>الصوصات</strong><br>6 صوصات بالمقادير بالجرام</a>
     <a class="group-card" href="grills.html"><strong>المشويات</strong><br>5 وصفات بالمقادير بالجرام</a>
@@ -1889,14 +1893,11 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
   var writtenSection=document.getElementById("written-recipes");
   var writtenHome=writtenSection?writtenSection.parentNode:null, writtenNext=writtenSection?writtenSection.nextSibling:null;
   function apply(){
-    try{var u=new URL(location.href);var raw=input.value.trim();if(raw)u.searchParams.set("q",raw);else u.searchParams.delete("q");history.replaceState(history.state,"",u.toString());}catch(_){}
+    try{var u=new URL(location.href);var raw=input.value.trim();if(raw)u.searchParams.set("q",raw);else u.searchParams.delete("q");if(activeFilter!=="all")u.searchParams.set("filter",activeFilter);else u.searchParams.delete("filter");history.replaceState(history.state,"",u.toString());}catch(_){}
     var q=normalize(input.value);
     var visible=0, writtenVisible=0;
     function okSearch(c){return !q||q.split(" ").every(function(w){return c._hay.indexOf(w)>-1||(SYN[w]&&c._hay.indexOf(SYN[w])>-1);});}
-    document.querySelectorAll("[data-count]").forEach(function(el){
-      var key=el.getAttribute("data-count");
-      el.textContent=String(uniqueCount(cards.concat(written).filter(function(c){return matches(c,key)&&okSearch(c);})));
-    });
+    /* filter badges always show category totals, not search-narrowed counts */
     /* Rank search results: recipe titles before ingredient-only matches. */
     var grid=document.getElementById("grid");
     if(grid&&q){
@@ -1920,16 +1921,15 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     var seenCard={};
     cards.forEach(function(c){
       var show=matches(c,activeFilter)&&okSearch(c);
-      if(show){var sk=slugOf(c);if(seenCard[sk])show=false;else seenCard[sk]=1;}
       c.hidden=!show;
-      if(show){visible++;c.classList.add("in");}
+      if(show){c.classList.add("in");var sk=slugOf(c);if(!seenCard[sk]){seenCard[sk]=1;visible++;}}
     });
     var shownSlugs={};cards.forEach(function(c){if(!c.hidden)shownSlugs[slugOf(c)]=1;});
     written.forEach(function(c){
       var duplicate=!!shownSlugs[slugOf(c)];
-      var show=matches(c,activeFilter)&&okSearch(c)&&!(duplicate&&(q||activeFilter!=="all"));
+      var show=matches(c,activeFilter)&&okSearch(c);
       c.hidden=!show;
-      if(show){writtenVisible++;if((q||activeFilter!=="all")&&!shownSlugs[slugOf(c)]){visible++;shownSlugs[slugOf(c)]=1;}}
+      if(show){writtenVisible++;if(!shownSlugs[slugOf(c)]){visible++;shownSlugs[slugOf(c)]=1;}}
     });
     if(writtenSection){
       writtenSection.hidden=(writtenVisible===0);
@@ -1949,9 +1949,9 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     });
     searchBox.classList.toggle("has-text",input.value.length>0);
     emptyEl.classList.toggle("show",visible===0&&(!!q||activeFilter!=="all"));
-    var en=document.documentElement.lang==="en", videoVisible=cards.filter(function(c){return !c.hidden;}).length;
+    var en=document.documentElement.lang==="en", gridVisible=cards.filter(function(c){return !c.hidden;}), videoVisible=gridVisible.filter(function(c){var w=c.querySelector(".watch");return c.classList.contains("soon")||(w&&/youtube|instagram/.test(w.getAttribute("href")||""));}).length, gridWritten=gridVisible.length-videoVisible; writtenVisible=writtenVisible+gridWritten;
     if(!q&&activeFilter==="all"){
-      countEl.innerHTML=en?"Showing <strong>"+(videoVisible+writtenVisible)+" cards</strong> ("+videoVisible+" video + "+writtenVisible+" selected written) for <strong>41 unique recipes</strong>; the full written index has <strong>40 recipes</strong> (Iskender is video-only for now)":"بنعرض <strong>"+(videoVisible+writtenVisible)+" بطاقة</strong> ("+videoVisible+" فيديو + "+writtenVisible+" مكتوبة مختارة) لـ<strong>41 وصفة فريدة</strong>، والفهرس المكتوب الكامل 40 وصفة (إسكندر فيديو بس حالياً)";
+      countEl.innerHTML=en?"Showing <strong>"+(videoVisible+writtenVisible)+" cards</strong> ("+videoVisible+" video + "+writtenVisible+" written) for <strong>41 unique recipes</strong> (some as both video and written); the full written index has <strong>40 recipes</strong> (Iskender is video-only for now)":"بنعرض <strong>"+(videoVisible+writtenVisible)+" بطاقة</strong> ("+videoVisible+" فيديو + "+writtenVisible+" مكتوبة) لـ<strong>41 وصفة فريدة</strong> (بعضها فيديو ومكتوبة معاً)، والفهرس المكتوب الكامل 40 وصفة (إسكندر فيديو بس حالياً)";
     }else if(visible>0){
       countEl.innerHTML=en?"Found <strong>"+visible+" recipes</strong>"+(q?" matching your search":"")+(activeFilter!=="all"?" in this category":"")+" — "+videoVisible+" video cards and "+writtenVisible+" written cards shown below":"لقينا <strong>"+recipeWord(visible)+"</strong>"+(q?" مطابقة لبحثك":"")+(activeFilter!=="all"?" في التصنيف ده":"")+" — "+videoVisible+" بطاقة فيديو و"+writtenVisible+" بطاقة مكتوبة معروضة تحتها مباشرة";
     }else{
@@ -1978,8 +1978,9 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     buttons.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-filter")==="all"?"true":"false");});
     apply();
   });
-  var qParam=null;
-  try{qParam=new URLSearchParams(location.search).get("q");}catch(_){}
+  var qParam=null,fParam=null;
+  try{var sp=new URLSearchParams(location.search);qParam=sp.get("q");fParam=sp.get("filter");}catch(_){}
+  if(fParam&&buttons.some(function(b){return b.getAttribute("data-filter")===fParam;})){activeFilter=fParam;buttons.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-filter")===fParam?"true":"false");});}
   if(qParam){input.value=qParam;}
   apply();
   if(qParam){
@@ -2212,6 +2213,6 @@ document.addEventListener("click",function(e){
 })();
 </script>
 <script src="assets/takka-mobile-nav.js?v=20261222aj" defer></script>
-<script src="assets/takka-plus.js?v=20261223aq" defer></script>
+<script src="assets/takka-plus.js?v=20261223ar" defer></script>
 </body>
 </html>
