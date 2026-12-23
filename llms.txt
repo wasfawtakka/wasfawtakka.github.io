@@ -47,3 +47,17 @@
 - تيك توك: https://www.tiktok.com/@wasfawtakka
 - إنستجرام: https://www.instagram.com/wasfawtakka
 - فيسبوك: https://www.facebook.com/WasfaWTakka
+
+## الساندويتشات
+
+- [الساندويتشات](https://wasfawtakka.github.io/sandwiches.html)
+- [شاورما دجاج شامية](https://wasfawtakka.github.io/recipes/chicken-shawarma-levantine.html)
+- [شاورما لحم](https://wasfawtakka.github.io/recipes/beef-shawarma.html)
+- [فلافل شامية بالحمص](https://wasfawtakka.github.io/recipes/falafel-levantine-chickpea.html)
+- [طعمية مصرية بالفول](https://wasfawtakka.github.io/recipes/egyptian-taameya-fava.html)
+- [عرايس لحم](https://wasfawtakka.github.io/recipes/arayes-meat.html)
+- [رولات مسخن فلسطينية](https://wasfawtakka.github.io/recipes/musakhan-rolls.html)
+- [كبدة إسكندراني](https://wasfawtakka.github.io/recipes/alexandrian-liver.html)
+- [حواوشي بلدي](https://wasfawtakka.github.io/recipes/hawawshi-baladi.html)
+- [سجق شرقي](https://wasfawtakka.github.io/recipes/oriental-sausage-sujouk.html)
+- [كفتة مشوية بالطحينة](https://wasfawtakka.github.io/recipes/grilled-kofta-tahini.html)
