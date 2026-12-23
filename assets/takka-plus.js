@@ -26,7 +26,7 @@ panel.innerHTML='<h2>ريمكس التكة</h2><p>عدّل الوصفة على �
 +'<button type="button" id="tpStop" hidden>وقف الصوت</button>'
 +'<button type="button" id="tpMenu">ضيف الوصفة دي للمنيو</button>'
 +'<a href="../glossary.html" style="align-self:center;font-weight:800">مكون مش فاهمه؟ شوف معجم اللهجات</a></div>';
-ingSec.parentNode.insertBefore(panel,ingSec.nextSibling);
+ingSec.parentNode.insertBefore(panel,ingSec.nextSibling);panel.appendChild(panel.querySelector('#tpNote'));
 var note=panel.querySelector('#tpNote');
 var stepOriginals=steps.map(function(li){return li.innerHTML;});
 function reset(){lis.forEach(function(li,i){var cb=li.querySelector('.ing-check');li.innerHTML=originals[i];if(cb)li.insertBefore(cb,li.firstChild);});steps.forEach(function(li,i){li.innerHTML=stepOriginals[i];li.style.outline='';});}
@@ -96,14 +96,14 @@ var speakBtn=panel.querySelector('#tpSpeak'),stopBtn=panel.querySelector('#tpSto
     var vs=speechSynthesis.getVoices();
     if(!vs.length)return false;
     var want=enNow()?'en':'ar';
-    setDisabled(!vs.some(function(v){return v.lang&&v.lang.toLowerCase().indexOf(want)===0;}));
+    setDisabled(false);
     return true;
   }
   if(!checkVoices()){
     var waited=0;
     if('speechSynthesis' in window){
       speechSynthesis.onvoiceschanged=function(){checkVoices();};
-      var iv=setInterval(function(){waited+=500;if(checkVoices()||waited>=3000){clearInterval(iv);if(!speechSynthesis.getVoices().length)setDisabled(true);}},500);
+      var iv=setInterval(function(){waited+=500;if(checkVoices()||waited>=3000){clearInterval(iv);}},500);
     }
   }
   window.addEventListener('wt:language-changed',function(){setTimeout(checkVoices,50);});
@@ -112,7 +112,7 @@ speakBtn.addEventListener('click',function(){
   var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
   if(!('speechSynthesis' in window)){note.textContent=en?'This browser does not support speech. Try another browser.':'المتصفح ده مش بيدعم القراءة الصوتية، جرّب متصفح تاني.';return;}
   speechSynthesis.cancel();
-  if(!speechSynthesis.getVoices().length&&!speakBtn.dataset.voicesWaited){speakBtn.dataset.voicesWaited='1';note.textContent=en?'Loading the English voice… tap again in a moment.':'بنجهز الصوت العربي… دوس تاني بعد لحظة.';speechSynthesis.onvoiceschanged=function(){speechSynthesis.onvoiceschanged=null;};return;}
+  if(!speechSynthesis.getVoices().length&&!speakBtn.dataset.voicesWaited){speakBtn.dataset.voicesWaited='1';note.textContent=en?'Loading the English voice…':'بنجهز الصوت العربي…';var tries=0;var iv=setInterval(function(){tries++;if(speechSynthesis.getVoices().length||tries>=8){clearInterval(iv);speakBtn.click();}},250);return;}
   var visibleSteps=steps.filter(function(li){var s=window.getComputedStyle(li);return s.display!=='none'&&s.visibility!=='hidden'&&li.offsetParent!==null;});
   var texts=visibleSteps.map(function(li){var c=li.cloneNode(true);c.querySelectorAll('.timer-btn,button').forEach(function(b){b.remove();});return c.textContent.replace(/\s+/g,' ').trim();}).filter(Boolean).filter(function(x,i,a){return i===0||x!==a[i-1];});
   if(!texts.length){note.textContent=en?'No written steps to read on this page.':'مفيش خطوات مكتوبة تتقري في الصفحة دي.';return;}

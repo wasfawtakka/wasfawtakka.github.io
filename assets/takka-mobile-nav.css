@@ -756,3 +756,177 @@ button[hidden],a.btn[hidden]{display:none!important}
     grid-column:1/-1!important;
   }
 }
+
+/* ===== عيوب جهاز: وضع طبخ نهاري/أسهم/شريط، أزرار موحدة الارتفاع والشكل،
+   جزر داكنة نهاراً، شريط سفلي يغطي، بطاقات فهرس فارغة، اتخطى، طباعة ===== */
+
+/* أزرار: ارتفاع واحد وشكل واحد في كل مجموعة (وصفة/منيو/هيرو/ريمكس...)،
+   فلا صف أطول من صف عشان كلمة لفت سطرين، ولا شكل بيضاوي جنب مستطيل. */
+.tools,.wt-recipe-actions,.recipe-actions,.recipe-actions-x,.actions,
+.wt-print-share,.tp-btns,.btns,.hero-cta,.scale-bar,.card-foot,
+.related,.sim,.matazeez-actions-ar,.matazeez-actions-en,
+section>p:has(>.btn){
+  grid-auto-rows:60px!important;
+}
+.tools>*,.wt-recipe-actions>*,.recipe-actions>*,.recipe-actions-x>*,.actions>*,
+.wt-print-share>*,.tp-btns>*,.btns>*,.hero-cta>*,.scale-bar>button,.card-foot>*,
+.related>a,.sim>a,.matazeez-actions-ar>*,.matazeez-actions-en>*,
+section>p:has(>.btn)>.btn,.btn,.jump-btn,.cook-btn,.fav-btn,.ra-btn{
+  height:60px!important;min-height:60px!important;max-height:60px!important;
+  border-radius:16px!important;font-size:.95rem!important;line-height:1.35!important;
+  padding:.45rem .55rem!important;overflow:hidden!important;
+}
+.scale-bar>span{height:auto!important;min-height:0!important;max-height:none!important}
+.card-foot .platform-tag{height:auto!important;min-height:0!important;max-height:none!important}
+.sim>h2,.related>h2{height:auto!important;min-height:0!important;max-height:none!important}
+.tp-btns>a{height:60px!important;min-height:60px!important;max-height:60px!important}
+.search-chips,.filters{grid-auto-rows:48px!important}
+.search-chips>*,.filters>*{
+  height:48px!important;min-height:48px!important;max-height:48px!important;
+  border-radius:14px!important;font-size:.92rem!important;padding:.35rem .4rem!important;
+}
+/* آخر شريحة تصفية لا تتمدد بعرض كامل فتكسر تساوي الشكل */
+.filters>:last-child,.search-chips>:last-child{grid-column:auto!important}
+.wt-install-btn,.tested-badge,.shop-add{height:56px!important;min-height:56px!important;border-radius:16px!important}
+@media(min-width:761px){
+  .tools,.wt-recipe-actions,.recipe-actions,.recipe-actions-x,.actions,
+  .wt-print-share,.tp-btns,.btns,.hero-cta,.related,.sim{grid-auto-rows:56px!important}
+  .tools>*,.wt-recipe-actions>*,.recipe-actions>*,.recipe-actions-x>*,.actions>*,
+  .wt-print-share>*,.tp-btns>*,.btns>*,.hero-cta>*,.related>a,.sim>a{
+    height:56px!important;min-height:56px!important;max-height:56px!important;
+  }
+}
+
+/* جزر داكنة في النهاري: فوتر، شريط كمية، زر تصفية نشط، زر طلب، بحث فهرس */
+html:not([data-theme="dark"]) footer,html:not([data-theme="dark"]) .site-footer{
+  background:#fff3d6!important;color:#4a2c10!important;border-top:1px solid #e3cfa3!important;
+}
+html:not([data-theme="dark"]) footer a,html:not([data-theme="dark"]) .site-footer a{color:#7a4d08!important}
+html:not([data-theme="dark"]) footer p,html:not([data-theme="dark"]) .site-footer p,
+html:not([data-theme="dark"]) .foot-brand,html:not([data-theme="dark"]) .foot-copy{color:#4a2c10!important}
+html:not([data-theme="dark"]) .scale-bar{
+  background:#fff3d6!important;color:#4a2c10!important;border:1px solid #e3cfa3!important;
+}
+html:not([data-theme="dark"]) .scale-bar>span{color:#4a2c10!important}
+html:not([data-theme="dark"]) .scale-bar button{
+  background:#fffdf8!important;color:#6b3d05!important;border:1px solid #d9b96a!important;
+}
+html:not([data-theme="dark"]) .scale-bar button.on{
+  background:#e8b84b!important;color:#2a1708!important;border-color:#c9a227!important;
+}
+html:not([data-theme="dark"]) .filters button.on,html:not([data-theme="dark"]) .filters button[aria-pressed="true"],
+html:not([data-theme="dark"]) .search-chips button.on{
+  background:#e8b84b!important;color:#2a1708!important;border-color:#c9a227!important;
+}
+html:not([data-theme="dark"]) .jump-btn,html:not([data-theme="dark"]) .cook-btn,
+html:not([data-theme="dark"]) .fav-btn{
+  background:#fff3d6!important;color:#6b3d05!important;border:1px solid #d9b96a!important;
+}
+html:not([data-theme="dark"]) .tools input,html:not([data-theme="dark"]) input[type="search"]{
+  background:#fffdf8!important;color:#2a1708!important;border-color:#d9b96a!important;
+}
+html:not([data-theme="dark"]) .fridge-chip.on{background:#e8b84b!important;color:#2a1708!important}
+
+/* وضع الطبخ: الشريط شبكة متناسقة (عداد فوق، 3 أزرار متساوية تحت)،
+   نهاري فاتح مقروء، والدوك السفلي يختفي فلا يغطي الشريط ولا الخطوة. */
+.cook-bar{
+  display:none;z-index:9500!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;
+  align-items:stretch!important;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom,0px))!important;
+  box-sizing:border-box!important;
+}
+body.cooking .cook-bar{display:grid!important}
+.cook-bar .cook-count{
+  grid-column:1/-1!important;order:-1;text-align:center!important;
+  font-size:1rem!important;line-height:1.4!important;
+}
+.cook-bar button{
+  width:100%!important;min-width:0!important;height:56px!important;min-height:56px!important;
+  border-radius:16px!important;font-size:.95rem!important;line-height:1.35!important;
+  padding:.4rem .35rem!important;white-space:normal!important;overflow-wrap:anywhere;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;box-sizing:border-box!important;margin:0!important;
+}
+body.cooking{padding-bottom:calc(9.5rem + env(safe-area-inset-bottom,0px))!important}
+body.cooking .wt-mobile-dock{display:none!important}
+html:not([data-theme="dark"]) .cook-bar{
+  background:rgba(255,248,234,.98)!important;border-top:2px solid #d9b96a!important;
+}
+html:not([data-theme="dark"]) .cook-bar button{
+  background:#fff3d6!important;color:#6b3d05!important;border:1px solid #d9b96a!important;
+}
+html:not([data-theme="dark"]) .cook-bar .cook-count{color:#4a2c10!important}
+html:not([data-theme="dark"]) body.cooking li.current{
+  background:#ffedb8!important;color:#2a1708!important;outline:2px solid #c9a227!important;
+}
+html:not([data-theme="dark"]) #cook-mode{background:#fff8ea!important;color:#2a1708!important}
+html:not([data-theme="dark"]) #cook-mode .cook-nav button{
+  background:#fff3d6!important;color:#6b3d05!important;border:1px solid #d9b96a!important;
+}
+#cook-mode .cook-nav{grid-auto-rows:56px!important}
+#cook-mode .cook-nav button{height:56px!important;border-radius:16px!important}
+
+/* الشريط السفلي لا يغطي: طبقة تحت شريط الطبخ، وحشوة/تمرير آمن لآخر المحتوى */
+.wt-mobile-dock{z-index:900!important}
+@media(max-width:760px){
+  html{scroll-padding-bottom:calc(7rem + env(safe-area-inset-bottom,0px))!important}
+  body:not(.cooking){padding-bottom:calc(7rem + env(safe-area-inset-bottom,0px))!important}
+  footer{padding-bottom:1.25rem!important;margin-bottom:0!important}
+}
+section[id],.ing-sec,h2[id]{scroll-margin-top:92px!important}
+
+/* بطاقات فهرس الوصفات: عمودان بطاقات مدمجة متساوية بدل عمود واحد
+   وروابط نصية بينها فراغ كبير، والمجموعات بنفس الشكل. */
+section.group ul{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:76px!important;gap:10px!important;list-style:none!important;
+  padding:0!important;margin:0!important;
+}
+section.group ul>li{display:flex!important;margin:0!important;min-width:0!important}
+section.group ul>li>a,section.group nav>a{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:1!important;width:100%!important;min-height:56px!important;height:100%!important;
+  padding:.55rem .6rem!important;border-radius:14px!important;text-align:center!important;
+  line-height:1.45!important;box-sizing:border-box!important;overflow-wrap:anywhere;
+}
+html:not([data-theme="dark"]) section.group ul>li>a,
+html:not([data-theme="dark"]) section.group nav>a{
+  background:#fffdf8!important;color:#6b3d05!important;border:1px solid #e3cfa3!important;
+}
+@media(min-width:761px){
+  section.group ul{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+
+/* طباعة نظيفة: الوصفة بس، بلا اشتراك/منصات/مشابهة/تقييم/تعليقات/فوتر داكن */
+@media print{
+  @page{margin:14mm}
+  html,body{background:#fff!important;color:#111!important;padding:0!important}
+  .wt-navbar,.wt-mobile-dock,.mobile-bar,footer,.site-footer,.plat-nav,.sim,.related,
+  .rating-box,.comments-section,#disqus_thread,.scale-bar,.takka-plus,.tools,
+  .recipe-actions,.recipe-actions-x,.wt-recipe-actions,.wt-print-share,.tp-btns,
+  .btn,.btns,.hero-cta,.cook-bar,#cook-mode,.wt-install-btn,.tested-badge,.shop-add,
+  #shopBox,.timer-btn,.ing-check,.marquee,.wt-recipe-of-day,#fridge-request,
+  section:has(>.plat-nav),p:has(>.plat-nav){display:none!important}
+  main,article,section{box-shadow:none!important;background:#fff!important;color:#111!important}
+  section{border:1px solid #ddd!important;border-radius:10px!important;break-inside:avoid;margin:0 0 12px!important}
+  h1,h2,h3{color:#111!important}
+  a{color:#111!important;text-decoration:none!important}
+  img{max-height:62mm!important;width:auto!important;max-width:100%!important}
+  li.current{background:#fff!important;color:#111!important;outline:none!important}
+}
+
+section.group ul>li>a{font-size:.95rem!important;overflow:hidden!important}
+
+/* تقوية محددات النهاري: صفحات تحمل takka-plus.css بعد هذا الملف */
+html:not([data-theme="dark"]) body footer,html:not([data-theme="dark"]) body .site-footer,
+html:not([data-theme="dark"]) body.wt-subpage footer,html:not([data-theme="dark"]) body.wt-subpage .site-footer{
+  background:#fff3d6!important;color:#4a2c10!important;
+}
+html:not([data-theme="dark"]) body footer a,html:not([data-theme="dark"]) body .site-footer a,
+html:not([data-theme="dark"]) body.wt-subpage footer a,html:not([data-theme="dark"]) body.wt-subpage .site-footer a{color:#7a4d08!important}
+html:not([data-theme="dark"]) body footer p,html:not([data-theme="dark"]) body .site-footer p,
+html:not([data-theme="dark"]) body.wt-subpage footer p,html:not([data-theme="dark"]) body.wt-subpage .site-footer p{color:#4a2c10!important}
+html:not([data-theme="dark"]) body .scale-bar{background:#fff3d6!important;color:#4a2c10!important}
+html:not([data-theme="dark"]) body .cook-bar{background:rgba(255,248,234,.98)!important}
+html:not([data-theme="dark"]) body.cooking li.current{background:#ffedb8!important;color:#2a1708!important}
+@media print{.proof,h2:has(+.sim),h2:has(+.related),.plat-strip{display:none!important}}

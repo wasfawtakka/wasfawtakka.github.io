@@ -139,3 +139,26 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(syncLegacyLanguage,0);});
   else setTimeout(syncLegacyLanguage,0);
 })();
+
+/* وضع الطبخ: أسهم السابق/التالي حسب اتجاه اللغة (RTL عكس LTR)،
+   ونص «اتخطى للمقادير» سليم في الصفحات القديمة. */
+(function(){
+  function fixCookArrows(){
+    var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
+    document.querySelectorAll('.cook-bar button').forEach(function(b){
+      var t=b.textContent||'';
+      if(/قبلها|Previous/.test(t)) b.textContent=en?'← Previous':'→ اللي قبلها';
+      else if(/بعدها|Next/.test(t)) b.textContent=en?'Next →':'اللي بعدها ←';
+      else if(/اخرج من وضع الطبخ|Exit cooking/.test(t)) b.textContent=en?'Exit':'خروج';
+    });
+    document.querySelectorAll('a,button').forEach(function(b){
+      if(b.children.length===0&&/اتخطى لـالم/.test(b.textContent)) b.textContent=b.textContent.replace('اتخطى لـالم','اتخطى للم');
+    });
+  }
+  fixCookArrows();
+  if(window.MutationObserver){
+    new MutationObserver(function(){fixCookArrows();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir','class']});
+    if(document.body) new MutationObserver(function(){fixCookArrows();}).observe(document.body,{childList:true,subtree:false});
+  }
+  window.addEventListener('wt:language-changed',function(){setTimeout(fixCookArrows,60);});
+})();

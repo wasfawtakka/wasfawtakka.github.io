@@ -33,7 +33,7 @@
   "مشاركة واتساب":"Share on WhatsApp","طباعة الوصفة":"Print recipe","تابع وصفة وتكة على كل المنصات":"Follow Wasfa w Takka on all platforms",
   "احفظ الوصفة ♡":"Save recipe ♡","محفوظة في مفضلتي ♥":"Saved to favorites ♥",
   "وضع الطبخ":"Cooking mode","اخرج من وضع الطبخ":"Exit cooking mode","⬇️ انزل للمقادير على طول":"⬇️ Jump to ingredients","⬇️ انزل لقائمة الوصفات":"⬇️ Jump to recipe list","انزل للمقادير":"Jump to ingredients","انزل لقائمة الوصفات":"Jump to recipe list","افتح الوصفة":"Open recipe",
-  "اتخطى للمقادير ↓":"Skip to ingredients ↓","اتخطى لـالمكونات ↓":"Skip to ingredients ↓",
+  "اتخطى للمقادير ↓":"Skip to ingredients ↓","اتخطى لـالمكونات ↓":"Skip to ingredients ↓","اتخطى للمكونات ↓":"Skip to ingredients ↓",
   "→ الخطوة اللي قبلها":"→ Previous step","الخطوة اللي بعدها ←":"Next step ←",
   "شاهد أحدث وصفة واشترك في يوتيوب":"Watch the latest recipe and subscribe on YouTube","اشترك في يوتيوب":"Subscribe on YouTube",
   "شاهد أحدث وصفة":"Watch the latest recipe","اشترك في يوتيوب":"Subscribe on YouTube",
