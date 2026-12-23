@@ -1877,11 +1877,11 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     if(n>=3&&n<=10)return n+" وصفات";
     return n+" وصفة";
   }
-  /* counts inside filter pills: video cards + matching written recipes */
+  function slugOf(c){var a=c.querySelector('a[href*="recipes/"][href$=".html"]');if(a){var m=a.getAttribute("href").match(/recipes\/([^\/]+)\.html/);if(m)return m[1];}var h=c.querySelector("h3");return normalize(h?h.textContent:"");}
+  function uniqueCount(list){var seen={},n=0;list.forEach(function(c){var k=slugOf(c);if(k&&seen[k])return;seen[k]=1;n++;});return n;}
   document.querySelectorAll("[data-count]").forEach(function(el){
     var k=el.getAttribute("data-count");
-    var n=cards.filter(function(c){return matches(c,k);}).length+written.filter(function(c){return matches(c,k);}).length;
-    el.textContent=String(n);
+    el.textContent=String(uniqueCount(cards.concat(written).filter(function(c){return matches(c,k);})));
   });
 
   var writtenSection=document.getElementById("written-recipes");
@@ -1891,9 +1891,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     function okSearch(c){return !q||q.split(" ").every(function(w){return c._hay.indexOf(w)>-1||(SYN[w]&&c._hay.indexOf(SYN[w])>-1);});}
     document.querySelectorAll("[data-count]").forEach(function(el){
       var key=el.getAttribute("data-count");
-      var n=cards.filter(function(c){return matches(c,key)&&okSearch(c);}).length+
-        written.filter(function(c){return matches(c,key)&&okSearch(c);}).length;
-      el.textContent=String(n);
+      el.textContent=String(uniqueCount(cards.concat(written).filter(function(c){return matches(c,key)&&okSearch(c);})));
     });
     /* Rank search results: recipe titles before ingredient-only matches. */
     var grid=document.getElementById("grid");
@@ -1920,10 +1918,11 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
       c.hidden=!show;
       if(show){visible++;c.classList.add("in");}
     });
+    var shownSlugs={};cards.forEach(function(c){if(!c.hidden)shownSlugs[slugOf(c)]=1;});
     written.forEach(function(c){
       var show=matches(c,activeFilter)&&okSearch(c);
       c.hidden=!show;
-      if(show){writtenVisible++;if(q||activeFilter!=="all")visible++;}
+      if(show){writtenVisible++;if((q||activeFilter!=="all")&&!shownSlugs[slugOf(c)]){visible++;shownSlugs[slugOf(c)]=1;}}
     });
     if(writtenSection)writtenSection.hidden=(writtenVisible===0);
     searchBox.classList.toggle("has-text",input.value.length>0);
@@ -1931,7 +1930,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     if(!q&&activeFilter==="all"){
       countEl.innerHTML="بنعرض <strong>"+recipeWord(cards.length)+" بطاقة فيديو</strong> من المنشور والمجدول واللي جاي قريباً، و<strong>"+recipeWord(written.length)+" بطاقات مكتوبة مختارة</strong> تحت، والفهرس الكامل 40 وصفة";
     }else if(visible>0){
-      countEl.innerHTML="لقينا <strong>"+recipeWord(visible)+"</strong>"+(q?" مطابقة لبحثك":"")+(activeFilter!=="all"?" في التصنيف ده":"");
+      countEl.innerHTML="لقينا <strong>"+recipeWord(visible)+"</strong>"+(q?" مطابقة لبحثك":"")+(activeFilter!=="all"?" في التصنيف ده":"")+" — "+cards.filter(function(c){return !c.hidden;}).length+" بطاقة فيديو فوق و"+writtenVisible+" بطاقة مكتوبة تحت";
     }else{
       countEl.textContent="ما لقيناش وصفات مطابقة — جرّب كلمة تانية أو امسح البحث.";
     }
@@ -2186,6 +2185,6 @@ document.addEventListener("click",function(e){
 })();
 </script>
 <script src="assets/takka-mobile-nav.js?v=20261222aj" defer></script>
-<script src="assets/takka-plus.js?v=20261223ai" defer></script>
+<script src="assets/takka-plus.js?v=20261223aj" defer></script>
 </body>
 </html>

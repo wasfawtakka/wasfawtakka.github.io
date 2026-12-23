@@ -75,7 +75,7 @@ footer p{margin:.35rem auto;max-width:36rem}
 <nav class="plat-nav" aria-label="تابع وصفة وتكة على كل المنصات"><a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">قناة تيليجرام</a>
     <a href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24" rel="noopener">قناة واتساب</a><a href="https://x.com/wasfawtakka" target="_top" rel="noopener"><bdi>X</bdi></a><a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener"><bdi>Pinterest</bdi></a></nav></main><footer><div class="brandline"><span>وصفة</span> <b>وتكة</b></div><p>صلوا على النبي ﷺ</p><p>للتواصل مع البراند، تابعنا عبر منصات «وصفة وتكة» الرسمية في الروابط اللي فوق، وانضم لقناة تيليجرام.</p><p>© 2026 وصفة وتكة — جميع الحقوق محفوظة.</p><p class="foot-links"><a href="about.html">من نحن</a> · <a href="contact.html">تواصل معنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="winter-soups.html">شوربات شتوية</a> · <a href="quick-dinner.html">عشاء سريع</a> · <a href="budget-recipes.html">وصفات اقتصادية</a></p>
 </footer>
-<script src="assets/takka-plus.js?v=20261223ai" defer></script>
+<script src="assets/takka-plus.js?v=20261223aj" defer></script>
 <script>
 var KEY="wasfa-shopping";
 function load(){
@@ -89,7 +89,7 @@ function load(){
    .replace(/^\s*من\s+/,"").replace(/[،,:؛]/g," ").replace(/\s+/g," ").trim();
  }
  try{var groups=JSON.parse(localStorage.getItem("wt-shop")||"[]");if(Array.isArray(groups))groups.forEach(function(g){if(!g||!Array.isArray(g.items))return;g.items.forEach(function(item){item=String(item||"").trim();if(!item)return;var key=ingredientKey(item),existing=flat.find(function(x){return x&&x.recipe===g.title&&ingredientKey(x.item||"")===key;});if(existing){if(existing.item!==item){existing.item=item;existing.done=false;}}else flat.push({recipe:String(g.title||"وصفة"),recipeKey:"",item:item,done:false});});});}catch(e){}
- flat=flat.filter(function(entry){var item=String(entry&&entry.item||"");return entry&&typeof entry==="object"&&item.indexOf("ملح")===-1&&item.indexOf("اختياري")===-1&&item.indexOf("حسب الرغبة")===-1;});
+ flat=flat.filter(function(entry){var item=String(entry&&entry.item||"");return entry&&typeof entry==="object"&&item.indexOf("اختياري")===-1&&item.indexOf("حسب الرغبة")===-1;});
  try{localStorage.setItem(KEY,JSON.stringify(flat));}catch(e){}
  return flat;
 }
@@ -100,11 +100,20 @@ function render(){
  if(!l.length){box.innerHTML="<p>القائمة فاضية. افتح أي وصفة واضغط «ضيف المقادير لقائمة مشترياتي».</p>";return;}
  var last="";
  l.forEach(function(it,i){
-  if(it.recipe!==last){var h=document.createElement("h3");h.textContent=it.recipe;box.appendChild(h);last=it.recipe;}
+  if(it.recipe!==last){var h=document.createElement("h3");h.textContent=(document.documentElement.lang==="en"&&window.WT_TRANSLATIONS&&window.WT_TRANSLATIONS[it.recipe])||it.recipe;box.appendChild(h);last=it.recipe;}
   var label=document.createElement("label");label.style.display="block";
+  var en=document.documentElement.lang==="en";
+  function tr(t){if(!en)return t;var d=window.WT_TRANSLATIONS||{};if(d[t])return d[t];
+   return t.replace(/جرام/g,"g").replace(/كيلو/g,"kg").replace(/ملليلتر/g,"ml").replace(/(^|\s)مل(?=\s|$)/g,"$1ml").replace(/لتر/g,"l")
+    .replace(/ثوم/g,"garlic").replace(/ملح/g,"salt").replace(/زيت/g,"oil").replace(/ليمون/g,"lemon")
+    .replace(/بقدونس/g,"parsley").replace(/كزبرة/g,"coriander").replace(/طماطم/g,"tomato").replace(/بصل/g,"onion")
+    .replace(/دجاج/g,"chicken").replace(/لحم/g,"meat").replace(/جبنة|جبن/g,"cheese").replace(/زبدة/g,"butter")
+    .replace(/سكر/g,"sugar").replace(/دقيق/g,"flour").replace(/حليب/g,"milk").replace(/بيض/g,"eggs")
+    .replace(/فلفل أسود/g,"black pepper").replace(/كمون/g,"cumin").replace(/بابريكا/g,"paprika");}
+  if(en){label.dir="ltr";label.style.textAlign="left";}
   var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!it.done;
   cb.onchange=function(){l[i].done=cb.checked;save(l);render();};
-  var sp=document.createElement("span");sp.textContent=" "+it.item;if(it.done)sp.style.textDecoration="line-through";
+  var sp=document.createElement("span");sp.textContent=" "+tr(it.item);sp.style.unicodeBidi="isolate";if(it.done)sp.style.textDecoration="line-through";
   label.appendChild(cb);label.appendChild(sp);box.appendChild(label);
  });
 }
