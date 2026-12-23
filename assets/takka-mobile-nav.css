@@ -684,3 +684,75 @@ section>p:has(>.btn):has(>.btn:only-child){grid-template-columns:minmax(0,1fr)!i
 }
 .tp-btns>a{grid-column:1/-1;min-height:44px!important}
 html:not([data-theme="dark"]) #shopBox summary{color:#7a4d08!important}
+
+/* عيوب جهاز: English أعرض/أطول نهاراً، وزر منيو/طباعة منفرد بنصف العرض.
+   الهيدر: زر الثيم وزر اللغة عمودان متساويان تماماً عرضاً وطولاً في
+   النهاري والليلي، فلا English أعرض من الليلي ولا أطول منه. */
+.wt-nav-actions{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:5px!important;flex:0 0 178px!important;width:178px!important;min-width:0!important;
+}
+.wt-nav-actions:has(>.wt-nav-lang:empty){grid-template-columns:minmax(0,1fr)!important}
+.wt-nav-lang{min-width:0!important}
+.wt-nav-actions #wasfa-translate{margin:0!important;width:100%!important;max-width:100%!important}
+.wt-theme-btn,#wasfa-translate .wt-globe{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  height:48px!important;min-height:48px!important;max-height:48px!important;
+  padding:0 6px!important;margin:0!important;box-sizing:border-box!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:.35rem!important;font-size:.92rem!important;line-height:1!important;white-space:nowrap!important;
+}
+.wt-theme-btn .wt-theme-icon{line-height:1!important}
+@media(min-width:761px){.wt-nav-actions{flex-basis:190px!important;width:190px!important}}
+@media(max-width:360px){.wt-nav-actions{flex-basis:170px!important;width:170px!important}}
+
+/* زر مخفي بـhidden كان يظهر في الشبكة لأن أبناء مجموعات الأزرار
+   display:flex!important: زر «وقف الصوت» كان يحجز خانة فيدفع زر
+   المنيو وحده لصف بنصف العرض. المخفي يختفي فعلاً. */
+.tools>[hidden],.wt-recipe-actions>[hidden],.recipe-actions>[hidden],
+.recipe-actions-x>[hidden],.actions>[hidden],.wt-print-share>[hidden],
+.tp-btns>[hidden],.btns>[hidden],.hero-cta>[hidden],.scale-bar>[hidden],
+.card-foot>[hidden],.search-chips>[hidden],.filters>[hidden],
+.related>[hidden],.sim>[hidden],.cook-nav>[hidden],.wt-languages>[hidden],
+button[hidden],a.btn[hidden]{display:none!important}
+
+/* زر منفرد في آخر صف على الجوال (طباعة بعد نسخ/مشاركة مثلاً) ياخد
+   العرض كله بدل ما يقف بنصف العرض وجنبه فراغ. */
+@media(max-width:760px){
+  .tools>:last-child:nth-child(odd),.wt-recipe-actions>:last-child:nth-child(odd),
+  .recipe-actions>:last-child:nth-child(odd),.recipe-actions-x>:last-child:nth-child(odd),
+  .actions>:last-child:nth-child(odd),.wt-print-share>:last-child:nth-child(odd),
+  .btns>:last-child:nth-child(odd),.hero-cta>:last-child:nth-child(odd),
+  .matazeez-actions-ar>:last-child:nth-child(odd),
+  .matazeez-actions-en>:last-child:nth-child(odd),
+  section>p:has(>.btn)>.btn:last-child:nth-child(odd){
+    grid-column:1/-1!important;
+  }
+  /* مجموعات أولها عنوان/شارة بعرض كامل: المنفرد هو آخر زوجي */
+  .card-foot:has(>.platform-tag)>:last-child:nth-child(2),
+  .sim:has(>h2)>:last-child:nth-child(even),
+  .related:has(>h2)>:last-child:nth-child(even),
+  .scale-bar:has(>span:first-child)>button:last-child:nth-child(even){
+    grid-column:1/-1!important;
+  }
+  .sim:not(:has(>h2))>:last-child:nth-child(odd),
+  .related:not(:has(>h2))>:last-child:nth-child(odd),
+  .card-foot:not(:has(>.platform-tag))>:last-child:nth-child(odd){
+    grid-column:1/-1!important;
+  }
+  /* شبكات ثلاثية: آخر زر وحيد في صفه ياخد العرض كله */
+  .filters>:last-child:nth-child(3n+1):not(:only-child),
+  .search-chips>:last-child:nth-child(3n+1):not(:only-child),
+  .cook-nav>:last-child:nth-child(3n+1):not(:only-child){
+    grid-column:1/-1!important;
+  }
+}
+@media(max-width:760px){
+  /* وصفات قديمة: زر لغة مخفي أول المجموعة، فالطباعة والمشاركة زوج
+     متساوٍ في صف واحد لا مشاركة بعرض كامل وطباعة منفردة بنصف العرض */
+  .actions:has(>#langToggle)>:last-child{grid-column:auto!important}
+  /* بطاقة فيها زر واحد وشارة منصة أخيرة: الزر بعرض كامل لا نصف */
+  .card-foot:has(>.platform-tag:last-child)>:first-child:nth-last-child(2){
+    grid-column:1/-1!important;
+  }
+}
