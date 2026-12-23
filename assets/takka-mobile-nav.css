@@ -462,3 +462,16 @@ body.wt-recipe-controls-fix .wt-navbar #wasfa-translate .wt-panel{
 .wt-theme-btn,#wasfa-translate .wt-globe{padding-inline:8px!important;white-space:nowrap!important}
 html{scroll-padding-top:84px}
 @media(max-width:420px){.wt-nav-brand{font-size:.95rem!important}.wt-theme-btn .wt-theme-label{display:inline!important}}
+
+/* Device3: light theme header/footer/dock (were dark/cream-on-cream) */
+html:not([data-theme="dark"]) .wt-navbar{background:rgba(255,248,234,.96)!important;border-bottom:1px solid #e3cfa3!important}
+html:not([data-theme="dark"]) .wt-nav-brand,html:not([data-theme="dark"]) .wt-nav-brand span{color:#2a1708!important}
+html:not([data-theme="dark"]) .wt-nav-brand b{color:#9a6206!important}
+html:not([data-theme="dark"]) .wt-nav-links a{color:#4a2c10!important}
+html:not([data-theme="dark"]) footer{background:#f7ecd4!important;color:#5a3d1c!important}
+html:not([data-theme="dark"]) footer a{color:#7a4d08!important}
+html:not([data-theme="dark"]) footer .brandline,html:not([data-theme="dark"]) footer .brand{color:#2a1708!important}
+html:not([data-theme="dark"]) footer .brandline b,html:not([data-theme="dark"]) footer .brand b{color:#9a6206!important}
+@media(max-width:760px){html:not([data-theme="dark"]) .wt-mobile-dock{background:rgba(255,248,234,.97)!important;border-color:#e3cfa3!important}
+html:not([data-theme="dark"]) .wt-mobile-dock a{color:#4a2c10!important}
+html:not([data-theme="dark"]) .wt-mobile-dock a[aria-current="page"]{background:rgba(232,184,75,.35);color:#7a4d08!important}}
