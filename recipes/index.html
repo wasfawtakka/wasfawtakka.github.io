@@ -288,10 +288,10 @@ nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}section.group nav a{dis
   ]
 }
 </script>
-  <link rel="stylesheet" href="../assets/takka-mobile-nav.css?v=20261223bf">
-  <script src="../assets/takka-mobile-nav.js?v=20261223bf" defer></script>
+  <link rel="stylesheet" href="../assets/takka-mobile-nav.css?v=20261223bg">
+  <script src="../assets/takka-mobile-nav.js?v=20261223bg" defer></script>
 <link rel="stylesheet" href="../assets/takka-plus.css?v=20261222ao">
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="../assets/takka-dict.js?v=20261223bf";document.head.appendChild(l);var s=document.createElement("script");s.src="../assets/takka-dict.js?v=20261223bf";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="../assets/takka-dict.js?v=20261223bg";document.head.appendChild(l);var s=document.createElement("script");s.src="../assets/takka-dict.js?v=20261223bg";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
 <body>
 <header class="wrap">
 <a class="brand" href="../">وصفة وتكة</a>
@@ -380,14 +380,14 @@ function apply(){
     var visible=0;
     items.forEach(function(li){
       var match=terms.every(function(w){return li._hay.indexOf(w)>-1||(SYN[w]&&li._hay.indexOf(SYN[w])>-1);});
-      li.hidden=!match;if(match)visible++;
+      li.hidden=!match;li.style.display=match?'':'none';if(match)visible++;
     });
     /* strongest title match first inside its group */
     if(q){items.slice().sort(function(a,b){
       function score(li){var t=li._title;return (t===q?100:0)+(t.indexOf(q)===0?70:0)+(t.indexOf(q)>-1?45:0)+terms.reduce(function(n,w){return n+((t.indexOf(w)>-1||(SYN[w]&&t.indexOf(SYN[w])>-1))?12:0);},0);}
       return score(b)-score(a)||items.indexOf(a)-items.indexOf(b);
     }).forEach(function(li){li.parentNode.appendChild(li);});}
-    group.hidden=visible===0;count+=visible;
+    group.hidden=visible===0;group.style.display=visible===0?'none':'';count+=visible;
   });
   empty.hidden=count!==0;
   clearBtn.hidden=!input.value;
@@ -399,7 +399,7 @@ clearBtn.addEventListener('click',function(){input.value='';apply();input.focus(
 apply();
 })();
 </script>
-<script src="../assets/takka-plus.js?v=20261223bf" defer></script>
+<script src="../assets/takka-plus.js?v=20261223bg" defer></script>
 <script>
 (function(){
   document.addEventListener("click",function(event){

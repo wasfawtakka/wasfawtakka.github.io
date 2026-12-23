@@ -30,6 +30,15 @@ panel.innerHTML='<h2>ريمكس التكة</h2><p>عدّل الوصفة على �
 +'<button type="button" id="tpMenu" class="tp-listen-extra">ضيف الوصفة دي للمنيو</button>'
 +'<a class="tp-listen-extra" href="../glossary.html" style="align-self:center;font-weight:800">مكون مش فاهمه؟ شوف معجم اللهجات</a></div>';
 ingSec.parentNode.insertBefore(panel,ingSec.nextSibling);panel.appendChild(panel.querySelector('#tpNote'));
+/* شريط استماع مستقل تماماً خارج حاوية الريمكس */
+var listenBar=document.createElement('section');listenBar.id='tpListenBar';listenBar.className='tp-listen-bar';listenBar.hidden=true;
+listenBar.setAttribute('aria-label','التحكم في الاستماع');
+listenBar.innerHTML='<p id="tpListenStatus" aria-live="polite"></p><div class="tp-listen-controls"></div>';
+panel.parentNode.insertBefore(listenBar,panel.nextSibling);
+var listenStatus=listenBar.querySelector('#tpListenStatus'),listenControls=listenBar.querySelector('.tp-listen-controls');
+['tpPrev','tpNext','tpPause','tpStop'].forEach(function(id){listenControls.appendChild(panel.querySelector('#'+id));});
+var listenClose=document.createElement('button');listenClose.type='button';listenClose.id='tpListenClose';listenClose.textContent='إغلاق';listenClose.hidden=true;listenControls.appendChild(listenClose);
+listenClose.addEventListener('click',function(){listenBar.hidden=true;listenClose.hidden=true;});
 var note=panel.querySelector('#tpNote');
 var stepOriginals=steps.map(function(li){return li.innerHTML;});
 function reset(){lis.forEach(function(li,i){var cb=li.querySelector('.ing-check');li.innerHTML=originals[i];if(cb)li.insertBefore(cb,li.firstChild);});steps.forEach(function(li,i){li.innerHTML=stepOriginals[i];li.style.outline='';});}
@@ -87,7 +96,7 @@ function remix(kind){
 }
 panel.querySelectorAll('[data-remix]').forEach(function(b){b.addEventListener('click',function(){remix(b.dataset.remix);});});
 /* قراءة صوتية عربية */
-var speakBtn=panel.querySelector('#tpSpeak'),stopBtn=panel.querySelector('#tpStop'),nextBtn=panel.querySelector('#tpNext'),prevBtn=panel.querySelector('#tpPrev'),pauseBtn=panel.querySelector('#tpPause');
+var speakBtn=panel.querySelector('#tpSpeak'),stopBtn=listenBar.querySelector('#tpStop'),nextBtn=listenBar.querySelector('#tpNext'),prevBtn=listenBar.querySelector('#tpPrev'),pauseBtn=listenBar.querySelector('#tpPause');
 (function(){
   function enNow(){return (document.documentElement.lang||'').toLowerCase().indexOf('en')===0;}
   function setDisabled(off){
@@ -122,10 +131,11 @@ function paintVisualControls(){
   pauseBtn.setAttribute('aria-pressed',visualPaused?'true':'false');
 }
 function hideVisualControls(){[prevBtn,nextBtn,pauseBtn].forEach(function(b){if(b)b.hidden=true;});}
-function setListeningActive(mode){panel.classList.add('tp-listening');panel.classList.toggle('tp-visual-active',mode==='visual');panel.classList.toggle('tp-audio-active',mode==='audio');document.body.classList.add('tp-listening-open');}
+function setListeningActive(mode){listenBar.hidden=false;listenClose.hidden=true;panel.classList.add('tp-listening');panel.classList.toggle('tp-visual-active',mode==='visual');panel.classList.toggle('tp-audio-active',mode==='audio');document.body.classList.add('tp-listening-open');}
 function clearListeningActive(){panel.classList.remove('tp-listening','tp-visual-active','tp-audio-active');document.body.classList.remove('tp-listening-open');}
 function stopVisual(){if(visualTimer){clearTimeout(visualTimer);visualTimer=null;}steps.forEach(function(li){li.style.outline='';li.style.background='';});visualIdx=-1;visualShow=null;visualPaused=false;hideVisualControls();prevBtn.disabled=false;nextBtn.disabled=false;pauseBtn.setAttribute('aria-pressed','false');}
 function visualFallback(en,reason){
+  note.textContent=en?'Choose a remix or listen to the steps.':'اختار تعديل وهنظبط لك المقادير والخطوات.';
   stopVisual();visualEn=!!en;
   var visibleSteps=steps.filter(function(li){var st=window.getComputedStyle(li);return st.display!=='none'&&st.visibility!=='hidden'&&li.offsetParent!==null;});
   if(!visibleSteps.length){note.textContent=en?'No written steps to read on this page.':'مفيش خطوات مكتوبة تتقري في الصفحة دي.';return;}
@@ -136,7 +146,7 @@ function visualFallback(en,reason){
     var words=visibleSteps[k].textContent.trim().split(/\s+/).length;
     visualTimer=setTimeout(function(){
       if(k+1<visibleSteps.length)show(k+1);
-      else{stopVisual();clearListeningActive();stopBtn.hidden=true;speakBtn.hidden=false;note.textContent=en?'Visual steps finished.':'خلصت الخطوات البصرية.';}
+      else{stopVisual();clearListeningActive();stopBtn.hidden=true;speakBtn.hidden=false;listenStatus.textContent=en?'Listening finished.':'تم إنهاء الاستماع.';listenClose.textContent=en?'Close':'إغلاق';listenClose.hidden=false;}
     },Math.max(3500,Math.min(12000,words*450)));
   }
   function show(k){
@@ -144,7 +154,7 @@ function visualFallback(en,reason){
     visibleSteps.forEach(function(li,x){li.style.outline=x===visualIdx?'3px solid #c9a227':'';li.style.background=x===visualIdx?'rgba(240,200,80,.22)':'';});
     visibleSteps[visualIdx].scrollIntoView({behavior:'smooth',block:'center'});
     paintVisualControls();
-    note.textContent=(en?'Audio is not available in this browser, so here is a visual step-by-step alternative. Step ':'الصوت مش متاح في المتصفح ده، فده بديل بصري خطوة بخطوة. الخطوة ')+(visualIdx+1)+(en?' of ':' من ')+visibleSteps.length+(en?'. Use Previous, Next, Pause/Resume, or Stop.':'. استخدم السابق أو التالي أو إيقاف مؤقت/استئناف أو إيقاف.');
+    listenStatus.textContent=(en?'Audio is not available in this browser, so here is a visual step-by-step alternative. Step ':'الصوت مش متاح في المتصفح ده، فده بديل بصري خطوة بخطوة. الخطوة ')+(visualIdx+1)+(en?' of ':' من ')+visibleSteps.length+(en?'. Use Previous, Next, Pause/Resume, or Stop.':'. استخدم السابق أو التالي أو إيقاف مؤقت/استئناف أو إيقاف.');
     schedule(visualIdx);
   }
   visualShow=show;
@@ -171,11 +181,11 @@ speakBtn.addEventListener('click',function(){
       u.lang=en?'en-US':'ar-SA';u.rate=0.95;u.voice=voice;
       u.onstart=function(){started=true;};
       u.onerror=function(){if(!failed){failed=true;speechSynthesis.cancel();visualFallback(en);}};
-      if(idx===texts.length-1)u.onend=function(){if(!failed){clearListeningActive();stopBtn.hidden=true;speakBtn.hidden=false;note.textContent=en?'Finished reading the steps.':'خلصنا قراءة الخطوات.';}};
+      if(idx===texts.length-1)u.onend=function(){if(!failed){clearListeningActive();stopBtn.hidden=true;speakBtn.hidden=false;listenBar.hidden=false;listenStatus.textContent=en?'Listening finished.':'تم إنهاء الاستماع.';listenClose.textContent=en?'Close':'إغلاق';listenClose.hidden=false;}};
       speechSynthesis.speak(u);
     });
     speakBtn.hidden=true;stopBtn.hidden=false;hideVisualControls();setListeningActive('audio');stopBtn.textContent=en?'Stop':'إيقاف';
-    note.textContent=en?'Reading the steps aloud; voice quality depends on your device.':'بنقرأ الخطوات، وجودة الصوت بتختلف حسب جهازك.';
+    listenStatus.textContent=en?'Reading the steps aloud; voice quality depends on your device.':'بنقرأ الخطوات، وجودة الصوت بتختلف حسب جهازك.';
     setTimeout(function(){
       if(!started&&!failed&&!speechSynthesis.speaking){failed=true;speechSynthesis.cancel();visualFallback(en);}
     },1800);
@@ -189,7 +199,7 @@ speakBtn.addEventListener('click',function(){
   }
   attempt();
 });
-stopBtn.addEventListener('click',function(){var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;if(window.speechSynthesis&&speechSynthesis.cancel)speechSynthesis.cancel();stopVisual();clearListeningActive();stopBtn.hidden=true;speakBtn.hidden=false;note.textContent=en?'Stopped. Choose a remix or listen to the steps again.':'وقفنا. اختار تعديل أو اسمع الخطوات من جديد.';});
+stopBtn.addEventListener('click',function(){var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;if(window.speechSynthesis&&speechSynthesis.cancel)speechSynthesis.cancel();stopVisual();clearListeningActive();stopBtn.hidden=true;speakBtn.hidden=false;listenBar.hidden=false;listenStatus.textContent=en?'Listening stopped.':'تم إيقاف الاستماع.';listenClose.textContent=en?'Close':'إغلاق';listenClose.hidden=false;});
 /* منيو */
 var menuBtn=panel.querySelector('#tpMenu');
 function getMenu(){try{return JSON.parse(localStorage.getItem('wt-menu')||'[]');}catch(e){return[];}}
@@ -1420,6 +1430,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
  }
  function platforms(){
   var f=document.querySelector('footer');if(!f)return;cleanFooterSeparators(f);
+  document.querySelectorAll('.plat-nav').forEach(function(nav){if(!f.contains(nav))f.insertBefore(nav,f.firstChild);});
   /* بقايا فوتر: روابط منصات مكررة (5) داخل الفوتر بعد شبكة المنصات التسع فوقه؛ تتشال ويبقى الفوتر للروابط الداخلية بس */
   function cleanFooterDupes(){
    if(!document.querySelector('.plat-nav'))return;
@@ -1442,7 +1453,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   var nav=document.createElement('nav');nav.className='plat-nav wt-platforms-injected';
   nav.setAttribute('aria-label','تابع وصفة وتكة على كل المنصات');
   nav.innerHTML='<a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">قناة تيليجرام</a><a href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24" rel="noopener">قناة واتساب</a><a href="https://x.com/wasfawtakka" target="_top" rel="noopener"><bdi>X</bdi></a><a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener"><bdi>Pinterest</bdi></a>';
-  f.parentNode.insertBefore(nav,f);cleanFooterDupes();cleanFooterSeparators(f);
+  f.insertBefore(nav,f.firstChild);cleanFooterDupes();cleanFooterSeparators(f);
  }
  function imageFallback(){document.querySelectorAll('picture img').forEach(function(img){img.addEventListener('error',function(){var pic=img.closest('picture');if(pic)pic.querySelectorAll('source').forEach(function(x){x.remove();});if(img.dataset.fallback!==img.src){img.dataset.fallback=img.src;img.src=img.src.replace(/\.webp(\?.*)?$/,'.jpg$1');}});if(img.complete&&img.naturalWidth===0)img.dispatchEvent(new Event('error'));});}
  function run(){platforms();imageFallback();}

@@ -1043,3 +1043,16 @@ footer .wt-footer-links-clean a,footer .foot-links a{
   display:inline-flex!important;align-items:center!important;min-height:44px!important;
 }
 @media print{.takka-plus.tp-listening .tp-listen-btns,.takka-plus.tp-listening #tpNote{display:none!important}}
+
+/* شريط استماع مستقل خارج الريمكس — ثابت مرئي */
+#tpListenBar{position:fixed!important;z-index:10050!important;inset-inline:12px!important;bottom:calc(5.35rem + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-width:560px!important;margin-inline:auto!important;padding:10px!important;border:1px solid #c9a227!important;border-radius:18px!important;background:rgba(255,248,234,.98)!important;color:#4a2c10!important;box-shadow:0 14px 38px rgba(42,23,8,.32)!important;box-sizing:border-box!important}
+#tpListenBar[hidden]{display:none!important}
+html[data-theme="dark"] #tpListenBar{background:rgba(33,22,9,.98)!important;color:#ffe7a6!important}
+#tpListenStatus{margin:0 0 8px!important;line-height:1.6!important;font-weight:700!important}
+.tp-listen-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.tp-listen-controls button{min-height:52px!important}
+.tp-listen-controls button[hidden]{display:none!important}
+.tp-listen-controls button:disabled{opacity:.42!important;filter:grayscale(.75)!important;cursor:not-allowed!important;border-style:dashed!important;box-shadow:none!important}
+.tp-listen-controls button:not(:disabled){opacity:1!important;cursor:pointer!important}
+footer .plat-nav{margin:0 auto 14px!important}
+@media print{#tpListenBar{display:none!important}}
