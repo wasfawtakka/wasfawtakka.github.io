@@ -784,7 +784,7 @@ menuBtn.addEventListener('click',function(){
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){enhance();});
  else{enhance();}
- /* No document-wide observer needed: init() creates and marks the language wrapper; DOMContentLoaded handles any pre-existing wrapper. *//* Preview layout fixes: subscribe label, floating buttons, recipe of the day */(function(){var st=document.createElement('style');st.id='wt-preview-layout-fixes';st.textContent='.mobile-bar .mb-sub{box-sizing:border-box!important;min-width:0!important;flex:1.3 1 0!important;padding-inline:.65rem!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.3!important;text-align:center!important;align-items:center!important;justify-content:center!important}.mobile-bar .mb-watch{box-sizing:border-box!important;min-width:0!important;flex:1.4 1 0!important;padding-inline:.65rem!important;white-space:normal!important;line-height:1.3!important;text-align:center!important}.wt-dock a,.wt-dock button{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;padding-inline:.55rem!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.3!important;text-align:center!important}.wt-recipe-of-day{box-sizing:border-box!important;padding-inline:1.5rem!important}.wt-recipe-of-day>*{box-sizing:border-box!important;max-width:100%!important}@media(max-width:760px){.wt-recipe-of-day{padding-inline:1.5rem!important}.wt-install-btn{position:relative!important;z-index:1!important;max-width:calc(100vw - 7rem)!important;white-space:normal!important;line-height:1.35!important}}';document.head.appendChild(st);})();
+ /* No document-wide observer needed: init() creates and marks the language wrapper; DOMContentLoaded handles any pre-existing wrapper. *//* Preview layout fixes: subscribe label, floating buttons, recipe of the day */(function(){var st=document.createElement('style');st.id='wt-preview-layout-fixes';st.textContent='.mobile-bar .mb-sub{box-sizing:border-box!important;min-width:0!important;flex:1.3 1 0!important;padding-inline:.65rem!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.3!important;text-align:center!important;align-items:center!important;justify-content:center!important}.mobile-bar .mb-watch{box-sizing:border-box!important;min-width:0!important;flex:1.4 1 0!important;padding-inline:.65rem!important;white-space:normal!important;line-height:1.3!important;text-align:center!important}.wt-dock a,.wt-dock button{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;padding-inline:.55rem!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.3!important;text-align:center!important}.wt-recipe-of-day{box-sizing:border-box!important;padding-inline:1.5rem!important}html[lang=en] th,html[lang=en] td{text-align:left!important}html[lang=en] input[type=number]{direction:ltr!important;font-variant-numeric:lining-nums!important}@media(max-width:760px){.mobile-bar{bottom:calc(4.7rem + env(safe-area-inset-bottom,0px))!important}body{padding-bottom:calc(9.5rem + env(safe-area-inset-bottom,0px))!important}}.wt-recipe-of-day>*{box-sizing:border-box!important;max-width:100%!important}@media(max-width:760px){.wt-recipe-of-day{padding-inline:1.5rem!important}.wt-install-btn{position:relative!important;z-index:1!important;max-width:calc(100vw - 7rem)!important;white-space:normal!important;line-height:1.35!important}}';document.head.appendChild(st);})();
 })();
 
 
@@ -823,7 +823,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261223am"):"assets/takka-dict.js?v=20261223am";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261223an"):"assets/takka-dict.js?v=20261223an";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -1059,13 +1059,13 @@ menuBtn.addEventListener('click',function(){
  function translateTree(root,toEnglish){
   if(root.nodeType===3){translateTextNode(root,toEnglish);return;}
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
-  while(walker.nextNode()){var n=walker.currentNode,p=n.parentElement;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|OPTION)$/i.test(p.tagName)||p.closest("[translate='no'],#wasfa-translate"))continue;nodes.push(n);}
+  while(walker.nextNode()){var n=walker.currentNode,p=n.parentElement;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/i.test(p.tagName)||p.closest("[translate='no'],#wasfa-translate"))continue;nodes.push(n);}
   nodes.forEach(function(n){translateTextNode(n,toEnglish);});translateAttributes(root,toEnglish);
  }
  var languageJob=0;
  function translateTreeChunked(root,toEnglish,job,done){
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
-  while(walker.nextNode()){var n=walker.currentNode,par=n.parentElement;if(!par||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|OPTION)$/i.test(par.tagName)||par.closest("[translate='no'],#wasfa-translate"))continue;nodes.push(n);}
+  while(walker.nextNode()){var n=walker.currentNode,par=n.parentElement;if(!par||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/i.test(par.tagName)||par.closest("[translate='no'],#wasfa-translate"))continue;nodes.push(n);}
   var i=0;
   (function slice(){
    if(job!==languageJob)return;
