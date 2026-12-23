@@ -397,7 +397,7 @@
   "تصفح مكتبة وصفة وتكة":"Browse the Wasfa w Takka library","وصفات بالمقادير":"Recipes with ingredients","مقادير وخطوات بالتفصيل":"Detailed ingredients and steps",
   "جهّز طلباتك قبل الطبخ":"Prepare your shopping before cooking","المنيو الأسبوعي":"Weekly menu","رتّب أكلك على مدار الأسبوع":"Plan your meals for the week",
   "أكمل من حيث وقفت ⏪":"Continue where you left off ⏪","آخر وصفات شفتها على جهازك، ارجع لها على طول.":"The last recipes you viewed on this device, ready to reopen.",
-  "من مطبخنا لبيتك":"From our kitchen to your home","جديدنا واللي جاي":"Our latest and what's coming",
+  "من مطبخنا لبيتك":"From our kitchen to your home","وصفات نزلت ووصفات جاية":"Out now, and more on the way",
   "المنشور الأحدث أولاً، وبعده القادم الأقرب في معاده بتوقيت السعودية. دوّر على أكلة بالاسم أو بالمكون، أو صفّي حسب المطبخ، ودوس على أي بطاقة عشان تشاهد الفيديو مباشرة، واللي عليه شارة «قريباً» جاي في معاده.":"The newest published recipe first, then the next one at its Saudi Arabia time. Search by dish name or ingredient, filter by cuisine, and tap any card to watch the video. Cards marked “Coming soon” will be available at their scheduled time.",
   "الكل":"All","سعودي":"Saudi","مغربي":"Moroccan","شامي":"Levantine","مصري":"Egyptian","هندي":"Indian","عالمي":"International","حلويات":"Desserts",
   "بنعرض":"Showing","26 وصفة بطاقة فيديو":"26 video cards","من المنشور والمجدول واللي جاي قريباً، و":"from published, scheduled and upcoming recipes, plus","6 وصفات بطاقات مكتوبة مختارة":"6 selected written cards","تحت، والفهرس الكامل 33 وصفة":"below, and the full index has 33 recipes",
