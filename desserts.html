@@ -69,9 +69,9 @@ footer p{margin:.35rem auto;max-width:36rem}
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
 <link rel="stylesheet" href="assets/takka-plus.css?v=20261222ao">
-<link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223as">
-<script src="assets/takka-mobile-nav.js?v=20261222aj" defer></script>
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223as";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223as";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
+<link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223au">
+<script src="assets/takka-mobile-nav.js?v=20261223au" defer></script>
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223at";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223at";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
 <body>
 <header><div class="top"><a class="brand" href="index.html">وصفة <b>وتكة</b></a><a href="index.html">← كل الوصفات</a></div></header>
 <main>
@@ -128,7 +128,7 @@ document.querySelectorAll("[data-publish]").forEach(function(el){
   var card=el.closest?el.closest(".card,article"):null;
   if(now>=t){
     if(el.classList.contains("status")||el.classList.contains("badge")){
-      el.textContent="نزلت · شاهدها دلوقتي";el.classList.add("live");
+      el.textContent=document.documentElement.lang==="en"?"Out now · Watch it":"نزلت · شاهدها دلوقتي";el.classList.add("live");
     }
     if(card){
       card.classList.remove("soon");
@@ -173,6 +173,6 @@ document.addEventListener("click",function(e){
 });
 })();
 </script>
-<script src="assets/takka-plus.js?v=20261223as" defer></script>
+<script src="assets/takka-plus.js?v=20261223at" defer></script>
 </body>
 </html>

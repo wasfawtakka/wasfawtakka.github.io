@@ -475,3 +475,96 @@ html:not([data-theme="dark"]) footer .brandline b,html:not([data-theme="dark"]) 
 @media(max-width:760px){html:not([data-theme="dark"]) .wt-mobile-dock{background:rgba(255,248,234,.97)!important;border-color:#e3cfa3!important}
 html:not([data-theme="dark"]) .wt-mobile-dock a{color:#4a2c10!important}
 html:not([data-theme="dark"]) .wt-mobile-dock a[aria-current="page"]{background:rgba(232,184,75,.35);color:#7a4d08!important}}
+
+/* Device4: light contrast (theme/lang buttons, footer), balanced platforms, wide menu buttons */
+html:not([data-theme="dark"]) .wt-theme-btn,html:not([data-theme="dark"]) #wasfa-translate .wt-globe{background:#fff3d6!important;color:#6b3d05!important;border:1px solid #b97f16!important}
+html:not([data-theme="dark"]) .wt-theme-btn:hover,html:not([data-theme="dark"]) #wasfa-translate .wt-globe:hover{background:#ffe6ae!important;color:#4a2c10!important}
+html:not([data-theme="dark"]) footer p,html:not([data-theme="dark"]) footer .contact-note,html:not([data-theme="dark"]) footer .copyright,html:not([data-theme="dark"]) footer .handles,html:not([data-theme="dark"]) footer .latin{color:#5a3d1c!important}
+html:not([data-theme="dark"]) footer a{color:#7a4d08!important}
+html:not([data-theme="dark"]) .plat-nav a{background:#fffdf8!important;color:#6b3d05!important;border:1px solid #d9b96a!important}
+.plat-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;justify-content:center;max-width:760px;margin-inline:auto!important}
+.plat-nav a{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 6px!important;border-radius:12px;overflow-wrap:anywhere;box-sizing:border-box}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px;max-width:900px;margin-inline:auto}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.35rem}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btns .btn{flex:1 1 150px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
+#shopList .shop-row{display:flex;align-items:center;gap:.6rem}
+#shopList .shop-row label{flex:1;min-width:0}
+#shopList .shop-del{flex:0 0 auto;min-height:44px!important;min-width:64px}
+@media(max-width:560px){.plat-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.6rem!important}.plat-card{padding:.9rem .35rem!important}.plat-card .pic{width:2.6rem!important;height:2.6rem!important}.plat-card h3{font-size:.95rem!important}.plat-card .handle{font-size:.72rem!important;overflow-wrap:anywhere}.plat-card .go{font-size:.78rem!important}}
+
+/* Cards unified (Mohamed 23 Dec): every card in a row has the same width
+   and the same height, in sequence, however many/few words it holds.
+   auto-fill (not auto-fit) keeps last-row cards the same width instead of
+   stretching them; grid stretch + height:100% + flex body with the footer
+   pinned to the bottom keeps heights equal per row without clipping text. */
+.grid,.card-grid,.groups-grid,.plat-grid,.wt-quick-grid,.recent-grid,.sim,
+.g-meanings,.tips,.features,.written-grid,#fridge-chips,#fridge-results{
+  display:grid!important;align-items:stretch!important;
+}
+.grid:not(#grid):not(:has(>.metric)){grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))!important}
+#grid{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))!important}
+.card-grid{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))!important}
+.groups-grid{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))!important}
+.sim{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))!important}
+.g-meanings{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))!important}
+.recent-grid{grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr))!important}
+#fridge-chips{grid-template-columns:repeat(auto-fill,minmax(min(96px,100%),1fr))!important}
+#fridge-results{grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr))!important}
+/* Written recipes were CSS columns (masonry): unequal heights and the
+   sequence ran down each column. A real grid keeps row order. */
+.written-grid{display:grid!important;columns:auto!important;grid-template-columns:minmax(0,1fr)!important;gap:1.3rem!important}
+@media(min-width:900px){.written-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.written-grid .recipe-card{margin-bottom:0!important}
+/* Recipe info boxes (serves/prep/cook): always one row of three equals. */
+.grid:has(>.metric){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+.metric{height:100%;box-sizing:border-box;overflow-wrap:anywhere}
+@media(max-width:560px){.grid:has(>.metric) .metric{padding:10px 8px!important;font-size:.92rem}}
+/* Recipes index list cards: same width in the last row too. */
+section.group ul{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))!important;align-items:stretch!important}
+section.group li{height:100%}
+section.group li a{height:100%;box-sizing:border-box}
+/* The cards themselves */
+.card,.recipe-card,.group-card,.plat-card,.wt-quick-card,.recent-card,
+.feature,.tip,.g-unit,.fridge-chip,.fridge-result{
+  height:100%;box-sizing:border-box;min-width:0;
+}
+.card,.group-card,.plat-card,.recent-card,.tip,.g-unit{
+  display:flex;flex-direction:column;
+}
+.card .body,.card-body{flex:1;display:flex;flex-direction:column;min-width:0}
+.card .body .btns,.card-foot{margin-top:auto;padding-top:.9rem}
+.plat-card .go{margin-top:auto;padding-top:.9rem}
+.group-card .group-count{margin-top:auto;padding-top:.35rem}
+.recent-card span{flex:1}
+.sim a{display:flex;align-items:center;height:100%;box-sizing:border-box;min-height:56px;overflow-wrap:anywhere;border-radius:14px!important}
+.wt-quick-copy{flex:1;min-width:0}
+.feature>div{min-width:0}
+/* Uniform card images: same ratio, never stretched or cropped unevenly */
+.card img,.card .thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.recent-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+/* Titles/descriptions wrap inside the card, never push it wider */
+.card h3,.card-body h3,.recipe-card h3,.group-card,.plat-card h3,.tip,.feature{
+  overflow-wrap:anywhere;
+}
+@media(max-width:899px){.written-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:560px){
+  /* keep the 3-across platform cards and 2-across groups equal on phones */
+  .plat-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .groups-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .g-meanings{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:380px){
+  .groups-grid{grid-template-columns:minmax(0,1fr)!important}
+  .g-meanings{grid-template-columns:minmax(0,1fr)!important}
+}
+@media print{
+  .written-grid{display:block!important}
+  .card,.recipe-card{height:auto!important}
+}
+
+/* audit dec23: touch targets >=44 */
+.wt-nav-brand{min-height:44px;display:inline-flex;align-items:center}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+.similar a,.similar-links a{min-height:44px}
+a[href*="glossary"]{min-height:44px;display:inline-flex;align-items:center}
