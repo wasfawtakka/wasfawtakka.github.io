@@ -207,7 +207,7 @@ function paintMenu(){menuBtn.textContent=getMenu().indexOf(slug)>-1?'في الم
 paintMenu();
 menuBtn.addEventListener('click',function(){
   var m=getMenu();
-  if(m.indexOf(slug)>-1){location.href='../menu.html?menu='+m.join(',');return;}
+  if(m.indexOf(slug)>-1){location.href='../menu.html?menu='+m.join(',')+'&lang='+(document.documentElement.lang==='en'?'en':'ar');return;}
   m.push(slug);localStorage.setItem('wt-menu',JSON.stringify(m));paintMenu();
   note.textContent='اتضافت للمنيو. افتح صفحة المنيو وشاركه برابط واحد على واتساب.';
 });
@@ -1697,7 +1697,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
  var lang=new URLSearchParams(location.search).get("lang")||(document.documentElement.lang==="en"?"en":"");
  if(lang!=="en"&&lang!=="ar")return;
  function fix(){document.querySelectorAll('a[href]').forEach(function(a){
-   var href=a.getAttribute("href");if(!href||/^(https?:|mailto:|tel:|whatsapp:|#)/i.test(href))return;
+   var href=a.getAttribute("href");if(!href||a.hasAttribute("download")||/^(https?:|mailto:|tel:|whatsapp:|data:|blob:|#)/i.test(href))return;
    if(href.indexOf("lang=")>-1)return;
    a.setAttribute("href",href+(href.indexOf("?")===-1?"?":"&")+"lang="+lang);
  });}
