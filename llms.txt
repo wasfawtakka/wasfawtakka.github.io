@@ -89,3 +89,17 @@
 - [براونيز الشوكولاتة بالجوز](https://wasfawtakka.github.io/recipes/brownies.html)
 - [تشورو إسباني بصوص شوكولاتة سميك](https://wasfawtakka.github.io/recipes/churros.html)
 - [بانا كوتا المانجو بالأجار أجار](https://wasfawtakka.github.io/recipes/mango-panna-cotta.html)
+
+## المشروبات
+
+- [المشروبات](https://wasfawtakka.github.io/drinks.html)
+- [التمر الهندي البارد](https://wasfawtakka.github.io/recipes/tamarind.html)
+- [الكركديه البارد](https://wasfawtakka.github.io/recipes/hibiscus.html)
+- [الجلاب الشامي](https://wasfawtakka.github.io/recipes/jallab.html)
+- [الليمون بالنعناع المجروش](https://wasfawtakka.github.io/recipes/lemon-mint.html)
+- [لاسي المانجو](https://wasfawtakka.github.io/recipes/mango-lassi.html)
+- [موهيتو الفراولة بلا كحول](https://wasfawtakka.github.io/recipes/strawberry-mojito.html)
+- [القهوة العربية بالهيل](https://wasfawtakka.github.io/recipes/arabic-coffee.html)
+- [الشاي المغربي بالنعناع](https://wasfawtakka.github.io/recipes/moroccan-tea.html)
+- [السحلب](https://wasfawtakka.github.io/recipes/sahlab.html)
+- [الشوكولاتة الساخنة بالبهارات](https://wasfawtakka.github.io/recipes/hot-chocolate.html)
