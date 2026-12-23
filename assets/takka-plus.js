@@ -1157,13 +1157,13 @@ menuBtn.addEventListener('click',function(){
    if(!english){out=out.replace(/\bAverage\s*:/g,"المتوسط:").replace(/\bvotes\b/g,"تقييمات").replace(/Powered by/g,"مدعوم من").replace(/How would you rate us\?/g,"كيف تقيّمنا؟").replace(/Thank you for your feedback!/g,"شكراً لملاحظاتك!");}
    else{out=out.replace(/المتوسط\s*:/g,"Average:").replace(/تقييمات/g,"votes").replace(/مدعوم من/g,"Powered by").replace(/كيف تقيّمنا؟/g,"How would you rate us?").replace(/شكراً لملاحظاتك!/g,"Thank you for your feedback!");}
    out=out.replace(/^\s*\.\.\.\s*$/g,english?'No ratings yet — be the first to rate':'لسه مفيش تقييمات — كن أول من يقيّم').replace(/(المتوسط|Average)?\s*:?\s*0\.0\s*(\(\s*0\s*(تقييمات|votes)\))?/g,english?"No ratings yet — be the first to rate":"لسه مفيش تقييمات — كن أول من يقيّم");
-   out=out.replace(/\b1 votes\b/g,'1 vote').replace(/\(\s*1\s*vote\s*\)/g,'(1 vote)')
+   out=out.replace(/\b1\s*votes\b/g,'1 vote').replace(/\b1vote\b/g,'1 vote').replace(/\(\s*1\s*vote\s*\)/g,'(1 vote)')
           .replace(/1\s*تقييمات/g,'تقييم واحد').replace(/\(\s*تقييم واحد\s*\)/g,'(تقييم واحد)');
    if(node.nodeValue!==out)node.nodeValue=out;});
   // count and unit may be separate text nodes: "(1" + "votes)"
   for(var vi=0;vi<nodes.length;vi++){
    var prevText=vi>0?nodes[vi-1].nodeValue:'';
-   if(english&&/^\s*votes\b/.test(nodes[vi].nodeValue)&&/(^|[^\d])1\s*$/.test(prevText))nodes[vi].nodeValue=nodes[vi].nodeValue.replace(/^\s*votes\b/,'vote');
+   if(english&&/^\s*votes?\b/.test(nodes[vi].nodeValue)&&/(^|[^\d])1\s*$/.test(prevText)){nodes[vi-1].nodeValue=prevText.replace(/1\s*$/,'1 ');nodes[vi].nodeValue=nodes[vi].nodeValue.replace(/^\s*votes?\b/,'vote');}
    if(!english&&/^\s*تقييمات\b/.test(nodes[vi].nodeValue)&&/(^|[^\d])1\s*$/.test(prevText)){nodes[vi-1].nodeValue=prevText.replace(/1\s*$/,'');nodes[vi].nodeValue=nodes[vi].nodeValue.replace(/^\s*تقييمات\b/,'تقييم واحد');}
   }
  }
@@ -1337,7 +1337,7 @@ menuBtn.addEventListener('click',function(){
     document.querySelectorAll("a[href$='.html'],a[href*='.html?'],a[href*='.html#'],a[href$='/'],a[href*='/?']").forEach(function(a){
      var raw=a.getAttribute("href")||"";if(/^(?:https?:|mailto:|tel:|whatsapp:|#)/i.test(raw))return;
      if(!a.dataset.wtLanguageBase)a.dataset.wtLanguageBase=a.getAttribute("href");
-     try{var link=new URL(a.dataset.wtLanguageBase,location.href);if(english)link.searchParams.set("lang","en");else link.searchParams.delete("lang");a.setAttribute("href",link.pathname.replace(location.pathname.replace(/[^/]*$/,""),"")+link.search+link.hash);}catch(e){}
+     try{var link=new URL(a.dataset.wtLanguageBase,location.href);if(english)link.searchParams.set("lang","en");else link.searchParams.delete("lang");var dir=location.pathname.replace(/[^/]*$/,""),rel=link.pathname.indexOf(dir)===0?link.pathname.slice(dir.length):link.pathname;if(!rel)rel='./';a.setAttribute("href",rel+link.search+link.hash);}catch(e){}
     });
     var wa=document.getElementById("waShare");if(wa){var h1=document.querySelector("h1");var shareTitle=h1?h1.textContent.trim():document.title;wa.href="https://wa.me/?text="+encodeURIComponent(shareTitle+" — "+(english?"Wasfa w Takka":"وصفة وتكة")+"\n"+location.href);}
     if(languageObserver){languageObserver.takeRecords();languageObserver.observe(document.body,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["alt","aria-label","title","placeholder"]});}
@@ -1763,4 +1763,17 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   paint();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+})();
+
+/* Toast: copy ingredients confirmation */
+(function(){
+ var timer=null;
+ window.addEventListener('wt:ingredients-copied',function(){
+  var en=document.documentElement.lang==='en';
+  var t=document.getElementById('wtCopyToast');
+  if(!t){t=document.createElement('p');t.id='wtCopyToast';t.className='wt-toast';t.setAttribute('aria-live','polite');document.body.appendChild(t);}
+  t.textContent=en?'Ingredients copied ✓':'اتنسخت المقادير ✓';
+  t.hidden=false;
+  clearTimeout(timer);timer=setTimeout(function(){t.textContent='';t.hidden=true;},3000);
+ });
 })();

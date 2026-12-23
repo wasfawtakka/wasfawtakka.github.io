@@ -63,9 +63,9 @@ footer p{margin:.35rem auto;max-width:36rem}
 @media(max-width:760px){.btn:disabled{opacity:.38;filter:grayscale(1);cursor:not-allowed;box-shadow:none}}
 #shopList .shop-row{display:flex;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid rgba(232,184,75,.18)}#shopList .shop-row label{flex:1;min-width:0;display:flex;align-items:center;gap:.5rem}#shopList .shop-row span{overflow-wrap:anywhere}#shopList .shop-del{flex:0 0 auto;min-height:44px;padding:.3rem .9rem;border-radius:999px}
 </style>
-<link rel="stylesheet" href="assets/takka-plus.css?v=20261222ao">  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223bj">
-  <script src="assets/takka-mobile-nav.js?v=20261223bj" defer></script>
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{visibility:hidden}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223bj";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223bj";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head><body>
+<link rel="stylesheet" href="assets/takka-plus.css?v=20261222ao">  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223bk">
+  <script src="assets/takka-mobile-nav.js?v=20261223bk" defer></script>
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{visibility:hidden}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223bk";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223bk";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head><body>
 <header><div class="top"><a class="brand" href="./">وصفة <b>وتكة</b></a><a href="./">كل الوصفات ←</a></div></header>
 <main><h1>قائمة مشترياتي</h1><p class="meta">المقادير اللي ضفتها من صفحات الوصفات، علّم على اللي اشتريته.</p>
 <section><div id="shopList"></div>
@@ -76,7 +76,7 @@ footer p{margin:.35rem auto;max-width:36rem}
 <nav class="plat-nav" aria-label="تابع وصفة وتكة على كل المنصات"><a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">قناة تيليجرام</a>
     <a href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24" rel="noopener">قناة واتساب</a><a href="https://x.com/wasfawtakka" target="_top" rel="noopener"><bdi>X</bdi></a><a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener"><bdi>Pinterest</bdi></a></nav></main><footer><div class="brandline"><span>وصفة</span> <b>وتكة</b></div><p>صلوا على النبي ﷺ</p><p>للتواصل مع البراند، تابعنا عبر منصات «وصفة وتكة» الرسمية في الروابط اللي فوق، وانضم لقناة تيليجرام.</p><p>© 2026 وصفة وتكة — جميع الحقوق محفوظة.</p><p class="foot-links"><a href="about.html">من نحن</a> · <a href="contact.html">تواصل معنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="winter-soups.html">شوربات شتوية</a> · <a href="quick-dinner.html">عشاء سريع</a> · <a href="budget-recipes.html">وصفات اقتصادية</a></p>
 </footer>
-<script src="assets/takka-plus.js?v=20261223bj" defer></script>
+<script src="assets/takka-plus.js?v=20261223bk" defer></script>
 <script>
 var KEY="wasfa-shopping";
 function canonTitle(s){var t=String(s||"وصفة").trim().replace(/^طريقة عمل\s*/,"").replace(/^\d+(?:[.,]\d+)?\s*(?:جرام|كيلو(?:جرام)?|مل|لتر|g|kg|ml|l)\s+/i,"").trim();
@@ -132,17 +132,18 @@ function render(){
   label.appendChild(cb);label.appendChild(sp);
   var del=document.createElement("button");del.type="button";del.textContent=en?"Delete":"حذف";del.setAttribute("aria-label",(en?"Delete ":"حذف ")+tr(it.item));del.style.cssText="margin-inline-start:.6rem;min-height:44px;min-width:64px;padding:.3rem .9rem;border-radius:999px;flex:0 0 auto";
   del.className="shop-del";
-  del.onclick=function(ev){ev.preventDefault();ev.stopPropagation();var cur=load();var idx=cur.findIndex(function(x){return x.recipe===it.recipe&&x.item===it.item;});if(idx<0)idx=Math.min(i,cur.length-1);var removed=cur.splice(idx,1)[0];save(cur);render();window.dispatchEvent(new CustomEvent("wt:shopping-updated"));var m=document.getElementById("shopMsg");m.textContent=en?"Deleted. ":"اتحذف. ";var u=document.createElement("button");u.type="button";u.textContent=en?"Undo":"تراجع";u.onclick=function(){var c2=load();c2.splice(Math.min(idx,c2.length),0,removed);save(c2);render();window.dispatchEvent(new CustomEvent("wt:shopping-updated"));m.textContent=en?"Restored ✓":"رجع الصنف ✓";};m.appendChild(u);};
+  del.onclick=function(ev){ev.preventDefault();ev.stopPropagation();var cur=load();var idx=cur.findIndex(function(x){return x.recipe===it.recipe&&x.item===it.item;});if(idx<0)idx=Math.min(i,cur.length-1);var removed=cur.splice(idx,1)[0];save(cur);render();window.dispatchEvent(new CustomEvent("wt:shopping-updated"));var m=document.getElementById("shopMsg");m.textContent=en?"Deleted. ":"اتحذف. ";var u=document.createElement("button");u.type="button";u.textContent=en?"Undo":"تراجع";u.onclick=function(){var c2=load();c2.splice(Math.min(idx,c2.length),0,removed);save(c2);render();window.dispatchEvent(new CustomEvent("wt:shopping-updated"));m.textContent=en?"Restored ✓":"رجع الصنف ✓";};m.appendChild(u);clearTimeout(window.__wtShopMsgTimer);window.__wtShopMsgTimer=setTimeout(function(){m.textContent="";},8000);};
   row.appendChild(label);row.appendChild(del);box.appendChild(row);
  });});
 }
+(function(){var m=document.getElementById("shopMsg");if(m&&m.parentNode!==document.body)document.body.appendChild(m);})();
 render();
 window.addEventListener("wt:language-changed",render);setTimeout(render,1200);var _dictWait=setInterval(function(){if(window.WT_TRANSLATIONS){clearInterval(_dictWait);render();}},200);setTimeout(function(){clearInterval(_dictWait);},6000);
 function trText(t){if(document.documentElement.lang!=="en")return t;var d=window.WT_TRANSLATIONS||{};if(d[t])return d[t];var out=t.replace(/بهارات باربكيو/g,"barbecue seasoning").replace(/ماسالا باربكيو/g,"barbecue masala").replace(/فلفل أبيض/g,"white pepper").replace(/فلفل أسود/g,"black pepper").replace(/دهن ضأن/g,"lamb fat").replace(/لحم بقري/g,"beef").replace(/بابريكا مدخنة/g,"smoked paprika").replace(/تتبيلة كباب/g,"kebab marinade");Object.keys(d).sort(function(a,b){return b.length-a.length;}).forEach(function(k){if(k.length>2&&/[\u0600-\u06FF]/.test(k))out=out.split(k).join(d[k]);});return out.replace(/[\u0600-\u06FF]+/g,"").replace(/\s+/g," ").trim();}
 function text(){return load().map(function(it){return (it.done?"✓ ":"- ")+trText(it.item)+" ("+trText(it.recipe)+")"}).join("\n");}
-function copyText(value){
- var msg=document.getElementById("shopMsg");
- function done(){msg.textContent=document.documentElement.lang==="en"?(value.trim()?"List copied ✓":"The list is empty."):(value.trim()?"اتنسخت القائمة ✓":"القائمة فاضية؛ أضف مقادير من صفحة وصفة أولاً."); }
+function copyText(value,customMsg){
+ var msg=document.getElementById("shopMsg");if(msg&&msg.parentNode!==document.body)document.body.appendChild(msg);
+ function done(){msg.textContent=customMsg||(document.documentElement.lang==="en"?(value.trim()?"List copied ✓":"The list is empty."):(value.trim()?"اتنسخت القائمة ✓":"القائمة فاضية؛ أضف مقادير من صفحة وصفة أولاً."));clearTimeout(window.__wtShopMsgTimer);window.__wtShopMsgTimer=setTimeout(function(){msg.textContent="";},4000);}
  function fallback(){
   var field=document.createElement("textarea");field.value=value;field.setAttribute("readonly","");
   field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();
@@ -155,9 +156,12 @@ function copyText(value){
 }
 document.getElementById("copyBtn").onclick=function(){var value=text();if(!value.trim()){document.getElementById("shopMsg").textContent="القائمة فاضية؛ افتح وصفة واضغط «ضيف لقائمة التسوق» أولاً.";return;}copyText(value);};
 document.getElementById("shareBtn").onclick=function(){
- var body=text();var msg=document.getElementById("shopMsg");if(!body.trim()){msg.textContent="القائمة فاضية؛ أضف مقادير من صفحة وصفة أولاً.";return;}var value=(document.documentElement.lang==="en"?"My shopping list from Wasfa w Takka:\n":"قائمة مشترياتي من وصفة وتكة:\n")+body;
- if(navigator.share){navigator.share({text:value}).catch(function(err){if(err&&err.name!=="AbortError")copyText(value);});}
- else{copyText(value);}
+ var en=document.documentElement.lang==="en";var body=text();var msg=document.getElementById("shopMsg");if(msg&&msg.parentNode!==document.body)document.body.appendChild(msg);
+ if(!body.trim()){msg.textContent=en?"The list is empty; add ingredients from a recipe first.":"القائمة فاضية؛ أضف مقادير من صفحة وصفة أولاً.";return;}
+ var value=(en?"My shopping list from Wasfa w Takka:\n":"قائمة مشترياتي من وصفة وتكة:\n")+body;
+ msg.textContent="";
+ if(navigator.share){navigator.share({text:value}).then(function(){msg.textContent=en?"List shared ✓":"اتشاركت القائمة ✓";clearTimeout(window.__wtShopMsgTimer);window.__wtShopMsgTimer=setTimeout(function(){msg.textContent="";},4000);}).catch(function(err){if(err&&err.name==="AbortError"){msg.textContent=en?"Sharing cancelled.":"اتلغت المشاركة.";clearTimeout(window.__wtShopMsgTimer);window.__wtShopMsgTimer=setTimeout(function(){msg.textContent="";},4000);}else copyText(value,en?"Sharing was not available, so the list was copied ✓":"المشاركة مش متاحة، فاتنسخت القائمة ✓");});}
+ else{copyText(value,en?"Sharing was not available, so the list was copied ✓":"المشاركة مش متاحة، فاتنسخت القائمة ✓");}
 };
 document.getElementById("clearBtn").onclick=function(){var en=document.documentElement.lang==="en";if(!confirm(en?"Clear the whole shopping list?":"تمسح قائمة التسوق كلها؟"))return;var old=load();save([]);try{localStorage.removeItem("wt-shop");}catch(e){}render();window.dispatchEvent(new CustomEvent("wt:shopping-updated"));var m=document.getElementById("shopMsg");m.textContent=en?"List cleared. ":"اتمسحت القائمة. ";var u=document.createElement("button");u.type="button";u.textContent=en?"Undo":"تراجع";u.onclick=function(){save(old);render();window.dispatchEvent(new CustomEvent("wt:shopping-updated"));m.textContent=en?"Restored ✓":"رجعت القائمة ✓";};m.appendChild(u);};
 </script></body></html>
