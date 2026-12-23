@@ -61,3 +61,17 @@
 - [حواوشي بلدي](https://wasfawtakka.github.io/recipes/hawawshi-baladi.html)
 - [سجق شرقي](https://wasfawtakka.github.io/recipes/oriental-sausage-sujouk.html)
 - [كفتة مشوية بالطحينة](https://wasfawtakka.github.io/recipes/grilled-kofta-tahini.html)
+
+## الشوربات
+
+- [الشوربات](https://wasfawtakka.github.io/soups.html)
+- [شوربة الفريكة بالدجاج (شامية)](https://wasfawtakka.github.io/recipes/freekeh-chicken-soup.html)
+- [شوربة لسان العصفور بالخضار (مصرية)](https://wasfawtakka.github.io/recipes/orzo-vegetable-soup.html)
+- [شوربة الحب الحجازية الحمراء باللحم (سعودية)](https://wasfawtakka.github.io/recipes/hijazi-wheat-lamb-soup.html)
+- [شوربة الفطر بالكريمة](https://wasfawtakka.github.io/recipes/creamy-mushroom-soup.html)
+- [شوربة الطماطم المشوية بالريحان](https://wasfawtakka.github.io/recipes/roasted-tomato-basil-soup.html)
+- [شوربة اليقطين بالزنجبيل (قرع عسلي)](https://wasfawtakka.github.io/recipes/pumpkin-ginger-soup.html)
+- [شوربة الذرة بالدجاج (صينية)](https://wasfawtakka.github.io/recipes/chinese-corn-chicken-soup.html)
+- [شوربة الميسو بالتوفو والأعشاب البحرية (يابانية)](https://wasfawtakka.github.io/recipes/miso-tofu-soup.html)
+- [شوربة البصل الفرنسية بالجبنة — نسخة حلال معدّلة بدون نبيذ](https://wasfawtakka.github.io/recipes/french-onion-soup.html)
+- [شوربة الخضار الإيطالية مينستروني](https://wasfawtakka.github.io/recipes/minestrone-soup.html)
