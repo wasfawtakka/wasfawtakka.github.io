@@ -683,3 +683,16 @@ Object.assign(window.WT_TRANSLATIONS,{"اقتصادي": "Budget", "برجر": "B
 });
 
 Object.assign(window.WT_TRANSLATIONS,{"المغرب والجزائر": "Morocco and Algeria", "معدنوس": "Ma'danous", "بعض مناطق الشام والمغرب": "Parts of the Levant and Morocco", "قصبر للكزبرة الخضراء": "Qasbar (fresh coriander)", "المغرب": "Morocco", "قصبر / قزبر": "Qasbar / qazbar", "مصر والخليج": "Egypt and the Gulf", "كزبرة": "Kuzbara", "الشام": "The Levant", "بندورة": "Bandoura", "ماطيشة": "Matisha", "الشام والمغرب": "The Levant and Morocco", "بطاطا": "Batata", "مصر": "Egypt", "بيتنجان": "Betengan", "دنجال": "Danjal", "قرع": "Qar'", "الشام والخليج": "The Levant and the Gulf", "كوسا": "Kousa", "شطة": "Shatta", "حرّ": "Harr", "هريسة": "Harissa", "المغرب والشام": "Morocco and the Levant", "حامض": "Hamid", "توم": "Toum", "ثومة": "Thouma", "بصل أخضر / كراث أخضر": "Basal akhdar / green leek", "مصر والشام": "Egypt and the Levant", "سميدة": "Sameeda", "الشام والخليج والمغرب": "The Levant, the Gulf and Morocco", "طحين": "Taheen", "سكر مطحون": "Ground sugar", "سكر ناعم": "Fine sugar", "كريمة لباني": "Labani cream", "قشدة سائلة": "Liquid qishda", "لبن": "Laban", "الخليج": "The Gulf", "روب": "Roob", "رايب": "Rayib", "شنينة / لبن مخيض": "Shanina / churned laban", "سمنة بلدي": "Samna baladi", "الخليج والشام": "The Gulf and the Levant", "سمن عربي": "Arabi ghee", "حبهان": "Habahan", "لومي أسود": "Black loumi", "ليمون مجفف": "Dried lemon", "بلغور": "Balghour", "حُمُّص / نخي": "Hummus / nakhi", "عدس مجروش": "Split lentils", "معكرونة": "Ma'karouna", "رز بسمتي": "Ruzz basmati", "أرز طويل الحبة": "Long-grain rice"});
+
+Object.assign(window.WT_TRANSLATIONS,{
+"أكلات سعودية شعبية من وصفة وتكة: السليق الطائفي، الجريش النجدي، القرصان، المطازيز النجدية، الحنيذ العسيري، صيادية السمك، والمطبق الحجازي، بمقادير واضحة وخطوات منزلية.":"Popular Saudi dishes from Wasfa w Takka: Taifi saleeg, Najdi jareesh, qursan, Najdi matazeez, Asiri haneeth, fish sayadiya and Hijazi mutabbaq, with clear ingredients and home-style steps.",
+"ليه الكفتة بتفك من السيخ؟":"Why does kofta fall off the skewer?",
+"ماء التتبيلة ما اتصفاش والدعك قليل":"The marinade was not drained and the meat was not kneaded enough",
+"السيخ معدن":"The skewer is metal",
+"اللحم بارد زيادة":"The meat is too cold",
+"القرصان النجدي باللحم والخضار مع كشنة البصل بالسمن":"Najdi qursan with meat and vegetables, topped with ghee onion kashna",
+"الحنيذ العسيري باللحم مع الأرز":"Asiri haneeth lamb with rice",
+"رمز QR لرابط المنيو":"QR code for the menu link",
+"دجاج مشوي كامل بجلد ذهبي محمر":"Whole grilled chicken with golden browned skin",
+"قطع دجاج بروست مقرمشة ذهبية مع البطاطس":"Golden crispy broast chicken pieces with potatoes"
+});

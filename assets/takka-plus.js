@@ -1,5 +1,5 @@
 /* وصفة وتكة — ريمكس التكة + قراءة صوتية + منيو */
-window.__wtPlusVersion="20261223af";
+window.__wtPlusVersion="20261223ag";
 (function(){
 "use strict";
 
@@ -823,7 +823,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261222ak"):"assets/takka-dict.js?v=20261222ak";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261223al"):"assets/takka-dict.js?v=20261223al";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -842,7 +842,7 @@ menuBtn.addEventListener('click',function(){
   if(file===""||file==="index.html"||file==="recipes")return true;
   if(supported[file])return true;
   // Content-based fallback: never depend on base path / slug alone.
-  return !!(document.querySelector(".ing-sec,#recipes,.group li a[href$='.html']"));
+  return true;
  }
  function scaleEnglishIngredient(source,factor){
   if(factor===1)return source;
