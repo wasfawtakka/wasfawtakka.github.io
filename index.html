@@ -600,8 +600,8 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
 <link rel="stylesheet" href="assets/takka-plus.css?v=20261222ao">
-  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223bc">
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223bc";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223bc";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
+  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223be">
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223be";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223be";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
 <body>
 <a class="skip" href="#recipes">تخطَّ إلى الوصفات</a>
 
@@ -1935,12 +1935,18 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
     emptyEl.classList.toggle("show",visible===0&&(!!q||activeFilter!=="all"));
     var en=document.documentElement.lang==="en", gridVisible=cards.filter(function(c){return !c.hidden;}); var foldedCount=written.filter(function(c){return !c.hidden;}).length; var shownCards=gridVisible.length+foldedCount; var withWritten=gridVisible.filter(function(c){return !!c.querySelector('.written-watch');}).length+foldedCount;
     var foldedVisible=written.filter(function(c){return !c.hidden;}).length;
+    function cardWord(n){return n===1?"بطاقة واحدة":n===2?"بطاقتان":n+" بطاقة";}
+    function foldedWord(n){return n===1?"وصفة مكتوبة مطوية واحدة":n===2?"وصفتان مكتوبتان مطويتان":n+" وصفات مكتوبة مطوية";}
+    var parts=[];
+    if(gridVisible.length)parts.push(en?gridVisible.length+(gridVisible.length===1?" card":" cards")+" directly below":cardWord(gridVisible.length)+" مباشرة تحت");
+    if(foldedVisible)parts.push(en?foldedVisible+" folded written "+(foldedVisible===1?"recipe":"recipes")+" in the section underneath (tap to open)":foldedWord(foldedVisible)+" في القسم اللي تحتها (دوس عليها تفتح)");
+    var partsText=parts.length?(en?" — "+parts.join(" + "):" — "+parts.join(" + ")):"";
     if(!q&&activeFilter==="all"){
-      var uniqueVisible=uniqueCount(cards.concat(written).filter(function(c){return !c.hidden;}));countEl.innerHTML=en?"Showing <strong>"+uniqueVisible+" unique recipes</strong> ("+gridVisible.length+" cards above + "+foldedVisible+" folded written recipes below, tap to open), newest first then upcoming; the full written index has <strong>40 recipes</strong> (Iskender is video-only for now)":"بنعرض <strong>"+uniqueVisible+" وصفة فريدة</strong> ("+gridVisible.length+" بطاقة فوق + "+foldedVisible+" وصفات مكتوبة مطوية تحت، دوس عليها تفتح)، مرتبة الأحدث أولاً وبعده القادم، والفهرس المكتوب الكامل 40 وصفة (إسكندر فيديو بس حالياً)";
+      var uniqueVisible=uniqueCount(cards.concat(written).filter(function(c){return !c.hidden;}));countEl.innerHTML=en?"Showing <strong>"+uniqueVisible+(uniqueVisible===1?" unique recipe":" unique recipes")+"</strong>"+partsText+", newest first then upcoming; the full written index has <strong>40 recipes</strong> (Iskender is video-only for now)":"بنعرض <strong>"+recipeWord(uniqueVisible)+(uniqueVisible===2?" فريدتان":" فريدة")+"</strong>"+partsText+"، مرتبة الأحدث أولاً وبعده القادم، والفهرس المكتوب الكامل 40 وصفة (إسكندر فيديو بس حالياً)";
     }else if(visible>0){
-      countEl.innerHTML=en?"Found <strong>"+visible+(visible===1?" unique recipe":" unique recipes")+"</strong>"+(q?" matching your search":"")+(activeFilter!=="all"?" in this category":"")+" — "+gridVisible.length+(gridVisible.length===1?" card":" cards")+" directly below + "+foldedVisible+" folded written "+(foldedVisible===1?"recipe":"recipes")+" in the section underneath (tap to open); "+withWritten+" with a written recipe":"لقينا <strong>"+recipeWord(visible)+" فريدة</strong>"+(q?" مطابقة لبحثك":"")+(activeFilter!=="all"?" في التصنيف ده":"")+" — "+gridVisible.length+" بطاقة مباشرة تحت + "+foldedVisible+" وصفات مكتوبة مطوية في القسم اللي تحتها (دوس عليها تفتح)، منها "+withWritten+" ليها وصفة مكتوبة";
+      countEl.innerHTML=en?"Found <strong>"+visible+(visible===1?" unique recipe":" unique recipes")+"</strong>"+(q?" matching your search":"")+(activeFilter!=="all"?" in this category":"")+partsText+"; "+withWritten+" with a written recipe":"لقينا <strong>"+recipeWord(visible)+(visible===2?" فريدتان":" فريدة")+"</strong>"+(q?" مطابقة لبحثك":"")+(activeFilter!=="all"?" في التصنيف ده":"")+partsText+"، منها "+withWritten+" ليها وصفة مكتوبة";
     }else{
-      countEl.textContent=en?"No matching recipes found — try another word or clear the search.":"ما لقيناش وصفات مطابقة — جرّب كلمة تانية أو امسح البحث.";
+      countEl.hidden=false;countEl.style.display="block";countEl.textContent=en?"0 recipes match your search — try another word or clear the search.":"0 وصفة مطابقة لبحثك — جرّب كلمة تانية أو امسح البحث.";
     }
   }
 
@@ -2197,7 +2203,7 @@ document.addEventListener("click",function(e){
 });
 })();
 </script>
-<script src="assets/takka-mobile-nav.js?v=20261223bc" defer></script>
-<script src="assets/takka-plus.js?v=20261223bc" defer></script>
+<script src="assets/takka-mobile-nav.js?v=20261223be" defer></script>
+<script src="assets/takka-plus.js?v=20261223be" defer></script>
 </body>
 </html>

@@ -23,7 +23,10 @@ panel.innerHTML='<h2>ريمكس التكة</h2><p>عدّل الوصفة على �
 +'<button type="button" data-remix="reset">ارجع للأصل</button></div>'
 +'<p class="tp-note" id="tpNote" aria-live="polite">اختار تعديل وهنظبط لك المقادير والخطوات.</p>'
 +'<div class="tp-btns"><button type="button" id="tpSpeak">اسمع الخطوات</button>'
-+'<button type="button" id="tpStop" hidden>وقف الصوت</button>'
++'<button type="button" id="tpPrev" hidden>السابق</button>'
++'<button type="button" id="tpNext" hidden>التالي</button>'
++'<button type="button" id="tpPause" hidden>إيقاف مؤقت</button>'
++'<button type="button" id="tpStop" hidden>إيقاف</button>'
 +'<button type="button" id="tpMenu">ضيف الوصفة دي للمنيو</button>'
 +'<a href="../glossary.html" style="align-self:center;font-weight:800">مكون مش فاهمه؟ شوف معجم اللهجات</a></div>';
 ingSec.parentNode.insertBefore(panel,ingSec.nextSibling);panel.appendChild(panel.querySelector('#tpNote'));
@@ -84,7 +87,7 @@ function remix(kind){
 }
 panel.querySelectorAll('[data-remix]').forEach(function(b){b.addEventListener('click',function(){remix(b.dataset.remix);});});
 /* قراءة صوتية عربية */
-var speakBtn=panel.querySelector('#tpSpeak'),stopBtn=panel.querySelector('#tpStop');
+var speakBtn=panel.querySelector('#tpSpeak'),stopBtn=panel.querySelector('#tpStop'),nextBtn=panel.querySelector('#tpNext'),prevBtn=panel.querySelector('#tpPrev'),pauseBtn=panel.querySelector('#tpPause');
 (function(){
   function enNow(){return (document.documentElement.lang||'').toLowerCase().indexOf('en')===0;}
   function setDisabled(off){
@@ -108,26 +111,46 @@ var speakBtn=panel.querySelector('#tpSpeak'),stopBtn=panel.querySelector('#tpSto
   }
   window.addEventListener('wt:language-changed',function(){setTimeout(checkVoices,50);});
 })();
-var visualTimer=null,visualIdx=-1;
-function stopVisual(){if(visualTimer){clearTimeout(visualTimer);visualTimer=null;}steps.forEach(function(li){li.style.outline='';li.style.background='';});visualIdx=-1;}
+var visualTimer=null,visualIdx=-1,visualShow=null,visualTotal=0,visualPaused=false,visualEn=false;
+function paintVisualControls(){
+  prevBtn.textContent=visualEn?'Previous':'السابق';
+  nextBtn.textContent=visualEn?'Next':'التالي';
+  pauseBtn.textContent=visualPaused?(visualEn?'Resume':'استئناف'):(visualEn?'Pause':'إيقاف مؤقت');
+  stopBtn.textContent=visualEn?'Stop':'إيقاف';
+  prevBtn.disabled=visualIdx<=0;prevBtn.setAttribute('aria-disabled',prevBtn.disabled?'true':'false');
+  nextBtn.disabled=visualIdx+1>=visualTotal;nextBtn.setAttribute('aria-disabled',nextBtn.disabled?'true':'false');
+  pauseBtn.setAttribute('aria-pressed',visualPaused?'true':'false');
+}
+function hideVisualControls(){[prevBtn,nextBtn,pauseBtn].forEach(function(b){if(b)b.hidden=true;});}
+function stopVisual(){if(visualTimer){clearTimeout(visualTimer);visualTimer=null;}steps.forEach(function(li){li.style.outline='';li.style.background='';});visualIdx=-1;visualShow=null;visualPaused=false;hideVisualControls();}
 function visualFallback(en,reason){
-  stopVisual();
+  stopVisual();visualEn=!!en;
   var visibleSteps=steps.filter(function(li){var st=window.getComputedStyle(li);return st.display!=='none'&&st.visibility!=='hidden'&&li.offsetParent!==null;});
   if(!visibleSteps.length){note.textContent=en?'No written steps to read on this page.':'مفيش خطوات مكتوبة تتقري في الصفحة دي.';return;}
-  speakBtn.hidden=true;stopBtn.hidden=false;
-  function show(k){
-    visualIdx=k;
-    visibleSteps.forEach(function(li,x){li.style.outline=x===k?'3px solid #c9a227':'';li.style.background=x===k?'rgba(240,200,80,.22)':'';});
-    visibleSteps[k].scrollIntoView({behavior:'smooth',block:'center'});
-    note.textContent=(en?'Audio is not available in this browser, so here is a visual step-by-step alternative. Step ':'الصوت مش متاح في المتصفح ده، فده بديل بصري خطوة بخطوة. الخطوة ')+(k+1)+(en?' of ':' من ')+visibleSteps.length+(en?'. Use Stop to end it.':'. دوس وقف الصوت للإنهاء.');
+  speakBtn.hidden=true;stopBtn.hidden=false;prevBtn.hidden=false;nextBtn.hidden=false;pauseBtn.hidden=false;visualTotal=visibleSteps.length;visualPaused=false;
+  function schedule(k){
+    if(visualTimer){clearTimeout(visualTimer);visualTimer=null;}
+    if(visualPaused)return;
     var words=visibleSteps[k].textContent.trim().split(/\s+/).length;
     visualTimer=setTimeout(function(){
       if(k+1<visibleSteps.length)show(k+1);
       else{stopVisual();stopBtn.hidden=true;speakBtn.hidden=false;note.textContent=en?'Visual steps finished.':'خلصت الخطوات البصرية.';}
     },Math.max(3500,Math.min(12000,words*450)));
   }
+  function show(k){
+    visualIdx=Math.max(0,Math.min(k,visibleSteps.length-1));
+    visibleSteps.forEach(function(li,x){li.style.outline=x===visualIdx?'3px solid #c9a227':'';li.style.background=x===visualIdx?'rgba(240,200,80,.22)':'';});
+    visibleSteps[visualIdx].scrollIntoView({behavior:'smooth',block:'center'});
+    paintVisualControls();
+    note.textContent=(en?'Audio is not available in this browser, so here is a visual step-by-step alternative. Step ':'الصوت مش متاح في المتصفح ده، فده بديل بصري خطوة بخطوة. الخطوة ')+(visualIdx+1)+(en?' of ':' من ')+visibleSteps.length+(en?'. Use Previous, Next, Pause/Resume, or Stop.':'. استخدم السابق أو التالي أو إيقاف مؤقت/استئناف أو إيقاف.');
+    schedule(visualIdx);
+  }
+  visualShow=show;
   show(0);
 }
+prevBtn.addEventListener('click',function(){if(visualShow&&visualIdx>0)visualShow(visualIdx-1);});
+nextBtn.addEventListener('click',function(){if(visualShow&&visualIdx+1<visualTotal)visualShow(visualIdx+1);});
+pauseBtn.addEventListener('click',function(){if(!visualShow)return;visualPaused=!visualPaused;paintVisualControls();if(visualPaused){if(visualTimer){clearTimeout(visualTimer);visualTimer=null;}}else visualShow(visualIdx);});
 speakBtn.addEventListener('click',function(){
   var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
   var visibleSteps=steps.filter(function(li){var st=window.getComputedStyle(li);return st.display!=='none'&&st.visibility!=='hidden'&&li.offsetParent!==null;});
@@ -149,7 +172,7 @@ speakBtn.addEventListener('click',function(){
       if(idx===texts.length-1)u.onend=function(){if(!failed){stopBtn.hidden=true;speakBtn.hidden=false;}};
       speechSynthesis.speak(u);
     });
-    speakBtn.hidden=true;stopBtn.hidden=false;
+    speakBtn.hidden=true;stopBtn.hidden=false;hideVisualControls();stopBtn.textContent=en?'Stop':'إيقاف';
     note.textContent=en?'Reading the steps aloud; voice quality depends on your device.':'بنقرأ الخطوات، وجودة الصوت بتختلف حسب جهازك.';
     setTimeout(function(){
       if(!started&&!failed&&!speechSynthesis.speaking){failed=true;speechSynthesis.cancel();visualFallback(en);}
@@ -612,10 +635,22 @@ menuBtn.addEventListener('click',function(){
  sc.src="https://tiklocker.com/embed/rating-widget.js";
  sc.setAttribute("data-widget-key",keys[slug]);
  document.body.appendChild(sc);
- var tries=0;var iv=setInterval(function(){tries++;
+ function cleanStrayRating(){
    var w=document.getElementById("tiklocker-rating-widget");
-   if(w&&w.children.length){var rl=box.querySelector('.rating-loading');if(rl)rl.remove();if(w.parentNode!==box)box.appendChild(w);clearInterval(iv);}
-   if(tries>120){clearInterval(iv);var rl2=box.querySelector('.rating-loading');if(rl2)rl2.textContent=document.documentElement.lang==='en'?'Ratings are unavailable right now; tell us in the comments below.':'التقييم مش متاح دلوقتي؛ قولنا رأيك في التعليقات تحت.';}
+   if(w&&w.parentNode!==box)box.appendChild(w);
+   var footer=document.querySelector('footer');
+   document.querySelectorAll('body > button,body > a,body > div,body > span,body > ul,body > ol').forEach(function(el){
+     if(el===box||el.contains(box)||el.id==='cook-mode'||el.classList.contains('wt-dock'))return;
+     var t=(el.textContent||'').replace(/\s+/g,' ').trim();
+     var numericOnly=/^(?:[1-5]\s*){2,5}$/.test(t)||/^[1-5]$/.test(t);
+     var afterFooter=footer&&!!(footer.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING);
+     if(numericOnly&&(afterFooter||el.parentNode===document.body))el.remove();
+   });
+ }
+ var tries=0;var iv=setInterval(function(){tries++;cleanStrayRating();
+   var w=document.getElementById("tiklocker-rating-widget");
+   if(w&&w.children.length){var rl=box.querySelector('.rating-loading');if(rl)rl.remove();}
+   if(tries>120){clearInterval(iv);cleanStrayRating();var rl2=box.querySelector('.rating-loading');if(rl2)rl2.textContent=document.documentElement.lang==='en'?'Ratings are unavailable right now; tell us in the comments below.':'التقييم مش متاح دلوقتي؛ قولنا رأيك في التعليقات تحت.';}
  },500);
 })();
 
@@ -1373,14 +1408,30 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
  st.textContent='#gSearch{width:100%!important;box-sizing:border-box}input[type=number]{direction:ltr!important;font-variant-numeric:lining-nums tabular-nums!important}body:has(>.wt-navbar) header .top{display:none!important}#shopList h3{overflow-wrap:anywhere;line-height:1.5}#shopList label{padding:.45rem 0;line-height:1.7}body{padding-bottom:calc(9.5rem + env(safe-area-inset-bottom,0px))}html:not([data-theme=dark]) .wt-quick-heading h2{color:#2a1708!important}html:not([data-theme=dark]) .wt-quick-heading p,html:not([data-theme=dark]) .wt-quick-copy small{color:#7c5c40!important}html:not([data-theme=dark]) .wt-quick-kicker{color:#984f00!important}html:not([data-theme=dark]) .wt-quick-card{color:#2a1708!important;background:#fffdf8!important}html:not([data-theme=dark]) .wt-quick-copy strong{color:#2a1708!important}html:not([data-theme=dark]) .wt-quick-icon,html:not([data-theme=dark]) .wt-quick-arrow{color:#984f00!important}';
  document.head.appendChild(st);
  function platforms(){
-  var f=document.querySelector('footer');if(!f||document.querySelector('.wt-platforms-injected'))return;
+  var f=document.querySelector('footer');if(!f)return;
+  /* بقايا فوتر: روابط منصات مكررة (5) داخل الفوتر بعد شبكة المنصات التسع فوقه؛ تتشال ويبقى الفوتر للروابط الداخلية بس */
+  function cleanFooterDupes(){
+   if(!document.querySelector('.plat-nav'))return;
+   f.querySelectorAll('a[href]').forEach(function(a){
+    if(!/youtube\.com|youtu\.be|tiktok\.com|instagram\.com|facebook\.com|threads\.(com|net)|t\.me|whatsapp|x\.com|pinterest/.test(a.href))return;
+    var prev=a.previousSibling;if(prev&&prev.nodeType===3&&/^[\s·•|]+$/.test(prev.textContent))prev.remove();
+    var next=a.nextSibling;if(next&&next.nodeType===3&&/^[\s·•|]+$/.test(next.textContent))next.remove();
+    a.remove();
+   });
+   f.querySelectorAll('.foot-contact').forEach(function(el){if(!el.querySelector('a')&&!/[^\s·•|]/.test(el.textContent.replace(/تواصل وتابعنا:?|Contact and follow us:?|Follow us:?|تابعنا:?/g,'')))el.remove();});
+   f.querySelectorAll('p,div,span').forEach(function(el){
+    if(el.children.length===0&&/^\s*(تواصل وتابعنا:?|Contact and follow us:?|Follow us:?|تابعنا:?)\s*$/.test(el.textContent))el.remove();
+    else if(el.childNodes.length&&/^\s*(تواصل وتابعنا:?|Contact and follow us:?|Follow us:?)\s*$/.test(el.childNodes[0].textContent||''))el.childNodes[0].remove();
+   });
+  }
+  if(document.querySelector('.wt-platforms-injected')){cleanFooterDupes();return;}
   var links=[].slice.call(document.querySelectorAll('a[href]')).filter(function(a){return /youtube\.com|tiktok\.com|instagram\.com|facebook\.com|threads\.com|t\.me|whatsapp|x\.com|pinterest/.test(a.href);});
   var hosts={};links.forEach(function(a){try{hosts[new URL(a.href).hostname]=1;}catch(e){}});
-  if(Object.keys(hosts).length>=5)return;
+  if(Object.keys(hosts).length>=5){cleanFooterDupes();return;}
   var nav=document.createElement('nav');nav.className='plat-nav wt-platforms-injected';
   nav.setAttribute('aria-label','تابع وصفة وتكة على كل المنصات');
   nav.innerHTML='<a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">قناة تيليجرام</a><a href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24" rel="noopener">قناة واتساب</a><a href="https://x.com/wasfawtakka" target="_top" rel="noopener"><bdi>X</bdi></a><a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener"><bdi>Pinterest</bdi></a>';
-  f.parentNode.insertBefore(nav,f);
+  f.parentNode.insertBefore(nav,f);cleanFooterDupes();
  }
  function imageFallback(){document.querySelectorAll('picture img').forEach(function(img){img.addEventListener('error',function(){var pic=img.closest('picture');if(pic)pic.querySelectorAll('source').forEach(function(x){x.remove();});if(img.dataset.fallback!==img.src){img.dataset.fallback=img.src;img.src=img.src.replace(/\.webp(\?.*)?$/,'.jpg$1');}});if(img.complete&&img.naturalWidth===0)img.dispatchEvent(new Event('error'));});}
  function run(){platforms();imageFallback();}
@@ -1590,9 +1641,11 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
     var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
     var old=document.getElementById('wt-print-note');if(old)old.remove();
     var n=document.createElement('p');n.id='wt-print-note';n.setAttribute('role','status');
-    n.style.cssText='max-width:720px;margin:10px auto;padding:10px 14px;border:1.5px solid #c9a227;border-radius:14px;text-align:center;font-weight:700';
+    n.style.cssText='display:block;width:calc(100% - 24px);max-width:720px;box-sizing:border-box;margin:10px auto;padding:12px 18px;border:1.5px solid #c9a227;border-radius:14px;text-align:center;font-weight:700;line-height:1.8;white-space:normal;overflow-wrap:break-word;word-break:normal;overflow:visible;height:auto;min-height:0;grid-column:1/-1';
     n.textContent=en?'Opening print preview… If nothing appears in this in-app browser, open this page in Chrome and tap Print recipe again.':'بنفتح معاينة الطباعة… لو ما ظهرتش في متصفح التطبيق، افتح الصفحة في كروم ودوس طباعة الوصفة تاني.';
-    if(b.parentNode)b.parentNode.insertBefore(n,b.nextSibling);
+    var host=b.closest('.tools,.recipe-actions,.recipe-actions-x,.actions,.wt-recipe-actions,.wt-print-share,.btns,.tp-btns');
+    if(host&&host.parentNode)host.parentNode.insertBefore(n,host.nextSibling);
+    else if(b.parentNode)b.parentNode.insertBefore(n,b.nextSibling);
     setTimeout(function(){if(n.parentNode)n.remove();},9000);
    });
   });
