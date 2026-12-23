@@ -75,3 +75,17 @@
 - [شوربة الميسو بالتوفو والأعشاب البحرية (يابانية)](https://wasfawtakka.github.io/recipes/miso-tofu-soup.html)
 - [شوربة البصل الفرنسية بالجبنة — نسخة حلال معدّلة بدون نبيذ](https://wasfawtakka.github.io/recipes/french-onion-soup.html)
 - [شوربة الخضار الإيطالية مينستروني](https://wasfawtakka.github.io/recipes/minestrone-soup.html)
+
+## الحلويات
+
+- [الحلويات](https://wasfawtakka.github.io/desserts.html)
+- [بسبوسة بالقشطة](https://wasfawtakka.github.io/recipes/basbousa-qishta.html)
+- [أم علي بالمكسرات](https://wasfawtakka.github.io/recipes/umm-ali.html)
+- [ليالي لبنان بالفستق وماء الزهر](https://wasfawtakka.github.io/recipes/layali-lubnan.html)
+- [بقلاوة بالفستق](https://wasfawtakka.github.io/recipes/pistachio-baklava.html)
+- [كيك التمر بصوص التوفي](https://wasfawtakka.github.io/recipes/date-cake-toffee.html)
+- [تيراميسو حلال بالقهوة والكاكاو](https://wasfawtakka.github.io/recipes/tiramisu.html)
+- [كريم بروليه بالفانيليا](https://wasfawtakka.github.io/recipes/creme-brulee.html)
+- [براونيز الشوكولاتة بالجوز](https://wasfawtakka.github.io/recipes/brownies.html)
+- [تشورو إسباني بصوص شوكولاتة سميك](https://wasfawtakka.github.io/recipes/churros.html)
+- [بانا كوتا المانجو بالأجار أجار](https://wasfawtakka.github.io/recipes/mango-panna-cotta.html)
