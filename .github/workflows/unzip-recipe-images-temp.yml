@@ -1,0 +1,43 @@
+name: Unzip recipe images (temporary)
+
+on:
+  push:
+    branches: [design/phase-1-home-refresh]
+    paths: ['incoming-images/*.zip']
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    if: github.ref == 'refs/heads/design/phase-1-home-refresh'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: design/phase-1-home-refresh
+      - name: Extract 7 section ZIPs into recipes/images and clean up
+        run: |
+          set -e
+          ls -l incoming-images
+          total=0
+          for z in incoming-images/*.zip; do
+            count=$(unzip -Z1 "$z" | grep -v '/$' | wc -l)
+            echo "$z files=$count"
+            unzip -Z1 "$z" | head -n 5
+            test "$count" -eq 60
+            total=$((total + count))
+            unzip -o "$z"
+          done
+          echo "TOTAL_EXTRACTED=$total"
+          test "$total" -eq 420
+          echo "recipes/images file count after extract:"
+          find recipes/images -type f | wc -l
+          rm -rf incoming-images
+          rm .github/workflows/unzip-recipe-images-temp.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Add recipe section images: 7 sections x 60 to recipes/images"
+          git push origin HEAD:design/phase-1-home-refresh
