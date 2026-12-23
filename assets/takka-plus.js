@@ -22,7 +22,7 @@ panel.innerHTML='<h2>ريمكس التكة</h2><p>عدّل الوصفة على �
 +'<button type="button" data-remix="airfryer">في القلاية الهوائية</button>'
 +'<button type="button" data-remix="reset">ارجع للأصل</button></div>'
 +'<p class="tp-note" id="tpNote" aria-live="polite">اختار تعديل وهنظبط لك المقادير والخطوات.</p>'
-+'<div class="tp-btns"><button type="button" id="tpSpeak">اسمع الخطوات بصوت عربي</button>'
++'<div class="tp-btns"><button type="button" id="tpSpeak">اسمع الخطوات</button>'
 +'<button type="button" id="tpStop" hidden>وقف الصوت</button>'
 +'<button type="button" id="tpMenu">ضيف الوصفة دي للمنيو</button>'
 +'<a href="../glossary.html" style="align-self:center;font-weight:800">مكون مش فاهمه؟ شوف معجم اللهجات</a></div>';
@@ -108,27 +108,63 @@ var speakBtn=panel.querySelector('#tpSpeak'),stopBtn=panel.querySelector('#tpSto
   }
   window.addEventListener('wt:language-changed',function(){setTimeout(checkVoices,50);});
 })();
+var visualTimer=null,visualIdx=-1;
+function stopVisual(){if(visualTimer){clearTimeout(visualTimer);visualTimer=null;}steps.forEach(function(li){li.style.outline='';li.style.background='';});visualIdx=-1;}
+function visualFallback(en,reason){
+  stopVisual();
+  var visibleSteps=steps.filter(function(li){var st=window.getComputedStyle(li);return st.display!=='none'&&st.visibility!=='hidden'&&li.offsetParent!==null;});
+  if(!visibleSteps.length){note.textContent=en?'No written steps to read on this page.':'مفيش خطوات مكتوبة تتقري في الصفحة دي.';return;}
+  speakBtn.hidden=true;stopBtn.hidden=false;
+  function show(k){
+    visualIdx=k;
+    visibleSteps.forEach(function(li,x){li.style.outline=x===k?'3px solid #c9a227':'';li.style.background=x===k?'rgba(240,200,80,.22)':'';});
+    visibleSteps[k].scrollIntoView({behavior:'smooth',block:'center'});
+    note.textContent=(en?'Audio is not available in this browser, so here is a visual step-by-step alternative. Step ':'الصوت مش متاح في المتصفح ده، فده بديل بصري خطوة بخطوة. الخطوة ')+(k+1)+(en?' of ':' من ')+visibleSteps.length+(en?'. Use Stop to end it.':'. دوس وقف الصوت للإنهاء.');
+    var words=visibleSteps[k].textContent.trim().split(/\s+/).length;
+    visualTimer=setTimeout(function(){
+      if(k+1<visibleSteps.length)show(k+1);
+      else{stopVisual();stopBtn.hidden=true;speakBtn.hidden=false;note.textContent=en?'Visual steps finished.':'خلصت الخطوات البصرية.';}
+    },Math.max(3500,Math.min(12000,words*450)));
+  }
+  show(0);
+}
 speakBtn.addEventListener('click',function(){
   var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
-  if(!('speechSynthesis' in window)){note.textContent=en?'This browser does not support speech. Try another browser.':'المتصفح ده مش بيدعم القراءة الصوتية، جرّب متصفح تاني.';return;}
-  speechSynthesis.cancel();
-  if(!speechSynthesis.getVoices().length&&!speakBtn.dataset.voicesWaited){speakBtn.dataset.voicesWaited='1';note.textContent=en?'Loading the English voice…':'بنجهز الصوت العربي…';var tries=0;var iv=setInterval(function(){tries++;if(speechSynthesis.getVoices().length||tries>=8){clearInterval(iv);speakBtn.click();}},250);return;}
-  var visibleSteps=steps.filter(function(li){var s=window.getComputedStyle(li);return s.display!=='none'&&s.visibility!=='hidden'&&li.offsetParent!==null;});
-  var texts=visibleSteps.map(function(li){var c=li.cloneNode(true);c.querySelectorAll('.timer-btn,button').forEach(function(b){b.remove();});return c.textContent.replace(/\s+/g,' ').trim();}).filter(Boolean).filter(function(x,i,a){return i===0||x!==a[i-1];});
+  var visibleSteps=steps.filter(function(li){var st=window.getComputedStyle(li);return st.display!=='none'&&st.visibility!=='hidden'&&li.offsetParent!==null;});
+  var texts=visibleSteps.map(function(li){var c=li.cloneNode(true);c.querySelectorAll('.timer-btn,button').forEach(function(b){b.remove();});return c.textContent.replace(/\s+/g,' ').trim();}).filter(Boolean).filter(function(x,idx,a){return idx===0||x!==a[idx-1];});
   if(!texts.length){note.textContent=en?'No written steps to read on this page.':'مفيش خطوات مكتوبة تتقري في الصفحة دي.';return;}
-  texts.forEach(function(tx,i){
-    var u=new SpeechSynthesisUtterance((en?'Step ':'الخطوة ')+(i+1)+'. '+tx);
-    u.lang=en?'en-US':'ar-SA';u.rate=0.95;
-    var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(en?'en':'ar')===0;})[0];
-    if(v)u.voice=v;
-    u.onerror=function(){stopBtn.hidden=true;speakBtn.hidden=false;note.textContent=en?'Listening could not start in this browser. Try again or use another browser.':'الاستماع ما بدأش في المتصفح ده. جرّب تاني أو متصفح تاني.';};if(i===texts.length-1)u.onend=function(){stopBtn.hidden=true;speakBtn.hidden=false;};
-    speechSynthesis.speak(u);
-  });
-  speakBtn.hidden=true;stopBtn.hidden=false;
-  note.textContent=en?'Reading the steps aloud; voice quality depends on your device.':'بنقرأ الخطوات بالعربي، وجودة الصوت بتختلف حسب جهازك.';
-  if(typeof gtag==='function')gtag('event','tts_steps',{recipe:slug});
+  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){visualFallback(en);return;}
+  speechSynthesis.cancel();
+  function attempt(){
+    var voices=speechSynthesis.getVoices()||[];
+    var want=en?'en':'ar';
+    var voice=voices.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(want)===0;})[0];
+    if(!voices.length||!voice){visualFallback(en);return;}
+    var started=false,failed=false;
+    texts.forEach(function(tx,idx){
+      var u=new SpeechSynthesisUtterance((en?'Step ':'الخطوة ')+(idx+1)+'. '+tx);
+      u.lang=en?'en-US':'ar-SA';u.rate=0.95;u.voice=voice;
+      u.onstart=function(){started=true;};
+      u.onerror=function(){if(!failed){failed=true;speechSynthesis.cancel();visualFallback(en);}};
+      if(idx===texts.length-1)u.onend=function(){if(!failed){stopBtn.hidden=true;speakBtn.hidden=false;}};
+      speechSynthesis.speak(u);
+    });
+    speakBtn.hidden=true;stopBtn.hidden=false;
+    note.textContent=en?'Reading the steps aloud; voice quality depends on your device.':'بنقرأ الخطوات، وجودة الصوت بتختلف حسب جهازك.';
+    setTimeout(function(){
+      if(!started&&!failed&&!speechSynthesis.speaking){failed=true;speechSynthesis.cancel();visualFallback(en);}
+    },1800);
+    if(typeof gtag==='function')gtag('event','tts_steps',{recipe:slug});
+  }
+  if(!speechSynthesis.getVoices().length&&!speakBtn.dataset.voicesWaited){
+    speakBtn.dataset.voicesWaited='1';
+    note.textContent=en?'Loading the voice…':'بنجهز الصوت…';
+    var tries=0,iv=setInterval(function(){tries++;if(speechSynthesis.getVoices().length||tries>=8){clearInterval(iv);attempt();}},250);
+    return;
+  }
+  attempt();
 });
-stopBtn.addEventListener('click',function(){speechSynthesis.cancel();stopBtn.hidden=true;speakBtn.hidden=false;});
+stopBtn.addEventListener('click',function(){if('speechSynthesis' in window)speechSynthesis.cancel();stopVisual();stopBtn.hidden=true;speakBtn.hidden=false;});
 /* منيو */
 var menuBtn=panel.querySelector('#tpMenu');
 function getMenu(){try{return JSON.parse(localStorage.getItem('wt-menu')||'[]');}catch(e){return[];}}
@@ -705,7 +741,7 @@ menuBtn.addEventListener('click',function(){
      if(h&&h.parentNode&&!hasOwnJump)h.parentNode.insertBefore(jb,h.nextSibling);
      if(badge&&h&&h.parentNode)h.parentNode.insertBefore(badge,(jb.parentNode?jb:h).nextSibling);
    }
-   if(!isRecipeList&&!document.querySelector('.print-btn,#printBtn')){
+   if(!isRecipeList&&!document.querySelector('.print-btn,#printBtn')&&![].slice.call(document.querySelectorAll('button')).some(function(b){return /طباعة الوصفة|اطبع الوصفة|Print recipe/i.test(b.textContent||'');})){
      var ps=document.createElement('div');ps.className='wt-print-share';
      var pb=document.createElement('button');pb.type='button';pb.className='wt-print-btn';
      var sb=document.createElement('button');sb.type='button';sb.className='wt-share-btn';
@@ -1539,4 +1575,28 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   window.addEventListener('wt:language-changed',function(){en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;setTimeout(paint,0);});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+
+
+/* طباعة: تغذية راجعة لو متصفح التطبيق ما فتحش المعاينة */
+(function(){
+ if(location.pathname.indexOf('/recipes/')===-1)return;
+ function run(){
+  document.querySelectorAll('button').forEach(function(b){
+   if(b.dataset.wtPrintFeedback)return;
+   if(!/طباعة الوصفة|اطبع الوصفة|Print recipe/i.test(b.textContent||''))return;
+   b.dataset.wtPrintFeedback='1';
+   b.addEventListener('click',function(){
+    var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
+    var old=document.getElementById('wt-print-note');if(old)old.remove();
+    var n=document.createElement('p');n.id='wt-print-note';n.setAttribute('role','status');
+    n.style.cssText='max-width:720px;margin:10px auto;padding:10px 14px;border:1.5px solid #c9a227;border-radius:14px;text-align:center;font-weight:700';
+    n.textContent=en?'Opening print preview… If nothing appears in this in-app browser, open this page in Chrome and tap Print recipe again.':'بنفتح معاينة الطباعة… لو ما ظهرتش في متصفح التطبيق، افتح الصفحة في كروم ودوس طباعة الوصفة تاني.';
+    if(b.parentNode)b.parentNode.insertBefore(n,b.nextSibling);
+    setTimeout(function(){if(n.parentNode)n.remove();},9000);
+   });
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+ setTimeout(run,900);
 })();

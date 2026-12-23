@@ -528,6 +528,7 @@ footer .handles{margin-top:1.1rem;font-size:.92rem;color:#b89368;direction:ltr;u
 .fav-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
 .fav-list a{display:inline-flex;align-items:center;min-height:2.9rem;padding:.45rem 1.2rem;border-radius:999px;background:var(--surface);border:1.5px solid var(--gold);color:var(--ink);font-family:"Cairo",sans-serif;font-weight:800;white-space:nowrap}
 .fav-list a:hover{background:var(--gold-grad);color:#2a1500}
+.fav-wrap{width:100%}.fav-count{text-align:center;font-weight:800;margin:0 0 .8rem}.fav-list li{display:inline-flex;align-items:stretch;gap:.35rem}.fav-remove{min-height:2.9rem;padding:.45rem .9rem;border-radius:999px;background:transparent;border:1.5px solid var(--gold);color:var(--ink);font-family:"Cairo",sans-serif;font-weight:800;cursor:pointer}.fav-remove:hover{background:#bc3418;color:#fff;border-color:#bc3418}
 .written-grid{display:block;columns:2;column-gap:1.3rem}
 .written-grid .recipe-card{break-inside:avoid;margin-bottom:1.3rem}
 .recipe-card[hidden],.written[hidden]{display:none}
@@ -599,8 +600,8 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
 <link rel="stylesheet" href="assets/takka-plus.css?v=20261222ao">
-  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223bb">
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223bb";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223bb";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
+  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223bc">
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223bc";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223bc";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
 <body>
 <a class="skip" href="#recipes">تخطَّ إلى الوصفات</a>
 
@@ -1425,13 +1426,27 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
         p.textContent="لسه ما حفظتش وصفات. افتح أي وصفة مكتوبة ودوس «حفظ»، وهتلاقيها هنا على طول.";
         box.appendChild(p);return;
       }
+      var en=(document.documentElement.lang||"").toLowerCase().indexOf("en")===0||/[?&]lang=en(?:&|$)/.test(location.search);
+      var wrap=document.createElement("div");wrap.className="fav-wrap";
+      var count=document.createElement("p");count.className="fav-count";
+      count.textContent=en?("Saved recipes: "+items.length):("عدد الوصفات المحفوظة: "+items.length);
+      wrap.appendChild(count);
       var ul=document.createElement("ul");ul.className="fav-list";
       items.forEach(function(slug){
-        var li=document.createElement("li"),a=document.createElement("a");
+        var li=document.createElement("li"),a=document.createElement("a"),rm=document.createElement("button");
         a.href="recipes/"+slug+".html";a.textContent=NAMES[slug];
-        li.appendChild(a);ul.appendChild(li);
+        rm.type="button";rm.className="fav-remove";rm.textContent=en?"Remove":"إزالة";
+        rm.setAttribute("aria-label",(en?"Remove ":"إزالة ")+NAMES[slug]+(en?" from saved recipes":" من الوصفات المحفوظة"));
+        rm.addEventListener("click",function(){
+          var cur=[];try{cur=JSON.parse(localStorage.getItem("wt-favs")||"[]");}catch(_){cur=[];}
+          if(!Array.isArray(cur))cur=[];
+          cur=cur.filter(function(p){var m=String(p).match(/(?:^|\/)recipes\/([a-z0-9-]+)\.html$/);return !(m&&m[1]===slug);});
+          try{localStorage.setItem("wt-favs",JSON.stringify(cur));}catch(_){}
+          render();
+        });
+        li.appendChild(a);li.appendChild(rm);ul.appendChild(li);
       });
-      box.appendChild(ul);
+      wrap.appendChild(ul);box.appendChild(wrap);
     }
     render();
     window.addEventListener("storage",function(e){if(e.key==="wt-favs")render();});
@@ -1453,7 +1468,7 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
     <div class="sec-head reveal">
       <div class="orn">المقادير والطريقة خطوة بخطوة</div>
       <h2 id="written-title">وصفات مكتوبة بالمقادير<span class="dot">.</span></h2>
-      <p>طريقة عمل وصفات وصفة وتكة مكتوبة بالمقادير الدقيقة والخطوات. لدينا 40 وصفة مكتوبة فريدة؛ وقد تظهر بعض الوصفات أيضًا ضمن بطاقات الفيديو. دوس على أي وصفة لفتح مقاديرها وطريقتها كاملة.</p>
+      <p>طريقة عمل وصفات وصفة وتكة مكتوبة بالمقادير الدقيقة والخطوات. لدينا 40 وصفة مكتوبة فريدة، ووصفة إسكندر فيديو بس حالياً، فالمجموع الفريد في الرئيسية 41 وصفة؛ وقد تظهر بعض الوصفات أيضًا ضمن بطاقات الفيديو. دوس على أي وصفة لفتح مقاديرها وطريقتها كاملة.</p>
     </div>
 
     <div class="written-grid">
@@ -1923,7 +1938,7 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
     if(!q&&activeFilter==="all"){
       var uniqueVisible=uniqueCount(cards.concat(written).filter(function(c){return !c.hidden;}));countEl.innerHTML=en?"Showing <strong>"+uniqueVisible+" unique recipes</strong> ("+gridVisible.length+" cards above + "+foldedVisible+" folded written recipes below, tap to open), newest first then upcoming; the full written index has <strong>40 recipes</strong> (Iskender is video-only for now)":"بنعرض <strong>"+uniqueVisible+" وصفة فريدة</strong> ("+gridVisible.length+" بطاقة فوق + "+foldedVisible+" وصفات مكتوبة مطوية تحت، دوس عليها تفتح)، مرتبة الأحدث أولاً وبعده القادم، والفهرس المكتوب الكامل 40 وصفة (إسكندر فيديو بس حالياً)";
     }else if(visible>0){
-      countEl.innerHTML=en?"Found <strong>"+visible+(visible===1?" recipe":" recipes")+"</strong>"+(q?" matching your search":"")+(activeFilter!=="all"?" in this category":"")+" — "+shownCards+(shownCards===1?" card":" cards")+" shown below, "+withWritten+" with a written recipe":"لقينا <strong>"+recipeWord(visible)+"</strong>"+(q?" مطابقة لبحثك":"")+(activeFilter!=="all"?" في التصنيف ده":"")+" — "+shownCards+" بطاقة معروضة تحتها مباشرة، منها "+withWritten+" ليها وصفة مكتوبة";
+      countEl.innerHTML=en?"Found <strong>"+visible+(visible===1?" unique recipe":" unique recipes")+"</strong>"+(q?" matching your search":"")+(activeFilter!=="all"?" in this category":"")+" — "+gridVisible.length+(gridVisible.length===1?" card":" cards")+" directly below + "+foldedVisible+" folded written "+(foldedVisible===1?"recipe":"recipes")+" in the section underneath (tap to open); "+withWritten+" with a written recipe":"لقينا <strong>"+recipeWord(visible)+" فريدة</strong>"+(q?" مطابقة لبحثك":"")+(activeFilter!=="all"?" في التصنيف ده":"")+" — "+gridVisible.length+" بطاقة مباشرة تحت + "+foldedVisible+" وصفات مكتوبة مطوية في القسم اللي تحتها (دوس عليها تفتح)، منها "+withWritten+" ليها وصفة مكتوبة";
     }else{
       countEl.textContent=en?"No matching recipes found — try another word or clear the search.":"ما لقيناش وصفات مطابقة — جرّب كلمة تانية أو امسح البحث.";
     }
@@ -2182,7 +2197,7 @@ document.addEventListener("click",function(e){
 });
 })();
 </script>
-<script src="assets/takka-mobile-nav.js?v=20261223bb" defer></script>
-<script src="assets/takka-plus.js?v=20261223bb" defer></script>
+<script src="assets/takka-mobile-nav.js?v=20261223bc" defer></script>
+<script src="assets/takka-plus.js?v=20261223bc" defer></script>
 </body>
 </html>
