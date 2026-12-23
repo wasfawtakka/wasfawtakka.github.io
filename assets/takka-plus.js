@@ -1122,6 +1122,7 @@ menuBtn.addEventListener('click',function(){
   ratingStars(w).forEach(function(el,i){
    el.style.opacity=i<choice?'1':'.32';
    el.style.filter=i<choice?'':'grayscale(1)';
+   el.setAttribute('aria-pressed',i<choice?'true':'false');
   });
  }
  function localizeRatingWidget(){
@@ -1131,6 +1132,11 @@ menuBtn.addEventListener('click',function(){
    var lbl=english?(n===1?'Rate 1 star':'Rate '+n+' stars'):(n===1?'قيّم بنجمة واحدة':n===2?'قيّم بنجمتين':'قيّم بـ'+n+' نجوم');
    if(el.getAttribute('aria-label')!==lbl)el.setAttribute('aria-label',lbl);
    if(el.getAttribute('title')!==lbl)el.setAttribute('title',lbl);
+   if(el.tagName==='BUTTON'){if(el.type!=='button')el.type='button';}
+   else{if(el.getAttribute('role')!=='button')el.setAttribute('role','button');if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','0');}
+   var pressed=(window.__wtRatingChoice&&n<=window.__wtRatingChoice)?'true':'false';
+   if(el.getAttribute('aria-pressed')!==pressed)el.setAttribute('aria-pressed',pressed);
+   if(!el.dataset.wtRateKeyBound){el.dataset.wtRateKeyBound='1';el.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '||ev.key==='Spacebar'){ev.preventDefault();el.click();}});}
    if(!el.dataset.wtRateBound){el.dataset.wtRateBound='1';el.addEventListener('click',function(){
      window.__wtRatingChoice=n;
      var box=document.querySelector('.rating-box');
@@ -1154,6 +1160,12 @@ menuBtn.addEventListener('click',function(){
    out=out.replace(/\b1 votes\b/g,'1 vote').replace(/\(\s*1\s*vote\s*\)/g,'(1 vote)')
           .replace(/1\s*تقييمات/g,'تقييم واحد').replace(/\(\s*تقييم واحد\s*\)/g,'(تقييم واحد)');
    if(node.nodeValue!==out)node.nodeValue=out;});
+  // count and unit may be separate text nodes: "(1" + "votes)"
+  for(var vi=0;vi<nodes.length;vi++){
+   var prevText=vi>0?nodes[vi-1].nodeValue:'';
+   if(english&&/^\s*votes\b/.test(nodes[vi].nodeValue)&&/(^|[^\d])1\s*$/.test(prevText))nodes[vi].nodeValue=nodes[vi].nodeValue.replace(/^\s*votes\b/,'vote');
+   if(!english&&/^\s*تقييمات\b/.test(nodes[vi].nodeValue)&&/(^|[^\d])1\s*$/.test(prevText)){nodes[vi-1].nodeValue=prevText.replace(/1\s*$/,'');nodes[vi].nodeValue=nodes[vi].nodeValue.replace(/^\s*تقييمات\b/,'تقييم واحد');}
+  }
  }
   function translateTextNode(node,toEnglish){
   if(!node||!node.nodeValue)return;var raw=node.nodeValue,key,translated,state=originals.get(node);
@@ -1728,7 +1740,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
  function paint(){
   var supported=('Notification' in window);
   var perm=supported?Notification.permission:'unsupported';
-  btn.disabled=!supported||perm==='denied';
+  btn.disabled=!supported||perm==='denied';btn.setAttribute('aria-disabled',btn.disabled?'true':'false');
   btn.setAttribute('aria-pressed',perm==='granted'?'true':'false');
   if(!supported){btn.textContent=en?'Notifications are not supported in this browser':'التنبيهات مش مدعومة في المتصفح ده';status.textContent=en?'Open the site in Chrome or Safari to enable notifications.':'افتح الموقع في كروم أو سفاري عشان تفعّل التنبيهات.';}
   else if(perm==='granted'){btn.textContent=en?'Notifications enabled ✓':'التنبيهات مفعّلة ✓';status.textContent=en?'You will get a heads-up when new recipes land.':'هيوصلك تنبيه لما تنزل وصفات جديدة.';}
