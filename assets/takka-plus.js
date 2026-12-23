@@ -549,7 +549,7 @@ menuBtn.addEventListener('click',function(){
   var s=clean(value),amount="(?:نصف|ربع|ثلاثة\\s+ارباع|\\d+(?:[.,]\\d+)?(?:\\s*(?:الى|–|-)\\s*\\d+(?:[.,]\\d+)?)?)";
   var unit="(?:g|kg|ml|l|tbsp|tsp|cups?|cloves?|eggs?|slices?|pieces?|triangles?|كيلو\\s*جرام|كيلوجرام|كيلو|كجم|جرام|جم|ملليلتر|مل|لتر|ملعقة\\s+(?:كبيرة|صغيرة|طعام|شاي)|ملاعق(?:\\s+(?:كبيرة|صغيرة))?|ملعقة|ملاعق|اكواب|كوب|فصوص|فص|ورقات|ورقة|بصلات|بصلة|بيضات|بيضة|شرائح|شريحة|قطع|قطعة|حبات|حبة|رشة|ليمونات|ليمونة|علب|علبة|اكياس|كيس|ارغفة|رغيف|اشخاص|شخص|حزم|حزمة|اعواد|عود|ثمرات|ثمرة)";
   s=s.replace(new RegExp("(^|\\s)"+amount+"\\s*"+unit+"(?=\\s|$)","g")," ");
-  var ENAR={bulgur:"برغل",fine:"ناعم",soaked:"منقوع",flour:"دقيق",barley:"شعير",beef:"لحم",lean:"هبرة",minced:"مفروم",cooked:"معصج",onion:"بصل",pine:"صنوبر",nuts:"صنوبر",salt:"ملح",garlic:"ثوم",oil:"زيت",lemon:"ليمون",juice:"عصير",yogurt:"زبادي",spinach:"سبانخ",pasta:"مكرونة",sauce:"صوص",cooking:"طبخ",cream:"كريمة",cheese:"جبنة",triangles:"مثلثات",honey:"عسل",milk:"حليب",water:"ماء",sugar:"سكر",butter:"زبدة",egg:"بيض",eggs:"بيض",white:"بياض",chicken:"دجاج",rice:"ارز",tomato:"طماطم",potato:"بطاطس",potatoes:"بطاطس",lettuce:"خس",cucumber:"خيار",pickles:"مخلل",mustard:"مستردة",ketchup:"كاتشب",mayonnaise:"مايونيز",ghee:"سمن",mint:"نعناع",dried:"ناشف",crushed:"مهروس",toasted:"محمص",filling:"حشوة",for:"ل",the:"",and:"و",or:"او",about:"تقريبا",fresh:"طازج",ground:"مطحون",chopped:"مقطع",sliced:"شرائح",slices:"شرائح",medium:"متوسطة",half:"نصف",cardamom:"هيل",mastic:"مستكة",whole:"كامله",full:"كامل",fat:"الدسم",baladi:"بلدي",stock:"مرق",broth:"مرق",egyptian:"مصري",roasted:"محمر",to:"حسب",taste:"الذوق",daqoos:"دقوس",handful:"حفنة",handfuls:"حفنة",squeeze:"عصرة",squeezes:"عصرة",pinch:"رشة",pinches:"رشة",tomatoes:"طماطم",peppers:"فلفل",cloves:"فص",clove:"فص",each:"",a:"",an:"",of:""};
+  var ENAR={bulgur:"برغل",fine:"ناعم",soaked:"منقوع",flour:"دقيق",barley:"شعير",beef:"لحم",lean:"هبرة",minced:"مفروم",cooked:"معصج",onion:"بصل",pine:"صنوبر",nuts:"صنوبر",salt:"ملح",garlic:"ثوم",oil:"زيت",lemon:"ليمون",juice:"عصير",yogurt:"زبادي",spinach:"سبانخ",pasta:"مكرونة",sauce:"صوص",cooking:"طبخ",cream:"كريمة",cheese:"جبنة",triangles:"مثلثات",honey:"عسل",milk:"حليب",water:"ماء",sugar:"سكر",butter:"زبدة",egg:"بيض",eggs:"بيض",white:"بياض",chicken:"دجاج",rice:"ارز",tomato:"طماطم",potato:"بطاطس",potatoes:"بطاطس",lettuce:"خس",cucumber:"خيار",pickles:"مخلل",mustard:"مستردة",ketchup:"كاتشب",mayonnaise:"مايونيز",ghee:"سمن",mint:"نعناع",dried:"ناشف",crushed:"مهروس",toasted:"محمص",filling:"حشوة",for:"ل",the:"",and:"و",or:"او",about:"تقريبا",fresh:"طازج",ground:"مطحون",chopped:"مقطع",sliced:"شرائح",slices:"شرائح",medium:"متوسطة",half:"نصف",cardamom:"هيل",mastic:"مستكة",whole:"كامله",full:"كامل",fat:"الدسم",baladi:"بلدي",traditional:"بلدي",stock:"مرق",broth:"مرق",egyptian:"مصري",roasted:"محمر",to:"حسب",taste:"الذوق",daqoos:"دقوس",handful:"حفنة",handfuls:"حفنة",squeeze:"عصرة",squeezes:"عصرة",pinch:"رشة",pinches:"رشة",tomatoes:"طماطم",peppers:"فلفل",cloves:"فص",clove:"فص",each:"",a:"",an:"",of:""};
   if(/daqoos|دقوس/.test(s))return "دقوس";
   s=s.replace(/[،,:؛()\-]/g," ").replace(/ة/g,"ه").split(/\s+/).map(function(w){return ENAR[w]!==undefined?ENAR[w]:w;}).filter(Boolean).join(" ");
   s=s.replace(/^\s*من\s+/,"").replace(/(^|\s)(كامله|كامل|صحيح|الدسم|دجاجه)(?=\s|$)/g,function(m,p,w){return w==="دجاجه"?p+"دجاج":" ";});
@@ -1678,7 +1678,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
 (function(){
  function ascii(s){return String(s||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);});}
  function clean(s){return ascii(s).toLowerCase().replace(/[ً-ٰٟـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/[-–—]/g," ").replace(/\s+/g," ").trim();}
- var EN2AR={salt:"ملح",garlic:"ثوم",oil:"زيت",lemon:"ليمون",juice:"عصير",vinegar:"خل",yogurt:"زبادي",plain:"سادة",mayonnaise:"مايونيز",fresh:"فريش",onion:"بصل",tomato:"طماطم",chicken:"دجاج",cheese:"جبنة",butter:"زبدة",sugar:"سكر",flour:"دقيق",milk:"حليب",egg:"بيض",eggs:"بيض",water:"ماء",pepper:"فلفل",black:"أسود",spinach:"سبانخ",pasta:"مكرونة",sauce:"صوص",rice:"أرز",meat:"لحم",parsley:"بقدونس",coriander:"كزبرة",mint:"نعناع",potato:"بطاطس",bread:"خبز",cream:"كريمة",honey:"عسل",cinnamon:"قرفة",ginger:"زنجبيل",cumin:"كمون",paprika:"بابريكا",powder:"بودر",cooking:"طبخ",triangles:"مثلثات",triangle:"مثلث",nesto:"نيستو",or:"أو",about:"حوالي",white:"أبيض",kofta:"كفتة",bulgur:"برغل",pine:"صنوبر",nuts:"مكسرات",pistachio:"فستق",ghee:"سمن",olive:"زيتون",vegetable:"نباتي",soy:"صويا",mustard:"مستردة",ketchup:"كاتشب",pickles:"مخلل",cheddar:"شيدر",mozzarella:"موزاريلا",parmesan:"بارميزان",feta:"فيتا",labneh:"لبنة",tahini:"طحينة",molasses:"دبس",pomegranate:"رمان",sumac:"سماق",zaatar:"زعتر",thyme:"زعتر",basil:"ريحان",dill:"شبت",bay:"غار",leaves:"ورق",stock:"مرق",paste:"معجون",zest:"قشر",pinch:"رشة",can:"علبة",bag:"كيس",bunch:"حزمة",stick:"عود",large:"كبير",small:"صغير",medium:"متوسط",dried:"مجفف",frozen:"مجمد",canned:"معلب",crushed:"مهروس",grated:"مبشور",thin:"رفيعة",slices:"شرائح",minced:"مفروم",ground:"مطحون",wings:"أجنحة",breast:"صدر",breasts:"صدور",thighs:"أفخاذ",whole:"كامله",fish:"سمك",shrimp:"جمبري",tuna:"تونة",lettuce:"خس",cucumber:"خيار",carrots:"جزر",celery:"كرفس",lentils:"عدس",chickpeas:"حمص",barley:"شعير",wheat:"قمح",dates:"تمر",almonds:"لوز",walnuts:"جوز",raisins:"زبيب",cardamom:"هيل",mastic:"مستكة",saffron:"زعفران",turmeric:"كركم",ginger:"زنجبيل",cloves:"فصوص",clove:"فص",pieces:"قطع",piece:"قطعة",fresh:"فريش",boneless:"مخلي",skinless:"بدون جلد",lamb:"لحم غنم",beef:"لحم بقري",salmon:"سلمون",rosemary:"روزماري",oregano:"أوريجانو",broth:"مرق",puree:"مهروس",cooked:"مطبوخ",raw:"ني",warm:"دافئ",cold:"بارد",with:"مع",and:"و",for:"لـ",whole:"كامله",full:"كامل",fat:"الدسم",baladi:"بلدي",egyptian:"مصري",roasted:"محمر",to:"حسب",taste:"الذوق",daqoos:"دقوس",handful:"حفنة",handfuls:"حفنة",squeeze:"عصرة",squeezes:"عصرة",pinch:"رشة",pinches:"رشة",tomatoes:"طماطم",peppers:"فلفل",each:"",a:"",an:"",of:""};
+ var EN2AR={salt:"ملح",garlic:"ثوم",oil:"زيت",lemon:"ليمون",juice:"عصير",vinegar:"خل",yogurt:"زبادي",plain:"سادة",mayonnaise:"مايونيز",fresh:"فريش",onion:"بصل",tomato:"طماطم",chicken:"دجاج",cheese:"جبنة",butter:"زبدة",sugar:"سكر",flour:"دقيق",milk:"حليب",egg:"بيض",eggs:"بيض",water:"ماء",pepper:"فلفل",black:"أسود",spinach:"سبانخ",pasta:"مكرونة",sauce:"صوص",rice:"أرز",meat:"لحم",parsley:"بقدونس",coriander:"كزبرة",mint:"نعناع",potato:"بطاطس",bread:"خبز",cream:"كريمة",honey:"عسل",cinnamon:"قرفة",ginger:"زنجبيل",cumin:"كمون",paprika:"بابريكا",powder:"بودر",cooking:"طبخ",triangles:"مثلثات",triangle:"مثلث",nesto:"نيستو",or:"أو",about:"حوالي",white:"أبيض",kofta:"كفتة",bulgur:"برغل",pine:"صنوبر",nuts:"مكسرات",pistachio:"فستق",ghee:"سمن",olive:"زيتون",vegetable:"نباتي",soy:"صويا",mustard:"مستردة",ketchup:"كاتشب",pickles:"مخلل",cheddar:"شيدر",mozzarella:"موزاريلا",parmesan:"بارميزان",feta:"فيتا",labneh:"لبنة",tahini:"طحينة",molasses:"دبس",pomegranate:"رمان",sumac:"سماق",zaatar:"زعتر",thyme:"زعتر",basil:"ريحان",dill:"شبت",bay:"غار",leaves:"ورق",stock:"مرق",paste:"معجون",zest:"قشر",pinch:"رشة",can:"علبة",bag:"كيس",bunch:"حزمة",stick:"عود",large:"كبير",small:"صغير",medium:"متوسط",dried:"مجفف",frozen:"مجمد",canned:"معلب",crushed:"مهروس",grated:"مبشور",thin:"رفيعة",slices:"شرائح",minced:"مفروم",ground:"مطحون",wings:"أجنحة",breast:"صدر",breasts:"صدور",thighs:"أفخاذ",whole:"كامله",fish:"سمك",shrimp:"جمبري",tuna:"تونة",lettuce:"خس",cucumber:"خيار",carrots:"جزر",celery:"كرفس",lentils:"عدس",chickpeas:"حمص",barley:"شعير",wheat:"قمح",dates:"تمر",almonds:"لوز",walnuts:"جوز",raisins:"زبيب",cardamom:"هيل",mastic:"مستكة",saffron:"زعفران",turmeric:"كركم",ginger:"زنجبيل",cloves:"فصوص",clove:"فص",pieces:"قطع",piece:"قطعة",fresh:"فريش",boneless:"مخلي",skinless:"بدون جلد",lamb:"لحم غنم",beef:"لحم بقري",salmon:"سلمون",rosemary:"روزماري",oregano:"أوريجانو",broth:"مرق",puree:"مهروس",cooked:"مطبوخ",raw:"ني",warm:"دافئ",cold:"بارد",with:"مع",and:"و",for:"لـ",whole:"كامله",full:"كامل",fat:"الدسم",baladi:"بلدي",traditional:"بلدي",egyptian:"مصري",roasted:"محمر",to:"حسب",taste:"الذوق",daqoos:"دقوس",handful:"حفنة",handfuls:"حفنة",squeeze:"عصرة",squeezes:"عصرة",pinch:"رشة",pinches:"رشة",tomatoes:"طماطم",peppers:"فلفل",each:"",a:"",an:"",of:""};
  function canon(s){var x=clean(s);if(/daqoos|دقوس/.test(x))return "دقوس";x=x.replace(/[—–\-،,:؛()«»"'\/\\|]+/g," ");x=x.replace(/\d+(?:[.,]\d+)?/g," ").replace(/\b(g|kg|ml|l|tbsp|tsp)\b/g," ").replace(/(^|\s)(جرام|كيلو|كيلوجرام|مل|لتر|ملعقة|ملاعق|كوب|أكواب|حبة|حبات|فص|فصوص|رشة|علبة|كيس|حزمة|عود|قطعة|قطع|شريحة|شرائح)(?=\s|$)/g," ");
   x=x.split(/\s+/).map(function(w){return EN2AR[w]!==undefined?EN2AR[w]:w;}).filter(Boolean).join(" ");
   x=x.replace(/(^|\s)(كاملة|كامل|صحيح|الدسم|دجاجة)(?=\s|$)/g,function(m,p,w){return w==="دجاجة"?p+"دجاج":" ";});
@@ -1716,11 +1716,23 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
    if(/milk|حليب/i.test(item))item=item.replace(/\bml\b/gi,"g").replace(/(^|\s)مل(?=\s|$)/g,"$1جرام");
    if(!item||(/اختياري|حسب الرغبة|optional/i.test(item)&&!/\d/.test(item)))return;
    if(!canon(item))return; /* nameless quantity leftovers ("1,400 g") */
+   if(/daqoos|دقوس/i.test(item)){
+     /* Repair a stored partial daqoos: scale every part from the tomato
+        count and restore the lemon/salt tail instead of keeping the
+        truncated text that equal-quantity dedupe used to preserve. */
+     var tm=item.match(/(\d+)\s*(?:tomatoes|طماطم|حبات?\s*طماطم)/i)||item.match(/(\d+)\s*حبات?/);
+     var f=tm?Math.max(1,Math.round(parseInt(tm[1],10)/2)):1;
+     if(document.documentElement.lang==="en"||/daqoos/i.test(item)){
+       item="For the daqoos: "+(2*f)+" tomatoes, "+f+" garlic clove"+(f===1?"":"s")+", "+f+" handful"+(f===1?"":"s")+" each of coriander and parsley, "+(2*f)+" hot peppers, "+f+" squeeze"+(f===1?"":"s")+" of lemon and "+f+" pinch"+(f===1?"":"es")+" of salt";
+     }else if(f>1||!/ليمون/.test(item)){
+       item="للدقوس: "+(2*f)+" حبة طماطم و"+f+" فص ثوم و"+f+" حفنة كزبرة و"+f+" حفنة بقدونس و"+(2*f)+" قرن فلفل حار و"+f+" عصرة ليمون و"+f+" رشة ملح";
+     }
+   }
    if(/saleeg|taif style|سليق/i.test(recipe||""))recipe="السليق الطائفي بالدجاج المحمّر";
    var id=(recipeKey||titleToKey[titleCanon(recipe)]||titleCanon(recipe))+"::"+canon(item);
    if(seen[id]){var ex=out[seen[id]-1];
      function qty(v){var m=String(v).replace(/,/g,"").match(/\d+(?:\.\d+)?/);var n=m?parseFloat(m[0]):0;if(/\bkg\b|كيلو/.test(v))n*=1000;return n;}
-     if(qty(item)>qty(ex.item)){ex.item=item;ex.done=!!done;}
+     if(qty(item)>qty(ex.item)||(qty(item)===qty(ex.item)&&item.length>ex.item.length)){ex.item=item;ex.done=!!done;}
      else if(done&&qty(item)===qty(ex.item))ex.done=true;
      return;}
    seen[id]=out.length+1;out.push({recipe:recipe,recipeKey:recipeKey||"",item:item,done:!!done});
@@ -1732,6 +1744,17 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
      importing group-only items (broth/onion/salt) cannot resurrect deletions,
      and dedupe above keeps the larger (Triple) quantity for a coherent group. */
   groups.forEach(function(g){if(g&&Array.isArray(g.items))g.items.forEach(function(it){push(g.title,titleToKey[titleCanon(g.title)]||"",it,false);});});
+  /* Restore chicken stock if a Triple saleeg group lost it in an older
+     merge (chicken already at 4,200 g but no stock item at all). */
+  (function(){
+    var saleeg=out.filter(function(x){return /saleeg|taif style|سليق/i.test(x.recipe||"");});
+    var triple=saleeg.some(function(x){return /4,?200/.test(x.item)&&/chicken|دجاج/i.test(x.item);});
+    var hasStock=saleeg.some(function(x){return /stock|broth|مرق/i.test(x.item);});
+    if(triple&&!hasStock&&saleeg.length>=7){
+      var en=document.documentElement.lang==="en";
+      out.push({recipe:saleeg[0].recipe,recipeKey:saleeg[0].recipeKey||"saleeg-taifi",item:en?"4,320 g chicken stock":"4320 جرام مرق دجاج",done:false});
+    }
+  })();
   var byTitle={},order=[];
   out.forEach(function(x){var k=x.recipe;if(!byTitle[k]){byTitle[k]={title:k,items:[]};order.push(byTitle[k]);}byTitle[k].items.push(x.item);});
   var before=JSON.stringify(flat)+"|"+JSON.stringify(groups);
@@ -1782,44 +1805,48 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   var removedCount=0;
   if(isClear){removedCount=flat.length;flat=[];}
   else{
-   /* Identify the rendered group by its data-del index in the grouped store
-      (merged by title like the inline drawer), then delete its exact items
-      from the flat store — title text alone fails when the UI is English. */
+   /* Identify the group by its rendered heading + item list (unique
+      identity), never by positional index: index drift after merges
+      deleted the wrong items and shifted every other group. */
+   var heading=del.closest?del.closest("h3"):null;
+   var titleText="";
+   if(heading){titleText=Array.prototype.slice.call(heading.childNodes).filter(function(n){return n.nodeType===3;}).map(function(n){return n.textContent;}).join(" ").trim()||heading.textContent.replace(del.textContent,"").trim();}
+   var listEl=heading?heading.nextElementSibling:null;
+   var domItems=(listEl&&listEl.tagName==="UL")?Array.prototype.slice.call(listEl.querySelectorAll("li")).map(function(li){return li.textContent.trim();}).filter(Boolean):[];
+   if(!titleText&&!domItems.length)return;
    var rawGroups=[];try{rawGroups=JSON.parse(groupsBefore||"[]");}catch(e){}
-   var merged=[],byT={};
-   (Array.isArray(rawGroups)?rawGroups:[]).forEach(function(g){
-     if(!g||!Array.isArray(g.items))return;
-     var t=String(g.title||"").trim();if(!byT[t]){byT[t]={title:t,items:[]};merged.push(byT[t]);}
-     g.items.forEach(function(it){it=String(it).trim();if(it&&!/اختياري|حسب الرغبة/.test(it)&&byT[t].items.indexOf(it)===-1)byT[t].items.push(it);});
-   });
-   merged=merged.filter(function(g){return g.items.length;});
-   var gi=parseInt(del.getAttribute("data-del"),10);
-   var group=merged[gi]||null;
-   if(!group)return;
    /* Two-tap inline confirm: native confirm() is auto-dismissed inside the
       in-app browser, which silently cancelled every group delete. */
    if(del.dataset.wtArmed!=="1"){
      del.dataset.wtArmed="1";
      var origLabel=del.textContent;
-     del.textContent=en?("Tap again to delete ("+group.items.length+")"):("دوس تاني لحذف المجموعة ("+group.items.length+")");
+     del.textContent=en?("Tap again to delete ("+domItems.length+")"):("دوس تاني لحذف المجموعة ("+domItems.length+")");
      del.style.background="#b3261e";del.style.color="#fff";
      setTimeout(function(){if(del.isConnected){del.dataset.wtArmed="";del.textContent=origLabel;del.style.background="";del.style.color="";}},5000);
      return;
    }
    del.dataset.wtArmed="";
-   var itemKeys={},itemExact={};
-   group.items.forEach(function(it){itemKeys[canon(it)]=1;itemExact[clean(it)]=1;});
-   var gKey=titleCanon(group.title);
+   var itemKeys={};domItems.forEach(function(it){itemKeys[canon(it)]=1;});
+   var gKey=titleCanon(titleText);
    var beforeLen=flat.length;
+   /* Delete only this group's items: title must match (aliases unified)
+      AND the item must be one of the rendered items. Identical items in
+      other groups (salt, garlic...) are never touched. */
    flat=flat.filter(function(x){
-     var sameTitle=titleCanon(x.recipe||"")===gKey;
-     var sameItem=itemExact[clean(x.item||"")]||itemKeys[canon(x.item||"")];
-     return !(sameItem&&(sameTitle||itemExact[clean(x.item||"")]));
+     var sameTitle=titleCanon(x.recipe||"")===gKey||(/saleeg|taif|سليق/i.test(titleText)&&/saleeg|taif|سليق/i.test(x.recipe||""));
+     return !(sameTitle&&itemKeys[canon(x.item||"")]);
    });
    removedCount=beforeLen-flat.length;
-   /* Drop the group itself so normalize() cannot re-import it. */
-   var keptGroups=(Array.isArray(rawGroups)?rawGroups:[]).filter(function(g){return !(g&&titleCanon(g.title||"")===gKey);});
+   var keptGroups=(Array.isArray(rawGroups)?rawGroups:[]).filter(function(g){
+     if(!g)return false;
+     var sameTitle=titleCanon(g.title||"")===gKey||(/saleeg|taif|سليق/i.test(titleText)&&/saleeg|taif|سليق/i.test(g.title||""));
+     return !sameTitle;
+   });
    try{localStorage.setItem("wt-shop",JSON.stringify(keptGroups));}catch(e){}
+   /* Reflect immediately in the drawer even if a re-render listener is
+      late: drop the heading + list now; badge/summary update below. */
+   if(heading)heading.remove();
+   if(listEl&&listEl.tagName==="UL")listEl.remove();
   }
   try{localStorage.setItem("wasfa-shopping",JSON.stringify(flat));}catch(e){}
   var r=normalize();badge(r.count);
@@ -2014,9 +2041,10 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
    /* Only this recipe's own servings/times line (main > p.meta before the
       title). Similar-recipe cards also carry .meta (cuisine/serves lines)
       and must never leak into the preview. */
-   document.querySelectorAll('main > p.meta').forEach(function(el){
+   document.querySelectorAll('p.meta').forEach(function(el){
+     if(el.closest('.sim'))return;
      var t=el.textContent.replace(/\s+/g,' ').trim();
-     var keep=t.split('·').map(function(x){return x.trim();}).filter(function(x){return /تكفي|يكفي|Serves|تحضير|طهي|Prep|Cook|دقيقة|minutes|ساعة|hour/i.test(x);}).join(' · ');
+     var keep=t.split('·').map(function(x){return x.trim();}).filter(function(x){return !/مطبخ|cuisine|تراثية|heritage/i.test(x)&&/تكفي|يكفي|Serves|تحضير|طهي|Prep|Cook|دقيقة|minutes|ساعة|hour/i.test(x);}).join(' · ');
      if(keep&&metaTexts.indexOf(keep)===-1)metaTexts.push(keep);
    });
    metaTexts.slice(0,4).forEach(function(t){
@@ -2025,10 +2053,11 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
    var seenSec=[];
    document.querySelectorAll('.ing-sec,main section').forEach(function(sec){
      if(seenSec.indexOf(sec)>-1)return;seenSec.push(sec);
+     if(sec.closest('.sim')||sec.id==='disqus_thread'||sec.classList.contains('rating-box'))return;
      var sh=sec.querySelector('h2');if(!sh)return;
-     if(!/المقادير|المكونات|Ingredients|طريقة|Method|Steps/i.test(sh.textContent))return;
+     if(!/المقادير|المكونات|Ingredients|طريقة|Method|Steps/i.test(sh.textContent)&&!sec.querySelector('ol li'))return;
      var hh=document.createElement('h3');hh.textContent=sh.textContent.trim();inner.appendChild(hh);
-     var isSteps=/طريقة|Method|Steps/i.test(sh.textContent);
+     var isSteps=/طريقة|Method|Steps/i.test(sh.textContent)||!!sec.querySelector('ol li');
      var list=document.createElement(isSteps?'ol':'ul');
      sec.querySelectorAll('li').forEach(function(li){
        var clone=li.cloneNode(true);
@@ -2047,10 +2076,21 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
        if(ol2.children.length)inner.appendChild(ol2);
      }
    }
+   if(!document.getElementById('wt-print-css')){
+     var pcs=document.createElement('style');pcs.id='wt-print-css';
+     pcs.textContent='@media print{body>*:not(#wt-print-overlay){display:none!important}#wt-print-overlay{position:static!important;padding:0!important;overflow:visible!important;background:#fff!important;color:#000!important}#wt-print-overlay .wt-print-actions{display:none!important}}';
+     document.head.appendChild(pcs);
+   }
+   var actions=document.createElement('div');actions.className='wt-print-actions';
+   actions.style.cssText='display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px';
+   var printBtn=document.createElement('button');printBtn.type='button';printBtn.textContent=en?'Print':'اطبع';
+   printBtn.style.cssText='min-height:48px;padding:10px 28px;border-radius:999px;border:1px solid #c9a227;background:#c9a227;color:#241605;font:inherit;font-weight:800;cursor:pointer';
+   printBtn.addEventListener('click',function(){window.print();});
+   actions.appendChild(printBtn);
    var close=document.createElement('button');close.type='button';close.textContent=en?'Close preview':'اقفل المعاينة';
-   close.style.cssText='display:block;margin:22px auto 0;min-height:48px;padding:10px 24px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer';
+   close.style.cssText='min-height:48px;padding:10px 24px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer';
    close.addEventListener('click',function(){ov.remove();});
-   inner.appendChild(close);
+   actions.appendChild(close);inner.appendChild(actions);
    ov.appendChild(inner);document.body.appendChild(ov);
    ov.scrollTop=0;close.focus();
   });
