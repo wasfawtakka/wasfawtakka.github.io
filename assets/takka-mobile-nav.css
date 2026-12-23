@@ -595,3 +595,92 @@ html[data-theme="dark"] body.wt-404{background:#171008!important;color:#f5ead2!i
   body{padding-bottom:calc(6.5rem + env(safe-area-inset-bottom,0px))!important}
   footer{padding-bottom:1rem}
 }
+
+/* أزرار وبطاقات متناسقة متساوية في الموقع كله (طلب محمد 23 ديسمبر، من لقطاته):
+   كل مجموعة أزرار شبكة بأعمدة متساوية العرض وصفوف متساوية الطول، مهما
+   اختلف طول الكلام، بدل عرض حسب النص ومحاذاة يمين رثة. !important لأن
+   صفحات وصفات قديمة تحمل ستايل داخلي .tools{display:flex} بعد الروابط. */
+.tools,.wt-recipe-actions,.recipe-actions,.recipe-actions-x,.actions,
+.wt-print-share,.tp-btns,.btns,.hero-cta,.scale-bar,.card-foot,
+.search-chips,.filters,.related,.sim,.cook-nav,.wt-languages{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;align-items:stretch!important;justify-content:stretch!important;
+  width:100%;box-sizing:border-box;
+}
+.tools>*,.wt-recipe-actions>*,.recipe-actions>*,.recipe-actions-x>*,.actions>*,
+.wt-print-share>*,.tp-btns>*,.btns>*,.hero-cta>*,.scale-bar>button,.card-foot>*,
+.search-chips>*,.filters>*,.related>a,.sim>a,.cook-nav>*,.wt-languages>*{
+  width:100%!important;max-width:100%!important;min-width:0!important;height:100%;
+  min-height:48px!important;margin:0!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;white-space:normal!important;overflow-wrap:anywhere;
+  line-height:1.45!important;padding:.6rem .7rem!important;
+}
+/* مجموعة فيها زر واحد: ياخد العرض كله بدل نصفه */
+.tools:has(>:only-child),.wt-recipe-actions:has(>:only-child),
+.recipe-actions:has(>:only-child),.wt-print-share:has(>:only-child),
+.tp-btns:has(>:only-child),.btns:has(>:only-child),.hero-cta:has(>:only-child),
+.actions:has(>:only-child),.related:has(>:only-child),.sim:has(>:only-child){
+  grid-template-columns:minmax(0,1fr)!important;
+}
+.hero-cta .btn:first-child{grid-column:auto!important}
+.scale-bar>span{grid-column:1/-1;text-align:center}
+.card-foot .platform-tag{grid-column:1/-1;min-height:0!important;padding:0!important}
+.sim>h2,.related>h2{grid-column:1/-1;min-height:0!important;padding:0!important;justify-content:flex-start!important}
+.search-chips,.filters{grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow:visible!important}
+.search-chips>*,.filters>*{min-height:44px!important;font-size:.92rem}
+.cook-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(min-width:761px){
+  .tools,.wt-recipe-actions,.recipe-actions,.recipe-actions-x,.actions,
+  .wt-print-share,.tp-btns,.btns,.hero-cta,.related,.sim{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  }
+  .tools:has(>:only-child),.wt-recipe-actions:has(>:only-child),
+  .recipe-actions:has(>:only-child),.wt-print-share:has(>:only-child),
+  .tp-btns:has(>:only-child),.btns:has(>:only-child),.hero-cta:has(>:only-child),
+  .actions:has(>:only-child),.related:has(>:only-child),.sim:has(>:only-child){
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .card-foot{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .scale-bar{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .search-chips{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  .filters{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
+/* أزرار منفردة بعرض كامل متناسق: تثبيت التطبيق، شارة الأرشيف، إضافة التسوق */
+.wt-install-btn,.tested-badge,.shop-add{
+  display:flex!important;width:100%!important;max-width:100%!important;
+  min-height:52px!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;box-sizing:border-box!important;margin:.6rem 0!important;
+  white-space:normal!important;line-height:1.45!important;
+}
+/* بطاقات: تأكيد أخير — نفس العرض والطول في الصف في كل الشبكات */
+.grid,.card-grid,.groups-grid,.plat-grid,.wt-quick-grid,.recent-grid,
+.g-meanings,.tips,.features,.written-grid,section.group ul{
+  align-items:stretch!important;
+}
+.card,.recipe-card,.group-card,.plat-card,.wt-quick-card,.recent-card,
+.feature,.tip,.g-unit{height:100%!important;box-sizing:border-box!important;min-width:0!important}
+@media print{
+  .tools,.wt-recipe-actions,.recipe-actions,.wt-print-share,.tp-btns{display:none!important}
+}
+/* بقايا المسح الشامل: مطازيز، أزرار منيو داخل فقرة، مؤقتات الخطوات */
+.matazeez-actions-ar,.matazeez-actions-en,section>p:has(>.btn){
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;align-items:stretch!important;width:100%;box-sizing:border-box;
+}
+.matazeez-actions-ar>*,.matazeez-actions-en>*,section>p:has(>.btn)>.btn{
+  width:100%!important;max-width:100%!important;min-width:0!important;height:100%;
+  min-height:48px!important;margin:0!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;white-space:normal!important;line-height:1.45!important;
+  padding:.6rem .7rem!important;
+}
+section>p:has(>.btn):has(>.btn:only-child){grid-template-columns:minmax(0,1fr)!important}
+.timer-btn{
+  display:inline-flex!important;width:176px!important;max-width:100%!important;
+  min-height:48px!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;box-sizing:border-box!important;white-space:normal!important;
+  line-height:1.4!important;padding:.5rem .6rem!important;vertical-align:middle;
+}
+.tp-btns>a{grid-column:1/-1;min-height:44px!important}
+html:not([data-theme="dark"]) #shopBox summary{color:#7a4d08!important}
