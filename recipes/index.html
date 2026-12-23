@@ -291,7 +291,7 @@ nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}section.group nav a{dis
   <link rel="stylesheet" href="../assets/takka-mobile-nav.css?v=20261222aj">
   <script src="../assets/takka-mobile-nav.js?v=20261222aj" defer></script>
 <link rel="stylesheet" href="../assets/takka-plus.css?v=20261222ao">
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="../assets/takka-dict.js?v=20261223ao";document.head.appendChild(l);var s=document.createElement("script");s.src="../assets/takka-dict.js?v=20261223ao";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="../assets/takka-dict.js?v=20261223ap";document.head.appendChild(l);var s=document.createElement("script");s.src="../assets/takka-dict.js?v=20261223ap";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
 <body>
 <header class="wrap">
 <a class="brand" href="../">وصفة وتكة</a>
@@ -372,6 +372,7 @@ groups.forEach(function(group){
   });
 });
 function apply(){
+  try{var u=new URL(location.href);var raw=input.value.trim();if(raw)u.searchParams.set('q',raw);else u.searchParams.delete('q');history.replaceState(history.state,'',u.toString());}catch(_){}
   var q=normalize(input.value);var terms=q?q.split(' '):[];var count=0;
   groups.forEach(function(group){
     var items=Array.from(group.querySelectorAll('li'));
@@ -392,12 +393,13 @@ function apply(){
   clearBtn.hidden=!input.value;
   countEl.textContent=q?(count?(document.documentElement.lang==='en'?('Found '+count+(count===1?' recipe':' recipes')+' matching your search'):('لقينا '+count+(count===1?' وصفة':' وصفات')+' مطابقة لبحثك')):''):'';
 }
+try{var qp=new URLSearchParams(location.search).get('q');if(qp)input.value=qp;}catch(_){}
 input.addEventListener('input',apply);
 clearBtn.addEventListener('click',function(){input.value='';apply();input.focus();});
 apply();
 })();
 </script>
-<script src="../assets/takka-plus.js?v=20261223am" defer></script>
+<script src="../assets/takka-plus.js?v=20261223ap" defer></script>
 <script>
 (function(){
   document.addEventListener("click",function(event){
