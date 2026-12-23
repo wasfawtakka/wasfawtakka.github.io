@@ -1645,9 +1645,13 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
  function displayTitle(s){var t=String(s||"وصفة").trim().replace(/^طريقة عمل\s*/,"").replace(/^\d+(?:[.,]\d+)?\s*(?:جرام|كيلو(?:جرام)?|مل|لتر|g|kg|ml|l)\s+/i,"").trim();
    return TITLE_ALIAS[clean(t)]||TITLE_ALIAS[clean(s)]||t;}
  function titleCanon(s){return canon(displayTitle(s));}
- function arabicItem(s){if(document.documentElement.lang==="en")return String(s||"").trim();
-   return String(s||"").trim().split(/\s+/).map(function(w){var m=w.match(/^([A-Za-z]+)(.*)$/);if(m&&EN2AR[m[1].toLowerCase()])return EN2AR[m[1].toLowerCase()]+m[2];return w;}).join(" ")
-     .replace(/\bcooking cream\b/gi,"كريمة طبخ").replace(/\bolive oil\b/gi,"زيت زيتون").replace(/\bblack pepper\b/gi,"فلفل أسود").replace(/\bwhite pepper\b/gi,"فلفل أبيض");}
+ function arabicItem(s){var t=String(s||"").trim()
+     .replace(/طبخ كريمة/g,"كريمة طبخ").replace(/نيستو جبنة مثلثات/g,"مثلثات جبنة نيستو").replace(/جبنة مثلثات/g,"مثلثات جبنة");
+   if(document.documentElement.lang==="en")return t;
+   return t.replace(/\bNesto cheese triangles\b/gi,"مثلثات جبنة نيستو").replace(/\bcheese triangles\b/gi,"مثلثات جبنة")
+     .replace(/\bcooking cream\b/gi,"كريمة طبخ").replace(/\bhot sauce\b/gi,"صوص حار").replace(/\bkebab marinade\b/gi,"تتبيلة كباب").replace(/\bdaqoos\b/gi,"دقوس")
+     .replace(/\bolive oil\b/gi,"زيت زيتون").replace(/\bblack pepper\b/gi,"فلفل أسود").replace(/\bwhite pepper\b/gi,"فلفل أبيض")
+     .split(/\s+/).map(function(w){var m=w.match(/^([A-Za-z]+)(.*)$/);if(m&&EN2AR[m[1].toLowerCase()])return EN2AR[m[1].toLowerCase()]+m[2];return w;}).join(" ");}
 
  function normalize(){
   var flat=[],groups=[];
