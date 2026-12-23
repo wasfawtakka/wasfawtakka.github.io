@@ -95,7 +95,7 @@ var speakBtn=panel.querySelector('#tpSpeak'),stopBtn=panel.querySelector('#tpSto
     if(off)note.textContent=enNow()?'Listening is not available in this browser — no matching voice was found. Try another browser.':'الاستماع مش متاح في المتصفح ده — مفيش صوت مناسب. جرّب متصفح تاني.';
   }
   function checkVoices(){
-    if(!('speechSynthesis' in window)){setDisabled(false);return;}
+    if(!window.speechSynthesis||typeof speechSynthesis.getVoices!=='function'){setDisabled(false);return;}
     var vs=speechSynthesis.getVoices();
     if(!vs.length)return false;
     var want=enNow()?'en':'ar';
@@ -104,7 +104,7 @@ var speakBtn=panel.querySelector('#tpSpeak'),stopBtn=panel.querySelector('#tpSto
   }
   if(!checkVoices()){
     var waited=0;
-    if('speechSynthesis' in window){
+    if(window.speechSynthesis&&typeof speechSynthesis.getVoices==='function'){
       speechSynthesis.onvoiceschanged=function(){checkVoices();};
       var iv=setInterval(function(){waited+=500;if(checkVoices()||waited>=3000){clearInterval(iv);}},500);
     }
@@ -156,7 +156,7 @@ speakBtn.addEventListener('click',function(){
   var visibleSteps=steps.filter(function(li){var st=window.getComputedStyle(li);return st.display!=='none'&&st.visibility!=='hidden'&&li.offsetParent!==null;});
   var texts=visibleSteps.map(function(li){var c=li.cloneNode(true);c.querySelectorAll('.timer-btn,button').forEach(function(b){b.remove();});return c.textContent.replace(/\s+/g,' ').trim();}).filter(Boolean).filter(function(x,idx,a){return idx===0||x!==a[idx-1];});
   if(!texts.length){note.textContent=en?'No written steps to read on this page.':'مفيش خطوات مكتوبة تتقري في الصفحة دي.';return;}
-  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){visualFallback(en);return;}
+  if(!window.speechSynthesis||typeof speechSynthesis.getVoices!=='function'||typeof SpeechSynthesisUtterance==='undefined'){visualFallback(en);return;}
   speechSynthesis.cancel();
   function attempt(){
     var voices=speechSynthesis.getVoices()||[];
@@ -187,7 +187,7 @@ speakBtn.addEventListener('click',function(){
   }
   attempt();
 });
-stopBtn.addEventListener('click',function(){if('speechSynthesis' in window)speechSynthesis.cancel();stopVisual();stopBtn.hidden=true;speakBtn.hidden=false;});
+stopBtn.addEventListener('click',function(){if(window.speechSynthesis&&speechSynthesis.cancel)speechSynthesis.cancel();stopVisual();stopBtn.hidden=true;speakBtn.hidden=false;});
 /* منيو */
 var menuBtn=panel.querySelector('#tpMenu');
 function getMenu(){try{return JSON.parse(localStorage.getItem('wt-menu')||'[]');}catch(e){return[];}}
