@@ -1,5 +1,5 @@
 /* وصفة وتكة — ريمكس التكة + قراءة صوتية + منيو */
-window.__wtPlusVersion="20261223ag";
+window.__wtPlusVersion="20261223ah";
 (function(){
 "use strict";
 
@@ -1062,6 +1062,20 @@ menuBtn.addEventListener('click',function(){
   while(walker.nextNode()){var n=walker.currentNode,p=n.parentElement;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|OPTION)$/i.test(p.tagName)||p.closest("[translate='no'],#wasfa-translate"))continue;nodes.push(n);}
   nodes.forEach(function(n){translateTextNode(n,toEnglish);});translateAttributes(root,toEnglish);
  }
+ var languageJob=0;
+ function translateTreeChunked(root,toEnglish,job,done){
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+  while(walker.nextNode()){var n=walker.currentNode,par=n.parentElement;if(!par||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|OPTION)$/i.test(par.tagName)||par.closest("[translate='no'],#wasfa-translate"))continue;nodes.push(n);}
+  var i=0;
+  (function slice(){
+   if(job!==languageJob)return;
+   var end=Math.min(nodes.length,i+25);
+   for(;i<end;i++)translateTextNode(nodes[i],toEnglish);
+   if(i<nodes.length){setTimeout(slice,0);return;}
+   translateAttributes(root,toEnglish);
+   done();
+  })();
+ }
  function saveLanguagePreference(language){
   try{localStorage.setItem("wt-language",language);}catch(e){}
   try{sessionStorage.setItem("wt-language",language);}catch(e){}
@@ -1128,46 +1142,51 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var nextLanguage=!!toEnglish;
-  english=nextLanguage;desiredEnglish=null;document.documentElement.classList.remove("wt-en-pending");document.documentElement.lang=english?"en":"ar";document.documentElement.dir=english?"ltr":"rtl";
-  document.body.classList.toggle("wt-english",english);if(languageObserver)languageObserver.disconnect();translateTree(document.body,english);translateAttributes(document.head,english);syncBrandAccessibility(english);syncCopyright(english);
-   if(location.pathname.toLowerCase().endsWith("/garlic-sauce.html")){var recipeHeading=document.querySelector("main h1");if(recipeHeading&&recipeHeading.firstChild&&recipeHeading.firstChild.nodeType===3){var headingNode=recipeHeading.firstChild,headingArabic="طريقة عمل صوص الثوم",headingEnglish="Creamy Garlic Sauce",headingOutput=english?headingEnglish:headingArabic;var headingState=originals.get(headingNode)||{source:headingArabic,last:headingNode.nodeValue};headingState.source=headingArabic;headingState.last=headingOutput;originals.set(headingNode,headingState);headingNode.nodeValue=headingOutput;}}
-  var ratingBox=document.querySelector(".rating-box"),ratingWidget=document.getElementById("tiklocker-rating-widget");
-  [ratingBox,ratingWidget].forEach(function(el){if(el){el.setAttribute("lang",english?"en":"ar");el.setAttribute("dir",english?"ltr":"rtl");}});
-  syncLanguageButton(english);
-  var status=document.querySelector("#wasfa-translate .wt-status");
-  if(status)status.textContent=english?"English is active on this page. Choose Arabic to switch back.":"اختَر English لعرض الصفحة بالإنجليزية.";
-  var heading=document.querySelector("#wasfa-translate .wt-heading");
-  if(heading)heading.textContent=english?"Site language":"لغة الموقع / Site language";
-  var hint=document.querySelector("#wasfa-translate .wt-hint");
-  if(hint)hint.textContent=english?"English is translated inside the site, without leaving the page.":"الترجمة الإنجليزية داخل الموقع، بدون مغادرة الصفحة.";
-  document.title=english?(translatePhrase(originalTitle)||originalTitle):originalTitle;
-  localizeRatingWidget();
+  english=nextLanguage;desiredEnglish=null;document.documentElement.classList.remove("wt-en-pending");
   saveLanguagePreference(english?"en":"ar");reflectLanguageInUrl(english?"en":"ar");
-  {
-   document.querySelectorAll("a[href$='.html'],a[href*='.html?'],a[href*='.html#'],a[href$='/'],a[href*='/?']").forEach(function(a){
-    var raw=a.getAttribute("href")||""; if(/^(?:https?:|mailto:|tel:|whatsapp:|#)/i.test(raw))return;
-    if(!a.dataset.wtLanguageBase)a.dataset.wtLanguageBase=a.getAttribute("href");
-    try{
-     var link=new URL(a.dataset.wtLanguageBase,location.href);
-     if(english)link.searchParams.set("lang","en");else link.searchParams.delete("lang");
-     a.setAttribute("href",link.pathname.replace(location.pathname.replace(/[^/]*$/,""),"")+link.search+link.hash);
-    }catch(e){}
-   });
-  }
-  var wa=document.getElementById("waShare");if(wa){var h1=document.querySelector("h1");var shareTitle=h1?h1.textContent.trim():document.title;wa.href="https://wa.me/?text="+encodeURIComponent(shareTitle+" — "+(english?"Wasfa w Takka":"وصفة وتكة")+"\n"+location.href);}
-   try{if(window.DISQUS&&typeof window.DISQUS.reset==="function"){
-    var disqusSlug=location.pathname.split("/").pop().replace(/\.html?$/i,"");
-    var disqusLang=english?"en":"ar";
-    var thread=document.getElementById("disqus_thread");
-    if(thread&&thread.offsetHeight>0)thread.style.minHeight=thread.offsetHeight+"px";
-    var doReset=function(){try{window.DISQUS.reset({reload:true,config:function(){
-     this.page.url=location.origin+location.pathname;
-     this.page.identifier="recipe-"+disqusSlug;
-     this.language=disqusLang;
-    }});}catch(e){}};
-    if(window.requestIdleCallback)requestIdleCallback(doReset,{timeout:2000});else setTimeout(doReset,600);
-   }}catch(e){}
-  if(languageObserver){languageObserver.takeRecords();languageObserver.observe(document.body,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["alt","aria-label","title","placeholder"]});}if(userInitiated)window.dispatchEvent(new CustomEvent("wt:language-changed",{detail:{language:english?"en":"ar"}}));
+  if(languageObserver)languageObserver.disconnect();
+  var job=++languageJob;
+  var finish=function(){
+   if(job!==languageJob)return;
+   syncBrandAccessibility(english);syncCopyright(english);
+   if(location.pathname.toLowerCase().endsWith("/garlic-sauce.html")){var recipeHeading=document.querySelector("main h1");if(recipeHeading&&recipeHeading.firstChild&&recipeHeading.firstChild.nodeType===3){var headingNode=recipeHeading.firstChild,headingArabic="طريقة عمل صوص الثوم",headingEnglish="Creamy Garlic Sauce",headingOutput=english?headingEnglish:headingArabic;var headingState=originals.get(headingNode)||{source:headingArabic,last:headingNode.nodeValue};headingState.source=headingArabic;headingState.last=headingOutput;originals.set(headingNode,headingState);headingNode.nodeValue=headingOutput;}}
+   var ratingBox=document.querySelector(".rating-box"),ratingWidget=document.getElementById("tiklocker-rating-widget");
+   [ratingBox,ratingWidget].forEach(function(el){if(el){el.setAttribute("lang",english?"en":"ar");el.setAttribute("dir",english?"ltr":"rtl");}});
+   document.title=english?(translatePhrase(originalTitle)||originalTitle):originalTitle;
+   localizeRatingWidget();
+   setTimeout(function(){
+    if(job!==languageJob)return;
+    document.querySelectorAll("a[href$='.html'],a[href*='.html?'],a[href*='.html#'],a[href$='/'],a[href*='/?']").forEach(function(a){
+     var raw=a.getAttribute("href")||"";if(/^(?:https?:|mailto:|tel:|whatsapp:|#)/i.test(raw))return;
+     if(!a.dataset.wtLanguageBase)a.dataset.wtLanguageBase=a.getAttribute("href");
+     try{var link=new URL(a.dataset.wtLanguageBase,location.href);if(english)link.searchParams.set("lang","en");else link.searchParams.delete("lang");a.setAttribute("href",link.pathname.replace(location.pathname.replace(/[^/]*$/,""),"")+link.search+link.hash);}catch(e){}
+    });
+    var wa=document.getElementById("waShare");if(wa){var h1=document.querySelector("h1");var shareTitle=h1?h1.textContent.trim():document.title;wa.href="https://wa.me/?text="+encodeURIComponent(shareTitle+" — "+(english?"Wasfa w Takka":"وصفة وتكة")+"\n"+location.href);}
+    if(languageObserver){languageObserver.takeRecords();languageObserver.observe(document.body,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["alt","aria-label","title","placeholder"]});}
+    if(userInitiated)window.dispatchEvent(new CustomEvent("wt:language-changed",{detail:{language:english?"en":"ar"}}));
+   },0);
+  };
+  var apply=function(){
+   if(job!==languageJob)return;
+   document.documentElement.lang=english?"en":"ar";document.documentElement.dir=english?"ltr":"rtl";
+   document.body.classList.toggle("wt-english",english);
+   syncLanguageButton(english);
+   var status=document.querySelector("#wasfa-translate .wt-status");
+   if(status)status.textContent=english?"English is active on this page. Choose Arabic to switch back.":"اختَر English لعرض الصفحة بالإنجليزية.";
+   var heading=document.querySelector("#wasfa-translate .wt-heading");
+   if(heading)heading.textContent=english?"Site language":"لغة الموقع / Site language";
+   var hint=document.querySelector("#wasfa-translate .wt-hint");
+   if(hint)hint.textContent=english?"English is translated inside the site, without leaving the page.":"الترجمة الإنجليزية داخل الموقع، بدون مغادرة الصفحة.";
+   if(userInitiated){translateTreeChunked(document.body,english,job,function(){translateAttributes(document.head,english);setTimeout(finish,0);});}
+   else{translateTree(document.body,english);translateAttributes(document.head,english);finish();}
+  };
+  if(userInitiated&&window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(apply,0);});
+  else apply();
+ }
+ function navigateLanguage(toEnglish){
+  saveLanguagePreference(toEnglish?"en":"ar");
+  try{var u=new URL(location.href);u.searchParams.set("lang",toEnglish?"en":"ar");location.replace(u.toString());}
+  catch(e){location.replace(location.pathname+"?lang="+(toEnglish?"en":"ar"));}
  }
  function init(){
   var old=document.getElementById("wasfa-translate");if(!old){old=document.createElement("div");old.id="wasfa-translate";var slot=document.getElementById("wtNavLang");if(slot){slot.appendChild(old);}else{var host=document.querySelector("header")||document.body;host.insertBefore(old,host.firstChild);}}var supportedPage=pageSupported(),initialEnglish=supportedPage&&getLanguagePreference()==="en";old.dataset.previewEnhanced="1";
@@ -1177,10 +1196,13 @@ menuBtn.addEventListener('click',function(){
   document.head.appendChild(style);
   var panel=old.querySelector(".wt-panel"),toggle=old.querySelector(".wt-globe");
   if(!supportedPage){document.documentElement.lang="ar";document.documentElement.dir="rtl";document.documentElement.classList.remove("wt-en-pending");document.body.classList.remove("wt-english");toggle.disabled=true;toggle.setAttribute("aria-disabled","true");toggle.title="الترجمة الإنجليزية غير متاحة في الصفحة دي";reflectLanguageInUrl("ar");}
-  toggle.addEventListener("pointerenter",function(){ensureDictionary(function(){});});toggle.addEventListener("focus",function(){ensureDictionary(function(){});});toggle.addEventListener("touchstart",function(){ensureDictionary(function(){});},{passive:true});if(supportedPage&&!initialEnglish){var preloadDict=function(){ensureDictionary(function(){});};if(window.requestIdleCallback)requestIdleCallback(preloadDict,{timeout:4000});else setTimeout(preloadDict,2500);}toggle.addEventListener("click",function(){if(!supportedPage&&!english)return;panel.hidden=true;toggle.setAttribute("aria-expanded","false");setLanguage(!((desiredEnglish!==null)?desiredEnglish:english),true);});
-  old.querySelector(".wt-en").addEventListener("click",function(){if(!supportedPage)return;panel.hidden=true;toggle.setAttribute("aria-expanded","false");setLanguage(true,true);});
-  old.querySelector(".wt-ar").addEventListener("click",function(){panel.hidden=true;toggle.setAttribute("aria-expanded","false");setLanguage(false,true);});
-  document.addEventListener("click",function(e){if(!old.contains(e.target)){panel.hidden=true;toggle.setAttribute("aria-expanded","false");}});
+  toggle.addEventListener("pointerenter",function(){ensureDictionary(function(){});});toggle.addEventListener("focus",function(){ensureDictionary(function(){});});toggle.addEventListener("touchstart",function(){ensureDictionary(function(){});},{passive:true});if(supportedPage&&!initialEnglish){var preloadDict=function(){ensureDictionary(function(){});};if(window.requestIdleCallback)requestIdleCallback(preloadDict,{timeout:4000});else setTimeout(preloadDict,2500);}toggle.addEventListener("click",function(){if(!supportedPage&&!english)return;panel.hidden=true;toggle.setAttribute("aria-expanded","false");navigateLanguage(!english);});
+  old.querySelector(".wt-en").addEventListener("click",function(){if(!supportedPage)return;panel.hidden=true;toggle.setAttribute("aria-expanded","false");if(!english)navigateLanguage(true);});
+  old.querySelector(".wt-ar").addEventListener("click",function(){panel.hidden=true;toggle.setAttribute("aria-expanded","false");if(english)navigateLanguage(false);});
+  document.addEventListener("click",function(e){
+   var internal=e.target&&e.target.closest?e.target.closest("#langToggle"):null;
+   if(internal&&e.isTrusted){e.preventDefault();e.stopPropagation();navigateLanguage(!english);return;}
+   if(!old.contains(e.target)){panel.hidden=true;toggle.setAttribute("aria-expanded","false");}});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){panel.hidden=true;toggle.setAttribute("aria-expanded","false");toggle.focus();}});
   if(!initialEnglish)document.documentElement.classList.remove("wt-en-pending");syncBrandAccessibility(initialEnglish);syncCopyright(initialEnglish);syncLanguageButton(initialEnglish);
   if(initialEnglish)setLanguage(true);
@@ -1202,8 +1224,8 @@ menuBtn.addEventListener('click',function(){
   window.addEventListener("pageshow",function(ev){
    if(!ev.persisted)return;
    var pref=getLanguagePreference();
-   if(supportedPage&&(pref==="en")!==english)setLanguage(pref==="en",true);
-   else if(supportedPage)setLanguage(english,true);
+   if(supportedPage&&(pref==="en")!==english)navigateLanguage(pref==="en");
+   
   });
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
