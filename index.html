@@ -258,6 +258,7 @@ section{padding:3.6rem 0 1rem;scroll-margin-top:1rem}
 
 .result-count{color:var(--muted);font-size:.95rem;margin:0 0 1.1rem}
 .result-count strong{color:var(--ink)}
+.match-note{display:inline-block;margin:.35rem 0;padding:.1rem .6rem;border-radius:999px;background:rgba(240,165,0,.16);color:var(--muted);font-size:.82rem;font-weight:700}
 
 /* recipe cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:1.5rem}
@@ -891,7 +892,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 
 
 
-      <article class="card reveal d2" data-tags="chicken" data-publish="2026-12-14T12:00:00+03:00" data-kitchen="world" data-search="الدجاج المشوي دجاج مشوي فرن جلد مقرمش مشويات ثوم ليمون">
+      <article class="card reveal d2" data-slug="grilled-chicken-garlic-lemon" data-tags="chicken" data-publish="2026-12-14T12:00:00+03:00" data-kitchen="world" data-search="الدجاج المشوي دجاج مشوي فرن جلد مقرمش مشويات ثوم ليمون">
         <a class="thumb" href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener" aria-label="شاهد الدجاج المشوي على إنستجرام">
           <picture><source type="image/webp" srcset="assets/grilled-chicken-320.webp 320w, assets/grilled-chicken-400.webp 400w, assets/grilled-chicken-640.webp 640w, assets/grilled-chicken.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="assets/grilled-chicken.jpg" alt="دجاجة مشوية كاملة بجلد ذهبي محمّر" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مشويات</span>
@@ -1380,7 +1381,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
         </div>
       </article>
 
-      <article class="card soon reveal d2" data-tags="chicken" data-kitchen="world" data-search="دجاج البروست المقرمش بروست دجاج مقلي مقرمش بطاطس">
+      <article class="card soon reveal d2" data-slug="crispy-chicken-broast" data-tags="chicken" data-kitchen="world" data-search="دجاج البروست المقرمش بروست دجاج مقلي مقرمش بطاطس">
         <div class="thumb">
           <picture><source type="image/webp" srcset="assets/broast-chicken-320.webp 320w, assets/broast-chicken-400.webp 400w, assets/broast-chicken-640.webp 640w, assets/broast-chicken.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="assets/broast-chicken.jpg" alt="دجاج بروست مقرمش ذهبي مع بطاطس" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">دجاج مقرمش</span>
@@ -1399,7 +1400,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
         </div>
       </article>
 
-      <article class="card soon reveal" data-kitchen="world" data-search="إسكندر كباب التركي اسكندر كباب تركي لحم زبدة صوص طماطم خبز زبادي">
+      <article class="card soon reveal" data-slug="iskender-kebab" data-kitchen="world" data-search="إسكندر كباب التركي اسكندر كباب تركي لحم زبدة صوص طماطم خبز زبادي">
         <div class="thumb">
           <picture><source type="image/webp" srcset="assets/iskender-kebab-320.webp 320w, assets/iskender-kebab-400.webp 400w, assets/iskender-kebab-640.webp 640w, assets/iskender-kebab.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="assets/iskender-kebab.jpg" alt="إسكندر كباب تركي بصوص الطماطم والزبدة" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ تركي</span>
@@ -1600,7 +1601,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
           <p><a href="recipes/spinach-pasta.html">افتح صفحة الوصفة كاملة ←</a></p>
       </details>
 
-      <details class="recipe-card reveal" id="crispy-burger" data-kitchen="world" data-tags="chicken" data-search="برجر كرسبي دجاج مقرمش صدر دجاج نشا كولسلو ملفوف جزر جبنة شيدر مخلل crispy chicken burger">
+      <details class="recipe-card reveal" id="crispy-burger" data-slug="crispy-chicken-burger" data-kitchen="world" data-tags="chicken" data-search="برجر كرسبي دجاج مقرمش صدر دجاج نشا كولسلو ملفوف جزر جبنة شيدر مخلل crispy chicken burger">
         <summary>
           <span class="rnum" aria-hidden="true">4</span>
           <span class="rhead">
@@ -1877,7 +1878,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     if(n>=3&&n<=10)return n+" وصفات";
     return n+" وصفة";
   }
-  function slugOf(c){var a=c.querySelector('a[href*="recipes/"][href$=".html"]');if(a){var m=a.getAttribute("href").match(/recipes\/([^\/]+)\.html/);if(m)return m[1];}var h=c.querySelector("h3");return normalize(h?h.textContent:"");}
+  function slugOf(c){if(c.getAttribute("data-slug"))return c.getAttribute("data-slug");if(c.id&&c.classList.contains("recipe-card"))return c.id;var a=c.querySelector('a[href*="recipes/"][href$=".html"]');if(a){var m=a.getAttribute("href").match(/recipes\/([^\/]+)\.html/);if(m)return m[1];}var h=c.querySelector("h3");return normalize(h?h.textContent:"");}
   function uniqueCount(list){var seen={},n=0;list.forEach(function(c){var k=slugOf(c);if(k&&seen[k])return;seen[k]=1;n++;});return n;}
   document.querySelectorAll("[data-count]").forEach(function(el){
     var k=el.getAttribute("data-count");
@@ -1932,11 +1933,21 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
       if((q||activeFilter!=="all")&&recipesSection&&writtenSection.previousElementSibling!==recipesSection)recipesSection.after(writtenSection);
       if(!q&&activeFilter==="all"&&writtenHome)writtenHome.insertBefore(writtenSection,writtenNext);
     }
+    cards.concat(written).forEach(function(c){
+      var note=c.querySelector(".match-note");
+      if(!q||c.hidden){if(note)note.remove();return;}
+      var title=normalize((c.querySelector("h3")||{}).textContent||"");
+      var terms=q.split(" ").filter(function(w){return title.indexOf(w)===-1&&!(SYN[w]&&title.indexOf(SYN[w])>-1)&&(c._hay.indexOf(w)>-1||(SYN[w]&&c._hay.indexOf(SYN[w])>-1));});
+      if(!terms.length){if(note)note.remove();return;}
+      if(!note){note=document.createElement("span");note.className="match-note";var h3=c.querySelector("h3");if(h3)h3.after(note);else c.prepend(note);}
+      var shown=terms.map(function(w){return SYN[w]&&c._hay.indexOf(w)===-1?SYN[w]:w;}).join("، ");
+      note.textContent=(document.documentElement.lang==="en"?"Matches ingredient: ":"طابقت بمكون: ")+shown;
+    });
     searchBox.classList.toggle("has-text",input.value.length>0);
     emptyEl.classList.toggle("show",visible===0&&(!!q||activeFilter!=="all"));
     var en=document.documentElement.lang==="en", videoVisible=cards.filter(function(c){return !c.hidden;}).length;
     if(!q&&activeFilter==="all"){
-      countEl.innerHTML=en?"Showing <strong>"+cards.length+" video cards</strong> from published, scheduled and upcoming recipes, plus <strong>"+written.length+" selected written cards</strong> below; the full written index has <strong>40 recipes</strong>":"بنعرض <strong>"+recipeWord(cards.length)+" بطاقة فيديو</strong> من المنشور والمجدول واللي جاي قريباً، و<strong>"+recipeWord(written.length)+" بطاقات مكتوبة مختارة</strong> تحت، والفهرس الكامل 40 وصفة";
+      countEl.innerHTML=en?"Showing <strong>"+(cards.length+written.length)+" cards</strong> ("+cards.length+" video + "+written.length+" selected written) for <strong>41 unique recipes</strong>; the full written index has <strong>40 recipes</strong> (Iskender is video-only for now)":"بنعرض <strong>"+(cards.length+written.length)+" بطاقة</strong> ("+cards.length+" فيديو + "+written.length+" مكتوبة مختارة) لـ<strong>41 وصفة فريدة</strong>، والفهرس المكتوب الكامل 40 وصفة (إسكندر فيديو بس حالياً)";
     }else if(visible>0){
       countEl.innerHTML=en?"Found <strong>"+visible+" recipes</strong>"+(q?" matching your search":"")+(activeFilter!=="all"?" in this category":"")+" — "+videoVisible+" video cards and "+writtenVisible+" written cards shown below":"لقينا <strong>"+recipeWord(visible)+"</strong>"+(q?" مطابقة لبحثك":"")+(activeFilter!=="all"?" في التصنيف ده":"")+" — "+videoVisible+" بطاقة فيديو و"+writtenVisible+" بطاقة مكتوبة معروضة تحتها مباشرة";
     }else{
@@ -2193,6 +2204,6 @@ document.addEventListener("click",function(e){
 })();
 </script>
 <script src="assets/takka-mobile-nav.js?v=20261222aj" defer></script>
-<script src="assets/takka-plus.js?v=20261223al" defer></script>
+<script src="assets/takka-plus.js?v=20261223am" defer></script>
 </body>
 </html>
