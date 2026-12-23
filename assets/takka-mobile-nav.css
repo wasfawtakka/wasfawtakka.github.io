@@ -452,3 +452,5 @@ body.wt-recipe-controls-fix .wt-navbar #wasfa-translate .wt-panel{
   body.wt-recipe-controls-fix .wt-theme-btn{padding-inline:7px!important}
   body.wt-recipe-controls-fix .wt-navbar #wasfa-translate .wt-globe{padding-inline:7px!important}
 }
+.wt-navbar{position:relative;z-index:10060!important;pointer-events:auto!important}
+.wt-navbar .wt-theme-btn{position:relative;z-index:10061!important;pointer-events:auto!important;touch-action:manipulation;min-height:44px;min-width:44px}

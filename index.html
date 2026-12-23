@@ -595,7 +595,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
 <link rel="stylesheet" href="assets/takka-plus.css?v=20261222ao">
-  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261222aj">
+  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261223aq">
 <script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261223ar";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261223ar";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
 <body>
 <a class="skip" href="#recipes">تخطَّ إلى الوصفات</a>
@@ -781,7 +781,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
       </article>
 
 
-      <article class="card reveal d1" data-tags="chicken indian" data-publish="2026-12-16T13:47:00+03:00" data-kitchen="world" data-search="برياني الدجاج برياني أرز رز بسمتي زعفران هندي بهارات دجاج بصل محمر">
+      <article class="card reveal d1" data-tags="chicken" data-publish="2026-12-16T13:47:00+03:00" data-kitchen="indian" data-search="برياني الدجاج برياني أرز رز بسمتي زعفران هندي بهارات دجاج بصل محمر">
         <a class="thumb" href="https://www.instagram.com/wasfawtakka/reel/DhAbu5jBCxY/" target="_top" rel="noopener" aria-label="شاهد برياني الدجاج على إنستجرام">
           <picture><source type="image/webp" srcset="recipes/images/chicken-biryani-320.webp 320w, recipes/images/chicken-biryani-400.webp 400w, recipes/images/chicken-biryani-640.webp 640w, recipes/images/chicken-biryani.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/chicken-biryani.jpg" alt="برياني دجاج بالرز البسمتي والزعفران والبصل المحمّر" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ هندي</span>
@@ -857,7 +857,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
         </div>
       </article>
 
-      <article class="card reveal" data-kitchen="shami" data-search="كنافة نابلسية جبنة فرك فستق قطر حلويات شامية kunafa">
+      <article class="card reveal" data-tags="desserts" data-kitchen="shami" data-search="كنافة نابلسية جبنة فرك فستق قطر حلويات شامية kunafa">
         <a class="thumb" href="recipes/kunafa-nabulsi-cheese.html" aria-label="الكنافة النابلسية بالجبنة">
           <picture><source type="image/webp" srcset="recipes/images/kunafa-nabulsi-cheese-320.webp 320w, recipes/images/kunafa-nabulsi-cheese-400.webp 400w, recipes/images/kunafa-nabulsi-cheese-640.webp 640w, recipes/images/kunafa-nabulsi-cheese.webp 960w, recipes/images/kunafa-nabulsi-cheese-1600.webp 1600w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/kunafa-nabulsi-cheese.jpg" alt="صينية كنافة نابلسية ذهبية بفرك ناعم وقطعة مرفوعة يمط منها الجبن الأبيض وعليها فستق حلبي" width="960" height="720" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ شامي</span>
@@ -1920,7 +1920,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     var seenCard={};
     cards.forEach(function(c){
       var show=matches(c,activeFilter)&&okSearch(c);
-      if(show&&(q||activeFilter!=="all")){var sk=slugOf(c);if(seenCard[sk])show=false;else seenCard[sk]=1;}
+      if(show){var sk=slugOf(c);if(seenCard[sk])show=false;else seenCard[sk]=1;}
       c.hidden=!show;
       if(show){visible++;c.classList.add("in");}
     });
@@ -1951,7 +1951,7 @@ footer .copyright{margin-top:.8rem;font-size:.92rem;color:#b89368}
     emptyEl.classList.toggle("show",visible===0&&(!!q||activeFilter!=="all"));
     var en=document.documentElement.lang==="en", videoVisible=cards.filter(function(c){return !c.hidden;}).length;
     if(!q&&activeFilter==="all"){
-      countEl.innerHTML=en?"Showing <strong>"+(cards.length+written.length)+" cards</strong> ("+cards.length+" video + "+written.length+" selected written) for <strong>41 unique recipes</strong>; the full written index has <strong>40 recipes</strong> (Iskender is video-only for now)":"بنعرض <strong>"+(cards.length+written.length)+" بطاقة</strong> ("+cards.length+" فيديو + "+written.length+" مكتوبة مختارة) لـ<strong>41 وصفة فريدة</strong>، والفهرس المكتوب الكامل 40 وصفة (إسكندر فيديو بس حالياً)";
+      countEl.innerHTML=en?"Showing <strong>"+(videoVisible+writtenVisible)+" cards</strong> ("+videoVisible+" video + "+writtenVisible+" selected written) for <strong>41 unique recipes</strong>; the full written index has <strong>40 recipes</strong> (Iskender is video-only for now)":"بنعرض <strong>"+(videoVisible+writtenVisible)+" بطاقة</strong> ("+videoVisible+" فيديو + "+writtenVisible+" مكتوبة مختارة) لـ<strong>41 وصفة فريدة</strong>، والفهرس المكتوب الكامل 40 وصفة (إسكندر فيديو بس حالياً)";
     }else if(visible>0){
       countEl.innerHTML=en?"Found <strong>"+visible+" recipes</strong>"+(q?" matching your search":"")+(activeFilter!=="all"?" in this category":"")+" — "+videoVisible+" video cards and "+writtenVisible+" written cards shown below":"لقينا <strong>"+recipeWord(visible)+"</strong>"+(q?" مطابقة لبحثك":"")+(activeFilter!=="all"?" في التصنيف ده":"")+" — "+videoVisible+" بطاقة فيديو و"+writtenVisible+" بطاقة مكتوبة معروضة تحتها مباشرة";
     }else{
@@ -2159,11 +2159,13 @@ function applySchedule(){
     var watch=s.card.querySelector("a.watch[href]");
     var plat=watch&&/instagram\.com/.test(watch.href)?"إنستجرام":watch&&/tiktok\.com/.test(watch.href)?"تيك توك":"يوتيوب";
     if(now>=s.t){
+      s.card.querySelectorAll("a.watch,a.thumb").forEach(function(a){if(a.dataset.href&&!a.getAttribute("href"))a.setAttribute("href",a.dataset.href);a.removeAttribute("aria-disabled");a.style.pointerEvents="";a.style.opacity="";});
       if(st){st.textContent="نزلت · شاهدها دلوقتي";st.classList.add("live");}
       s.card.classList.remove("soon");
       if(tag)tag.textContent=plat;
       if(s.video&&(!latest||s.t>latest.t))latest=s;
     }else{
+      s.card.querySelectorAll("a.watch,a.thumb").forEach(function(a){if(!a.dataset.href)a.dataset.href=a.getAttribute("href");a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.style.pointerEvents="none";a.style.opacity=".75";});
       if(st){st.textContent="قريباً · "+dateLabelAr(s.t);st.classList.remove("live");}
       if(tag)tag.textContent=plat+" · "+dateLabelAr(s.t);
       if(!next||s.t<next.t)next=s;
@@ -2210,6 +2212,6 @@ document.addEventListener("click",function(e){
 })();
 </script>
 <script src="assets/takka-mobile-nav.js?v=20261222aj" defer></script>
-<script src="assets/takka-plus.js?v=20261223ap" defer></script>
+<script src="assets/takka-plus.js?v=20261223aq" defer></script>
 </body>
 </html>

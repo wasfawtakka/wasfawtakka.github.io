@@ -838,7 +838,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261223ap"):"assets/takka-dict.js?v=20261223ap";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261223aq"):"assets/takka-dict.js?v=20261223aq";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -1392,7 +1392,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   }
  }
  if(window.WT_TRANSLATIONS)migrate();
- else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261223ap";s.onload=migrate;document.head.appendChild(s);}
+ else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261223aq";s.onload=migrate;document.head.appendChild(s);}
 })();
 
 /* Device-final: dedupe/sync shopping stores, count badge, English leftovers */
@@ -1449,4 +1449,17 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
  window.addEventListener("wt:shopping-updated",function(){setTimeout(run,50);});
+})();
+
+/* Preserve chosen language on internal navigation (no mixed UI on return) */
+(function(){
+ var lang=new URLSearchParams(location.search).get("lang")||(document.documentElement.lang==="en"?"en":"");
+ if(lang!=="en"&&lang!=="ar")return;
+ function fix(){document.querySelectorAll('a[href]').forEach(function(a){
+   var href=a.getAttribute("href");if(!href||/^(https?:|mailto:|tel:|whatsapp:|#)/i.test(href))return;
+   if(href.indexOf("lang=")>-1)return;
+   a.setAttribute("href",href+(href.indexOf("?")===-1?"?":"&")+"lang="+lang);
+ });}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();
+ setTimeout(fix,800);setTimeout(fix,2000);
 })();
