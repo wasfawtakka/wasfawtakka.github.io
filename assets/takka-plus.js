@@ -2206,14 +2206,14 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
     return new Uint8Array(out);
   }
   function slugOf(url){
-    var m=url.match(/\/recipes\/images\/([^\/?#]+)\.(?:webp|jpg)(?:[?#]|$)/);
+    var m=url.match(/(?:^|\/)(?:recipes\/)?images\/([^\/?#]+)\.(?:webp|jpg)(?:[?#]|$)/);
     if(!m) return null;
     var slug=m[1].replace(/-(320|400|640|1600)$/,'');
     return SLUGS.has(slug)?slug:null;
   }
   var cache={};
   function load(img){
-    var slug=slugOf(img.currentSrc||img.src||'');
+    var slug=slugOf(img.getAttribute('src')||'')||slugOf(img.currentSrc||img.src||'');
     if(!slug||img.dataset.b85done) return;
     img.dataset.b85done='1';
     if(!cache[slug]){
@@ -2226,13 +2226,13 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
     cache[slug].then(function(blob){
       var pic=img.closest?img.closest('picture'):null;
       if(pic){var srcs=pic.querySelectorAll('source');for(var i=0;i<srcs.length;i++)srcs[i].removeAttribute('srcset');}
-      img.removeAttribute('srcset'); img.src=blob;
+      img.removeAttribute('srcset'); img.onerror=null; img.src=blob;
     }).catch(function(){});
   }
   function scan(){
     var imgs=document.querySelectorAll('img');
     var targets=[];
-    imgs.forEach(function(img){ if(slugOf(img.getAttribute('src')||img.src||'')) targets.push(img); });
+    imgs.forEach(function(img){ if(!img.dataset.b85done&&(slugOf(img.getAttribute('src')||'')||slugOf(img.src||''))) targets.push(img); });
     if(!targets.length) return;
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){
@@ -2241,5 +2241,15 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
       targets.forEach(function(img){ io.observe(img); });
     } else targets.forEach(load);
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',scan); else scan();
+  function start(){
+    scan();
+    if('MutationObserver' in window&&document.body){
+      var queued=false;
+      new MutationObserver(function(){
+        if(queued)return; queued=true;
+        setTimeout(function(){queued=false;scan();},300);
+      }).observe(document.body,{childList:true,subtree:true});
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
