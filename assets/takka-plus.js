@@ -2183,3 +2183,63 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   clearTimeout(timer);timer=setTimeout(function(){t.textContent='';t.hidden=true;},3000);
  });
 })();
+
+/* Preview-only image shim (2026-12-24): the 200 new main-dish images could not be
+   uploaded as binary through the text-only connector, so each 960w WebP travels as
+   base85 text in recipes/images-b85/<slug>.b85 and is decoded here to a blob URL.
+   Remove this block and recipes/images-b85/ when real image files are uploaded. */
+(function(){
+  var SLUGS=new Set(["bukhari-chicken", "madhbi-chicken", "muqalqal-lamb", "mughash-jazani", "mahshosh-jazani", "madini-rice", "thareed-lamb", "madini-chickpea-rice", "shawaya-chicken", "harees-hasawi", "hashi-madghout", "chicken-madghout", "mashkhoul-hasawi", "machboos-lamb", "biryani-lamb-hijazi", "idam-chicken-hijazi", "kabli-lamb-hijazi", "zurbian-lamb-hijazi", "madfoun-chicken", "marqa-lamb-najdi", "koshari-egyptian", "molokhia-chicken", "mahshi-cabbage", "fatta-beef", "hamam-freekeh", "moussaka-beef", "roz-muammar", "besara", "bouri-singari", "qalqas-chard-beef", "torli-lamb-vegetables", "duck-marta", "chicken-freekeh", "kofta-roz", "mombar", "fatta-kawarea", "akawi-onion", "tilapia-red-rice", "potato-beef-tagine", "mahshi-moshakkal", "fried-kibbeh-aleppo", "shish-barak", "mujaddara-bulgur", "mulukhiya-whole-leaf", "kousa-mahshi-levantine", "surar-ouzi", "lahmeh-bil-karaz", "kibbeh-bil-sanieh", "sheikh-el-mahshi", "waraq-enab-bil-lahmeh", "malfouf-mahshi", "fasolia-bil-lahmeh", "bazella-bil-lahmeh", "samke-harra", "roz-bi-foul-akhdar", "dajaj-mahshi-roz", "freekeh-lahm", "dawood-basha", "batinjan-mahshi", "saniyat-dajaj-batata", "chicken-tagine-preserved-lemon-olives", "kefta-mkaouara-tomato-egg", "lamb-tagine-prunes-almonds", "mrouzia-lamb-raisins", "chicken-mhammar-daghmira", "lamb-mhammar-onion", "lamb-vegetable-tagine", "couscous-chicken-tfaya", "fish-vegetable-tagine", "sardine-kefta-tomato", "mderbel-eggplant-lamb-chickpeas", "lamb-quince-tagine", "lamb-okra-tagine", "kefta-potato-tagine", "white-beans-beef-loubia", "kraaine-chickpeas", "choua-grilled-lamb", "lamb-potato-carrot-tagine", "stuffed-chicken-vermicelli-moroccan", "lamb-fava-cardoon-tagine", "tashreeb-lamb", "qima-najafi", "kubbat-halab", "timman-bagilla", "margat-bamia", "bagilla-bil-dihin", "tepsi-baytinijan", "qaysi-tarshana", "biryani-lamb", "stuffed-chicken-rice", "timman-jazar", "timman-lubia", "margat-fasolia", "margat-sabanikh", "margat-batata", "kubbat-saray", "kubba-mosuliya", "pacha", "kebab-timman", "chicken-ala-timman", "salt-crust-sea-bass", "shrimp-tagine", "fish-kofta", "shrimp-machboos", "chermoula-fish", "seafood-paella", "fish-tahini-tagine", "baja-fish-tacos", "hamour-fried-spiced-rice", "shaari-grilled-herbs-rice", "denis-baked-vegetables", "shrimp-garlic-butter-rice", "crab-spicy-sauce-rice", "fish-coconut-curry-rice", "fish-fillet-potato-chips", "lobster-garlic-butter-rice", "shrimp-spiced-rice", "calamari-tomato-tagine-rice", "grilled-tuna-vegetables", "whole-fish-charcoal-herbs-rice", "eish-bil-lahm-hijazi", "pizza-margherita", "chicken-mushroom-cream-pie", "meat-potato-pie", "chicken-mushroom-quiche", "salmon-spinach-quiche", "beef-potato-empanadas", "chicken-cheese-calzone", "beef-cheese-stromboli", "fish-potato-pie", "beef-pie", "grilled-chicken-pizza", "beef-pepper-pizza", "vegetable-cheese-pizza", "beef-lasagna", "chicken-cannelloni", "penne-bechamel-beef", "beef-ravioli-tomato", "spanakopita-spinach-feta", "vegetable-cheese-pie", "adana-kebab-bulgur", "urfa-kebab-bulgur", "ali-nazik-lamb", "testi-kebab-lamb", "hunkar-begendi-lamb", "karniyarik-eggplant-meat-rice", "imam-bayildi-eggplant-rice", "manti-yogurt", "lahmacun-meat", "pide-meat-cheese", "gozleme-potato-cheese", "borek-meat", "topkapi-chicken-rice", "tavuk-sis-bulgur", "hasanpasa-kofta-potato", "biber-dolmasi-meat-rice", "kuru-fasulye-meat-rice", "tavuklu-pilav-chicken-rice", "levrek-grilled-potato", "tas-kebab-lamb", "mandi-lamb", "fahsa-lamb", "saltah-lamb", "agda-chicken", "agda-lamb", "zurbian-chicken", "samak-mofa", "burma-lamb", "burma-chicken", "matfaya-fish", "aseed-lamb", "hareesh-lamb", "madfoon-lamb", "madghout-lamb", "kibda-yemeni", "lahm-sughar", "chicken-sughar", "foul-yemeni", "galaba-tuna", "galaba-shrimp", "mullah-weika-asida", "mullah-tagalia-asida", "mullah-rob-white-asida", "bamia-mafrouka-kisra", "khudra-mafrouka-asida", "naimiya-asida", "mullah-sharmout-asida", "um-teksho-asida", "mullah-louba-asida", "fasolia-lamb-rice", "potato-lamb-rice", "pumpkin-lamb-rice", "mahshi-sudanese", "rijla-lentil-lamb-rice", "gurasa-lamb-tomato", "ful-sudanese", "aqashi-beef-dakwa", "shiya-jamr-lamb", "liver-dakwa", "nile-fish-rice"]);
+  var ALPH='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+-;<=>?@^_`{|}~';
+  var MAP={}; for(var i=0;i<ALPH.length;i++) MAP[ALPH[i]]=i;
+  function decode(s){
+    s=s.replace(/\s+/g,'');
+    var out=[];
+    for(var i=0;i<s.length;i+=5){
+      var chunk=s.slice(i,i+5), k=chunk.length;
+      while(chunk.length<5) chunk+='u';
+      var v=0; for(var j=0;j<5;j++) v=v*85+MAP[chunk[j]];
+      var bytes=[(v>>>24)&255,(v>>>16)&255,(v>>>8)&255,v&255];
+      var take=(k===5)?4:k-1;
+      for(var t=0;t<take;t++) out.push(bytes[t]);
+    }
+    return new Uint8Array(out);
+  }
+  function slugOf(url){
+    var m=url.match(/\/recipes\/images\/([^\/?#]+)\.(?:webp|jpg)(?:[?#]|$)/);
+    if(!m) return null;
+    var slug=m[1].replace(/-(320|400|640|1600)$/,'');
+    return SLUGS.has(slug)?slug:null;
+  }
+  var cache={};
+  function load(img){
+    var slug=slugOf(img.currentSrc||img.src||'');
+    if(!slug||img.dataset.b85done) return;
+    img.dataset.b85done='1';
+    if(!cache[slug]){
+      var url=new URL(img.src,location.href);
+      url.pathname=url.pathname.replace(/\/recipes\/images\/[^/]+$/,'/recipes/images-b85/'+slug+'.b85');
+      url.search=''; url.hash='';
+      cache[slug]=fetch(url.href).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+        .then(function(t){return URL.createObjectURL(new Blob([decode(t)],{type:'image/webp'}));});
+    }
+    cache[slug].then(function(blob){
+      var pic=img.closest?img.closest('picture'):null;
+      if(pic){var srcs=pic.querySelectorAll('source');for(var i=0;i<srcs.length;i++)srcs[i].removeAttribute('srcset');}
+      img.removeAttribute('srcset'); img.src=blob;
+    }).catch(function(){});
+  }
+  function scan(){
+    var imgs=document.querySelectorAll('img');
+    var targets=[];
+    imgs.forEach(function(img){ if(slugOf(img.getAttribute('src')||img.src||'')) targets.push(img); });
+    if(!targets.length) return;
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); load(e.target); } });
+      },{rootMargin:'600px'});
+      targets.forEach(function(img){ io.observe(img); });
+    } else targets.forEach(load);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',scan); else scan();
+})();
