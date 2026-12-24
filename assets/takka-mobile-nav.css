@@ -1165,3 +1165,11 @@ html[data-theme="dark"] .fridge{background:rgba(255,243,223,.06);border-color:rg
 .fridge-row input{flex:1 1 12rem;min-height:3rem;padding:.5rem 1rem;border-radius:.9rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
 .fridge-row button{min-height:3rem;padding:.5rem 1.2rem;border-radius:.9rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;cursor:pointer}
 #fridgeGo{background:var(--gold-grad);color:#2a1500;border-color:transparent}
+
+/* fridge ingredient results (preview) */
+#fridgeResults{margin-top:.8rem}
+.fridge-results-head{font-weight:800;margin:.2rem 0 .5rem}
+.fridge-results-list{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.fridge-results-list li{border:1px solid var(--line);border-radius:.8rem;padding:.55rem .8rem;background:var(--surface)}
+.fridge-results-list a{font-weight:800;color:var(--ink);text-decoration:none;display:block}
+.fridge-results-list span{color:var(--muted);font-size:.88rem;display:block;margin-top:.15rem}
