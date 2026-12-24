@@ -1141,3 +1141,14 @@ section>p:has(>.btn)>.btn,.btn,.jump-btn,.cook-btn,.fav-btn,.ra-btn{
  .grid:not(#grid):not(:has(>.metric)),.card-grid,.written-grid{grid-template-columns:minmax(0,1fr)!important}
  .card,.recipe-card{width:100%!important;max-width:100%!important}
 }
+
+/* hero-gap-faded-dec24: phone hero frame matches its image (no empty
+   gradient under it); light-theme feature lines get readable contrast.
+   Dark theme and desktop untouched. */
+@media(max-width:820px){
+ .hero-arch{aspect-ratio:16/10!important}
+ .hero-arch img{height:100%!important;max-height:none!important;object-fit:cover!important}
+}
+html:not([data-theme="dark"]) .features{background:rgba(255,255,255,.5)!important;border-color:rgba(152,79,0,.35)!important}
+html:not([data-theme="dark"]) .feature span{color:#6b4a2a!important}
+html:not([data-theme="dark"]) .feature .fic{color:#984f00!important;background:rgba(240,165,0,.22)!important}
