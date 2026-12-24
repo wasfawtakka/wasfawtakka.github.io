@@ -1,3 +1,7 @@
+/* Arabic is the preview default: only an explicit ?lang=en opens English.
+   A saved English preference from an earlier test must not turn the base
+   Arabic address English or stack bilingual recipe sections. */
+(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q!=='en'){document.documentElement.lang='ar';document.documentElement.dir='rtl';document.documentElement.classList.remove('wt-en-loading','wt-en-pending');if(document.body)document.body.classList.remove('en','wt-english');}}catch(e){}})();
 /* وصفة وتكة — ريمكس التكة + قراءة صوتية + منيو */
 window.__wtPlusVersion="20261223ah";
 
@@ -221,7 +225,7 @@ if(!ingSec)return;
 var lis=Array.prototype.slice.call(ingSec.querySelectorAll('li'));
 var originals=lis.map(function(li){return li.innerHTML;});
 var steps=[];
-document.querySelectorAll('section ol li').forEach(function(li){steps.push(li);});
+document.querySelectorAll('section ol li').forEach(function(li){if(!li.closest('.recipe-en'))steps.push(li);});
 var panel=document.createElement('section');
 panel.className='takka-plus';panel.id='remix';
 panel.innerHTML='<h2>ريمكس التكة</h2><p>عدّل الوصفة على ظروفك، والتغيير هيتعلّم بالأصفر. الأصل دايماً موجود بزر الرجوع.</p>'
@@ -543,7 +547,7 @@ menuBtn.addEventListener('click',function(){
   if(location.pathname.indexOf("/recipes/")===-1)return;
   var slug=location.pathname.split("/").pop().replace(".html","");
   var items=[].slice.call(document.querySelectorAll(".ing-sec li"));
-  var steps=[].slice.call(document.querySelectorAll("main ol li"));
+  var steps=[].slice.call(document.querySelectorAll("main ol li")).filter(function(li){return !li.closest(".recipe-en");});
   /* fix-dec24: sandwich/new recipes put preparation in section paragraphs,
      not ol li, so their step quantities never scaled. Add paragraphs from
      preparation sections only (never tip/allergy/storage/related/sim). */
@@ -552,7 +556,7 @@ menuBtn.addEventListener('click',function(){
     document.querySelectorAll("main section").forEach(function(sec){
       if(sec===ing||sec.classList.contains("ing-sec")||sec.classList.contains("related")||
          sec.classList.contains("sim")||sec.classList.contains("tip")||sec.classList.contains("takka-plus"))return;
-      if(sec.closest('[lang="en"],article#en,.matazeez-en'))return;
+      if(sec.closest('[lang="en"],article#en,.matazeez-en,.recipe-en'))return;
       var h=sec.querySelector("h2,h3");
       var title=h?h.textContent.trim():"";
       if(!/تتبيل|تسوية|تركيب|تحضير|طريقة|تقديم|تجهيز|حشو|عجن|تشكيل|خبز|قلي|سلق|شوي|طهي/.test(title))return;
@@ -832,7 +836,7 @@ menuBtn.addEventListener('click',function(){
  function excluded(s){s=String(s||"");return /اختياري|حسب الرغبة|optional|to taste/i.test(s)&&!/\d/.test(s);}
  function collect(){
   var raw=[];
-  var secs=Array.prototype.slice.call(document.querySelectorAll(".ing-sec,section")).filter(function(s){var h=s.querySelector("h2");return s.classList.contains("ing-sec")||(h&&/المقادير|المكونات|Ingredients/.test(h.textContent)&&s.querySelector("li"));});
+  var secs=Array.prototype.slice.call(document.querySelectorAll(".ing-sec,section")).filter(function(s){var h=s.querySelector("h2");return !s.closest(".recipe-en")&&(s.classList.contains("ing-sec")||(h&&/المقادير|المكونات|Ingredients/.test(h.textContent)&&s.querySelector("li")));});
   /* fix-dec24: when an .ing-sec exists (incl. tagged legacy Arabic section),
      never also collect the duplicated English ingredients section. */
   var ingSecs=secs.filter(function(s){return s.classList.contains("ing-sec");});
@@ -1033,7 +1037,7 @@ menuBtn.addEventListener('click',function(){
    li.title='دوس لما تحط المكوّن';
    li.addEventListener('click',function(){li.classList.toggle('ing-done');});
  });
- var steps=[].slice.call(document.querySelectorAll('ol li'));
+ var steps=[].slice.call(document.querySelectorAll('ol li')).filter(function(li){return !li.closest('.recipe-en');});
  steps.forEach(function(li){
    var matches=li.textContent.match(/(\d+)\s*(?:دقيقة|دقائق|دقيقه)/g)||[];
    var seenMins={};
@@ -1621,14 +1625,14 @@ menuBtn.addEventListener('click',function(){
  }
  function getLanguagePreference(){
   try{var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ar")return q;}catch(e){}
-  try{var saved=localStorage.getItem("wt-language");if(saved==="en"||saved==="ar")return saved;}catch(e){}
-  try{var sessionSaved=sessionStorage.getItem("wt-language");if(sessionSaved==="en"||sessionSaved==="ar")return sessionSaved;}catch(e){}
   return "ar";
  }
  function reflectLanguageInUrl(language){
   try{
    var u=new URL(location.href);
-   if(u.searchParams.get("lang")!==language){u.searchParams.set("lang",language);history.replaceState(history.state,"",u.toString());}
+   var current=u.searchParams.get("lang");
+   if(language==="en"&&current!=="en"){u.searchParams.set("lang","en");history.replaceState(history.state,"",u.toString());}
+   else if(language==="ar"&&current!==null){u.searchParams.delete("lang");history.replaceState(history.state,"",u.toString());}
   }catch(e){}
  }
  function syncLanguageButton(toEnglish){

@@ -4,7 +4,7 @@
   var inRecipes=location.pathname.indexOf('/recipes/')!==-1;
   var isRecipeIndex=inRecipes&&(/\/recipes\/?$|\/recipes\/index\.html$/i).test(location.pathname);
   var root=window.__wtBase||(inRecipes?'../':(location.pathname.indexOf('/wasfa-takka-preview/')===0?'/wasfa-takka-preview/':'/'));
-  var langQ=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')return '?lang='+q;try{return localStorage.getItem('wt-language')==='en'?'?lang=en':'';}catch(e){return '';}})();
+  var langQ=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')return '?lang='+q;return '';})();
   var searchTarget=isRecipeIndex?'#recipeSearch':(inRecipes?'../index.html'+langQ+'#searchBox':((location.pathname==='/'||/\/index\.html$/i.test(location.pathname))?'#searchBox':root+'index.html'+langQ+'#searchBox'));
   var dock=document.createElement('nav');
   dock.className='wt-mobile-dock';
