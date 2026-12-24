@@ -803,3 +803,12 @@ body:not(.en):not(.wt-english) main:has(>.related)>.sim{display:none!important}
 .grid{align-items:stretch}
 .grid>.card{height:100%}
 .card .thumb img,.recipe-card img{height:auto;aspect-ratio:4/3;object-fit:cover}
+
+/* phase2: smart scaling actions + fridge result groups */
+.scale-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.5rem 0 1rem;align-items:stretch}
+.scale-ratio{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid rgba(240,165,0,.6);border-radius:999px;font-weight:800;text-align:center;padding:.5rem .7rem;box-sizing:border-box}
+.scale-add-all{min-height:48px;border:0;border-radius:999px;padding:.5rem .7rem;font-family:inherit;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#f0a500,#c96a04);color:#2a1500}
+.scale-add-all:focus-visible{outline:3px solid #ffd35c;outline-offset:3px}
+.fridge-group-head{font-weight:800;margin:1rem 0 .4rem}
+.fridge-results-list{margin:.2rem 0 .6rem}
+@media(max-width:420px){.scale-actions{grid-template-columns:1fr}}

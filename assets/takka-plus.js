@@ -592,8 +592,8 @@ menuBtn.addEventListener('click',function(){
   var bar=document.createElement("div");bar.className="scale-bar";
   bar.setAttribute("aria-label","تغيير كمية المقادير");
   bar.innerHTML='<span>كمية الوصفة:</span>';
-  [[0.5,"النصف"],[1,"الأصلية"],[2,"الضعف"],[3,"3 أضعاف"]].forEach(function(p){
-    var b=document.createElement("button");b.type="button";b.textContent=p[1];
+  [[0.5,"النصف ×0.5"],[1,"الأصلية ×1"],[2,"الضعف ×2"],[3,"3 أضعاف ×3"]].forEach(function(p){
+    var b=document.createElement("button");b.type="button";b.textContent=p[1];b.dataset.factor=p[0];b.setAttribute("aria-label","كمية الوصفة "+p[1]);
     b.setAttribute("aria-pressed",p[0]===1?"true":"false");
     if(p[0]===1)b.className="on";
     b.addEventListener("click",function(){
@@ -608,6 +608,26 @@ menuBtn.addEventListener('click',function(){
   });
   var first=document.querySelector(".ing-sec");
   first.parentNode.insertBefore(bar,first);
+  /* phase2: current ratio badge + one add-all button delegating to the
+     existing deduped shopping handler (no second save path). */
+  var scaleActions=document.createElement("div");scaleActions.className="scale-actions";
+  var ratioBadge=document.createElement("span");ratioBadge.className="scale-ratio";
+  ratioBadge.setAttribute("aria-live","polite");
+  var addAllBtn=document.createElement("button");addAllBtn.type="button";addAllBtn.className="scale-add-all";
+  function paintScaleActions(){
+    var en=document.documentElement.lang==="en";
+    var label=factor===0.5?"×0.5":factor===1?"×1":factor===2?"×2":"×3";
+    ratioBadge.textContent=en?("Current ratio: "+label):("النسبة الحالية: "+label);
+    addAllBtn.textContent=en?("Add all to shopping ("+label+")"):("إضافة الكل للمشتريات ("+label+")");
+  }
+  addAllBtn.addEventListener("click",function(){
+    var target=document.querySelector(".shop-add")||Array.prototype.slice.call(document.querySelectorAll(".tools button")).find(function(b){return /مشتريات|تسوق|shopping/i.test(b.textContent);});
+    if(target&&target!==addAllBtn)target.click();
+  });
+  scaleActions.appendChild(ratioBadge);scaleActions.appendChild(addAllBtn);
+  bar.parentNode.insertBefore(scaleActions,bar.nextSibling);
+  paintScaleActions();
+  window.addEventListener("wt:language-changed",function(){setTimeout(paintScaleActions,0);});
   /* fix-dec24b: scaling multiplies quantities and servings only. Pan size,
      layer thickness, temperature and cooking time do not multiply, so say
      so instead of leaving «20 servings, 30 cm pan» looking like a promise. */
@@ -765,7 +785,7 @@ menuBtn.addEventListener('click',function(){
     return t;
   }
   function applyScale(){
-    paintScaleNote();
+    paintScaleNote();paintScaleActions();
     if(yieldEl)yieldEl.textContent=scaleServingsText(yieldBase);var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),servingNodes=[];while(walker.nextNode())servingNodes.push(walker.currentNode);servingNodes.forEach(function(n){if(!/(تكفي|يكفي|Serves|Makes|الكمية\s*:|الناتج\s*:|نحو\s+\d+\s*(?:جرام|جم|مل|حصة|حصص|ساندويتش|قطعة|قطع)|تصنع\s+\d+|\d+\s*(?:كيلو|kg))/.test(n.nodeValue))return;var el=n.parentElement;if(!el||/^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName)||el===yieldEl||el.closest(".ing-sec li,main ol li,.wt-step-p,.sim,a,[class*=similar],[class*=related],[lang=\"en\"],.lang-en,article#en,.matazeez-en"))return;if(n.__wtServingsBase==null)n.__wtServingsBase=n.nodeValue;var sv=scaleServingsText(n.__wtServingsBase);if(n.nodeValue!==sv)n.nodeValue=sv;});
     items.forEach(function(li){paintIngredient(li,scaleText(li.dataset.wtScaleBase||li.textContent,factor,false));});
     steps.forEach(function(li,i){var timers=Array.prototype.slice.call(li.querySelectorAll(".timer-btn"));li.textContent=scaleText(stepBases[i],factor,true);timers.forEach(function(timer){li.appendChild(timer);});});
@@ -1068,7 +1088,7 @@ menuBtn.addEventListener('click',function(){
    return;
  }
  var style=document.createElement('style');
- style.textContent='.ing-item{cursor:pointer}.ing-done{opacity:.45;text-decoration:line-through}.cook-btn{display:block;margin:14px auto;padding:12px 22px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;font-size:17px;cursor:pointer}.timer-btn{min-height:44px;margin-inline-start:8px;padding:8px 14px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;cursor:pointer;font-size:14px}#cook-mode{position:fixed;inset:0;background:#0d0a05;color:#fff8e6;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}#cook-mode.open{display:flex}#cook-step{font-size:30px;line-height:1.7;max-width:700px}#cook-count{color:#c9a227;margin-bottom:18px;font-size:18px}.cook-nav{display:flex;gap:14px;margin-top:28px}.cook-nav button{padding:14px 30px;font-size:19px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;cursor:pointer}';
+ style.textContent='.ing-item{cursor:pointer}.cook-tabs{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap;justify-content:center}.cook-tabs button,.cook-font button{min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;font-size:17px;cursor:pointer}.cook-tabs button.on{background:#c9a227;color:#1a1408;font-weight:800}.cook-font{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 14px}#cook-ings{display:none;max-width:700px;max-height:55vh;overflow:auto;text-align:start;font-size:22px;line-height:1.9;margin:0;padding-inline-start:1.4rem}#cook-mode.show-ings #cook-ings{display:block}#cook-mode.show-ings #cook-step,#cook-mode.show-ings .cook-nav{display:none}.ing-done{opacity:.45;text-decoration:line-through}.cook-btn{display:block;margin:14px auto;padding:12px 22px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;font-size:17px;cursor:pointer}.timer-btn{min-height:44px;margin-inline-start:8px;padding:8px 14px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;cursor:pointer;font-size:14px}#cook-mode{position:fixed;inset:0;background:#0d0a05;color:#fff8e6;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}#cook-mode.open{display:flex}#cook-step{font-size:30px;line-height:1.7;max-width:700px}#cook-count{color:#c9a227;margin-bottom:18px;font-size:18px}.cook-nav{display:flex;gap:14px;margin-top:28px}.cook-nav button{padding:14px 30px;font-size:19px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;cursor:pointer}';
  document.head.appendChild(style);
  document.querySelectorAll('.ing-sec ul li').forEach(function(li){
    li.classList.add('ing-item');
@@ -1101,7 +1121,7 @@ menuBtn.addEventListener('click',function(){
  var h=document.querySelector('h1');
  window.__wtCookBtn=btn;
  var overlay=document.createElement('div');overlay.id='cook-mode';
- overlay.innerHTML='<div id="cook-count"></div><div id="cook-step"></div><div class="cook-nav"><button id="cook-prev">اللي قبلها</button><button id="cook-next">اللي بعدها</button><button id="cook-close">خروج</button></div>';
+ overlay.innerHTML='<div class="cook-tabs" role="tablist"><button type="button" id="cook-tab-ings" role="tab" aria-selected="false">المقادير</button><button type="button" id="cook-tab-steps" role="tab" aria-selected="true" class="on">الخطوات</button></div><div class="cook-font"><button type="button" id="cook-font-minus" aria-label="تصغير الخط">A−</button><button type="button" id="cook-font-plus" aria-label="تكبير الخط">A+</button></div><div id="cook-count"></div><ul id="cook-ings"></ul><div id="cook-step"></div><div class="cook-nav"><button id="cook-prev">اللي قبلها</button><button id="cook-next">اللي بعدها</button><button id="cook-close">خروج</button></div>';
  document.body.appendChild(overlay);
  var i=0,wake=null,visibleSteps=steps;
  function cookEnglish(){return (document.documentElement.lang||'').toLowerCase().indexOf('en')===0||document.body.classList.contains('en')||document.body.classList.contains('wt-english');}
@@ -1112,20 +1132,55 @@ menuBtn.addEventListener('click',function(){
    overlay.querySelector('#cook-prev').textContent=en?'Previous':'اللي قبلها';
    overlay.querySelector('#cook-next').textContent=en?'Next':'اللي بعدها';
    overlay.querySelector('#cook-close').textContent=en?'Exit':'خروج';
-   if(overlay.classList.contains('open'))show();
+   overlay.querySelector('#cook-tab-ings').textContent=en?'Ingredients':'المقادير';
+   overlay.querySelector('#cook-tab-steps').textContent=en?'Steps':'الخطوات';
+   if(overlay.classList.contains('open')&&!overlay.classList.contains('show-ings'))show();
  }
  function show(){
    if(!visibleSteps.length)return;
    overlay.querySelector('#cook-count').textContent=cookEnglish()?('Step '+(i+1)+' of '+visibleSteps.length):('خطوة '+(i+1)+' من '+visibleSteps.length);
    overlay.querySelector('#cook-step').textContent=visibleSteps[i].textContent.replace(/⏱.*$/,'').trim();
  }
+ var cookFont=30;
+ function paintCookFont(){
+   overlay.querySelector('#cook-step').style.fontSize=cookFont+'px';
+   overlay.querySelector('#cook-ings').style.fontSize=Math.max(18,cookFont-8)+'px';
+ }
+ function showIngs(){
+   var ul=overlay.querySelector('#cook-ings');ul.innerHTML='';
+   document.querySelectorAll('.ing-sec li').forEach(function(li){
+     var item=document.createElement('li');
+     item.textContent=li.textContent.replace(/\s+/g,' ').trim();
+     if(li.classList.contains('ing-done'))item.style.cssText='opacity:.45;text-decoration:line-through';
+     ul.appendChild(item);
+   });
+   overlay.classList.add('show-ings');
+   overlay.querySelector('#cook-tab-ings').classList.add('on');
+   overlay.querySelector('#cook-tab-ings').setAttribute('aria-selected','true');
+   overlay.querySelector('#cook-tab-steps').classList.remove('on');
+   overlay.querySelector('#cook-tab-steps').setAttribute('aria-selected','false');
+   overlay.querySelector('#cook-count').textContent=cookEnglish()?'Ingredients':'المقادير';
+ }
+ function showSteps(){
+   overlay.classList.remove('show-ings');
+   overlay.querySelector('#cook-tab-steps').classList.add('on');
+   overlay.querySelector('#cook-tab-steps').setAttribute('aria-selected','true');
+   overlay.querySelector('#cook-tab-ings').classList.remove('on');
+   overlay.querySelector('#cook-tab-ings').setAttribute('aria-selected','false');
+   show();
+ }
+ overlay.querySelector('#cook-tab-ings').addEventListener('click',showIngs);
+ overlay.querySelector('#cook-tab-steps').addEventListener('click',showSteps);
+ overlay.querySelector('#cook-font-plus').addEventListener('click',function(){cookFont=Math.min(44,cookFont+4);paintCookFont();});
+ overlay.querySelector('#cook-font-minus').addEventListener('click',function(){cookFont=Math.max(22,cookFont-4);paintCookFont();});
+ paintCookFont();
  syncCookLabels();
  window.addEventListener('wt:language-changed',function(){setTimeout(syncCookLabels,0);});
  if(window.MutationObserver)new MutationObserver(function(){syncCookLabels();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','class']});
  btn.addEventListener('click',function(){
    visibleSteps=steps.filter(function(li){return li.offsetParent!==null;});
    if(!visibleSteps.length)visibleSteps=steps;
-   i=0;syncCookLabels();show();overlay.classList.add('open');
+   i=0;syncCookLabels();showSteps();overlay.classList.add('open');
    if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){wake=w;}).catch(function(){});
  });
  overlay.querySelector('#cook-next').addEventListener('click',function(){if(i<visibleSteps.length-1){i++;show();}});
