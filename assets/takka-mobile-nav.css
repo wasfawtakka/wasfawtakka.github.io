@@ -1336,3 +1336,24 @@ html:not([data-theme="dark"]) .scale-note{background:#fff8e6;color:#4a2c10}
 /* fix-dec24cg: shopping badge + breadcrumb contrast */
 .wt-mobile-dock .wt-shop-count{top:-.35rem!important;inset-inline-end:.15rem!important;box-shadow:0 0 0 2px var(--surface,#fff)}
 .breadcrumb,.breadcrumbs,[aria-label="breadcrumb"],[aria-label="مسار التنقل"]{color:#fff!important}.breadcrumb a,.breadcrumbs a,[aria-label="breadcrumb"] a,[aria-label="مسار التنقل"] a{color:#ffe9a8!important}
+
+/* groups-dec24 */
+body.wt-searching #groups,body.wt-searching #recent-recipes,body.wt-searching .wt-quick-start,body.wt-searching #favorites,body.wt-searching #written-recipes{display:none!important}
+.search input{padding-inline-start:3rem!important;padding-inline-end:3rem!important;font-size:.98rem;text-overflow:ellipsis}
+.search input::placeholder{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.wt-shop-count{inset-inline-end:2px!important;top:2px!important;min-width:18px!important;height:18px!important;font-size:11px!important;line-height:18px!important;padding:0 4px!important}
+footer .handles{display:flex!important;gap:10px 18px;justify-content:center;flex-wrap:wrap;align-items:center}
+footer .handles bdi{display:inline-block;padding:2px 8px;border:1px solid rgba(201,162,39,.45);border-radius:999px}
+.wt-show-more{display:block;margin:14px auto;min-height:48px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--gold,#c9a227);background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer}
+.wt-index-item{display:flex;align-items:center;gap:12px}
+.wt-index-thumb{width:96px;height:72px;object-fit:cover;border-radius:10px;flex:0 0 auto;background:rgba(201,162,39,.15)}
+.wt-pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:24px 0 8px}
+.wt-pager button{min-width:44px;min-height:44px;padding:8px 12px;border-radius:999px;border:1.5px solid rgba(201,162,39,.6);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.wt-pager button.on{background:#c9a227;color:#1a1408}
+.wt-pager button:disabled{opacity:.45}
+@media(max-width:760px){
+ body:has(main .ing-sec) main{padding-top:6px!important}
+ body:has(main .ing-sec) main>h1{margin:.15rem 0!important}
+ body:has(main .ing-sec) main>p.meta{margin:.15rem 0!important;font-size:.9rem}
+ .wt-index-thumb{width:76px;height:57px}
+}

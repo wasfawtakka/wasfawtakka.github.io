@@ -604,9 +604,9 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
-<link rel="stylesheet" href="assets/takka-plus.css?v=20261224cg">
-  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261224cg">
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en";if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{visibility:hidden}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261224cg";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261224cg";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
+<link rel="stylesheet" href="assets/takka-plus.css?v=20261224ch">
+  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261224ch">
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en";if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{opacity:.92}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261224ch";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261224ch";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script></head>
 <body>
 <a class="skip" href="#home-search">تخطَّ إلى الوصفات</a>
 
@@ -666,7 +666,7 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
       <div class="search" id="searchBox">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="searchInput" type="search" inputmode="search" autocomplete="off"
-               placeholder="ابحث: سليق، دجاج، جبنة…" aria-label="ابحث عن وصفة بالاسم" />
+               placeholder="ابحث عن أكلة…" aria-label="ابحث عن وصفة بالاسم" />
         <button class="clear" id="clearSearch" type="button" aria-label="مسح البحث">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
@@ -2288,8 +2288,8 @@ document.addEventListener("click",function(e){
 });
 })();
 </script>
-<script src="assets/takka-mobile-nav.js?v=20261224cg" defer></script>
-<script src="assets/takka-plus.js?v=20261224cg" defer></script>
+<script src="assets/takka-mobile-nav.js?v=20261224ch" defer></script>
+<script src="assets/takka-plus.js?v=20261224ch" defer></script>
 <script id="wt-hide-written-subscribe">document.querySelectorAll("article.card").forEach(function(c){var hasVideo=c.querySelector('a[href*="youtube.com/watch"],a[href*="youtube.com/shorts"],a[href*="instagram.com/reel"]');var written=/وصفة مكتوبة الآن|Written recipe now/.test(c.textContent);if(written&&!hasVideo){var s=c.querySelector(".subscribe-link");if(s)s.remove();}});</script><script id="wt-ingredient-index">
 /* وصفة وتكة — فهرس مكونات بحث التلاجة (معاينة، مولّد آلياً — لا يُحرَّر يدوياً)
    المصدر: recipeIngredient من Recipe Schema في صفحات الوصفات الـ552 المحلية
@@ -2439,7 +2439,7 @@ function go(){
   /* fix-dec24b: a common ingredient (chicken) matches 80+ recipes; render
      the first 30 full matches and reveal the rest on demand instead of one
      endless list on the phone. */
-  var PAGE=30,shownFull=Math.min(full.length,PAGE);
+  var PAGE=12,shownFull=Math.min(full.length,PAGE);
   var show=full.slice(0,shownFull).concat(partial);
   out.innerHTML="";
   var head=document.createElement("p");head.className="fridge-results-head";
