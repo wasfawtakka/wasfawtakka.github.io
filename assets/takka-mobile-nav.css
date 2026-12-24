@@ -1332,3 +1332,7 @@ html:not([data-theme="dark"]) .scale-note{background:#fff8e6;color:#4a2c10}
 .fridge-more{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:.6rem 0;padding:.45rem 1.2rem;border-radius:999px;border:1.5px solid var(--gold,#c9a227);background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer}
 .wt-mobile-dock .wt-shop-count{min-width:1.35rem;padding:.05rem .3rem;text-align:center;font-size:.72rem;line-height:1.25;border-radius:999px}
 @media print{.scale-note,.fridge-more{display:none!important}}
+
+/* fix-dec24cg: shopping badge + breadcrumb contrast */
+.wt-mobile-dock .wt-shop-count{top:-.35rem!important;inset-inline-end:.15rem!important;box-shadow:0 0 0 2px var(--surface,#fff)}
+.breadcrumb,.breadcrumbs,[aria-label="breadcrumb"],[aria-label="مسار التنقل"]{color:#fff!important}.breadcrumb a,.breadcrumbs a,[aria-label="breadcrumb"] a,[aria-label="مسار التنقل"] a{color:#ffe9a8!important}

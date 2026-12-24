@@ -633,6 +633,10 @@ menuBtn.addEventListener('click',function(){
     var t=String(source).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);});
     var ranges=[];
     function protect(x){ranges.push(x);return "\u0001"+(ranges.length-1)+"\u0002";}
+    if(stepMode){
+      t=t.replace(/\d+(?:[.,]\d+)?\s*(?:إلى|–|-)\s*\d+(?:[.,]\d+)?\s*(?:مليمترات?|مليمتراً|سنتيمترات?|سنتيمتراً|سم|دقائق|دقيقة|ساعات|ساعة|درجة(?:\s+مئوية)?)/g,function(x){return protect(x);});
+      t=t.replace(/\d+(?:[.,]\d+)?\s*(?:مليمترات?|مليمتراً|سنتيمترات?|سنتيمتراً|سم|دقائق|دقيقة|ساعات|ساعة|درجة(?:\s+مئوية)?)/g,function(x){return protect(x);});
+    }
     function scaledWeight(n,u){
       if((u==="جرام"||u==="جم"||u==="غرام")&&Math.abs(n)>=1000)return fmt(n/1000)+" كيلو";
       if(u==="مل"&&Math.abs(n)>=1000)return fmt(n/1000)+" لتر";
@@ -2263,9 +2267,11 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
       var prep=fmtTime(recipe.prepTime),cook=fmtTime(recipe.cookTime);
       if(prep)items.push((en?'Prep: ':'تحضير: ')+prep);
       if(cook)items.push((en?'Cook: ':'تسوية: ')+cook);
-      if(recipe.recipeYield)items.push((en?'Yield: ':'الكمية: ')+[].concat(recipe.recipeYield).join('، '));
-      if(recipe.recipeCategory)items.push((en?'Type: ':'النوع: ')+recipe.recipeCategory);
-      if(recipe.recipeCuisine)items.push((en?'Cuisine: ':'المطبخ: ')+recipe.recipeCuisine);
+      if(recipe.recipeYield)items.push((en?'Yield: ':'الكمية: ')+[].concat(recipe.recipeYield).join('، ').replace(/حصص|حصة/g,en?'servings':'حصص').replace(/أشخاص|شخص/g,en?'people':'أشخاص'));
+      var catMap={'حلويات':'Desserts','أطباق رئيسية':'Main dishes','شوربات':'Soups','سلطات':'Salads','ساندويتشات':'Sandwiches','مشروبات':'Drinks','مخللات':'Pickles','صوصات':'Sauces','دايت':'Diet','بحريات':'Seafood','معجنات':'Pastries'};
+      var cuiMap={'Palestinian':'فلسطيني','Levantine':'شامي','Egyptian':'مصري','Saudi':'سعودي','Moroccan':'مغربي','Iraqi':'عراقي','Turkish':'تركي','Yemeni':'يمني','Sudanese':'سوداني','Pakistani':'باكستاني','Indian':'هندي','Afghan':'أفغاني','Iranian':'إيراني','Algerian':'جزائري','Tunisian':'تونسي','Libyan':'ليبي','Jordanian':'أردني'};
+      if(recipe.recipeCategory)items.push((en?'Type: ':'النوع: ')+(en?(catMap[recipe.recipeCategory]||recipe.recipeCategory):recipe.recipeCategory));
+      if(recipe.recipeCuisine)items.push((en?'Cuisine: ':'المطبخ: ')+(en?recipe.recipeCuisine:(cuiMap[recipe.recipeCuisine]||recipe.recipeCuisine)));
       if(items.length){
         var bar=document.createElement('div');bar.className='wt-recipe-summary';
         bar.setAttribute('aria-label',en?'Recipe summary':'ملخص الوصفة');
