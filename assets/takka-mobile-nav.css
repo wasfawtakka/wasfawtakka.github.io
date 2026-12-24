@@ -1377,3 +1377,22 @@ footer .handles bdi{display:inline-block;padding:2px 8px;border:1px solid rgba(2
 .plat-card .go{margin-top:auto!important;min-height:2.6em!important;align-items:center!important;justify-content:center!important}
 @media(max-width:560px){.plat-card{min-height:11.75rem!important}}
 @media(min-width:561px){.plat-card{min-height:15.5rem!important}}
+
+/* shop-menu-tools-header-dec24 (cj): one header, wide menu/tools on phones */
+body.wt-has-navbar>header:not(.hero) .top{display:none!important}
+body.wt-has-navbar>header:not(.hero){padding-top:.4rem!important;padding-bottom:0!important}
+@media(max-width:760px){
+  body:has(select[data-day]) main,body:has(#subSel) main,
+  body:has(select[data-day]) header,body:has(#subSel) header,
+  body:has(select[data-day]) footer,body:has(#subSel) footer{width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding-inline:1rem!important}
+  body:has(select[data-day]) main>p.meta,body:has(#subSel) main>p.meta{width:100%!important;max-width:none!important}
+  body:has(select[data-day]) main section,body:has(#subSel) main section{width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding:1rem!important}
+  body:has(select[data-day]) main section label{display:flex!important;flex-direction:column!important;gap:.4rem!important;width:100%!important}
+  body:has(select[data-day]) main section select{width:100%!important;max-width:100%!important;min-height:3rem!important;box-sizing:border-box!important}
+  .tool-controls{display:grid!important;grid-template-columns:1fr!important;gap:.9rem!important;width:100%!important}
+  .tool-field{display:flex!important;flex-direction:column!important;gap:.4rem!important;width:100%!important;min-width:0!important;line-height:1.6!important}
+  .tool-field select,.tool-field input{width:100%!important;max-width:100%!important;min-height:3rem!important;box-sizing:border-box!important}
+  .tool-input-row{display:flex!important;gap:.5rem!important;align-items:center!important;width:100%!important}
+  .tool-input-row input{flex:1 1 auto!important;min-width:0!important}
+  #shopList,#shopList label{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+}
