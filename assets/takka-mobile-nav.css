@@ -1357,3 +1357,23 @@ footer .handles bdi{display:inline-block;padding:2px 8px;border:1px solid rgba(2
  body:has(main .ing-sec) main>p.meta{margin:.15rem 0!important;font-size:.9rem}
  .wt-index-thumb{width:76px;height:57px}
 }
+
+
+/* hero-platform-footer-dec24 (ci): no clipped hero bottom on phones,
+   platform cards one equal height, footer links not duplicated. */
+@media(max-width:760px){
+  .hero-grid{gap:1rem!important}
+  .hero-visual{margin-top:.35rem!important;margin-bottom:.35rem!important}
+  .hero-arch{aspect-ratio:16/10!important;overflow:hidden!important}
+  .hero-arch img{height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center 42%!important;animation:none!important;transform:none!important;display:block!important}
+  .hero-arch::after{background:linear-gradient(to top,rgba(24,12,4,.28),transparent 34%)!important}
+  .hero-inner.wrap{padding-bottom:1rem!important}
+  .marquee{margin-top:0!important}
+}
+.plat-grid{grid-auto-rows:1fr!important;align-items:stretch!important}
+.plat-card{height:100%!important;box-sizing:border-box!important}
+.plat-card h3{min-height:1.5em!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.plat-card .handle{min-height:1.5em!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.plat-card .go{margin-top:auto!important;min-height:2.6em!important;align-items:center!important;justify-content:center!important}
+@media(max-width:560px){.plat-card{min-height:11.75rem!important}}
+@media(min-width:561px){.plat-card{min-height:15.5rem!important}}
