@@ -1131,3 +1131,13 @@ section>p:has(>.btn)>.btn,.btn,.jump-btn,.cook-btn,.fav-btn,.ra-btn{
     min-height:56px!important;
   }
 }
+
+/* broken-alt-cards-dec24: preview b85 images must never show alt text while
+   loading; reserve the 4/3 box with a warm placeholder. Section cards are
+   one full-width column on phones so titles/descriptions are not squeezed. */
+.card img,.recipe-card img,main>img,.hero img{color:transparent!important;background:linear-gradient(135deg,#f3e2bd,#e8c98a)!important}
+.card img{aspect-ratio:4/3!important;object-fit:cover!important;width:100%!important;height:auto!important}
+@media(max-width:700px){
+ .grid:not(#grid):not(:has(>.metric)),.card-grid,.written-grid{grid-template-columns:minmax(0,1fr)!important}
+ .card,.recipe-card{width:100%!important;max-width:100%!important}
+}
