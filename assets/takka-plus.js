@@ -2652,3 +2652,29 @@ function phase3(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",phase3);else phase3();
 setTimeout(phase3,600);
 })();
+
+/* browse-dec25 (cs): 3-level browsing; no seafood/arabic category; no images in lists/sections */
+(function(){"use strict";
+var MAP={saudi:"saudi",egyptian:"egyptian",levantine:"levantine",moroccan:"moroccan",iraqi:"iraqi",turkish:"turkish",yemeni:"yemeni",sudanese:"sudanese",pakistani:"pakistani",indian:"indian",afghan:"afghan",iranian:"iranian",algerian:"algerian",tunisian:"tunisian",libyan:"libyan",jordanian:"jordanian",sandwiches:"sandwiches",soups:"soups",salads:"salads",pickles:"pickles",diet:"diet",sauces:"sauces",desserts:"desserts",pastries:"pastries",chicken:"chicken",grills:"meat",drinks:"drinks-cold"};
+function inRecipes(){return location.pathname.indexOf("/recipes/")!==-1;}
+function prefix(){return inRecipes()?"":"recipes/";}
+function target(name){
+  if(name==="seafood")return prefix()+"kitchens.html";
+  if(MAP[name])return prefix()+"section.html?cat="+MAP[name];
+  return null;
+}
+/* old section page landed directly: go to new level-3 page (no images there) */
+var m=location.pathname.match(/\/([a-z]+)\.html$/);
+if(m&&!inRecipes()&&(MAP[m[1]]||m[1]==="seafood")){
+  var t=target(m[1]);
+  if(t){location.replace(t+location.hash);return;}
+}
+/* rewrite category links sitewide */
+document.querySelectorAll('a[href]').forEach(function(a){
+  var href=a.getAttribute("href")||"";
+  var mm=href.match(/(?:^|\/)([a-z]+)\.html(?:[?#].*)?$/);
+  if(!mm)return;
+  var tt=target(mm[1]);
+  if(tt)a.setAttribute("href",tt);
+});
+})();
