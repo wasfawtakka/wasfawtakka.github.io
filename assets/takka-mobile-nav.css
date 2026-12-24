@@ -1411,3 +1411,11 @@ section.group ul>li.wt-index-item{display:flex!important;align-items:center;gap:
 .wt-pager button{min-width:44px;min-height:44px;padding:8px 10px}
 .wt-pager button.on{background:#c9a227;color:#1a1408;border-color:#c9a227;box-shadow:0 0 0 2px rgba(201,162,39,.45);transform:scale(1.06)}
 .wt-pager-dots{padding:0 2px;opacity:.7;font-weight:800}
+
+/* batch-dec25 co: pager one row on mobile, index thumbs, platform equal */
+.wt-pager{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.wt-pager::-webkit-scrollbar{display:none}
+.wt-pager-info{flex:0 0 auto!important}
+.wt-pager button{flex:0 0 auto}
+@media(max-width:760px){.wt-pager{gap:4px!important;justify-content:flex-start!important}.wt-pager button{min-width:40px!important;padding:8px 8px!important}.wt-index-thumb{width:76px!important;height:57px!important;flex-basis:76px!important}}
+.plat-grid{grid-auto-rows:1fr!important}.plat-card{height:100%!important}

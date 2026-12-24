@@ -2438,7 +2438,7 @@ var en=function(){return (document.documentElement.lang||"").indexOf("en")===0;}
     img.onerror=function(){img.classList.add("wt-thumb-empty");img.removeAttribute("src");};
     li.insertBefore(img,a);li.classList.add("wt-index-item");
   });
-  var PAGE=48,page=1,search=document.getElementById("recipeSearch");
+  var PAGE=46,page=1,search=document.getElementById("recipeSearch");
   var nav=document.createElement("nav");nav.className="wt-pager";nav.setAttribute("aria-label",en()?"Recipe pages":"صفحات الوصفات");
   var main=document.querySelector("main");main.appendChild(nav);
   function render(){
@@ -2449,8 +2449,11 @@ var en=function(){return (document.documentElement.lang||"").indexOf("en")===0;}
     var slice=q?visible:visible.slice((page-1)*PAGE,page*PAGE);
     slice.forEach(function(li){li.hidden=false;var im=li.querySelector("img.wt-index-thumb");if(im&&!im.getAttribute("src")&&im.dataset.src)im.src=im.dataset.src;});
     document.querySelectorAll("main .group").forEach(function(g){
-      var any=[].some.call(g.querySelectorAll("li"),function(li){return !li.hidden;});
-      if(g.querySelector("li"))g.hidden=!any;
+      var lis=[].slice.call(g.querySelectorAll("li"));
+      var any=lis.some(function(li){return !li.hidden;});
+      if(lis.length)g.hidden=!any;
+      var h=g.querySelector("h2");
+      if(h&&lis.length)h.hidden=!!q?false:lis[0].hidden;
     });
     nav.innerHTML="";
     if(q||pages<2){nav.hidden=true;return;}
