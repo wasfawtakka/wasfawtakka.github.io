@@ -1236,3 +1236,30 @@ html[lang="en"] body.wt-english main>.recipe-en{display:block!important}
   #recipes .fridge>span{display:none!important}
   #recipes .fridge-chips{margin-bottom:.42rem!important}
 }
+
+/* ===== Comprehensive preview update 2026-12-24 (cc): home search first, separated filters, recipe summary/takka ===== */
+.wt-home-search{padding-top:1.2rem}
+.wt-home-search .toolbar{max-width:860px;margin-inline:auto}
+.wt-home-search .search{min-height:58px}
+.wt-home-search .search input{font-size:18px;min-height:56px;width:100%}
+.wt-home-quick{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
+.wt-home-quick a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:999px;border:1.5px solid #c9a227;font-weight:700;text-decoration:none}
+.filter-groups{display:grid;gap:8px;margin-top:10px}
+.filter-group{border:1px solid rgba(201,162,39,.45);border-radius:14px;padding:6px 10px}
+.filter-group summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.filter-group .filters{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.filter-group .filters button{flex:0 0 auto;min-height:44px}
+.filter-note{font-size:.85em;opacity:.8;margin:2px 0 6px}
+.wt-show-all{text-align:center;margin:18px 0}
+.wt-show-all button{min-height:48px;padding:12px 28px;border-radius:999px;border:1.5px solid #c9a227;background:transparent;font-weight:800;cursor:pointer}
+.wt-recipe-summary{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:12px;border:1px solid rgba(201,162,39,.5);border-radius:14px}
+.wt-recipe-summary span{display:inline-flex;gap:6px;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;background:rgba(201,162,39,.14);font-weight:700}
+.wt-takka-box{border:1.5px solid #c9a227;border-radius:16px;padding:14px 16px;margin:18px 0}
+.wt-takka-box>h2:first-child{margin-top:0}
+@media (max-width:760px){
+  .wt-home-search{padding-top:.8rem}
+  .wt-home-quick a{flex:1 1 30%;padding:10px 8px}
+  .filter-group{padding:2px 8px}
+  main .card,main .recipe-card{max-width:100%}
+  img{max-width:100%;height:auto}
+}

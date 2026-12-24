@@ -2267,3 +2267,66 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
+
+/* ===== Comprehensive preview update 2026-12-24 (cc): recipe summary bar + takka box + similar last ===== */
+(function(){
+  try{
+    if(!/\/recipes\/[^/]+\.html$/.test(location.pathname))return;
+    if(document.querySelector('.wt-recipe-summary'))return;
+    var recipe=null;
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function(sc){
+      try{var d=JSON.parse(sc.textContent);var objs=d&&d['@graph']?d['@graph']:[d];
+        objs.forEach(function(o){if(o&&o['@type']==='Recipe')recipe=o;});}catch(e){}
+    });
+    var en=(document.documentElement.lang||'').indexOf('en')===0;
+    function fmtTime(iso){var m=/^PT(?:(\d+)H)?(?:(\d+)M)?$/.exec(iso||'');if(!m)return '';
+      var h=+(m[1]||0),min=+(m[2]||0);if(!h&&!min)return '';
+      if(en)return (h?h+' h ':'')+(min?min+' min':'');
+      return (h?(h===1?'ساعة':h===2?'ساعتين':(h<=10?h+' ساعات':h+' ساعة'))+' ':'')+(min?min+' دقيقة':'');}
+    var heads=[].slice.call(document.querySelectorAll('main h2')).filter(function(h){return !h.closest('.recipe-en');});
+    function findHead(re){return heads.find(function(h){return re.test(h.textContent||'');});}
+    var ingHead=findHead(/المقادير|المكونات|Ingredients/);
+    if(recipe&&ingHead){
+      var items=[];
+      var total=fmtTime(recipe.totalTime);
+      if(total)items.push((en?'Total time: ':'الوقت الإجمالي: ')+total);
+      var prep=fmtTime(recipe.prepTime),cook=fmtTime(recipe.cookTime);
+      if(prep)items.push((en?'Prep: ':'تحضير: ')+prep);
+      if(cook)items.push((en?'Cook: ':'تسوية: ')+cook);
+      if(recipe.recipeYield)items.push((en?'Yield: ':'الكمية: ')+[].concat(recipe.recipeYield).join('، '));
+      if(recipe.recipeCategory)items.push((en?'Type: ':'النوع: ')+recipe.recipeCategory);
+      if(recipe.recipeCuisine)items.push((en?'Cuisine: ':'المطبخ: ')+recipe.recipeCuisine);
+      if(items.length){
+        var bar=document.createElement('div');bar.className='wt-recipe-summary';
+        bar.setAttribute('aria-label',en?'Recipe summary':'ملخص الوصفة');
+        items.forEach(function(t){var sp=document.createElement('span');sp.textContent=t;bar.appendChild(sp);});
+        var anchor=ingHead.closest('section')||ingHead;
+        anchor.parentNode.insertBefore(bar,anchor);
+      }
+    }
+    var takkaHead=findHead(/التكة|نصيحة الشيف|ليه تنجح|Chef/);
+    if(takkaHead&&!takkaHead.closest('.wt-takka-box')){
+      var parent=takkaHead.closest('section');
+      if(parent){parent.classList.add('wt-takka-box');}
+      else{
+        var box=document.createElement('div');box.className='wt-takka-box';
+        takkaHead.parentNode.insertBefore(box,takkaHead);
+        var node=takkaHead;
+        while(node&&!(node!==takkaHead&&node.tagName==='H2')){var next=node.nextSibling;box.appendChild(node);node=next;}
+      }
+    }
+    var simHead=findHead(/وصفات مشابهة|وصفات قريبة|قريبة|Similar/);
+    if(simHead&&takkaHead){
+      var simBox=simHead.closest('section')||simHead.parentNode;
+      var takkaBox=takkaHead.closest('.wt-takka-box')||takkaHead.parentNode;
+      if(simBox&&takkaBox&&simBox!==takkaBox&&(simBox.compareDocumentPosition(takkaBox)&Node.DOCUMENT_POSITION_FOLLOWING)){
+        takkaBox.parentNode.insertBefore(simBox,takkaBox.nextSibling);
+      }
+    }
+  }catch(e){}
+})();
+
+
+/* Home order: search first, recipe-of-day after it */
+(function(){try{var hs=document.getElementById('home-search'),rod=document.querySelector('.wt-recipe-of-day');
+ if(hs&&rod&&rod.parentNode===hs.parentNode)hs.parentNode.insertBefore(rod,hs.nextSibling);}catch(e){}})();
