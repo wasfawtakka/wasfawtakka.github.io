@@ -1465,3 +1465,8 @@ section.group ul>li.wt-index-item{display:flex!important;align-items:center;gap:
  footer nav{gap:.3rem .85rem!important;margin:.45rem 0!important}
  footer p{margin:.3rem 0!important;line-height:1.7!important}
 }
+
+/* index-images-dec25 (cr): compact header pages 2-12 */
+.wt-index-compact{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.4rem 0 .8rem;font-weight:700}
+.wt-index-compact[hidden]{display:none}
+.wt-index-compact a,.wt-index-compact button{min-height:44px;display:inline-flex;align-items:center;padding:.35rem .8rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer;text-decoration:none}

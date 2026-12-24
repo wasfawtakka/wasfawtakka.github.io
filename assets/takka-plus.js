@@ -2430,21 +2430,40 @@ var en=function(){return (document.documentElement.lang||"").indexOf("en")===0;}
   if(!/\/recipes\/(index\.html)?$/.test(location.pathname))return;
   var items=[].slice.call(document.querySelectorAll("main .group li"));
   if(items.length<60)return;
+  var THUMB={"grilled-chicken-garlic-lemon":"../assets/grilled-chicken.jpg","crispy-chicken-broast":"../assets/broast-chicken.jpg","haneeth-aseeri":"images/haneeth.webp"};
   items.forEach(function(li){
     var a=li.querySelector('a[href$=".html"]');if(!a||li.querySelector("img"))return;
     var slug=a.getAttribute("href").replace(/\.html$/,"");
     var img=document.createElement("img");img.loading="lazy";img.decoding="async";img.alt="";
-    img.dataset.src="images/"+slug+"-320.webp";img.fetchPriority="low";img.width=96;img.height=72;img.className="wt-index-thumb";
-    img.onerror=function(){img.classList.add("wt-thumb-empty");img.removeAttribute("src");};
+    img.dataset.src=THUMB[slug]||("images/"+slug+"-320.webp");img.fetchPriority="low";img.width=96;img.height=72;img.className="wt-index-thumb";
+    img.onerror=function(){if(!img.dataset.fb){img.dataset.fb="1";img.src="images/"+slug+".webp";return;}img.classList.add("wt-thumb-empty");img.removeAttribute("src");};
     li.insertBefore(img,a);li.classList.add("wt-index-item");
   });
   var PAGE=46,page=1,search=document.getElementById("recipeSearch");
   var nav=document.createElement("nav");nav.className="wt-pager";nav.setAttribute("aria-label",en()?"Recipe pages":"صفحات الوصفات");
   var main=document.querySelector("main");main.appendChild(nav);
+  var intro=main.querySelector(".intro"),coll=document.getElementById("collections");
+  var collSec=coll?coll.closest("section"):null;
+  var compact=document.createElement("div");compact.className="wt-index-compact";compact.hidden=true;
+  var h1=main.querySelector("h1");if(h1&&h1.nextSibling)main.insertBefore(compact,h1.nextSibling);else main.insertBefore(compact,main.firstChild);
+  function syncHeader(pages){
+    var deep=!search.value.trim()&&page>1;
+    if(intro)intro.hidden=deep;
+    if(collSec)collSec.hidden=deep;
+    compact.hidden=!deep;
+    if(deep){
+      compact.innerHTML="";
+      var s=document.createElement("span");s.textContent=(en()?"Page ":"صفحة ")+page+(en()?" of ":" من ")+pages;compact.appendChild(s);
+      var home=document.createElement("a");home.href="../index.html";home.textContent=en()?"Home":"الرئيسية";compact.appendChild(home);
+      var first=document.createElement("button");first.type="button";first.textContent=en()?"Index start":"أول الفهرس";
+      first.addEventListener("click",function(){page=1;render();window.scrollTo({top:0,behavior:"smooth"});});compact.appendChild(first);
+    }
+  }
   function render(){
     var q=search?search.value.trim():"";
     var visible=items.filter(function(li){return !q||li.textContent.indexOf(q)>-1;});
     var pages=Math.max(1,Math.ceil(visible.length/PAGE));if(page>pages)page=pages;
+    syncHeader(pages);
     items.forEach(function(li){li.hidden=true;});
     var slice=q?visible:visible.slice((page-1)*PAGE,page*PAGE);
     slice.forEach(function(li){li.hidden=false;var im=li.querySelector("img.wt-index-thumb");if(im&&!im.getAttribute("src")&&im.dataset.src)im.src=im.dataset.src;});
