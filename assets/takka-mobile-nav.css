@@ -1225,3 +1225,14 @@ html[lang="en"] body.wt-english main>.recipe-en{display:block!important}
   #recipes .fridge-row input{min-width:0!important;min-height:44px!important;padding:.4rem .75rem!important}
   #recipes .fridge-row button{min-height:44px!important;padding:.4rem .8rem!important;white-space:nowrap!important}
 }
+
+/* Shorter phone search block: keep every control, remove duplicated
+   explanatory copy and excess padding only on small screens. */
+@media(max-width:760px){
+  #recipes .toolbar{gap:.42rem!important;margin-bottom:.8rem!important}
+  #recipes .filter-scope{display:none!important}
+  #recipes .fridge{padding:.62rem!important}
+  #recipes .fridge>strong{font-size:1rem!important;line-height:1.35!important;margin-bottom:.45rem!important}
+  #recipes .fridge>span{display:none!important}
+  #recipes .fridge-chips{margin-bottom:.42rem!important}
+}
