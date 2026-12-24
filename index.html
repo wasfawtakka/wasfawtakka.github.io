@@ -666,7 +666,7 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
       <div class="search" id="searchBox">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="searchInput" type="search" inputmode="search" autocomplete="off"
-               placeholder="ابحث بالاسم أو بالمكون… سليق، دجاج، جبنة، برجر" aria-label="ابحث عن وصفة بالاسم" />
+               placeholder="ابحث: سليق، دجاج، جبنة…" aria-label="ابحث عن وصفة بالاسم" />
         <button class="clear" id="clearSearch" type="button" aria-label="مسح البحث">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
@@ -1986,7 +1986,7 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
     var allBox=document.getElementById("allResults"),allList=document.getElementById("allResultsList");
     if(allBox&&allList){allList.innerHTML="";allBox.hidden=!extraResults.length;
       var enAll=document.documentElement.lang==="en";
-      var allTitle=document.getElementById("allResultsTitle");if(allTitle)allTitle.textContent=enAll?"More results from all 552 recipes":"نتائج إضافية من كل الوصفات (552)";
+      var allTitle=document.getElementById("allResultsTitle");if(allTitle)allTitle.textContent=enAll?("More results ("+extraResults.length+")"):("نتائج إضافية ("+extraResults.length+")");
       extraResults.forEach(function(r){var li=document.createElement("li"),a=document.createElement("a");
         a.href="recipes/"+r[0]+".html";a.textContent=(enAll&&window.WT_TRANSLATIONS&&window.WT_TRANSLATIONS[r[1]])||r[1];
         li.appendChild(a);allList.appendChild(li);});}
@@ -2017,7 +2017,7 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
     var parts=[];
     if(gridVisible.length)parts.push(en?gridVisible.length+(gridVisible.length===1?" card":" cards")+" directly below":cardWord(gridVisible.length)+" مباشرة تحت");
     if(foldedVisible)parts.push(en?foldedVisible+" folded written "+(foldedVisible===1?"recipe":"recipes")+" in the section underneath (tap to open)":foldedWord(foldedVisible)+" في القسم اللي تحتها (دوس عليها تفتح)");
-    if(extraResults.length)parts.push(en?extraResults.length+" more from all 552 recipes, linked above the cards":extraResults.length+" نتيجة إضافية من كل الوصفات بروابطها فوق البطاقات");
+    if(extraResults.length)parts.push(en?extraResults.length+" more linked above the cards":(extraResults.length===1?"ونتيجة إضافية واحدة برابطها فوق البطاقات":extraResults.length===2?"ونتيجتان إضافيتان بروابطهما فوق البطاقات":"و"+extraResults.length+(extraResults.length<=10?" نتائج إضافية":" نتيجة إضافية")+" بروابطها فوق البطاقات"));
     var partsText=parts.length?(en?" — "+parts.join(" + "):" — "+parts.join(" + ")):"";
     if(!q&&activeFilter==="all"){
       var uniqueVisible=uniqueCount(cards.concat(written).filter(function(c){return !c.hidden;}));countEl.innerHTML=en?"Showing <strong>"+uniqueVisible+(uniqueVisible===1?" unique recipe":" unique recipes")+"</strong>"+partsText+", newest first then upcoming; the full written index has <strong>552 recipes</strong>":"بنعرض <strong>"+recipeWord(uniqueVisible)+(uniqueVisible===2?" فريدتان":" فريدة")+"</strong>"+partsText+"، مرتبة الأحدث أولاً وبعده القادم، والفهرس المكتوب الكامل 552 وصفة";
@@ -2434,21 +2434,38 @@ function go(){
   var res=(typeof wtFridgeSearch==="function")?wtFridgeSearch(q):[];
   var full=res.filter(function(r){return r.full;});
   var partial=res.filter(function(r){return !r.full;}).slice(0,20);
-  var show=full.concat(partial);
+  /* fix-dec24b: a common ingredient (chicken) matches 80+ recipes; render
+     the first 30 full matches and reveal the rest on demand instead of one
+     endless list on the phone. */
+  var PAGE=30,shownFull=Math.min(full.length,PAGE);
+  var show=full.slice(0,shownFull).concat(partial);
   out.innerHTML="";
   var head=document.createElement("p");head.className="fridge-results-head";
-  head.textContent=show.length?("لقينا "+full.length+" وصفة فيها كل اللي عندك"+(partial.length?"، ودي أقرب وصفات ناقصها حاجة بسيطة:":"")):"ما لقيناش وصفة بالمكونات دي — جرّب مكون أقل أو كلمة تانية.";
+  function recipeCount(n){return n===1?"وصفة واحدة":n===2?"وصفتين":n<=10?n+" وصفات":n+" وصفة";}
+  head.textContent=show.length?("لقينا "+recipeCount(full.length)+" فيها كل اللي عندك"+(full.length>shownFull?"، بنعرض أول "+shownFull:"")+(partial.length?"، ودي أقرب وصفات ناقصها حاجة بسيطة:":"")):"ما لقيناش وصفة بالمكونات دي — جرّب مكون أقل أو كلمة تانية.";
   out.appendChild(head);
   var ul=document.createElement("ul");ul.className="fridge-results-list";
-  show.forEach(function(r){
+  function renderRows(rows){rows.forEach(function(r){
     var li=document.createElement("li"),a=document.createElement("a");
     a.href="recipes/"+r.slug+".html";a.textContent=titleOf(r.slug);
     li.appendChild(a);
     var note=document.createElement("span");
     note.textContent=r.full?("فيها: "+r.hit.join("، ")):("فيها: "+r.hit.join("، ")+" — ناقصها: "+r.miss.join("، "));
     li.appendChild(note);ul.appendChild(li);
-  });
-  out.appendChild(ul);out.hidden=false;
+  });}
+  renderRows(show);
+  out.appendChild(ul);
+  if(full.length>shownFull){
+    var more=document.createElement("button");more.type="button";more.className="fridge-more";
+    more.textContent="عرض باقي النتائج ("+(full.length-shownFull)+")";
+    more.addEventListener("click",function(){
+      renderRows(full.slice(shownFull));
+      head.textContent="لقينا "+recipeCount(full.length)+" فيها كل اللي عندك"+(partial.length?"، ودي أقرب وصفات ناقصها حاجة بسيطة:":"");
+      more.remove();
+    });
+    out.appendChild(more);
+  }
+  out.hidden=false;
   out.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 document.getElementById("fridgeGo").addEventListener("click",go);

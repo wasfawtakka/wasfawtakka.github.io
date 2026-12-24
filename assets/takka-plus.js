@@ -68,8 +68,23 @@ function wordVal(w){
 }
 function parseAmounts(text){
   var t=asciiDigits(text),out=[],m;
+  /* fix-dec24b: compound amounts like «100+100 جرام» are one total (200),
+     not just the second 100. Parse them as a single amount spanning the
+     whole compound so index/raw stay true to the original text. */
+  var compoundSpans=[];
+  var compoundRe=/(\d+(?:[.,]\d+)?)\s*\+\s*(\d+(?:[.,]\d+)?)\s*(كيلو\s*جرام|كيلوجرام|كيلو|كجم|جراماً|جرام|غرام|جم|ملليلتر|مل|لتر|kg|g|ml|l)(?=$|[\s،,:؛).»\]])/gi;
+  var cm;
+  while((cm=compoundRe.exec(t))!==null){
+    var cinfo=unitInfo(cm[3]);if(!cinfo)continue;
+    var cq=parseFloat(cm[1].replace(",","."))+parseFloat(cm[2].replace(",","."));
+    compoundSpans.push([cm.index,cm.index+cm[0].length]);
+    out.push({index:cm.index,length:cm[0].length,raw:cm[0],qty:cq,qtyMax:cq,
+      unitKey:cinfo.key,factor:cinfo.factor,display:cinfo.display,
+      baseQty:cq*cinfo.factor,baseQtyMax:cq*cinfo.factor});
+  }
   amountRe.lastIndex=0;
   while((m=amountRe.exec(t))!==null){
+    if(compoundSpans.some(function(sp){return m.index>=sp[0]&&m.index<sp[1];}))continue;
     var info=unitInfo(m[10]);
     if(!info)continue;
     var qty,qtyMax;
@@ -85,6 +100,7 @@ function parseAmounts(text){
       baseQty:qty*info.factor,baseQtyMax:qtyMax*info.factor});
     if(m[0].length===0)amountRe.lastIndex++;
   }
+  out.sort(function(a,b){return a.index-b.index;});
   return out;
 }
 function fmtQty(n){
@@ -592,6 +608,20 @@ menuBtn.addEventListener('click',function(){
   });
   var first=document.querySelector(".ing-sec");
   first.parentNode.insertBefore(bar,first);
+  /* fix-dec24b: scaling multiplies quantities and servings only. Pan size,
+     layer thickness, temperature and cooking time do not multiply, so say
+     so instead of leaving «20 servings, 30 cm pan» looking like a promise. */
+  var scaleNote=document.createElement("p");
+  scaleNote.className="scale-note";scaleNote.hidden=true;
+  scaleNote.setAttribute("aria-live","polite");
+  bar.parentNode.insertBefore(scaleNote,bar.nextSibling);
+  function paintScaleNote(){
+    if(factor===1){scaleNote.hidden=true;scaleNote.textContent="";return;}
+    scaleNote.hidden=false;
+    scaleNote.textContent=factor>1
+      ?"المقادير والحصص اتضاعفت بس: أبعاد الصينية وسمك الطبقة ودرجة الحرارة ووقت التسوية ما بيتضاعفوش. استخدم صينية أكبر أو قسّم الخليط على صينيتين بنفس السمك، وراقب التسوية من نفس وقت الوصفة الأصلية."
+      :"المقادير والحصص بقت النصف بس: أبعاد الصينية وسمك الطبقة ودرجة الحرارة ما بتتغيرش. استخدم صينية أصغر عشان السمك يفضل زي الأصل، وراقب التسوية بدري شوية عن وقت الوصفة الأصلية.";
+  }
   function fmt(n){
     if(Math.abs(n-Math.round(n))<0.01)return String(Math.round(n));
     var fr=[[0.25,"ربع"],[0.5,"نصف"],[0.75,"ثلاثة أرباع"]];
@@ -705,7 +735,10 @@ menuBtn.addEventListener('click',function(){
        «الكمية: حصتان». Only the number tied to a serving unit scales;
        pan sizes (23 × 33 سم), temperatures and minutes never do. */
     t=t.replace(/(الكمية\s*:\s*(?:نحو\s+|حوالي\s+|تقريباً\s+)?)(\d+(?:[.,]\d+)?)(\s*(?:ساندويتشات|ساندويتش|حصص|حصة|أشخاص|شخصاً|شخص|أطباق(?:\s+فردية)?|طبق|قطع(?:\s+مطبق)?|قطعة|جراماً|جرام|جم|مل))/g,
-      function(m,p,a,u){return protectPart(p+fmt(parseFloat(a.replace(",","."))*factor)+u);});
+      function(m,p,a,u){var v=parseFloat(a.replace(",","."))*factor;var unit=u.trim();
+        if(unit==="حصص"||unit==="حصة")unit=v===1?"حصة":(v===2?"حصتان":(v>=3&&v<=10?"حصص":"حصة"));
+        if(unit==="أشخاص"||unit==="شخصاً"||unit==="شخص")unit=v===1?"شخص":(v===2?"شخصين":(v>=3&&v<=10?"أشخاص":"شخصاً"));
+        return protectPart(p+fmt(v)+" "+unit);});
     t=t.replace(/((?:نحو|حوالي|تقريباً|تقريبا)\s+)(\d+(?:[.,]\d+)?)(\s*(?:حصص|حصة|ساندويتشات|ساندويتش|قطعة|قطع))/g,
       function(m,p,a,u){return protectPart(p+fmt(parseFloat(a.replace(",","."))*factor)+u);});
     t=t.replace(/(الكمية\s*:\s*)(حصتان|حصة\s+واحدة|ساندويتشان)/g,function(m,p,w){
@@ -713,7 +746,7 @@ menuBtn.addEventListener('click',function(){
       var v=base*factor,unit=/حص/.test(w)?"حصة":"ساندويتش";
       return protectPart(p+fmt(v)+" "+(unit==="حصة"&&v!==1?"حصص":unit));
     });
-    t=t.replace(/((?:تكفي|يكفي)(?:\s+(?:حوالي|تقريباً|تقريبا|لعدد|عدد))?\s*:?\s*)(\d+(?:[.,]\d+)?)(\s*(?:إلى|-|–|—)\s*)?(\d+(?:[.,]\d+)?)?/g,function(m,p,a,sep,b){var out=p+fmt(parseFloat(a.replace(",","."))*factor);if(sep&&b)out+=sep+fmt(parseFloat(b.replace(",","."))*factor);return out;});
+    t=t.replace(/((?:تكفي|يكفي)(?:\s+(?:حوالي|تقريباً|تقريبا|لعدد|عدد))?\s*:?\s*)(\d+(?:[.,]\d+)?)(\s*(?:إلى|-|–|—)\s*)?(\d+(?:[.,]\d+)?)?(\s*(?:حصص|حصة|أشخاص|شخصاً|شخص))?/g,function(m,p,a,sep,b,unit){var va=parseFloat(a.replace(",","."))*factor;var out=p+fmt(va);var vb=null;if(sep&&b){vb=parseFloat(b.replace(",","."))*factor;out+=sep+fmt(vb);}if(unit){var v=vb==null?va:vb,u=unit.trim();if(u==="حصص"||u==="حصة")u=v===1?"حصة":(v===2?"حصتان":(v>=3&&v<=10?"حصص":"حصة"));else u=v===1?"شخص":(v===2?"شخصين":(v>=3&&v<=10?"أشخاص":"شخصاً"));out+=" "+u;}return out;});
     t=t.replace(/(نحو\s+)(\d+(?:[.,]\d+)?)(\s*(?:جرام|جم|مل|شرائح|شريحة))/g,function(m,p,a,u){return p+fmt(parseFloat(a.replace(",","."))*factor)+u;});
     t=t.replace(/(تصنع\s+)(\d+)(\s+شرائح)/g,function(m,p,a,u){return p+fmt(parseFloat(a)*factor)+u;});
     t=t.replace(/(\d+(?:[.,]\d+)?)(\s+كيلو)(?=\s|·|$)/g,function(m,a,u){return fmt(parseFloat(a.replace(",","."))*factor)+u;});
@@ -728,6 +761,7 @@ menuBtn.addEventListener('click',function(){
     return t;
   }
   function applyScale(){
+    paintScaleNote();
     if(yieldEl)yieldEl.textContent=scaleServingsText(yieldBase);var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),servingNodes=[];while(walker.nextNode())servingNodes.push(walker.currentNode);servingNodes.forEach(function(n){if(!/(تكفي|يكفي|Serves|Makes|الكمية\s*:|الناتج\s*:|نحو\s+\d+\s*(?:جرام|جم|مل|حصة|حصص|ساندويتش|قطعة|قطع)|تصنع\s+\d+|\d+\s*(?:كيلو|kg))/.test(n.nodeValue))return;var el=n.parentElement;if(!el||/^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName)||el===yieldEl||el.closest(".ing-sec li,main ol li,.wt-step-p,.sim,a,[class*=similar],[class*=related],[lang=\"en\"],.lang-en,article#en,.matazeez-en"))return;if(n.__wtServingsBase==null)n.__wtServingsBase=n.nodeValue;var sv=scaleServingsText(n.__wtServingsBase);if(n.nodeValue!==sv)n.nodeValue=sv;});
     items.forEach(function(li){paintIngredient(li,scaleText(li.dataset.wtScaleBase||li.textContent,factor,false));});
     steps.forEach(function(li,i){var timers=Array.prototype.slice.call(li.querySelectorAll(".timer-btn"));li.textContent=scaleText(stepBases[i],factor,true);timers.forEach(function(timer){li.appendChild(timer);});});
@@ -1962,8 +1996,24 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
    return TITLE_ALIAS[clean(t)]||TITLE_ALIAS[clean(s)]||t;}
  function titleCanon(s){return canon(displayTitle(s));}
  function arabicItem(s){if(document.documentElement.lang==="en")return String(s||"").trim();
-   return String(s||"").trim().split(/\s+/).map(function(w){var m=w.match(/^([A-Za-z]+)(.*)$/);if(m&&EN2AR[m[1].toLowerCase()])return EN2AR[m[1].toLowerCase()]+m[2];return w;}).join(" ")
-     .replace(/\bcooking cream\b/gi,"كريمة طبخ").replace(/\bolive oil\b/gi,"زيت زيتون").replace(/\bblack pepper\b/gi,"فلفل أسود").replace(/\bwhite pepper\b/gi,"فلفل أبيض");}
+   /* fix-dec24b: phrase-level first, so «whole chicken» does not become
+      «كاملة دجاج» and hyphenated words do not survive half-translated. */
+   var t=String(s||"").trim()
+     .replace(/\bwhole chicken\b/gi,"دجاجة كاملة")
+     .replace(/\bshort[- ]grain rice\b/gi,"أرز قصير الحبة")
+     .replace(/\blong[- ]grain rice\b/gi,"أرز طويل الحبة")
+     .replace(/\bcardamom pods\b/gi,"حبات هيل")
+     .replace(/\bmilk powder\b/gi,"حليب بودرة")
+     .replace(/\bchicken stock\b/gi,"مرق دجاج")
+     .replace(/\bhot water\b/gi,"ماء ساخن")
+     .replace(/\bfresh cream\b/gi,"قشطة طازجة")
+     .replace(/\bcooking cream\b/gi,"كريمة طبخ")
+     .replace(/\bolive oil\b/gi,"زيت زيتون")
+     .replace(/\bblack pepper\b/gi,"فلفل أسود")
+     .replace(/\bwhite pepper\b/gi,"فلفل أبيض")
+     .replace(/\bmastic\b/gi,"مستكة").replace(/\bcardamom\b/gi,"هيل")
+     .replace(/\bghee\b/gi,"سمن");
+   return t.split(/\s+/).map(function(w){var m=w.match(/^([A-Za-z]+)(.*)$/);if(m&&EN2AR[m[1].toLowerCase()])return EN2AR[m[1].toLowerCase()]+m[2];return w;}).join(" ");}
 
  function normalize(){
   var flat=[],groups=[];
