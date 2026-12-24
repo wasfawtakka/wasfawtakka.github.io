@@ -1098,3 +1098,36 @@ html[data-theme="dark"] main .meta span{
 html[lang="en"] main:has(>.recipe-actions-x):has(>.related)>.sim,
 body.en main:has(>.recipe-actions-x):has(>.related)>.sim,
 body.wt-english main:has(>.recipe-actions-x):has(>.related)>.sim{display:none!important}
+
+/* cards-fix-dec24: long related/button labels were clipped by fixed
+   60px rows + overflow:hidden. Rows now grow to the tallest item and
+   grid stretch keeps every card/button in a row exactly equal. */
+.tools,.wt-recipe-actions,.recipe-actions,.recipe-actions-x,.actions,
+.wt-print-share,.tp-btns,.btns,.hero-cta,.scale-bar,.card-foot,
+.related,.sim,.similar,.similar-links,.matazeez-actions-ar,.matazeez-actions-en,
+section>p:has(>.btn){
+  grid-auto-rows:minmax(60px,auto)!important;align-items:stretch!important;
+}
+.tools>*,.wt-recipe-actions>*,.recipe-actions>*,.recipe-actions-x>*,.actions>*,
+.wt-print-share>*,.tp-btns>*,.btns>*,.hero-cta>*,.scale-bar>button,.card-foot>*,
+.related>a,.sim>a,.similar>a,.similar-links>a,.matazeez-actions-ar>*,.matazeez-actions-en>*,
+section>p:has(>.btn)>.btn,.btn,.jump-btn,.cook-btn,.fav-btn,.ra-btn{
+  height:auto!important;min-height:60px!important;max-height:none!important;
+  overflow:visible!important;align-self:stretch!important;
+  overflow-wrap:anywhere!important;
+}
+.search-chips,.filters{grid-auto-rows:minmax(48px,auto)!important;align-items:stretch!important}
+.search-chips>*,.filters>*{
+  height:auto!important;min-height:48px!important;max-height:none!important;
+  overflow:visible!important;align-self:stretch!important;overflow-wrap:anywhere!important;
+}
+@media(min-width:761px){
+  .tools,.wt-recipe-actions,.recipe-actions,.recipe-actions-x,.actions,
+  .wt-print-share,.tp-btns,.btns,.hero-cta,.related,.sim,.similar,.similar-links{
+    grid-auto-rows:minmax(56px,auto)!important;
+  }
+  .tools>*,.wt-recipe-actions>*,.recipe-actions>*,.recipe-actions-x>*,.actions>*,
+  .wt-print-share>*,.tp-btns>*,.btns>*,.hero-cta>*,.related>a,.sim>a,.similar>a,.similar-links>a{
+    min-height:56px!important;
+  }
+}
