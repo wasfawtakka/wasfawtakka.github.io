@@ -2380,7 +2380,7 @@ var en=function(){return (document.documentElement.lang||"").indexOf("en")===0;}
     var slug=a.getAttribute("href").replace(/\.html$/,"");
     var img=document.createElement("img");img.loading="lazy";img.decoding="async";img.alt="";
     img.src="images/"+slug+"-320.webp";img.width=96;img.height=72;img.className="wt-index-thumb";
-    img.onerror=function(){img.remove();};
+    img.onerror=function(){img.classList.add("wt-thumb-empty");img.removeAttribute("src");};
     li.insertBefore(img,a);li.classList.add("wt-index-item");
   });
   var PAGE=48,page=1,search=document.getElementById("recipeSearch");
@@ -2403,10 +2403,11 @@ var en=function(){return (document.documentElement.lang||"").indexOf("en")===0;}
     function btn(label,p,disabled,current){var b=document.createElement("button");b.type="button";b.textContent=label;b.disabled=!!disabled;
       if(current)b.setAttribute("aria-current","page");b.className=current?"on":"";
       b.addEventListener("click",function(){page=p;render();window.scrollTo({top:0,behavior:"smooth"});});nav.appendChild(b);}
+    var info=document.createElement("span");info.className="wt-pager-info";info.setAttribute("aria-live","polite");info.textContent=(en()?"Page ":"صفحة ")+page+(en()?" of ":" من ")+pages;nav.appendChild(info);
     btn(en()?"Previous":"السابق",page-1,page<=1);
-    for(var i=1;i<=pages;i++)btn(String(i),i,false,i===page);
+    var nums=[];[1,page-1,page,page+1,pages].forEach(function(n){if(n>=1&&n<=pages&&nums.indexOf(n)<0)nums.push(n);});nums.sort(function(a,b){return a-b;});
+    var last=0;nums.forEach(function(n){if(last&&n-last>1){var d=document.createElement("span");d.className="wt-pager-dots";d.textContent="…";d.setAttribute("aria-hidden","true");nav.appendChild(d);}btn(String(n),n,false,n===page);last=n;});
     btn(en()?"Next":"التالي",page+1,page>=pages);
-    var info=document.createElement("span");info.textContent=(en()?"Page ":"صفحة ")+page+(en()?" of ":" من ")+pages;nav.appendChild(info);
   }
   if(search)search.addEventListener("input",function(){page=1;setTimeout(render,30);});
   render();
@@ -2541,3 +2542,9 @@ function run(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 window.addEventListener("wt:shopping-updated",function(){setTimeout(run,80);});
 })();
+
+/* phase1-dec24 (ck): footer link dedupe guard, keep first occurrence */
+(function(){try{var seen={};document.querySelectorAll("footer a[href]").forEach(function(a){
+ var t=(a.textContent||"").replace(/\s+/g," ").trim();
+ if(["من نحن","تواصل معنا","سياسة الخصوصية","About","Contact","Privacy"].indexOf(t)<0)return;
+ var k=a.getAttribute("href")+"|"+t;if(seen[k])a.remove();else seen[k]=1;});}catch(e){}})();

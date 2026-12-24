@@ -1396,3 +1396,18 @@ body.wt-has-navbar>header:not(.hero){padding-top:.4rem!important;padding-bottom:
   .tool-input-row input{flex:1 1 auto!important;min-width:0!important}
   #shopList,#shopList label{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 }
+
+/* phase1-dec24 (ck): uniform index cards, equal platform cards, clear pager */
+section.group ul{align-items:stretch!important}
+section.group ul>li.wt-index-item{display:flex!important;align-items:center;gap:12px;min-height:88px;height:100%;box-sizing:border-box}
+.wt-index-item>a{flex:1 1 auto;min-width:0;display:flex;align-items:center}
+.wt-index-thumb{width:96px!important;height:72px!important;aspect-ratio:4/3;object-fit:cover;flex:0 0 96px;border-radius:10px}
+.wt-thumb-empty{background:linear-gradient(135deg,rgba(201,162,39,.28),rgba(201,162,39,.08))}
+@media(max-width:760px){.wt-index-thumb{width:76px!important;height:57px!important;flex-basis:76px}section.group ul>li.wt-index-item{min-height:72px}}
+.plat-grid{grid-auto-rows:1fr!important;align-items:stretch!important}
+.plat-card{height:100%!important;box-sizing:border-box!important}
+.wt-pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:24px 0 8px}
+.wt-pager-info{flex-basis:100%;text-align:center;font-weight:800;font-size:1rem;margin-bottom:2px}
+.wt-pager button{min-width:44px;min-height:44px;padding:8px 10px}
+.wt-pager button.on{background:#c9a227;color:#1a1408;border-color:#c9a227;box-shadow:0 0 0 2px rgba(201,162,39,.45);transform:scale(1.06)}
+.wt-pager-dots{padding:0 2px;opacity:.7;font-weight:800}
