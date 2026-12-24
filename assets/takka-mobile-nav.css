@@ -1263,3 +1263,33 @@ html[lang="en"] body.wt-english main>.recipe-en{display:block!important}
   main .card,main .recipe-card{max-width:100%}
   img{max-width:100%;height:auto}
 }
+
+/* ===== Preview cards/RTL/order fix 2026-12-24 (cd) ===== */
+/* Written-recipe section cards: consistent 4:3 compressed image, never clipped */
+article.card>a{display:block}
+article.card>a>picture{display:block}
+article.card>a>picture>img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+/* Social platform cards: Arabic label, Latin name isolated, arrow last (RTL) */
+.plat-card .go{direction:rtl;unicode-bidi:isolate}
+.plat-card .go bdi,.plat-card h3 bdi{direction:ltr;unicode-bidi:isolate}
+.plat-card .handle{direction:ltr;unicode-bidi:isolate}
+html[lang="en"] .plat-card .go{direction:ltr}
+html[lang="en"] .plat-card .go .arrow{transform:scaleX(-1)}
+/* Separated filters: one swipeable row each, comfortable 44px buttons, no counters */
+.filter-group .filters{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.filter-group .filters::-webkit-scrollbar{display:none}
+.filter-group .filters>button{flex:0 0 auto!important;width:auto!important;min-height:44px!important;height:44px!important;white-space:nowrap!important;padding:.35rem .9rem!important}
+/* Language buttons: equal, comfortable touch targets */
+#wasfa-translate .wt-globe{min-height:48px!important}
+#wasfa-translate .wt-languages{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#wasfa-translate .wt-language{min-height:48px!important;width:100%!important}
+@media(max-width:760px){
+  /* Bottom dock never covers last line/card */
+  html{scroll-padding-bottom:calc(7.5rem + env(safe-area-inset-bottom,0px))!important}
+  body{padding-bottom:calc(7.5rem + env(safe-area-inset-bottom,0px))!important}
+  footer{padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))!important}
+  .plat-card .go{flex-wrap:wrap;justify-content:center;text-align:center}
+}
+.wt-home-search .toolbar>*{min-width:0!important;max-width:100%!important}
+.filter-groups,.filter-group{min-width:0!important;max-width:100%!important;box-sizing:border-box}
+.filter-group .filters{max-width:100%!important;box-sizing:border-box}
