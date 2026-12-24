@@ -1078,7 +1078,7 @@ menuBtn.addEventListener('click',function(){
 /* تحديثات المطبخ: تشيك مقادير + وضع طبخ + مؤقتات */
 (function(){
  if(location.pathname.indexOf('/recipes/')===-1)return;
- var isRecipeList=/\/recipes\/(?:index\.html)?$/i.test(location.pathname);
+ var isRecipeList=/\/recipes\/(?:(?:index|kitchens|section)\.html)?$/i.test(location.pathname);
  if(isRecipeList){
    document.querySelectorAll('.group li').forEach(function(li){
      li.title='افتح الوصفة';
@@ -1088,7 +1088,7 @@ menuBtn.addEventListener('click',function(){
    return;
  }
  var style=document.createElement('style');
- style.textContent='.ing-item{cursor:pointer}.cook-tabs{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap;justify-content:center}.cook-tabs button,.cook-font button{min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;font-size:17px;cursor:pointer}.cook-tabs button.on{background:#c9a227;color:#1a1408;font-weight:800}.cook-font{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 14px}#cook-ings{display:none;max-width:700px;max-height:55vh;overflow:auto;text-align:start;font-size:22px;line-height:1.9;margin:0;padding-inline-start:1.4rem}#cook-mode.show-ings #cook-ings{display:block}#cook-mode.show-ings #cook-step,#cook-mode.show-ings .cook-nav{display:none}.ing-done{opacity:.45;text-decoration:line-through}.cook-btn{display:block;margin:14px auto;padding:12px 22px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;font-size:17px;cursor:pointer}.timer-btn{min-height:44px;margin-inline-start:8px;padding:8px 14px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;cursor:pointer;font-size:14px}#cook-mode{position:fixed;inset:0;background:#0d0a05;color:#fff8e6;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}#cook-mode.open{display:flex}#cook-step{font-size:30px;line-height:1.7;max-width:700px}#cook-count{color:#c9a227;margin-bottom:18px;font-size:18px}.cook-nav{display:flex;gap:14px;margin-top:28px}.cook-nav button{padding:14px 30px;font-size:19px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;cursor:pointer}';
+ style.textContent='.ing-item{cursor:pointer}.cook-tabs{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap;justify-content:center}.cook-tabs button,.cook-font button{min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;font-size:17px;cursor:pointer}.cook-tabs button.on{background:#c9a227;color:#1a1408;font-weight:800}.cook-font{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 14px}#cook-ings{display:none;max-width:700px;max-height:55vh;overflow:auto;text-align:start;font-size:22px;line-height:1.9;margin:0;padding-inline-start:1.4rem}#cook-mode.show-ings #cook-ings{display:block}#cook-mode.show-ings #cook-step,#cook-mode.show-ings .cook-nav{display:none}.ing-done{opacity:.45;text-decoration:line-through}.cook-btn{display:block;margin:14px auto;padding:12px 22px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;font-size:17px;cursor:pointer}.timer-btn{scroll-margin-bottom:7rem;min-height:44px;margin-inline-start:8px;padding:8px 14px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;cursor:pointer;font-size:14px}#cook-mode{position:fixed;inset:0;padding-bottom:calc(6rem + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box;background:#0d0a05;color:#fff8e6;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}#cook-mode.open{display:flex}#cook-step{font-size:30px;line-height:1.7;max-width:700px}#cook-count{color:#c9a227;margin-bottom:18px;font-size:18px}.cook-nav{display:flex;gap:14px;margin-top:28px}.cook-nav button{padding:14px 30px;font-size:19px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;cursor:pointer}';
  document.head.appendChild(style);
  document.querySelectorAll('.ing-sec ul li').forEach(function(li){
    li.classList.add('ing-item');
@@ -1196,7 +1196,7 @@ menuBtn.addEventListener('click',function(){
  style.textContent='.fav-btn{display:block;margin:10px auto;padding:10px 20px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;font-size:16px;cursor:pointer}.jump-btn{display:block;margin:10px auto;padding:10px 20px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;font-size:16px;cursor:pointer}#fridge-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;max-width:760px;margin:0 auto}.fridge-chip{margin:0;padding:8px 10px;min-height:48px;width:100%;border-radius:999px;border:1px solid #c9a227;background:transparent;color:inherit;cursor:pointer;font:inherit}.fridge-chip.on{background:#c9a227;color:#1a1408}#fridge-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;max-width:760px;margin:16px auto 0}.fridge-result{display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 14px;border:1px solid #c9a227;border-radius:14px;text-align:center}';
  document.head.appendChild(style);
  if(location.pathname.indexOf('/recipes/')!==-1){
-   var isRecipeList=/\/recipes\/(?:index\.html)?$/i.test(location.pathname);
+   var isRecipeList=/\/recipes\/(?:(?:index|kitchens|section)\.html)?$/i.test(location.pathname);
    var h=document.querySelector('h1');
    var jb=document.createElement('button');jb.className='jump-btn';jb.type='button';
    function jumpEnglish(){return (document.documentElement.lang||'').toLowerCase().indexOf('en')===0||document.body.classList.contains('en')||document.body.classList.contains('wt-english');}
@@ -1363,16 +1363,19 @@ menuBtn.addEventListener('click',function(){
 (function(){
  "use strict";
  var translations=(window.WT_TRANSLATIONS&&Object.keys(window.WT_TRANSLATIONS).length)?window.WT_TRANSLATIONS:{};
+ var WT_OVERRIDES={"كل الوصفات المكتوبة":"All written recipes","الوصفات المكتوبة بالمقادير":"Written recipes with quantities","ابحث واطبخ":"Search & cook","الفهرس":"Index","→ الفهرس":"\u2190 Index","اختار المطبخ، وكل مطبخ فيه وصفاته الرئيسية بس.":"Pick a kitchen; each one holds only its own main dishes.","عندك إيه في التلاجة؟":"What\u2019s in your fridge?","مسح":"Clear","مكونات التلاجة":"Fridge ingredients","يمني":"Yemeni","سوداني":"Sudanese","بحريات":"Seafood dishes","البحريات":"Seafood dishes","أطباق عالمية":"International dishes","حسب الوقت المسجل في بيانات الوصفة.":"Based on the time recorded in the recipe data.","وصفة اليوم":"Recipe of the day","أكمل من حيث وقفت":"Continue where you left off","أحدث الفيديوهات":"Latest videos","مداخل سريعة":"Quick links","تصفية حسب المطبخ":"Filter by cuisine","تصفية حسب النوع":"Filter by type","تصفية حسب الوقت":"Filter by time","ملح":"Salt","طريقة عمل صوص الثوم":"Creamy Garlic Sauce"};
+ function applyOverrides(){if(window.WT_TRANSLATIONS)Object.assign(window.WT_TRANSLATIONS,WT_OVERRIDES);translations=window.WT_TRANSLATIONS||translations;}
+ applyOverrides();
  var dictState=Object.keys(translations).length?"ready":"idle",dictWaiters=[],dictAttempts=0,DICT_MAX_ATTEMPTS=3,languageObserver=null;
  function hasReadyDict(){return !!(window.WT_TRANSLATIONS&&typeof window.WT_TRANSLATIONS==="object"&&Object.keys(window.WT_TRANSLATIONS).length);}
  function finishDictLoad(ok){
-  if(ok&&hasReadyDict()){translations=window.WT_TRANSLATIONS;if(typeof translatePhrase==="function")translatePhrase._skeletons=null;dictState="ready";}
+  if(ok&&hasReadyDict()){applyOverrides();translations=window.WT_TRANSLATIONS;if(typeof translatePhrase==="function")translatePhrase._skeletons=null;dictState="ready";}
   else dictState="idle";
   var w=dictWaiters;dictWaiters=[];w.forEach(function(f){try{f(dictState==="ready");}catch(e){}});
  }
  function dictAttemptFailed(){dictState="idle";if(dictAttempts<DICT_MAX_ATTEMPTS)ensureDictionary(function(){});else finishDictLoad(false);}
  function ensureDictionary(cb,manual){
-  if(hasReadyDict()){translations=window.WT_TRANSLATIONS;if(typeof translatePhrase==="function")translatePhrase._skeletons=null;dictState="ready";cb(true);return;}
+  if(hasReadyDict()){applyOverrides();translations=window.WT_TRANSLATIONS;if(typeof translatePhrase==="function")translatePhrase._skeletons=null;dictState="ready";cb(true);return;}
   if(manual&&dictState!=="loading")dictAttempts=0;
   if(dictAttempts>=DICT_MAX_ATTEMPTS){cb(false);return;}
   dictWaiters.push(cb);
@@ -1393,7 +1396,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261224ce"):"assets/takka-dict.js?v=20261224ce";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225cu"):"assets/takka-dict.js?v=20261225cu";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -1975,7 +1978,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
 (function(){
  if(location.pathname.indexOf("/recipes/")===-1)return;
  var slug=(location.pathname.split("/").pop()||"").replace(/\.html$/i,"").toLowerCase();
- if(!slug||slug==="index")return;
+ if(!slug||slug==="index"||slug==="kitchens"||slug==="section")return;
  var lis=Array.prototype.slice.call(document.querySelectorAll(".ing-sec li"));
  if(!lis.length)return;
  function load(){try{var o=JSON.parse(localStorage.getItem("wt-ing-have")||"{}");return o&&typeof o==="object"?o:{};}catch(e){return {};}}
@@ -2045,7 +2048,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   }
  }
  if(window.WT_TRANSLATIONS)migrate();
- else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261224ce";s.onload=migrate;document.head.appendChild(s);}
+ else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225cu";s.onload=migrate;document.head.appendChild(s);}
 })();
 
 /* Device-final: dedupe/sync shopping stores, count badge, English leftovers */
@@ -2186,7 +2189,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
 (function(){
  function run(){
   var m=location.pathname.match(/\/recipes\/([a-z0-9-]+)\.html$/i);
-  if(!m||m[1]==='index'||m[1]==='kofta-skewer')return;
+  if(!m||m[1]==='index'||m[1]==='kitchens'||m[1]==='section'||m[1]==='kofta-skewer')return;
   var slug=m[1];
   /* مشابهة: صورة لكل رابط من صورة الوصفة نفسها، بلا تكرار عند إعادة التشغيل */
   document.querySelectorAll('.sim a[href*=".html"],.related a[href*=".html"]').forEach(function(a){
@@ -2306,7 +2309,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
 /* ===== Comprehensive preview update 2026-12-24 (cc): recipe summary bar + takka box + similar last ===== */
 (function(){
   try{
-    if(!/\/recipes\/[^/]+\.html$/.test(location.pathname))return;
+    if(!/\/recipes\/[^/]+\.html$/.test(location.pathname)||/\/recipes\/(?:index|kitchens|section)\.html$/i.test(location.pathname))return;
     if(document.querySelector('.wt-recipe-summary'))return;
     var recipe=null;
     document.querySelectorAll('script[type="application/ld+json"]').forEach(function(sc){
