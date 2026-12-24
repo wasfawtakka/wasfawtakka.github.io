@@ -1293,3 +1293,35 @@ html[lang="en"] .plat-card .go .arrow{transform:scaleX(-1)}
 .wt-home-search .toolbar>*{min-width:0!important;max-width:100%!important}
 .filter-groups,.filter-group{min-width:0!important;max-width:100%!important;box-sizing:border-box}
 .filter-group .filters{max-width:100%!important;box-sizing:border-box}
+
+
+/* ===== Mobile preview defect fix 2026-12-24 =====
+   Search must be reachable on the first phone screen; recipe actions
+   must form equal rows without stray gaps. Desktop is untouched. */
+@media(max-width:760px){
+  .hero-inner.wrap{padding:.7rem 14px .65rem!important}
+  .hero .latin{font-size:.72rem!important;letter-spacing:.18em!important;margin:0!important}
+  .hero h1{font-size:2.05rem!important;line-height:1.15!important;margin:.1rem 0!important}
+  .hero .hook{font-size:1.05rem!important;line-height:1.45!important;margin:.2rem 0!important}
+  .hero-note{font-size:.88rem!important;line-height:1.55!important;margin:.35rem auto!important}
+  .hero p.lead{font-size:.9rem!important;line-height:1.5!important;margin:.35rem 0!important}
+  .hero-copy>.hero-note:last-of-type{display:none!important}
+  .hero-cta{margin-top:.55rem!important;gap:8px!important}
+  .hero-cta .btn{min-height:52px!important;height:52px!important;padding:.45rem .6rem!important;font-size:.86rem!important}
+  .hero-visual{margin-top:.6rem!important}
+  .hero-arch{aspect-ratio:16/7!important}
+  .hero-arch img{height:100%!important;object-fit:cover!important}
+  .features{display:none!important}
+  .wt-home-search{padding-top:.7rem!important}
+  .wt-home-search .sec-head h2{font-size:1.55rem!important;line-height:1.35!important;margin:.2rem 0!important}
+  .wt-home-search .sec-head p{font-size:.92rem!important;line-height:1.5!important;margin:.25rem 0 .6rem!important}
+  .wt-recipe-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .wt-recipe-actions .jump-btn{order:initial!important;margin:0!important}
+  .wt-recipe-actions .fav-btn{grid-column:1/-1!important}
+  .tested-badge{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;box-sizing:border-box!important;text-align:center!important}
+  main .meta{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  main .meta span{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-height:44px!important;box-sizing:border-box!important}
+  .scale-bar>span{grid-column:1/-1!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:36px!important;height:36px!important}
+  .ing-sec li{cursor:pointer}
+  .ing-sec li .ing-check{width:26px!important;height:26px!important;flex:0 0 26px!important}
+}

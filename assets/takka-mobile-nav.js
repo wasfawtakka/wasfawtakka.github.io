@@ -162,3 +162,48 @@
   }
   window.addEventListener('wt:language-changed',function(){setTimeout(fixCookArrows,60);});
 })();
+
+
+/* Mobile preview defect fix: whole ingredient row toggles its checkbox;
+   search Enter / popular-search chips move to the results on phones. */
+(function(){
+  document.addEventListener('click',function(e){
+    var li=e.target.closest&&e.target.closest('.ing-sec li');
+    if(li&&!e.target.closest('input,a,button,label')){
+      var cb=li.querySelector('.ing-check');
+      if(cb){cb.checked=!cb.checked;cb.dispatchEvent(new Event('change',{bubbles:true}));}
+      return;
+    }
+    if(window.innerWidth<=760&&e.target.closest&&e.target.closest('.search-chips button')){
+      setTimeout(function(){var sec=document.getElementById('recipes');if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});},80);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&e.target&&e.target.id==='searchInput'&&window.innerWidth<=760){
+      e.preventDefault();
+      var sec=document.getElementById('recipes');
+      if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+})();
+
+/* English home headings that were missing from the dictionary. */
+(function(){
+  if(document.documentElement.lang!=='en'&&new URLSearchParams(location.search).get('lang')!=='en')return;
+  var map={
+    'ابحث عن أكلة أو مكوّن':'Search for a dish or ingredient',
+    'اكتب اسم الأكلة أو مكوّن عندك، أو اختار مطبخاً أو حلويات أو دوّر بالتلاجة.':'Type a dish name or an ingredient you have, or choose a cuisine, desserts, or search by fridge.',
+    'أحدث الفيديوهات':'Latest videos',
+    'أحدث 4 فيديوهات أولاً، والبحث والفلاتر فوق بيدوّروا في كل الـ450 وصفة.':'The latest 4 videos first; search and filters above cover all 450 recipes.'
+  };
+  function fix(){
+    document.querySelectorAll('#home-search h2,#home-search .sec-head p,#recipes h2,#recipes .sec-head p').forEach(function(el){
+      el.childNodes.forEach(function(n){
+        if(n.nodeType===3&&map[n.textContent.trim()])n.textContent=n.textContent.replace(n.textContent.trim(),map[n.textContent.trim()]);
+      });
+      if(map[el.textContent.trim()])el.textContent=map[el.textContent.trim()];
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+  setTimeout(fix,600);setTimeout(fix,1800);
+})();
