@@ -1419,3 +1419,29 @@ section.group ul>li.wt-index-item{display:flex!important;align-items:center;gap:
 .wt-pager button{flex:0 0 auto}
 @media(max-width:760px){.wt-pager{gap:4px!important;justify-content:flex-start!important}.wt-pager button{min-width:40px!important;padding:8px 8px!important}.wt-index-thumb{width:76px!important;height:57px!important;flex-basis:76px!important}}
 .plat-grid{grid-auto-rows:1fr!important}.plat-card{height:100%!important}
+
+/* layout-dec25 cp: compact fridge, uniform index rows, one-row pager, quiet footer */
+.fridge{padding:.85rem 1rem!important;margin-top:.8rem!important}
+.fridge strong{margin:0!important;line-height:1.3}
+.fridge>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:.15rem 0 .6rem!important;font-size:.9rem}
+.fridge-row{display:grid!important;grid-template-columns:1fr auto auto;gap:.5rem;flex-wrap:nowrap!important}
+.fridge-row input{min-width:0!important;min-height:2.9rem!important}
+.fridge-row button{min-height:2.9rem!important;padding:.5rem 1rem!important;white-space:nowrap}
+@media(max-width:760px){
+ .fridge{padding:.8rem!important}
+ .fridge-row{grid-template-columns:1fr 1fr!important}
+ .fridge-row input{grid-column:1/-1}
+ section.group ul{grid-template-columns:1fr!important;grid-auto-rows:76px!important;gap:8px!important}
+ section.group ul>li.wt-index-item{min-height:76px!important;height:76px!important;padding:8px 10px!important;box-sizing:border-box}
+ .wt-index-thumb{width:76px!important;height:57px!important;flex:0 0 76px!important}
+ .wt-index-item>a{font-size:1rem!important;line-height:1.45!important;overflow:hidden;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ .wt-pager{flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important;gap:4px!important;scrollbar-width:none}
+ .wt-pager-info{flex:0 0 auto!important;font-size:.9rem!important}
+ .wt-pager button{flex:0 0 auto!important;min-width:40px!important;min-height:44px!important}
+ footer{padding:1.4rem 1rem 1rem!important}
+ footer .contact-note,footer .latin{display:none!important}
+ footer nav{display:flex!important;flex-wrap:wrap;justify-content:center;gap:.35rem .9rem!important;line-height:1.9}
+ footer p{margin:.35rem 0!important}
+ .plat-grid{grid-auto-rows:1fr!important;align-items:stretch!important}
+ .plat-card{height:100%!important;box-sizing:border-box!important}
+}
