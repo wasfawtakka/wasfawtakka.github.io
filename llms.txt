@@ -553,3 +553,141 @@
 - [قلاية لحم وكبد ليبية](https://wasfawtakka.github.io/recipes/qalaya-meat-liver.html)
 - [بطاطا مبطنة ليبية باللحم المفروم](https://wasfawtakka.github.io/recipes/mbattan-potato-minced-meat.html)
 - [ضولمة سلق ليبية باللحم والأرز](https://wasfawtakka.github.io/recipes/dolma-chard-lamb-rice.html)
+
+## المطبخ الأردني
+
+- [المطبخ الأردني](https://wasfawtakka.github.io/jordanian.html)
+- [الزرب البدوي باللحم والأرز والخضار](https://wasfawtakka.github.io/recipes/zarb-lamb.html)
+- [القدرة باللحم والحمص والثوم في الفخارة](https://wasfawtakka.github.io/recipes/qidra-lamb.html)
+- [الرشوف الأردني بالعدس والجريش والجميد](https://wasfawtakka.github.io/recipes/rashouf.html)
+- [المجللة الجنوبية بالجميد والسمن البلدي](https://wasfawtakka.github.io/recipes/mjallala.html)
+- [صاجية اللحم الأردنية بالبصل والفليفلة](https://wasfawtakka.github.io/recipes/sajiyya-lamb.html)
+- [قلاية البندورة باللحم على الطريقة الأردنية](https://wasfawtakka.github.io/recipes/galayet-bandora.html)
+- [أوزي الدجاج الأردني بالبازيلا والجزر والمكسرات](https://wasfawtakka.github.io/recipes/ouzi-chicken.html)
+- [صيادية سمك العقبة بالأرز والبصل المحمر](https://wasfawtakka.github.io/recipes/sayadiya-aqaba.html)
+- [البامية باللحم وصلصة البندورة مع أرز بالشعيرية](https://wasfawtakka.github.io/recipes/okra-lamb.html)
+- [الفول الأخضر باللبن واللحم مع أرز بالشعيرية](https://wasfawtakka.github.io/recipes/fava-yogurt.html)
+- [الكرشات والفوارغ المحشية بالأرز والحمص](https://wasfawtakka.github.io/recipes/karshat-fawaregh.html)
+- [العكوب باللحم واللبن مع أرز بالشعيرية](https://wasfawtakka.github.io/recipes/akoub-yogurt.html)
+- [الشاكرية باللحم والبصل الصغير واللبن المطبوخ](https://wasfawtakka.github.io/recipes/shakriya.html)
+- [فتة الدجاج باللبن والطحينة والصنوبر](https://wasfawtakka.github.io/recipes/fatteh-chicken.html)
+- [البرغل ببندورة مع الدجاج المحمر](https://wasfawtakka.github.io/recipes/bulgur-tomato-chicken.html)
+- [الجريشة باللحم والجميد واللوز](https://wasfawtakka.github.io/recipes/jareesha-lamb.html)
+- [صفيحة اللحم بالبندورة والبقدونس](https://wasfawtakka.github.io/recipes/sfiha-meat.html)
+- [الدجاج المسحب على الفحم مع الثومية والخبز](https://wasfawtakka.github.io/recipes/msahhab-chicken.html)
+- [المعلاق المقلي بالبصل والفلفل](https://wasfawtakka.github.io/recipes/maalaq.html)
+- [الرمانية بالباذنجان والعدس وعصير الرمان](https://wasfawtakka.github.io/recipes/rummaniyya.html)
+
+## الدايت
+
+- [الدايت](https://wasfawtakka.github.io/diet.html)
+- [تشيلي ديك رومي بالفاصوليا السوداء والذرة والفلفل](https://wasfawtakka.github.io/recipes/turkey-black-bean-chili.html)
+- [كاري حمص وقرنبيط بالسبانخ مع أرز بني](https://wasfawtakka.github.io/recipes/chickpea-cauliflower-curry.html)
+- [صينية دجاج بالهريسة والحمص والجزر مع برغل](https://wasfawtakka.github.io/recipes/harissa-chicken-bulgur.html)
+- [توفو مقرمش بالفرن مع نودلز سوبا وإدامامي وخضار](https://wasfawtakka.github.io/recipes/tofu-soba-edamame.html)
+- [مينستروني خفيفة بالفاصوليا الحمراء والمكرونة الصغيرة](https://wasfawtakka.github.io/recipes/minestrone-beans-pasta.html)
+- [فاهيتا دجاج خفيفة بفلفل ملون وصوص زبادي بالليمون الأخضر](https://wasfawtakka.github.io/recipes/chicken-fajita-wrap.html)
+- [كفتة ديك رومي مشوية مع برغل بالخضار والأعشاب](https://wasfawtakka.github.io/recipes/turkey-kofta-bulgur.html)
+- [يخنة لحم بقري قليل الدهن بالشعير والجزر والبازلاء](https://wasfawtakka.github.io/recipes/beef-barley-stew.html)
+- [فطائر شوفان بالموز والزبادي اليوناني والتوت](https://wasfawtakka.github.io/recipes/oat-pancakes-berries.html)
+- [مجدرة برغل وعدس بني بالبصل المكرمل وسلطة خيار بالزبادي](https://wasfawtakka.github.io/recipes/mujaddara-bulgur-lentils.html)
+
+## الصوصات
+
+- [الصوصات](https://wasfawtakka.github.io/sauces.html)
+- [صوص رانش بالأعشاب والزبادي](https://wasfawtakka.github.io/recipes/ranch-herb-sauce.html)
+- [صوص برجر خاص بالمخلل والخردل](https://wasfawtakka.github.io/recipes/burger-special-sauce.html)
+- [تشيميتشوري البقدونس وخل التفاح](https://wasfawtakka.github.io/recipes/chimichurri.html)
+- [بيستو الريحان والصنوبر](https://wasfawtakka.github.io/recipes/basil-pesto.html)
+- [صوص ألفريدو بالكريمة والجبن الصلب](https://wasfawtakka.github.io/recipes/alfredo-sauce.html)
+- [بشاميل كلاسيك](https://wasfawtakka.github.io/recipes/bechamel.html)
+- [مارينارا الطماطم والريحان](https://wasfawtakka.github.io/recipes/marinara.html)
+- [هولنديز الليمون والزبدة](https://wasfawtakka.github.io/recipes/hollandaise.html)
+- [صوص عسل وخردل](https://wasfawtakka.github.io/recipes/honey-mustard.html)
+- [سبايسي مايو بالسريراتشا والليمون الأخضر](https://wasfawtakka.github.io/recipes/spicy-mayo.html)
+- [صوص سيزر بالأنشوجة والليمون](https://wasfawtakka.github.io/recipes/caesar-dressing.html)
+- [روميسكو الفلفل المشوي واللوز](https://wasfawtakka.github.io/recipes/romesco.html)
+- [صوص ترياكي بالزنجبيل والسمسم](https://wasfawtakka.github.io/recipes/teriyaki.html)
+- [صوص طحينة بالليمون والثوم](https://wasfawtakka.github.io/recipes/tahini-lemon.html)
+
+## الساندويتشات
+
+- [الساندويتشات](https://wasfawtakka.github.io/sandwiches.html)
+- [بان مي الدجاج الفيتنامي بعشبة الليمون](https://wasfawtakka.github.io/recipes/chicken-banh-mi.html)
+- [كاتسو ساندو الدجاج الياباني](https://wasfawtakka.github.io/recipes/chicken-katsu-sando.html)
+- [فادا باف البطاطس الهندي من مومباي](https://wasfawtakka.github.io/recipes/vada-pav.html)
+- [بوكادييو الكالاماري على طريقة مدريد](https://wasfawtakka.github.io/recipes/calamari-bocadillo.html)
+- [تورتا ميلانيزا الدجاج المكسيكية](https://wasfawtakka.github.io/recipes/chicken-milanesa-torta.html)
+- [فريكاسي تونسي بالتونة والهريسة](https://wasfawtakka.github.io/recipes/tunisian-fricasse-tuna.html)
+- [بانيني كابريزي بالموزاريلا والطماطم والبيستو](https://wasfawtakka.github.io/recipes/caprese-panini.html)
+- [ساندويتش حلومي مشوي بالزعتر](https://wasfawtakka.github.io/recipes/grilled-halloumi-zaatar.html)
+- [بوبوي جمبري نيو أورلينز](https://wasfawtakka.github.io/recipes/shrimp-po-boy.html)
+- [أريبا رينا بيبيادا الفنزويلية بالدجاج والأفوكادو](https://wasfawtakka.github.io/recipes/arepa-reina-pepiada.html)
+
+## الشوربات
+
+- [الشوربات](https://wasfawtakka.github.io/soups.html)
+- [شوربة الأفغوليمونو اليونانية بالدجاج والأرز والليمون](https://wasfawtakka.github.io/recipes/avgolemono-chicken-lemon.html)
+- [شوربة البروكلي والشيدر](https://wasfawtakka.github.io/recipes/broccoli-cheddar-soup.html)
+- [شوربة الفيشيسواز بالكراث والبطاطس](https://wasfawtakka.github.io/recipes/vichyssoise-leek-potato.html)
+- [شوربة التوم يوم التايلاندية بالجمبري](https://wasfawtakka.github.io/recipes/tom-yum-shrimp.html)
+- [رامن الدجاج الياباني بمرق الصويا](https://wasfawtakka.github.io/recipes/chicken-shoyu-ramen.html)
+- [شوربة الكشك الشامية باللحم](https://wasfawtakka.github.io/recipes/kishk-lamb-soup.html)
+- [تشاودر البحريات بالكريمة والبطاطس](https://wasfawtakka.github.io/recipes/seafood-chowder.html)
+- [شوربة البازلاء الخضراء بالنعناع والليمون](https://wasfawtakka.github.io/recipes/green-pea-mint-soup.html)
+- [البرش الأوكراني بالبنجر واللحم](https://wasfawtakka.github.io/recipes/ukrainian-borscht-beef.html)
+- [شوربة الحمص والسبانخ الإسبانية بالبابريكا المدخنة](https://wasfawtakka.github.io/recipes/chickpea-spinach-potaje.html)
+
+## حلويات
+
+- [حلويات](https://wasfawtakka.github.io/desserts.html)
+- [لقيمات بالهيل والزعفران ودبس التمر](https://wasfawtakka.github.io/recipes/luqaimat.html)
+- [قطايف بالجوز والقرفة](https://wasfawtakka.github.io/recipes/qatayef-walnut.html)
+- [معمول التمر بالمحلب](https://wasfawtakka.github.io/recipes/maamoul-date.html)
+- [أرز بالحليب في الفرن بوجه محمر](https://wasfawtakka.github.io/recipes/baked-rice-pudding.html)
+- [تارت الليمون بالتوت](https://wasfawtakka.github.io/recipes/lemon-tart.html)
+- [فطيرة التفاح بالقرفة](https://wasfawtakka.github.io/recipes/apple-pie.html)
+- [بوظة عربية بالمستكة والفستق](https://wasfawtakka.github.io/recipes/booza-pistachio.html)
+- [ماكرون اللوز بالتوت](https://wasfawtakka.github.io/recipes/raspberry-macarons.html)
+
+## المشروبات
+
+- [المشروبات](https://wasfawtakka.github.io/drinks.html)
+- [السوبيا المصرية بجوز الهند](https://wasfawtakka.github.io/recipes/sobia.html)
+- [العرقسوس البارد](https://wasfawtakka.github.io/recipes/erqsous.html)
+- [الخروب البارد](https://wasfawtakka.github.io/recipes/kharoub.html)
+- [قمر الدين بالمشمش وماء الزهر](https://wasfawtakka.github.io/recipes/qamar-al-din.html)
+- [عصير الأفوكادو بالعسل واللوز](https://wasfawtakka.github.io/recipes/avocado-honey.html)
+- [آيس لاتيه بدبس التمر والهيل](https://wasfawtakka.github.io/recipes/iced-date-latte.html)
+- [شاي كرك بالهيل والزنجبيل](https://wasfawtakka.github.io/recipes/karak-chai.html)
+- [عصير الرمان والبرتقال الطازج](https://wasfawtakka.github.io/recipes/pomegranate-orange.html)
+- [الحليب الذهبي بالكركم](https://wasfawtakka.github.io/recipes/golden-milk.html)
+- [مشروب الزنجبيل والليمون والعسل الساخن](https://wasfawtakka.github.io/recipes/ginger-lemon-honey.html)
+
+## السلطات
+
+- [السلطات](https://wasfawtakka.github.io/salads.html)
+- [سلطة الراهب اللبنانية بالباذنجان المشوي والرمان](https://wasfawtakka.github.io/recipes/lebanese-raheb-eggplant.html)
+- [كسر البرغل التركي بدبس الفلفل ودبس الرمان](https://wasfawtakka.github.io/recipes/turkish-kisir-bulgur.html)
+- [سلطة الحمص بالخضار والليمون والكمون](https://wasfawtakka.github.io/recipes/chickpea-lemon-cumin.html)
+- [سلطة البطاطس الألمانية الدافئة بالخردل والبصل](https://wasfawtakka.github.io/recipes/german-potato-mustard.html)
+- [سلطة الذرة والفاصوليا السوداء المكسيكية بالليمون الأخضر](https://wasfawtakka.github.io/recipes/mexican-corn-black-bean.html)
+- [سلطة الشمندر المشوي بالبرتقال والجوز](https://wasfawtakka.github.io/recipes/beet-orange-walnut.html)
+- [سلطة السبانخ بالفراولة واللوز المحمص](https://wasfawtakka.github.io/recipes/spinach-strawberry-almond.html)
+- [سلطة الجمبري المشوي بالمانجو والأفوكادو](https://wasfawtakka.github.io/recipes/shrimp-mango-avocado.html)
+- [سلطة الكينوا بالخضار المشوية والأعشاب](https://wasfawtakka.github.io/recipes/quinoa-roasted-vegetables.html)
+- [سلطة الجزر المغربية بالبرتقال والقرفة وماء الزهر](https://wasfawtakka.github.io/recipes/moroccan-carrot-orange.html)
+
+## المخللات
+
+- [المخللات](https://wasfawtakka.github.io/pickles.html)
+- [مخلل البامية بالشبت والخردل](https://wasfawtakka.github.io/recipes/pickled-okra.html)
+- [مخلل الفاصوليا الخضراء بالشبت والثوم](https://wasfawtakka.github.io/recipes/pickled-green-beans.html)
+- [مخلل الشمندر بالقرنفل والقرفة](https://wasfawtakka.github.io/recipes/pickled-beets.html)
+- [مخلل الكرنب الأحمر بالكمون](https://wasfawtakka.github.io/recipes/pickled-red-cabbage.html)
+- [مخلل الفجل الأبيض والجزر الحلو الحامض — دو تشوا الفيتنامي](https://wasfawtakka.github.io/recipes/do-chua-daikon-carrot.html)
+- [مخلل الثوم بالخل الكامل والفلفل المجفف](https://wasfawtakka.github.io/recipes/pickled-garlic.html)
+- [مخلل الليمون الأخضر الحار الهندي بالخردل والحلبة](https://wasfawtakka.github.io/recipes/indian-lime-pickle.html)
+- [مخلل الطماطم الخضراء بالخردل والشبت](https://wasfawtakka.github.io/recipes/pickled-green-tomatoes.html)
+- [الزيتون الأسود المجعد بالملح الجاف](https://wasfawtakka.github.io/recipes/dry-salt-black-olives.html)
+- [مخلل الكوسا بالنعناع والثوم](https://wasfawtakka.github.io/recipes/pickled-zucchini-mint.html)
