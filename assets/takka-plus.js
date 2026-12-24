@@ -2215,9 +2215,9 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   function load(img){
     var slug=slugOf(img.getAttribute('src')||'')||slugOf(img.currentSrc||img.src||'');
     if(!slug||img.dataset.b85done) return;
-    img.dataset.b85done='1';
+    img.dataset.b85done='1'; var origSrc=img.src; img.style.color='transparent'; img.removeAttribute('srcset'); var pic0=img.closest?img.closest('picture'):null; if(pic0){var s0=pic0.querySelectorAll('source');for(var q=0;q<s0.length;q++)s0[q].removeAttribute('srcset');} img.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22%3E%3Crect width=%22800%22 height=%22600%22 fill=%22%23eed9ae%22/%3E%3C/svg%3E';
     if(!cache[slug]){
-      var url=new URL(img.src,location.href);
+      var url=new URL(origSrc,location.href);
       url.pathname=url.pathname.replace(/\/recipes\/images\/[^/]+$/,'/recipes/images-b85/'+slug+'.b85');
       url.search=''; url.hash='';
       cache[slug]=fetch(url.href).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
@@ -2234,12 +2234,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
     var targets=[];
     imgs.forEach(function(img){ if(!img.dataset.b85done&&(slugOf(img.getAttribute('src')||'')||slugOf(img.src||''))) targets.push(img); });
     if(!targets.length) return;
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); load(e.target); } });
-      },{rootMargin:'600px'});
-      targets.forEach(function(img){ io.observe(img); });
-    } else targets.forEach(load);
+    targets.forEach(load);
   }
   function start(){
     scan();
