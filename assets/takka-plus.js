@@ -2603,3 +2603,30 @@ window.addEventListener("wt:shopping-updated",function(){setTimeout(run,80);});
  var t=(a.textContent||"").replace(/\s+/g," ").trim();
  if(["من نحن","تواصل معنا","سياسة الخصوصية","About","Contact","Privacy"].indexOf(t)<0)return;
  var k=a.getAttribute("href")+"|"+t;if(seen[k])a.remove();else seen[k]=1;});}catch(e){}})();
+
+/* ===== Phase 3 preview: trust card, fixed EN glossary, clean share ===== */
+(function(){"use strict";
+var en=function(){return (document.documentElement.lang||"").indexOf("en")===0;};
+var GLOSSARY={"جرام":"g","مل":"ml","كيلو":"kg","دقيقة":"minutes","ساعة":"hour","حصص":"servings","حصة":"serving","زمن التحضير":"Prep time","زمن الطهي":"Cook time","عدد الحصص":"Servings","تكة الشيف":"Chef's takka","منهجية المراجعة":"Review methodology","من نحن":"About us","تواصل معنا":"Contact us","سياسة الخصوصية":"Privacy policy","شوربات":"Soups","سلطات":"Salads","ساندويتشات":"Sandwiches","حلويات":"Desserts","مشروبات":"Drinks","مخللات":"Pickles","صوصات":"Sauces","دايت":"Diet","بحريات":"Seafood","معجنات":"Pastries","أطباق رئيسية":"Main dishes","مقلاة":"pan","صينية":"baking pan","فرن":"oven","قلاية هوائية":"air fryer","خلاط":"blender","سكين":"knife","لوح تقطيع":"cutting board","مصفاة":"strainer","قدر":"pot","ملعقة":"spoon","كوب":"cup"};
+window.WT_FIXED_GLOSSARY=GLOSSARY;
+function mergeDict(){if(window.WT_TRANSLATIONS)Object.assign(window.WT_TRANSLATIONS,GLOSSARY);}
+mergeDict();var tries=0,iv=setInterval(function(){mergeDict();if(++tries>20)clearInterval(iv);},250);
+function cleanUrl(){var c=document.querySelector('link[rel="canonical"]');var u=c&&c.href?c.href:location.origin+location.pathname;try{var x=new URL(u);x.search="";x.hash="";return x.href;}catch(e){return u;}}
+function phase3(){
+ document.documentElement.classList.remove("wt-en-loading");
+ var bar=document.querySelector(".wt-recipe-summary");
+ if(bar&&!bar.dataset.phase3){bar.dataset.phase3="1";bar.classList.add("wt-trust-card");
+  bar.querySelectorAll("span").forEach(function(sp){sp.textContent=sp.textContent.replace(/^تحضير:/,"زمن التحضير:").replace(/^تسوية:/,"زمن الطهي:").replace(/^الكمية:/,"عدد الحصص:").replace(/^Prep:/,"Prep time:").replace(/^Cook:/,"Cook time:").replace(/^Yield:/,"Servings:");});
+  var note=document.createElement("p");note.className="wt-trust-note";
+  note.innerHTML=en()?'Reviewed before publishing. <a href="../methodology.html?lang=en">How we review recipes</a>':'تُراجَع قبل نشرها. <a href="../methodology.html">منهجية المراجعة</a>';
+  bar.appendChild(note);
+  var share=document.createElement("button");share.type="button";share.className="wt-clean-share";share.textContent=en()?"Copy clean recipe link":"انسخ رابط الوصفة النظيف";
+  share.addEventListener("click",function(){var u=cleanUrl();function done(){share.textContent=en()?"Link copied":"اتنسخ الرابط";}if(navigator.share){navigator.share({title:document.title,url:u}).then(done).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(done);}});
+  bar.appendChild(share);}
+ document.querySelectorAll(".wt-takka-box h2").forEach(function(h){if(/نصيحة الشيف|التكة|Chef/.test(h.textContent))h.textContent=en()?"Chef's takka":"تكة الشيف";});
+ if(en()){var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){if(n.parentElement&&n.parentElement.closest("script,style,.recipe-en"))return;var t=n.nodeValue;Object.keys(GLOSSARY).sort(function(a,b){return b.length-a.length;}).forEach(function(k){if(t.indexOf(k)>-1)t=t.split(k).join(GLOSSARY[k]);});n.nodeValue=t;});}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",phase3);else phase3();
+setTimeout(phase3,600);
+})();
