@@ -1152,3 +1152,16 @@ section>p:has(>.btn)>.btn,.btn,.jump-btn,.cook-btn,.fav-btn,.ra-btn{
 html:not([data-theme="dark"]) .features{background:rgba(255,255,255,.5)!important;border-color:rgba(152,79,0,.35)!important}
 html:not([data-theme="dark"]) .feature span{color:#6b4a2a!important}
 html:not([data-theme="dark"]) .feature .fic{color:#984f00!important;background:rgba(240,165,0,.22)!important}
+
+/* fridge search (preview): ingredient picker above existing search */
+.fridge{margin-top:1rem;padding:1rem;border:1px solid rgba(152,79,0,.35);border-radius:1rem;background:rgba(255,255,255,.5)}
+html[data-theme="dark"] .fridge{background:rgba(255,243,223,.06);border-color:rgba(240,165,0,.35)}
+.fridge strong{font-family:"Cairo",sans-serif;font-size:1.05rem;display:block}
+.fridge>span{color:var(--muted);font-size:.92rem;display:block;margin:.2rem 0 .7rem}
+.fridge-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.7rem}
+.fridge-chips button{min-height:2.6rem;padding:.35rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.fridge-chips button[aria-pressed="true"]{background:var(--gold-grad);color:#2a1500;border-color:transparent}
+.fridge-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.fridge-row input{flex:1 1 12rem;min-height:3rem;padding:.5rem 1rem;border-radius:.9rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.fridge-row button{min-height:3rem;padding:.5rem 1.2rem;border-radius:.9rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;cursor:pointer}
+#fridgeGo{background:var(--gold-grad);color:#2a1500;border-color:transparent}
