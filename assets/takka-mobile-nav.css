@@ -1544,3 +1544,17 @@ section[id],h2[id],#home-search{scroll-margin-top:124px!important}
    -webkit-line-clamp:unset!important;line-clamp:unset!important;
    max-width:100%!important;overflow-wrap:anywhere!important;box-sizing:border-box!important}
 }
+
+/* ai-studio-remaining-dec25 (dg): pre-JS navbar placeholder follows the
+   default light theme instead of flashing a dark strip; fixed-height
+   phone buttons become minimum heights so long EN labels cannot clip.
+   Filter masks were already removed on phones in dd. */
+body:not(.wt-has-navbar)::before{background:#fff8ea}
+html[data-theme="dark"] body:not(.wt-has-navbar)::before{background:#180c04}
+@media(max-width:760px){
+  .hero-cta .btn{height:auto!important;min-height:52px!important;overflow:visible!important;box-sizing:border-box!important}
+  .cook-bar button{height:auto!important;min-height:56px!important;overflow:visible!important;box-sizing:border-box!important}
+  #cook-mode .cook-nav{grid-auto-rows:minmax(56px,auto)!important}
+  #cook-mode .cook-nav button{height:auto!important;min-height:56px!important;overflow:visible!important;box-sizing:border-box!important}
+  section.group ul>li>a{height:auto!important;min-height:56px!important;overflow:visible!important}
+}

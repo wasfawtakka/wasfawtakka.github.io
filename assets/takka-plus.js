@@ -276,7 +276,7 @@ listenClose.addEventListener('click',function(){listenBar.hidden=true;listenClos
 var note=panel.querySelector('#tpNote');
 var stepOriginals=steps.map(function(li){return li.innerHTML;});
 function enNow2(){return (document.documentElement.lang||'').toLowerCase().indexOf('en')===0;}
-function reset(){var en=enNow2(),arOrig=/[\u0600-\u06FF]/.test(originals.join(' '));if(en===!arOrig){originals=lis.map(function(li){return li.innerHTML;});stepOriginals=steps.map(function(li){return li.innerHTML;});}lis.forEach(function(li,i){var cb=li.querySelector('.ing-check');li.innerHTML=originals[i];if(cb)li.insertBefore(cb,li.firstChild);});steps.forEach(function(li,i){li.innerHTML=stepOriginals[i];li.style.outline='';});}
+function reset(){var en=enNow2(),arOrig=/[\u0600-\u06FF]/.test(originals.join(' '));if(en===arOrig){originals=lis.map(function(li){return li.innerHTML;});stepOriginals=steps.map(function(li){return li.innerHTML;});}lis.forEach(function(li,i){var cb=li.querySelector('.ing-check');li.innerHTML=originals[i];if(cb)li.insertBefore(cb,li.firstChild);});steps.forEach(function(li,i){li.innerHTML=stepOriginals[i];li.style.outline='';});}
 function mark(li,text){var cb=li.querySelector('.ing-check');li.innerHTML='<mark>'+esc(text)+'</mark>';if(cb)li.insertBefore(cb,li.firstChild);}
 function syncRecipeState(){lis.forEach(function(li){li.dataset.orig=li.textContent.trim();});window.dispatchEvent(new CustomEvent('wt:recipe-content-updated'));}
 var CHEAP_EN=[[/\bbutter\b/gi,'ghee or vegetable oil (cheaper, slightly lighter flavour)'],[/pine nuts/gi,'flaked almonds or roasted peanuts (cheaper)'],[/pecans?/gi,'walnuts or roasted peanuts (cheaper)'],[/whipping cream|cooking cream|\bcream\b/gi,'milk with 8 g starch (cheaper, lighter texture)'],[/cream cheese/gi,'processed cheese triangles or cream (cheaper, softer texture)'],[/saffron/gi,'turmeric for colour (cheaper, without saffron aroma)']];
@@ -331,6 +331,9 @@ function remix(kind){
   if(typeof gtag==='function')gtag('event','remix_takka',{kind:kind,recipe:slug});
 }
 panel.querySelectorAll('[data-remix]').forEach(function(b){b.addEventListener('click',function(){remix(b.dataset.remix);});});
+function captureTranslatedOriginals(){var en=enNow2(),arOrig=/[\u0600-\u06FF]/.test(originals.join(' '));if(en===arOrig&&!panel.querySelector('[data-remix].on')){originals=lis.map(function(li){return li.innerHTML;});stepOriginals=steps.map(function(li){return li.innerHTML;});}}
+setTimeout(captureTranslatedOriginals,1200);setTimeout(captureTranslatedOriginals,2800);
+window.addEventListener('wt:language-changed',function(){setTimeout(captureTranslatedOriginals,900);});
 /* قراءة صوتية عربية */
 var speakBtn=panel.querySelector('#tpSpeak'),stopBtn=listenBar.querySelector('#tpStop'),nextBtn=listenBar.querySelector('#tpNext'),prevBtn=listenBar.querySelector('#tpPrev'),pauseBtn=listenBar.querySelector('#tpPause');
 (function(){
@@ -1491,7 +1494,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225df"):"assets/takka-dict.js?v=20261225df";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225dg"):"assets/takka-dict.js?v=20261225dg";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -2078,7 +2081,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
  if(!lis.length)return;
  function load(){try{var o=JSON.parse(localStorage.getItem("wt-ing-have")||"{}");return o&&typeof o==="object"?o:{};}catch(e){return {};}}
  function save(o){try{localStorage.setItem("wt-ing-have",JSON.stringify(o));}catch(e){}}
- var EN2AR={salt:"ملح",garlic:"ثوم",oil:"زيت",lemon:"ليمون",juice:"عصير",vinegar:"خل",yogurt:"زبادي",mayonnaise:"مايونيز",fresh:"فريش",onion:"بصل",tomato:"طماطم",chicken:"دجاج",cheese:"جبنة",butter:"زبدة",sugar:"سكر",flour:"دقيق",milk:"حليب",egg:"بيض",eggs:"بيض",water:"ماء",pepper:"فلفل",black:"أسود"};
+ var EN2AR={quinoa:"كينوا",dry:"جافة",washed:"مغسولة",chopped:"مفرومة",sliced:"مقطعة شرائح",diced:"مقطعة مكعبات",grated:"مبشورة",crushed:"مهروسة",peeled:"مقشرة",zucchini:"كوسة",courgette:"كوسة",broccoli:"بروكلي",cauliflower:"قرنبيط",eggplant:"باذنجان",aubergine:"باذنجان",mushroom:"فطر",mushrooms:"فطر",avocado:"أفوكادو",mango:"مانجو",strawberry:"فراولة",strawberries:"فراولة",banana:"موز",apple:"تفاح",orange:"برتقال",peach:"خوخ",pear:"كمثرى",grapes:"عنب",watermelon:"بطيخ",melon:"شمام",cabbage:"كرنب",peas:"بازلاء",beans:"فاصوليا",couscous:"كسكس",oats:"شوفان",semolina:"سميد",starch:"نشا",yeast:"خميرة",salt:"ملح",garlic:"ثوم",oil:"زيت",lemon:"ليمون",juice:"عصير",vinegar:"خل",yogurt:"زبادي",mayonnaise:"مايونيز",fresh:"فريش",onion:"بصل",tomato:"طماطم",chicken:"دجاج",cheese:"جبنة",butter:"زبدة",sugar:"سكر",flour:"دقيق",milk:"حليب",egg:"بيض",eggs:"بيض",water:"ماء",pepper:"فلفل",black:"أسود"};
  function ingKey(s){s=String(s||"").toLowerCase().replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);});
   s=s.replace(/\b(g|kg|ml|l|tbsp|tsp)\b/g," ").replace(/\d+(?:[.,]\d+)?/g," ");
   s=s.split(/\s+/).map(function(w){return EN2AR[w]||w;}).join(" ");
@@ -2116,7 +2119,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
  function migrate(){
   var dict=window.WT_TRANSLATIONS||{},rev={};
   Object.keys(dict).forEach(function(ar){var en=String(dict[ar]||"").trim();if(en&&!rev[en.toLowerCase()])rev[en.toLowerCase()]=ar;});
-  var words={salt:"ملح",garlic:"ثوم",oil:"زيت",lemon:"ليمون",parsley:"بقدونس",coriander:"كزبرة",tomato:"طماطم",onion:"بصل",chicken:"دجاج",meat:"لحم",cheese:"جبنة",butter:"زبدة",sugar:"سكر",flour:"دقيق",milk:"حليب",eggs:"بيض",egg:"بيضة",yogurt:"زبادي",plain:"سادة",spinach:"سبانخ",pasta:"مكرونة",sauce:"صوص",water:"ماء",black:"أسود",pepper:"فلفل",cumin:"كمون",paprika:"بابريكا",powder:"بودر",fresh:"فريش",pieces:"قطع",cloves:"فصوص",clove:"فص",mayonnaise:"مايونيز",vinegar:"خل",juice:"عصير",rice:"أرز",potato:"بطاطس",potatoes:"بطاطس",bread:"خبز",oil:"زيت",olive:"زيتون",cream:"كريمة",honey:"عسل",dates:"تمر",nuts:"مكسرات",almonds:"لوز",walnuts:"جوز",raisins:"زبيب",cinnamon:"قرفة",ginger:"زنجبيل",turmeric:"كركم",cardamom:"هيل",saffron:"زعفران",cumin:"كمون",coriander:"كزبرة",parsley:"بقدونس",mint:"نعناع",dill:"شبت",celery:"كرفس",carrot:"جزر",carrots:"جزر",pepper:"فلفل",bell:"رومي",hot:"حار",sweet:"حلو",sour:"حامض",dried:"مجفف",ground:"مطحون",minced:"مفروم",sliced:"شرائح",chopped:"مفروم",whole:"كامل",boneless:"مخلي",skinless:"بدون جلد",breast:"صدر",thigh:"فخذ",wings:"أجنحة",lamb:"لحم غنم",beef:"لحم بقري",fish:"سمك",shrimp:"جمبري",tuna:"تونة",salmon:"سلمون",cheddar:"شيدر",mozzarella:"موزاريلا",parmesan:"بارميزان",feta:"فيتا",labneh:"لبنة",tahini:"طحينة",molasses:"دبس",pomegranate:"رمان",sumac:"سماق",zaatar:"زعتر",thyme:"زعتر",rosemary:"روزماري",basil:"ريحان",oregano:"أوريجانو",bay:"غار",leaves:"ورق",leaf:"ورقة",stock:"مرق",broth:"مرق",sauce:"صوص",paste:"معجون",puree:"مهروس",canned:"معلب",frozen:"مجمد",cooked:"مطبوخ",raw:"ني",warm:"دافئ",cold:"بارد",room:"حرارة الغرفة",temperature:"",optional:"اختياري",taste:"الرغبة",to:"حسب",and:"و",with:"مع",for:"لـ",of:"من",the:"",a:"",an:""};
+  var words={quinoa:"كينوا",dry:"جافة",washed:"مغسولة",chopped:"مفرومة",sliced:"مقطعة شرائح",diced:"مقطعة مكعبات",grated:"مبشورة",crushed:"مهروسة",peeled:"مقشرة",zucchini:"كوسة",courgette:"كوسة",oregano:"أوريجانو",broccoli:"بروكلي",cauliflower:"قرنبيط",eggplant:"باذنجان",aubergine:"باذنجان",mushroom:"فطر",mushrooms:"فطر",avocado:"أفوكادو",mango:"مانجو",strawberry:"فراولة",strawberries:"فراولة",banana:"موز",apple:"تفاح",orange:"برتقال",peach:"خوخ",pear:"كمثرى",grapes:"عنب",watermelon:"بطيخ",melon:"شمام",cucumber:"خيار",lettuce:"خس",cabbage:"كرنب",peas:"بازلاء",beans:"فاصوليا",lentils:"عدس",chickpeas:"حمص",bulgur:"برغل",couscous:"كسكس",oats:"شوفان",semolina:"سميد",starch:"نشا",yeast:"خميرة",salt:"ملح",garlic:"ثوم",oil:"زيت",lemon:"ليمون",parsley:"بقدونس",coriander:"كزبرة",tomato:"طماطم",onion:"بصل",chicken:"دجاج",meat:"لحم",cheese:"جبنة",butter:"زبدة",sugar:"سكر",flour:"دقيق",milk:"حليب",eggs:"بيض",egg:"بيضة",yogurt:"زبادي",plain:"سادة",spinach:"سبانخ",pasta:"مكرونة",sauce:"صوص",water:"ماء",black:"أسود",pepper:"فلفل",cumin:"كمون",paprika:"بابريكا",powder:"بودر",fresh:"فريش",pieces:"قطع",cloves:"فصوص",clove:"فص",mayonnaise:"مايونيز",vinegar:"خل",juice:"عصير",rice:"أرز",potato:"بطاطس",potatoes:"بطاطس",bread:"خبز",oil:"زيت",olive:"زيتون",cream:"كريمة",honey:"عسل",dates:"تمر",nuts:"مكسرات",almonds:"لوز",walnuts:"جوز",raisins:"زبيب",cinnamon:"قرفة",ginger:"زنجبيل",turmeric:"كركم",cardamom:"هيل",saffron:"زعفران",cumin:"كمون",coriander:"كزبرة",parsley:"بقدونس",mint:"نعناع",dill:"شبت",celery:"كرفس",carrot:"جزر",carrots:"جزر",pepper:"فلفل",bell:"رومي",hot:"حار",sweet:"حلو",sour:"حامض",dried:"مجفف",ground:"مطحون",minced:"مفروم",sliced:"شرائح",chopped:"مفروم",whole:"كامل",boneless:"مخلي",skinless:"بدون جلد",breast:"صدر",thigh:"فخذ",wings:"أجنحة",lamb:"لحم غنم",beef:"لحم بقري",fish:"سمك",shrimp:"جمبري",tuna:"تونة",salmon:"سلمون",cheddar:"شيدر",mozzarella:"موزاريلا",parmesan:"بارميزان",feta:"فيتا",labneh:"لبنة",tahini:"طحينة",molasses:"دبس",pomegranate:"رمان",sumac:"سماق",zaatar:"زعتر",thyme:"زعتر",rosemary:"روزماري",basil:"ريحان",oregano:"أوريجانو",bay:"غار",leaves:"ورق",leaf:"ورقة",stock:"مرق",broth:"مرق",sauce:"صوص",paste:"معجون",puree:"مهروس",canned:"معلب",frozen:"مجمد",cooked:"مطبوخ",raw:"ني",warm:"دافئ",cold:"بارد",room:"حرارة الغرفة",temperature:"",optional:"اختياري",taste:"الرغبة",to:"حسب",and:"و",with:"مع",for:"لـ",of:"من",the:"",a:"",an:""};
   function tr(s){
    s=String(s||"").trim();if(!hasLatinNoArabic(s))return s;
    if(rev[s.toLowerCase()])return rev[s.toLowerCase()];
@@ -2143,7 +2146,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   }
  }
  if(window.WT_TRANSLATIONS)migrate();
- else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225df";s.onload=migrate;document.head.appendChild(s);}
+ else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225dg";s.onload=migrate;document.head.appendChild(s);}
 })();
 
 /* Device-final: dedupe/sync shopping stores, count badge, English leftovers */
@@ -2594,8 +2597,8 @@ var en=function(){return (document.documentElement.lang||"").indexOf("en")===0;}
   var MODES=[
     {kind:"light",label:en()?"Lighter":"أخف دهون",test:/زبدة|سمن|كريمة|قشطة|جبن/,swaps:[[/زبدة/g,"زيت زيتون بنصف الكمية (أخف، ونكهة الزبدة أقل)"],[/سمن بلدي|سمن/g,"زيت نباتي بنصف الكمية (أخف)"],[/كريمة خفق|كريمة طبخ|كريمة/g,"زبادي يوناني قليل الدسم (أخف، وحموضة بسيطة)"],[/قشطة/g,"زبادي مصفى (أخف)"]],note:"خففنا الدهون مع كتابة تأثير كل بديل على الطعم والقوام.",noteEn:"Fats were lightened, with each swap\u2019s effect on flavour and texture noted.",swapsEn:[[/\bbutter\b/gi,"olive oil at half the amount (lighter, less butter flavour)"],[/\bghee\b/gi,"vegetable oil at half the amount (lighter)"],[/whipping cream|cooking cream|\bcream\b/gi,"low-fat Greek yogurt (lighter, slight tang)"],[/\bcream\b/gi,"strained yogurt (lighter)"]]},
     {kind:"nonuts",label:en()?"Without nuts":"من غير مكسرات",test:/مكسرات|لوز|جوز|فستق|صنوبر|بندق|كاجو|سوداني|بيكان/,swaps:[[/صنوبر|لوز شرائح|لوز|جوز|فستق|بندق|كاجو|سوداني|بيكان|مكسرات/g,"بذور قرع محمصة أو احذفها (من غير مكسرات، وقرمشة أخف)"]],note:"شيلنا المكسرات وحطينا بديل قرمشة أو حذف آمن.",noteEn:"Nuts were removed with a crunch substitute or safe omission.",swapsEn:[[/pine nuts|flaked almonds|\balmonds?\b|\bwalnuts?\b|pistachios?|hazelnuts?|cashews?|peanuts?|pecans?|\bnuts?\b/gi,"toasted pumpkin seeds or omit them (nut-free, lighter crunch)"]]},
-    {kind:"noheat",label:en()?"No heat":"من غير حار",test:/شطة|فلفل حار|هريسة|حار/,swaps:[[/شطة|فلفل حار|هريسة/g,"بابريكا حلوة (لون من غير حرارة)"]],note:"شيلنا الحرارة وسيبنا اللون بالبابريكا الحلوة.",noteEn:"Heat was removed and colour kept with sweet paprika.",swapsEn:[[/chilli|chili|hot pepper|harissa/gi,"sweet paprika (colour without heat)"]]},
-    {kind:"veg",label:en()?"Vegetarian":"نباتي",test:/لحم|دجاج|سمك|جمبري|كبدة|سجق/,swaps:[[/لحم مفروم|لحم|دجاج|سمك|جمبري|كبدة|سجق/g,"عدس مسلوق أو فطر مشوح بنفس الوزن (نباتي، ووقت التسوية أقصر)"]],note:"بديل نباتي بنفس الوزن؛ راقب وقت التسوية لأنه أقصر من اللحم.",noteEn:"A vegetarian swap at the same weight; watch cooking time as it is shorter than meat.",swapsEn:[[/minced (?:beef|meat)|\bbeef\b|\bmeat\b|\bchicken\b|\bfish\b|shrimp|\bliver\b|sausages?/gi,"cooked lentils or sauteed mushrooms at the same weight (vegetarian, shorter cooking time)"]]}
+    {kind:"noheat",label:en()?"No heat":"من غير حار",test:/(?:^|\s)(?:شطة|فلفل حار|هريسة|حار)(?:\s|:|،|$)/,swaps:[[/شطة|فلفل حار|هريسة/g,"بابريكا حلوة (لون من غير حرارة)"]],note:"شيلنا الحرارة وسيبنا اللون بالبابريكا الحلوة.",noteEn:"Heat was removed and colour kept with sweet paprika.",swapsEn:[[/chilli|chili|hot pepper|harissa/gi,"sweet paprika (colour without heat)"]]},
+    {kind:"veg",label:en()?"Vegetarian":"نباتي",test:/لحم|دجاج|سمك|جمبري|كبدة|سجق/,swaps:[[/لحم مفروم|لحم|دجاج|سمك|جمبري|كبدة|سجق/g,"عدس مسلوق أو فطر مشوح بنفس الوزن (نباتي، ووقت التسوية أقصر)"]],note:"بديل نباتي بنفس الوزن؛ راقب وقت التسوية لأنه أقصر من اللحم.",noteEn:"A vegetarian swap at the same weight; watch cooking time as it is shorter than meat.",swapsEn:[[/skinless,? boneless chicken breast|boneless chicken breast|chicken breast|minced (?:beef|meat)|\bbeef\b|\bmeat\b|\bchicken\b|\bfish\b|shrimp|\bliver\b|sausages?/gi,"cooked lentils or sauteed mushrooms at the same weight (vegetarian, shorter cooking time)"]]}
   ];
   var btns=panel.querySelector(".tp-btns");if(!btns)return;
   var originals=lis.map(function(li){return li.innerHTML;});
@@ -2604,7 +2607,7 @@ var en=function(){return (document.documentElement.lang||"").indexOf("en")===0;}
     if(!mode.test.test(text))return;
     var b=document.createElement("button");b.type="button";b.dataset.remix=mode.kind;b.textContent=mode.label;
     b.addEventListener("click",function(){
-      if(en()===!/[\u0600-\u06FF]/.test(originals.join(" ")))originals=lis.map(function(li){return li.innerHTML;});
+      if(en()===/[\u0600-\u06FF]/.test(originals.join(" ")))originals=lis.map(function(li){return li.innerHTML;});
       lis.forEach(function(li,i){var cb=li.querySelector(".ing-check");li.innerHTML=originals[i];if(cb)li.insertBefore(cb,li.firstChild);});
       var changed=0;
       lis.forEach(function(li){var t=li.textContent,nt=t;(en()&&mode.swapsEn?mode.swapsEn:mode.swaps).forEach(function(p){nt=nt.replace(p[0],p[1]);});
@@ -2616,6 +2619,9 @@ var en=function(){return (document.documentElement.lang||"").indexOf("en")===0;}
     });
     btns.insertBefore(b,btns.querySelector('[data-remix="reset"]'));
   });
+  function captureDeepOriginals(){if(en()===/[\u0600-\u06FF]/.test(originals.join(" "))&&!panel.querySelector('[data-remix].on'))originals=lis.map(function(li){return li.innerHTML;});}
+  setTimeout(captureDeepOriginals,1200);setTimeout(captureDeepOriginals,2800);
+  window.addEventListener('wt:language-changed',function(){setTimeout(function(){captureDeepOriginals();MODES.forEach(function(mode){var b=btns.querySelector('[data-remix="'+mode.kind+'"]');if(b)b.textContent=en()?({light:'Lighter',nonuts:'Without nuts',noheat:'No heat',veg:'Vegetarian'}[mode.kind]):({light:'أخف دهون',nonuts:'من غير مكسرات',noheat:'من غير حار',veg:'نباتي'}[mode.kind]);});},900);});
   /* hide base modes that do not apply */
   var noegg=btns.querySelector('[data-remix="noegg"]');if(noegg&&!/بيض/.test(text))noegg.hidden=true;
 })();
@@ -2628,7 +2634,7 @@ var en=function(){return (document.documentElement.lang||"").indexOf("en")===0;}
 (function(){
 "use strict";
 var busy=false;
-var WORDS={kataifi:"فرك كنافة",dough:"عجينة",whole:"كاملة",chicken:"دجاج",rice:"أرز",milk:"حليب",water:"ماء",oil:"زيت",olive:"زيتون",salt:"ملح",sugar:"سكر",flour:"دقيق",butter:"زبدة",ghee:"سمن",cheese:"جبنة",cream:"كريمة",garlic:"ثوم",onion:"بصل",tomato:"طماطم",lemon:"ليمون",juice:"عصير",vinegar:"خل",yogurt:"زبادي",egg:"بيضة",eggs:"بيض",parsley:"بقدونس",coriander:"كزبرة",mint:"نعناع",pepper:"فلفل",black:"أسود",white:"أبيض",cardamom:"هيل",mastic:"مستكة",cinnamon:"قرفة",cumin:"كمون",paprika:"بابريكا",turmeric:"كركم",ginger:"زنجبيل",saffron:"زعفران",honey:"عسل",dates:"تمر",almonds:"لوز",walnuts:"جوز",pistachio:"فستق",tahini:"طحينة",molasses:"دبس",pomegranate:"رمان",sumac:"سماق",stock:"مرق",broth:"مرق",sauce:"صوص",paste:"معجون",fresh:"فريش",dried:"مجفف",ground:"مطحون",minced:"مفروم",cooked:"مطبوخ",optional:"اختياري",about:"حوالي",or:"أو",and:"و",with:"مع",for:"لـ",to:"حسب",taste:"الرغبة",pieces:"قطعة",piece:"قطعة",cups:"كوب",cup:"كوب",cloves:"فص",clove:"فص",slices:"شريحة",slice:"شريحة",cans:"علبة",can:"علبة",bunch:"حزمة",pinch:"رشة"};
+var WORDS={quinoa:"كينوا",dry:"جافة",washed:"مغسولة",chopped:"مفرومة",sliced:"مقطعة شرائح",diced:"مقطعة مكعبات",grated:"مبشورة",crushed:"مهروسة",peeled:"مقشرة",zucchini:"كوسة",courgette:"كوسة",oregano:"أوريجانو",broccoli:"بروكلي",cauliflower:"قرنبيط",eggplant:"باذنجان",aubergine:"باذنجان",mushroom:"فطر",mushrooms:"فطر",avocado:"أفوكادو",mango:"مانجو",strawberry:"فراولة",strawberries:"فراولة",banana:"موز",apple:"تفاح",orange:"برتقال",peach:"خوخ",pear:"كمثرى",grapes:"عنب",watermelon:"بطيخ",melon:"شمام",cucumber:"خيار",lettuce:"خس",cabbage:"كرنب",peas:"بازلاء",beans:"فاصوليا",lentils:"عدس",chickpeas:"حمص",bulgur:"برغل",couscous:"كسكس",oats:"شوفان",semolina:"سميد",starch:"نشا",yeast:"خميرة",kataifi:"فرك كنافة",dough:"عجينة",whole:"كاملة",chicken:"دجاج",rice:"أرز",milk:"حليب",water:"ماء",oil:"زيت",olive:"زيتون",salt:"ملح",sugar:"سكر",flour:"دقيق",butter:"زبدة",ghee:"سمن",cheese:"جبنة",cream:"كريمة",garlic:"ثوم",onion:"بصل",tomato:"طماطم",lemon:"ليمون",juice:"عصير",vinegar:"خل",yogurt:"زبادي",egg:"بيضة",eggs:"بيض",parsley:"بقدونس",coriander:"كزبرة",mint:"نعناع",pepper:"فلفل",black:"أسود",white:"أبيض",cardamom:"هيل",mastic:"مستكة",cinnamon:"قرفة",cumin:"كمون",paprika:"بابريكا",turmeric:"كركم",ginger:"زنجبيل",saffron:"زعفران",honey:"عسل",dates:"تمر",almonds:"لوز",walnuts:"جوز",pistachio:"فستق",tahini:"طحينة",molasses:"دبس",pomegranate:"رمان",sumac:"سماق",stock:"مرق",broth:"مرق",sauce:"صوص",paste:"معجون",fresh:"فريش",dried:"مجفف",ground:"مطحون",minced:"مفروم",cooked:"مطبوخ",optional:"اختياري",about:"حوالي",or:"أو",and:"و",with:"مع",for:"لـ",to:"حسب",taste:"الرغبة",pieces:"قطعة",piece:"قطعة",cups:"كوب",cup:"كوب",cloves:"فص",clove:"فص",slices:"شريحة",slice:"شريحة",cans:"علبة",can:"علبة",bunch:"حزمة",pinch:"رشة"};
 function en(){return (document.documentElement.lang||"").indexOf("en")===0;}
 function norm(t){
   t=String(t||"").replace(/\s+/g," ").trim();
@@ -3400,7 +3406,7 @@ function load(){
   if(data){apply();return;}
   if(loading)return;loading=true;
   var s=document.createElement("script");
-  s.src="../assets/en/"+slug+".js?v=20261225df";
+  s.src="../assets/en/"+slug+".js?v=20261225dg";
   s.onload=function(){loading=false;data=window.__wtEnBody&&window.__wtEnBody[slug];if(isEn())apply();};
   s.onerror=function(){loading=false;};
   document.head.appendChild(s);
@@ -3535,7 +3541,7 @@ var titleCache={};
 function recipeTitle(slug,cb){
  if(titleCache[slug]){cb(titleCache[slug]);return;}
  var base=/\/recipes\//.test(location.pathname)?"../assets/en/":"assets/en/";
- fetch(base+slug+".js?v=20261225df").then(function(r){return r.text();}).then(function(s){
+ fetch(base+slug+".js?v=20261225dg").then(function(r){return r.text();}).then(function(s){
   var i=s.indexOf("={");if(i<0)return;
   var data=JSON.parse(s.slice(i+1).replace(/;\s*$/,""));
   var t=(data.nodes&&data.nodes[0])||(data.title||"").replace(/\s*\|\s*Wasfa w Takka\s*$/,"");
