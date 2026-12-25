@@ -1500,3 +1500,23 @@ html:not([data-theme="dark"]) a{color:#7a3b00}
 .tp-btns button,.tp-btns a{display:flex!important;align-items:center;justify-content:center;text-align:center;height:100%;box-sizing:border-box;overflow-wrap:anywhere;line-height:1.4}
 html{scroll-padding-bottom:calc(7.5rem + env(safe-area-inset-bottom,0px))}
 @media(max-width:760px){body{padding-bottom:calc(10.5rem + env(safe-area-inset-bottom,0px))!important}main{padding-bottom:2rem}}
+
+/* contrast-title-dec25 (dc): breadcrumb/header links on the dark-green
+   recipe header were overridden brown-on-green by the cz light-theme
+   rules; restore pale-on-dark there only (light footer/navbar keep
+   their dark-on-cream colours). Titles must never be clipped on
+   phones: drop the 2-line clamp + fixed index row height, let the
+   fridge hint wrap, and give anchored sections enough scroll margin
+   so the search heading is not cut under the sticky header. */
+body:has(main .ing-sec)>header,body:has(main .ing-sec)>header a{color:#ffe9a8!important}
+header .breadcrumb,header .breadcrumbs,.hero .breadcrumb,.hero .breadcrumbs{color:#fff!important}
+header .breadcrumb a,header .breadcrumbs a,.hero .breadcrumb a,.hero .breadcrumbs a{color:#ffe9a8!important}
+html{scroll-padding-top:124px}
+section[id],h2[id],#home-search{scroll-margin-top:124px!important}
+@media(max-width:760px){
+ .wt-index-item>a{overflow:visible!important;display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow-wrap:anywhere}
+ section.group ul{grid-auto-rows:auto!important}
+ section.group ul>li.wt-index-item{height:auto!important;min-height:76px!important}
+ .fridge>span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+ main h1,main h2,.card h3,section.group h2{overflow:visible!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow-wrap:anywhere}
+}
