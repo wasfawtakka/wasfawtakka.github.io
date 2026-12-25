@@ -2821,7 +2821,7 @@ var PHRASES=[
 ["تابعنا على فيسبوك","Follow us on Facebook"],["تابعنا على Threads","Follow us on Threads"],
 ["انضم للقناة","Join the channel"],["تابعنا على X","Follow us on X"],["تابعنا على Pinterest","Follow us on Pinterest"],
 ["شاهد على إنستجرام","Watch on Instagram"],["نتائج إضافية من كل الوصفات (552)","More results from all recipes (552)"],
-["وصفة","recipes"],["وصفات","recipes"]
+["وصفة واحدة","1 recipe"]
 ];
 function paintEnglishUI(){
  if(!en())return;
@@ -3069,4 +3069,133 @@ window.addEventListener("wt:recipe-content-updated",function(){setTimeout(paintA
 window.addEventListener("storage",function(ev){if(ev.key==="wasfa-shopping"||ev.key==="wt-shop"||ev.key==="wt-shop-factor")run();});
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 setTimeout(run,700);setTimeout(run,1800);
+})();
+
+/* english-dec25 (cy): close EN UI leftovers without mixing languages.
+   Exact full-node translations only (never substring word swaps), plus
+   bounded patterns for counts/servings/times. Recipe bodies stay as-is. */
+(function(){"use strict";
+function en(){return (document.documentElement.lang||"").indexOf("en")===0;}
+var EXACT={
+"ابحث عن أكلة أو مكوّن":"Search for a dish or ingredient",
+"اكتب اسم الأكلة أو مكوّن عندك، أو اختار مطبخاً أو حلويات أو دوّر بالتلاجة.":"Type a dish name or an ingredient you have, or choose a cuisine, desserts, or search by fridge.",
+"البحث بيدوّر في كل الـ552 وصفة، والوصفات اللي مش معروضة كبطاقات هنا بتظهر في «نتائج إضافية» بروابطها.":"Search covers all 552 recipes; recipes not shown as cards here appear under “More results” with their links.",
+"عندك إيه في التلاجة؟ اكتب المكونات وهنطلع لك وصفات تنفع بيها.":"What’s in your fridge? Type your ingredients and we’ll find recipes that work with them.",
+"أحدث 4 فيديوهات أولاً، والبحث والفلاتر فوق بيدوّروا في كل الـ552 وصفة.":"The latest 4 videos first; the search and filters above cover all 552 recipes.",
+"طريقة عمل وصفات وصفة وتكة مكتوبة بالمقادير الدقيقة والخطوات. لدينا 552 وصفة مكتوبة فريدة، منها أطباق رئيسية سعودية ومصرية وشامية ومغربية وعراقية وبحرية وتركية ويمنية وسودانية وباكستانية وهندية وأفغانية وإيرانية وجزائرية وتونسية وليبية وأردنية ومعجنات رئيسية. المعروض هنا مختارات، والفهرس المكتوب الكامل فيه كل الوصفات بالمقادير والطريقة.":"Wasfa w Takka written recipes with precise quantities and steps. We have 552 unique written recipes, including Saudi, Egyptian, Levantine, Moroccan, Iraqi, Turkish, Yemeni, Sudanese, Pakistani, Indian, Afghan, Iranian, Algerian, Tunisian, Libyan and Jordanian mains, plus main pastries. What you see here is a selection; the full written index holds every recipe with quantities and method.",
+"552 وصفة مكتوبة بالمقادير بالجرام والخطوات. اختار قسم من تحت، أو دوّر باسم الأكلة على طول.":"552 written recipes with gram quantities and steps. Pick a section below, or search by dish name.",
+"أقسام الوصفات":"Recipe sections",
+"تنقل سريع بين الأقسام":"Quick section navigation",
+"صفحات القسم":"Section pages",
+"قسم وصفات | وصفة وتكة":"Recipe section | Wasfa w Takka",
+"المطابخ العالمية | وصفة وتكة":"World kitchens | Wasfa w Takka",
+"كل الوصفات المكتوبة بالمقادير | وصفات من مطابخ عالمية - وصفة وتكة":"All written recipes with quantities | World kitchen recipes - Wasfa w Takka",
+"وصفة وتكة | وصفات سعودية وعربية بالمقادير":"Wasfa w Takka | Saudi and Arabic recipes with quantities",
+"اكتشف وصفات سعودية وعربية وعالمية بمقادير دقيقة بالجرام وخطوات واضحة، من السليق والجريش والحنيذ إلى المشويات والدجاج والصوصات والحلويات.":"Discover Saudi, Arabic and international recipes with precise gram quantities and clear steps, from saleeg, jareesh and haneeth to grills, chicken, sauces and desserts.",
+"تصفح 552 وصفة مكتوبة بالمقادير بالجرام والخطوات من وصفة وتكة: مطابخ عالمية وساندويتشات ودايت وسلطات وشوربات وصوصات ومشروبات ومخللات وحلويات.":"Browse 552 written recipes with gram quantities and steps from Wasfa w Takka: world kitchens, sandwiches, diet, salads, soups, sauces, drinks, pickles and desserts.",
+"جاري تحميل المنيو…":"Loading the menu…",
+"ما لقيناش وصفة بالاسم ده في المنيو.":"We couldn’t find a recipe with that name in the menu.",
+"نزّل صورة الـQR":"Download the QR image",
+"نراجع المقادير والنسب وأصل الأكلة قبل النشر، ونوضح التقديرات والحساسية. التفاصيل في":"We review quantities, ratios and each dish’s origin before publishing, and we flag estimates and allergies. Details in",
+"قبل ما تبعت":"Before you send",
+"لو سؤالك عن مراجعة وصفة أو مصدرها، شوف":"If your question is about a recipe review or its source, see",
+"الأول.":"first.",
+"تواصل معنا | وصفة وتكة":"Contact us | Wasfa w Takka",
+"سياسة الخصوصية | وصفة وتكة":"Privacy policy | Wasfa w Takka",
+"آخر تحديث: 24 ديسمبر 2026":"Last updated: December 24, 2026",
+"معجم لهجات المكونات — المعدنوس والبندورة والماطيشة | وصفة وتكة":"Ingredient dialect glossary — maadnous, bandoura and matisha | Wasfa w Takka",
+"المقادير بالجرام":"Ingredients in grams",
+"الكنافة والجبنة":"Kunafa and cheese",
+"القطر":"Syrup",
+"نصيحة الشيف":"Chef’s tip",
+"مصادر التوثيق":"Documentation sources",
+"المصادر التالية لتوثيق الأصل والمكونات فقط؛ المقادير والطريقة بصياغة وصفة وتكة.":"The following sources document origin and ingredients only; quantities and method are Wasfa w Takka’s own wording.",
+"حلويات قريبة":"Similar desserts",
+"الأوقات والحصص تقديرية وقد تختلف حسب حجم المكونات ودرجة الحرارة.":"Times and servings are estimates and may vary with ingredient size and temperature.",
+"المطبخ: فلسطيني شامي":"Cuisine: Palestinian Levantine",
+"فعّلوا JavaScript لعرض التعليقات.":"Enable JavaScript to view comments.",
+"عدّل الوصفة على ظروفك، والتغيير هيتعلّم بالأصفر. الأصل دايماً موجود بزر الرجوع.":"Adapt the recipe to your needs. Changes are highlighted in yellow, and you can always restore the original recipe.",
+"رجعنا للوصفة الأصلية زي ما هي.":"Back to the original recipe, exactly as it was.",
+"اتبدّل البيض ببديل مرتبط بوظيفة البيض في الوصفة، والمقادير والخطوات اتحدثت. راجع القوام أثناء الإضافة.":"The egg was swapped for a substitute matched to its role in the recipe; ingredients and steps are updated. Check the texture as you add it.",
+"الوصفة دي لا يظهر فيها بيض ضمن المقادير أو الخطوات.":"This recipe has no egg in its ingredients or steps.",
+"دي بدائل أرخص متعلّمة بالأصفر، وكل بديل مكتوب جنبه تأثيره على الطعم والقوام.":"These are cheaper swaps highlighted in yellow, each with its effect on flavour and texture.",
+"الوصفة دي أصلاً اقتصادية، مفيش فيها مكون غالي يتبدّل.":"This recipe is already economical; there is no pricey ingredient to swap.",
+"أضفنا ملاحظة للقلاية عند الخطوات المناسبة. راقب النضج مبكراً؛ الوقت والحرارة يتغيران حسب الطعام وحجم القطع والجهاز.":"We added an air-fryer note at the relevant steps. Check doneness early; time and temperature vary with the food, piece size and appliance.",
+"الوصفة دي مش محتاجة فرن ولا قلي، القلاية مش هتفرق فيها.":"This recipe needs no oven or frying, so the air fryer won’t change it.",
+"خففنا الدهون مع كتابة تأثير كل بديل على الطعم والقوام.":"We lightened the fats, with each swap’s effect on flavour and texture noted.",
+"شيلنا المكسرات وحطينا بديل قرمشة أو حذف آمن.":"We removed the nuts and added a crunchy swap or a safe omission.",
+"شيلنا الحرارة وسيبنا اللون بالبابريكا الحلوة.":"We removed the heat and kept the colour with sweet paprika.",
+"بديل نباتي بنفس الوزن؛ راقب وقت التسوية لأنه أقصر من اللحم.":"A vegetarian swap at the same weight; watch the cooking time, it is shorter than meat.",
+"اتضافت للمنيو. افتح صفحة المنيو وشاركه برابط واحد على واتساب.":"Added to the menu. Open the menu page and share it with one WhatsApp link.",
+"فعّل التنبيهات":"Enable notifications",
+"التنبيهات مفعّلة ✓":"Notifications enabled ✓",
+"التنبيهات محظورة من المتصفح":"Notifications are blocked in this browser",
+"التنبيهات مش مدعومة في المتصفح ده":"Notifications are not supported in this browser",
+"هيوصلك تنبيه لما تنزل وصفات جديدة.":"You will get a heads-up when new recipes land.",
+"افتح الموقع في كروم أو سفاري عشان تفعّل التنبيهات.":"Open the site in Chrome or Safari to enable notifications.",
+"اسمح بالتنبيهات للموقع ده من إعدادات المتصفح عشان تشتغل.":"Allow notifications for this site from your browser settings to turn them on.",
+"أو اكتب مكوناتك… دجاج جبنة طماطم":"Or type your ingredients… chicken, cheese, tomato",
+"مطبخ شامي · أكلة تراثية":"Levantine kitchen · Heritage dish",
+"حلويات عالمية · من غير فرن":"International desserts · No oven",
+"مطبخ مصري · شوربة اقتصادية":"Egyptian kitchen · Budget soup",
+"مطبخ مصري · طاجن":"Egyptian kitchen · Tagine",
+"أكلة تراثية · مشبعة":"Heritage dish · Filling",
+"مطبخ آسيوي · سريعة":"Asian kitchen · Quick",
+"مطبخ شامي · صوصات":"Levantine kitchen · Sauces",
+"مطبخ عالمي · صوصات":"International kitchen · Sauces",
+"دجاج مقرمش · مقلي":"Crispy chicken · Fried",
+"مطبخ تركي · لحم":"Turkish kitchen · Meat"
+};
+function translateExact(t){
+ if(EXACT[t])return EXACT[t];
+ var m;
+ if(m=t.match(/^(\d+)\s+(?:وصفة|وصفات)$/))return m[1]+" recipes";
+ if(m=t.match(/^يوتيوب · (\d+) ديسمبر$/))return "YouTube · December "+m[1];
+ if(m=t.match(/^تكفي:?\s*(\d+)\s*حصص?(?:،\s*صينية\s*(\d+)\s*سنتيمتراً)?$/))return "Serves: "+m[1]+" servings"+(m[2]?(", "+m[2]+" cm pan"):"");
+ if(m=t.match(/^التحضير النشط: (\d+) إلى (\d+) دقيقة \(تقدير\)$/))return "Active prep: "+m[1]+" to "+m[2]+" minutes (estimate)";
+ if(m=t.match(/^نقع الجبن: (\d+) إلى (\d+) ساعة إن كان مملحاً$/))return "Cheese soaking: "+m[1]+" to "+m[2]+" hours if salted";
+ if(m=t.match(/^الخبز: (\d+) إلى (\d+) دقيقة \(تقدير\)$/))return "Baking: "+m[1]+" to "+m[2]+" minutes (estimate)";
+ if(m=t.match(/^الراحة: (\d+) دقائق قبل القلب و(\d+) دقائق بعد القطر$/))return "Resting: "+m[1]+" minutes before flipping and "+m[2]+" minutes after the syrup";
+ if(m=t.match(/^(.+)\s*\((\d+)\)$/)){var base=translateExact(m[1].trim());if(base)return base+" ("+m[2]+")";}
+ return null;
+}
+var painting=false;
+function paint(){
+ if(!en()||painting)return;painting=true;
+ try{
+  var tt=translateExact((document.title||"").trim());
+  if(tt)document.title=tt;
+  document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]').forEach(function(el){
+   var v=(el.getAttribute("content")||"").trim(),tr=translateExact(v);
+   if(tr)el.setAttribute("content",tr);
+  });
+  var roots=document.querySelectorAll("header,nav,main,footer");
+  roots.forEach(function(root){
+   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+   while(walker.nextNode())nodes.push(walker.currentNode);
+   nodes.forEach(function(n){
+    var p=n.parentElement;
+    if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.tagName))return;
+    if(p.closest(".ing-sec li,main ol li"))return;
+    var raw=n.nodeValue,key=raw.replace(/\s+/g," ").trim();
+    if(!/[\u0600-\u06FF]/.test(key))return;
+    var tr=translateExact(key);
+    if(tr)n.nodeValue=raw.replace(key,tr);
+   });
+   root.querySelectorAll("[aria-label],[placeholder],[title],[alt]").forEach(function(el){
+    ["aria-label","placeholder","title","alt"].forEach(function(a){
+     var v=el.getAttribute(a);if(!v)return;
+     var tr=translateExact(v.replace(/\s+/g," ").trim());
+     if(tr)el.setAttribute(a,tr);
+    });
+   });
+  });
+ }finally{painting=false;}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paint);else paint();
+setTimeout(paint,700);setTimeout(paint,1800);
+window.addEventListener("wt:language-changed",function(){setTimeout(paint,80);setTimeout(paint,900);});
+document.addEventListener("click",function(ev){
+ if(ev.target&&ev.target.closest&&ev.target.closest("[data-remix]"))setTimeout(paint,60);
+});
 })();
