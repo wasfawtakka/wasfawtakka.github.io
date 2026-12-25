@@ -863,6 +863,11 @@ html:not([data-theme="dark"]) #cook-mode{background:#fff8ea!important;color:#2a1
 html:not([data-theme="dark"]) #cook-mode .cook-nav button{
   background:#fff3d6!important;color:#6b3d05!important;border:1px solid #d9b96a!important;
 }
+html:not([data-theme="dark"]) #cook-mode .cook-tabs button,html:not([data-theme="dark"]) #cook-mode .cook-font button{background:#fff3d6!important;color:#6b3d05!important;border:1px solid #d9b96a!important}
+html:not([data-theme="dark"]) #cook-mode .cook-tabs button.on{background:#c9a227!important;color:#1a1408!important}
+html:not([data-theme="dark"]) #cook-mode #cook-count{color:#8a5a00!important}
+#cook-mode .cook-nav button:disabled{opacity:.35!important}
+html:not([data-theme="dark"]) #cook-mode .cook-tabs,html:not([data-theme="dark"]) #cook-mode .cook-nav{background:#fff8ea!important}
 #cook-mode .cook-nav{grid-auto-rows:56px!important}
 #cook-mode .cook-nav button{height:56px!important;border-radius:16px!important}
 

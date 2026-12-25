@@ -1089,7 +1089,7 @@ menuBtn.addEventListener('click',function(){
    return;
  }
  var style=document.createElement('style');
- style.textContent='.ing-item{cursor:pointer}.cook-tabs{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap;justify-content:center}.cook-tabs button,.cook-font button{min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;font-size:17px;cursor:pointer}.cook-tabs button.on{background:#c9a227;color:#1a1408;font-weight:800}.cook-font{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 14px}#cook-ings{display:none;max-width:700px;max-height:55vh;overflow:auto;text-align:start;font-size:22px;line-height:1.9;margin:0;padding-inline-start:1.4rem}#cook-mode.show-ings #cook-ings{display:block}#cook-mode.show-ings #cook-step,#cook-mode.show-ings .cook-nav{display:none}.ing-done{opacity:.45;text-decoration:line-through}.cook-btn{display:block;margin:14px auto;padding:12px 22px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;font-size:17px;cursor:pointer}.timer-btn{scroll-margin-bottom:7rem;min-height:44px;margin-inline-start:8px;padding:8px 14px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;cursor:pointer;font-size:14px}#cook-mode{position:fixed;inset:0;padding-bottom:calc(6rem + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box;background:#0d0a05;color:#fff8e6;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}#cook-mode.open{display:flex}#cook-step{font-size:30px;line-height:1.7;max-width:700px}#cook-count{color:#c9a227;margin-bottom:18px;font-size:18px}.cook-nav{display:flex;gap:14px;margin-top:28px}.cook-nav button{padding:14px 30px;font-size:19px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;cursor:pointer}';
+ style.textContent='.ing-item{cursor:pointer}.cook-tabs{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap;justify-content:center}.cook-tabs button,.cook-font button{min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;font-size:17px;cursor:pointer}.cook-tabs button.on{background:#c9a227;color:#1a1408;font-weight:800}.cook-font{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 14px}#cook-ings{display:none;max-width:700px;max-height:55vh;overflow:auto;text-align:start;font-size:22px;line-height:1.9;margin:0;padding-inline-start:1.4rem}#cook-mode.show-ings #cook-ings{display:block}#cook-mode.show-ings #cook-step,#cook-mode.show-ings .cook-nav{display:none}.ing-done{opacity:.45;text-decoration:line-through}.cook-btn{display:block;margin:14px auto;padding:12px 22px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;font-size:17px;cursor:pointer}.timer-btn{scroll-margin-bottom:7rem;min-height:44px;margin-inline-start:8px;padding:8px 14px;border-radius:999px;border:1px solid #c9a227;background:transparent;color:#f5d97e;cursor:pointer;font-size:14px}#cook-mode{position:fixed;inset:0;box-sizing:border-box;background:#0d0a05;color:#fff8e6;z-index:10080;display:none;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(6.5rem + env(safe-area-inset-bottom,0px))!important;text-align:center}#cook-mode.open{display:flex}#cook-step{font-size:30px;line-height:1.7;max-width:700px}#cook-count{color:#c9a227;margin-bottom:18px;font-size:18px}.cook-nav{display:flex;gap:14px;margin-top:28px}.cook-nav button{padding:14px 30px;font-size:19px;border-radius:999px;border:1px solid #c9a227;background:#1a1408;color:#f5d97e;cursor:pointer}.cook-nav button:disabled{opacity:.35;cursor:default}#cook-step{margin:auto 0;width:100%}#cook-timer{margin:18px auto 0;min-height:52px;padding:12px 26px;border-radius:999px;border:1px solid #c9a227;background:#c9a227;color:#1a1408;font-size:19px;font-weight:800;cursor:pointer}#cook-timer[hidden]{display:none}#cook-mode.show-ings #cook-timer{display:none}.cook-tabs,.cook-font{flex:0 0 auto}.cook-tabs{position:sticky;top:0;z-index:2;background:#0d0a05;padding-top:6px;width:100%}.cook-nav{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:2;background:#0d0a05;padding:8px 0;width:100%;justify-content:center}';
  document.head.appendChild(style);
  document.querySelectorAll('.ing-sec ul li').forEach(function(li){
    li.classList.add('ing-item');
@@ -1102,7 +1102,7 @@ menuBtn.addEventListener('click',function(){
    var seenMins={};
    matches.forEach(function(mm){
    var mins=parseInt(mm,10); if(!mins||mins>240||seenMins[mins])return; seenMins[mins]=1;
-   var b=document.createElement('button');b.type='button';b.className='timer-btn';b.textContent='⏱ مؤقت '+mins+' دقيقة';
+   var b=document.createElement('button');b.type='button';b.className='timer-btn';b.dataset.mins=mins;b.textContent='⏱ مؤقت '+mins+' دقيقة';
    b.addEventListener('click',function(){
      var end=Date.now()+mins*60000;b.disabled=true;
      var iv=setInterval(function(){
@@ -1122,7 +1122,7 @@ menuBtn.addEventListener('click',function(){
  var h=document.querySelector('h1');
  window.__wtCookBtn=btn;
  var overlay=document.createElement('div');overlay.id='cook-mode';
- overlay.innerHTML='<div class="cook-tabs" role="tablist"><button type="button" id="cook-tab-ings" role="tab" aria-selected="false">المقادير</button><button type="button" id="cook-tab-steps" role="tab" aria-selected="true" class="on">الخطوات</button></div><div class="cook-font"><button type="button" id="cook-font-minus" aria-label="تصغير الخط">A−</button><button type="button" id="cook-font-plus" aria-label="تكبير الخط">A+</button></div><div id="cook-count"></div><ul id="cook-ings"></ul><div id="cook-step"></div><div class="cook-nav"><button id="cook-prev">اللي قبلها</button><button id="cook-next">اللي بعدها</button><button id="cook-close">خروج</button></div>';
+ overlay.innerHTML='<div class="cook-tabs" role="tablist"><button type="button" id="cook-tab-ings" role="tab" aria-selected="false">المقادير</button><button type="button" id="cook-tab-steps" role="tab" aria-selected="true" class="on">الخطوات</button></div><div class="cook-font"><button type="button" id="cook-font-minus" aria-label="تصغير الخط">A−</button><button type="button" id="cook-font-plus" aria-label="تكبير الخط">A+</button></div><div id="cook-count"></div><ul id="cook-ings"></ul><div id="cook-step"></div><button type="button" id="cook-timer" hidden></button><div class="cook-nav"><button id="cook-prev">اللي قبلها</button><button id="cook-next">اللي بعدها</button><button id="cook-close">خروج</button></div>';
  document.body.appendChild(overlay);
  var i=0,wake=null,visibleSteps=steps;
  function cookEnglish(){return (document.documentElement.lang||'').toLowerCase().indexOf('en')===0||document.body.classList.contains('en')||document.body.classList.contains('wt-english');}
@@ -1135,12 +1135,35 @@ menuBtn.addEventListener('click',function(){
    overlay.querySelector('#cook-close').textContent=en?'Exit':'خروج';
    overlay.querySelector('#cook-tab-ings').textContent=en?'Ingredients':'المقادير';
    overlay.querySelector('#cook-tab-steps').textContent=en?'Steps':'الخطوات';
-   if(overlay.classList.contains('open')&&!overlay.classList.contains('show-ings'))show();
+   overlay.querySelector('#cook-font-minus').setAttribute('aria-label',en?'Smaller text':'تصغير الخط');
+   overlay.querySelector('#cook-font-plus').setAttribute('aria-label',en?'Bigger text':'تكبير الخط');
+   document.querySelectorAll('.timer-btn[data-mins]').forEach(function(b){if(!b.disabled&&b.textContent.indexOf('🔔')===-1)b.textContent=en?('⏱ '+b.dataset.mins+'-minute timer'):('⏱ مؤقت '+b.dataset.mins+' دقيقة');});
+   if(overlay.classList.contains('open')&&!overlay.classList.contains('show-ings'))show();else paintCookTimer();
  }
+ var cookTimerIv=null,cookTimerEnd=0,cookTimerMins=0;
+ function cookStepMins(){
+   var m=visibleSteps[i].textContent.match(/(\d+)\s*(?:دقيقة|دقائق|دقيقه|minutes?|mins?)/i);
+   var n=m?parseInt(m[1],10):0;return (n>0&&n<=240)?n:0;
+ }
+ function paintCookTimer(){
+   var tb=overlay.querySelector('#cook-timer'),en=cookEnglish();
+   if(!cookTimerMins){tb.hidden=true;return;}
+   tb.hidden=false;
+   if(cookTimerIv){
+     var left=Math.max(0,cookTimerEnd-Date.now()),sec=Math.ceil(left/1000);
+     tb.textContent='⏱ '+Math.floor(sec/60)+':'+('0'+(sec%60)).slice(-2)+(en?' — tap to stop':' — دوس للإيقاف');
+   }else tb.textContent=en?('⏱ Start '+cookTimerMins+'-minute timer'):('⏱ ابدأ مؤقت '+cookTimerMins+' دقيقة');
+ }
+ function stopCookTimer(){if(cookTimerIv){clearInterval(cookTimerIv);cookTimerIv=null;}paintCookTimer();}
  function show(){
    if(!visibleSteps.length)return;
    overlay.querySelector('#cook-count').textContent=cookEnglish()?('Step '+(i+1)+' of '+visibleSteps.length):('خطوة '+(i+1)+' من '+visibleSteps.length);
    overlay.querySelector('#cook-step').textContent=visibleSteps[i].textContent.replace(/⏱.*$/,'').trim();
+   overlay.querySelector('#cook-prev').disabled=(i<=0);
+   overlay.querySelector('#cook-next').disabled=(i>=visibleSteps.length-1);
+   var mins=cookStepMins();
+   if(mins!==cookTimerMins){stopCookTimer();cookTimerMins=mins;}
+   paintCookTimer();
  }
  var cookFont=30;
  function paintCookFont(){
@@ -1181,14 +1204,31 @@ menuBtn.addEventListener('click',function(){
  btn.addEventListener('click',function(){
    visibleSteps=steps.filter(function(li){return li.offsetParent!==null;});
    if(!visibleSteps.length)visibleSteps=steps;
-   i=0;syncCookLabels();showSteps();overlay.classList.add('open');
+   i=0;syncCookLabels();showSteps();overlay.classList.add('open');overlay.querySelector('#cook-close').focus();
    if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){wake=w;}).catch(function(){});
  });
  overlay.querySelector('#cook-next').addEventListener('click',function(){if(i<visibleSteps.length-1){i++;show();}});
  overlay.querySelector('#cook-prev').addEventListener('click',function(){if(i>0){i--;show();}});
- overlay.querySelector('#cook-close').addEventListener('click',function(){
-   overlay.classList.remove('open');if(wake){wake.release();wake=null;}
+ overlay.querySelector('#cook-timer').addEventListener('click',function(){
+   if(cookTimerIv){stopCookTimer();return;}
+   if(!cookTimerMins)return;
+   cookTimerEnd=Date.now()+cookTimerMins*60000;
+   cookTimerIv=setInterval(function(){
+     if(Date.now()>=cookTimerEnd){
+       stopCookTimer();
+       overlay.querySelector('#cook-timer').textContent=cookEnglish()?'🔔 Time is up!':'🔔 خلص الوقت!';
+       try{var ctx=new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator();o.frequency.value=880;o.connect(ctx.destination);o.start();setTimeout(function(){o.stop();},1200);}catch(e){}
+       if(navigator.vibrate)navigator.vibrate([300,150,300]);
+     }else paintCookTimer();
+   },500);
+   paintCookTimer();
  });
+ function closeCook(){
+   overlay.classList.remove('open');stopCookTimer();if(wake){wake.release();wake=null;}
+   if(btn.focus)btn.focus();
+ }
+ overlay.querySelector('#cook-close').addEventListener('click',closeCook);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('open'))closeCook();});
 })();
 
 /* المفضلة + عندي إيه في التلاجة + انزل للوصفة */
