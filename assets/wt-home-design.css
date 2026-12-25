@@ -1,0 +1,42 @@
+/* Wasfa w Takka — Custom Homepage Editorial Design (Preview only)
+   Loaded AFTER takka-mobile-nav.css; scoped to body.wt-home. */
+body.wt-home{--wt-ed-radius:1.5rem}
+body.wt-home .hero{border-bottom:1px solid rgba(232,184,75,.28)}
+@media(min-width:900px){
+ body.wt-home .hero-inner{padding:3.6rem 0 2.8rem}
+ body.wt-home .hero-arch{border-radius:13rem 13rem 1.6rem 1.6rem!important;aspect-ratio:4/4.6!important;border:2px solid rgba(240,165,0,.72)!important;box-shadow:0 28px 65px rgba(0,0,0,.38),0 0 0 6px rgba(240,165,0,.09)!important}
+ body.wt-home .hero-badge{inset-inline:1.15rem!important;bottom:1.15rem!important;max-width:none!important;border-radius:1.15rem!important;padding:.8rem 1.15rem!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
+}
+body.wt-home .hero .latin{display:inline-block;padding:.28rem .9rem;border-radius:999px;background:rgba(240,165,0,.14);border:1px solid rgba(240,165,0,.38);margin-bottom:.55rem}
+html:not([data-theme="dark"]) body.wt-home .hero .latin{color:var(--saffron);background:rgba(152,79,0,.09);border-color:rgba(152,79,0,.28)}
+body.wt-home .hero-cta .btn{border-radius:999px!important;height:auto!important;min-height:50px!important;max-height:none!important}
+body.wt-home .wt-editorial-pick{margin:1.5rem auto .6rem!important}
+body.wt-home .wt-pick-card{position:relative;border:1.5px solid rgba(232,184,75,.6)!important;border-inline-start:6px solid var(--gold,#f0a500)!important;background:linear-gradient(125deg,var(--surface) 0%,rgba(240,165,0,.09) 100%)!important;box-shadow:0 12px 30px rgba(72,36,6,.08)!important}
+html[data-theme="dark"] body.wt-home .wt-pick-card{background:linear-gradient(125deg,#241408 0%,#2f1a0a 100%)!important;box-shadow:0 14px 34px rgba(0,0,0,.42)!important}
+body.wt-home .wt-pick-btn{border-radius:999px!important;height:auto!important;min-height:48px!important;max-height:none!important;padding:.65rem 1.6rem!important}
+body.wt-home .wt-search-hub{border-radius:1.65rem!important;border:1.5px solid var(--line)!important;box-shadow:0 14px 36px rgba(72,36,6,.08)!important;background:var(--surface)!important}
+html[data-theme="dark"] body.wt-home .wt-search-hub{box-shadow:0 16px 40px rgba(0,0,0,.45)!important}
+body.wt-home .wt-search-hub .search input{border-width:2px!important;box-shadow:none!important}
+body.wt-home .wt-search-hub .search input:focus{border-color:var(--gold)!important;box-shadow:0 0 0 4px rgba(240,165,0,.15)!important}
+body.wt-home .wt-search-hub .filter-group{border-radius:1rem;border-color:var(--line);background:var(--bg)}
+body.wt-home .wt-search-hub .fridge{border-radius:1.25rem!important;border:1.5px dashed rgba(201,162,39,.55)!important}
+body.wt-home .wt-groups-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem;margin:0 auto 1.25rem}
+body.wt-home .wt-groups-tabs button{min-height:44px;padding:.45rem 1.25rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-family:"Cairo",sans-serif;font-weight:800;font-size:.95rem;cursor:pointer;transition:all .18s ease;white-space:nowrap}
+body.wt-home .wt-groups-tabs button[aria-pressed="true"]{background:var(--gold-grad);color:#241509;border-color:transparent;box-shadow:0 6px 16px rgba(240,165,0,.25)}
+body.wt-home .groups-grid{align-items:stretch}
+body.wt-home .group-card{position:relative;display:flex!important;flex-direction:column!important;justify-content:flex-start;height:100%;box-sizing:border-box;border-radius:1.25rem!important;padding:1.15rem 1.2rem!important;border:1px solid var(--line)!important;box-shadow:var(--shadow-sm)!important}
+body.wt-home .group-card[data-tab-hidden="1"]{display:none!important}
+body.wt-home .group-card::after{content:"←";position:absolute;top:1.05rem;inset-inline-end:1.05rem;color:var(--saffron);font-weight:900;opacity:.55;transition:transform .18s,opacity .18s}
+html[dir="ltr"] body.wt-home .group-card::after{content:"→"}
+body.wt-home .group-card:hover::after{opacity:1;transform:translateX(-3px)}
+html[dir="ltr"] body.wt-home .group-card:hover::after{transform:translateX(3px)}
+body.wt-home .group-card strong{padding-inline-end:1.4rem;display:block;margin-bottom:.25rem}
+body.wt-home #grid .card{border-radius:1.35rem!important;border:1px solid var(--line)!important}
+body.wt-home .written .recipe-card{border-radius:1.3rem!important}
+body.wt-home .wt-quick-card{border-radius:1.25rem!important}
+@media(max-width:760px){
+ body.wt-home .wt-pick-card{padding:1.1rem 1.15rem!important}
+ body.wt-home .wt-search-hub{padding:1rem .9rem!important;border-radius:1.3rem!important}
+ body.wt-home .wt-groups-tabs button{flex:1 1 auto;padding-inline:.75rem;font-size:.88rem}
+ body.wt-home .group-card{padding:.95rem .9rem!important}
+}

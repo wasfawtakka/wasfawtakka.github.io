@@ -629,6 +629,7 @@ section:has(> #fridge-request),.wt-notify{max-width:1100px!important;margin:1.6r
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
 <link rel="stylesheet" href="assets/takka-plus.css?v=20261225dl">
   <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261225dl">
+<link rel="stylesheet" href="assets/wt-home-design.css?v=20261225dl">
 <script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en";if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{visibility:hidden}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261225dl";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261225dl";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script><link rel="preload" as="image" type="image/webp" href="recipes/images/talbina-640.webp" imagesrcset="recipes/images/talbina-320.webp 320w, recipes/images/talbina-400.webp 400w, recipes/images/talbina-640.webp 640w" imagesizes="(max-width:719px) calc(100vw - 26px), 720px" fetchpriority="high"></head>
 <body>
 <a class="skip" href="#home-search">تخطَّ إلى الوصفات</a>
@@ -748,6 +749,11 @@ section:has(> #fridge-request),.wt-notify{max-width:1100px!important;margin:1.6r
 <section class="wrap groups-sec" id="groups" aria-label="مجموعات الوصفات">
   <h2 class="groups-title">تصفّح المطابخ والأقسام<span class="dot">.</span></h2>
   <p class="groups-note">بطاقة المطبخ تعرض أطباقه الرئيسية، وفلتر المطبخ فوق يبحث في كل الأقسام؛ عشان كده عدد الفلتر ممكن يكون أكبر.</p>
+  <div class="wt-groups-tabs" id="wtGroupsTabs" role="group" aria-label="تصفية المجموعات">
+    <button type="button" data-gtab="all" aria-pressed="true">الكل (30)</button>
+    <button type="button" data-gtab="kitchen" aria-pressed="false">المطابخ (18)</button>
+    <button type="button" data-gtab="section" aria-pressed="false">الأقسام (12)</button>
+  </div>
   <div class="groups-grid">
     <a class="group-card" href="recipes/section.html?cat=saudi"><strong>أكلات سعودية</strong><br>33 وصفة · سليق وجريش وتلبينة</a>
     <a class="group-card" href="recipes/section.html?cat=egyptian"><strong>أكلات مصرية</strong><br>27 وصفة · شوربة عدس وطاجن لحمة بالبصل</a>
@@ -2550,5 +2556,30 @@ document.getElementById("fridgeClear").addEventListener("click",function(){
   chips.forEach(function(c){c.setAttribute("aria-pressed","false");});
   input.value="";out.innerHTML="";out.hidden=true;input.focus();
 });
-})();</script></body>
+})();</script><script id="wt-groups-tabs-script">
+(function(){
+ var tabsWrap=document.getElementById("wtGroupsTabs");
+ var grid=document.querySelector("#groups .groups-grid");
+ if(!tabsWrap||!grid)return;
+ var cards=[].slice.call(grid.children);
+ var KITCHENS={saudi:1,egyptian:1,levantine:1,jordanian:1,moroccan:1,libyan:1,tunisian:1,algerian:1,iraqi:1,yemeni:1,sudanese:1,turkish:1,iranian:1,afghan:1,indian:1,pakistani:1,spanish:1,mexican:1};
+ cards.forEach(function(c){var m=(c.getAttribute("href")||"").match(/cat=([a-z-]+)/);c.dataset.gkind=(m&&KITCHENS[m[1]])?"kitchen":"section";});
+ function paintLabels(){
+  var en=(document.documentElement.lang||"").indexOf("en")===0;
+  var map=en?{all:"All (30)",kitchen:"Kitchens (18)",section:"Sections (12)"}:{all:"الكل (30)",kitchen:"المطابخ (18)",section:"الأقسام (12)"};
+  tabsWrap.setAttribute("aria-label",en?"Browse groups":"تصفية المجموعات");
+  tabsWrap.querySelectorAll("button").forEach(function(b){b.textContent=map[b.dataset.gtab];});
+ }
+ function applyTab(tab){
+  tabsWrap.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.gtab===tab?"true":"false");});
+  var showMore=document.querySelector("#groups .wt-show-more");
+  if(tab==="all"){cards.forEach(function(c){delete c.dataset.tabHidden;});if(showMore)showMore.hidden=false;}
+  else{cards.forEach(function(c){c.hidden=false;if(c.dataset.gkind===tab)delete c.dataset.tabHidden;else c.dataset.tabHidden="1";});if(showMore)showMore.hidden=true;}
+ }
+ tabsWrap.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-gtab]");if(b)applyTab(b.dataset.gtab);});
+ paintLabels();
+ window.addEventListener("wt:language-changed",paintLabels);
+})();
+</script>
+</body>
 </html>
