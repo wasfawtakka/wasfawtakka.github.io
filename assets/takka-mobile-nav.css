@@ -1558,3 +1558,6 @@ html[data-theme="dark"] body:not(.wt-has-navbar)::before{background:#180c04}
   #cook-mode .cook-nav button{height:auto!important;min-height:56px!important;overflow:visible!important;box-sizing:border-box!important}
   section.group ul>li>a{height:auto!important;min-height:56px!important;overflow:visible!important}
 }
+
+/* phone-notes-dec25: time filter readable 2x2, equal buttons */
+@media(max-width:760px){.filter-group:last-child .filters{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important}.filter-group:last-child .filters>button{width:100%!important;white-space:normal!important;min-height:48px!important;height:auto!important;padding:.45rem .5rem!important;line-height:1.35!important}}

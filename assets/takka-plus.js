@@ -842,7 +842,7 @@ menuBtn.addEventListener('click',function(){
       }
     }
     paintScaleNote();paintScaleActions();
-    if(yieldEl)yieldEl.textContent=scaleServingsText(yieldBase);var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),servingNodes=[];while(walker.nextNode())servingNodes.push(walker.currentNode);servingNodes.forEach(function(n){if(!/(تكفي|يكفي|Serves|Servings\s*:|Yield\s*:|Makes|الكمية\s*:|الحصص\s*:|الناتج\s*:|نحو\s+\d+\s*(?:جرام|جم|مل|حصة|حصص|ساندويتش|قطعة|قطع)|تصنع\s+\d+|\d+\s*(?:كيلو|kg))/.test(n.nodeValue))return;var el=n.parentElement;if(!el||/^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName)||el===yieldEl||el.closest(".ing-sec li,main ol li,.wt-step-p,.sim,a,[class*=similar],[class*=related],[lang=\"en\"],.lang-en,article#en,.matazeez-en"))return;if(n.__wtServingsBase==null)n.__wtServingsBase=n.nodeValue;var sv=scaleServingsText(n.__wtServingsBase);if(n.nodeValue!==sv)n.nodeValue=sv;});
+    if(yieldEl)yieldEl.textContent=scaleServingsText(yieldBase);var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),servingNodes=[];while(walker.nextNode())servingNodes.push(walker.currentNode);servingNodes.forEach(function(n){if(!/(تكفي|يكفي|Serves|Servings\s*:|Yield\s*:|Makes|الكمية\s*:|الحصص\s*:|الناتج\s*:|نحو\s+\d+\s*(?:جراماً|جرامات|جرام|جم|مل|حصة|حصص|ساندويتش|قطعة|قطع)|تصنع\s+\d+|\d+\s*(?:كيلو|kg))/.test(n.nodeValue))return;var el=n.parentElement;if(!el||/^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName)||el===yieldEl||el.closest(".ing-sec li,main ol li,.wt-step-p,.sim,a,[class*=similar],[class*=related],[lang=\"en\"],.lang-en,article#en,.matazeez-en,.nutrition-box")||/بروتين|سعرات|protein|calories/i.test(n.nodeValue))return;if(n.__wtServingsBase==null)n.__wtServingsBase=n.nodeValue;var sv=scaleServingsText(n.__wtServingsBase);if(n.nodeValue!==sv)n.nodeValue=sv;});
     items.forEach(function(li){paintIngredient(li,scaleText(li.dataset.wtScaleBase||li.textContent,factor,false));});
     steps.forEach(function(li,i){var timers=Array.prototype.slice.call(li.querySelectorAll(".timer-btn"));li.textContent=scaleText(stepBases[i],factor,true);timers.forEach(function(timer){li.appendChild(timer);});});
     lastFactor=factor;
@@ -1461,7 +1461,7 @@ menuBtn.addEventListener('click',function(){
 (function(){
  "use strict";
  var translations=(window.WT_TRANSLATIONS&&Object.keys(window.WT_TRANSLATIONS).length)?window.WT_TRANSLATIONS:{};
- var WT_OVERRIDES={"كمية الوصفة":"Recipe quantity","كمية الوصفة:":"Recipe quantity:","النصف ×0.5":"Half ×0.5","الأصلية ×1":"Original ×1","الضعف ×2":"Double ×2","3 أضعاف ×3":"Triple ×3","أضعاف":"times","كل المقادير بالجرام فقط":"All ingredients in grams only","بالجرام فقط":"in grams only","القسم:":"Category:","السلامة والحفظ والحساسية":"Safety, storage & allergies","حساسية:":"Allergies:","نتائج إضافية من كل الوصفات (552)":"More results from all recipes (552)","شاهد الفيديو":"Watch the video","نزلت · شاهدها دلوقتي":"Out now · Watch it","قريباً":"Coming soon","تصفّح حسب المطبخ":"Browse by cuisine","وصفاتك المحفوظة":"Your saved recipes","أكلات سعودية":"Saudi dishes","أكلات مصرية":"Egyptian dishes","اللحوم والمشاوي والبرجر":"Meat, grills & burgers","المشروبات الباردة":"Cold drinks","المشروبات الساخنة":"Hot drinks","المعجنات الرئيسية":"Main pastries & pasta","المطابخ العالمية":"World kitchens","كل الوصفات المكتوبة":"All written recipes","الوصفات المكتوبة بالمقادير":"Written recipes with quantities","ابحث واطبخ":"Search & cook","الفهرس":"Index","→ الفهرس":"\u2190 Index","اختار المطبخ، وكل مطبخ فيه وصفاته الرئيسية بس.":"Pick a kitchen; each one holds only its own main dishes.","عندك إيه في التلاجة؟":"What\u2019s in your fridge?","مسح":"Clear","مكونات التلاجة":"Fridge ingredients","يمني":"Yemeni","سوداني":"Sudanese","بحريات":"Seafood dishes","البحريات":"Seafood dishes","حسب الوقت المسجل في بيانات الوصفة.":"Based on the time recorded in the recipe data.","وصفة اليوم":"Recipe of the day","أكمل من حيث وقفت":"Continue where you left off","أحدث الفيديوهات":"Latest videos","مداخل سريعة":"Quick links","تصفية حسب المطبخ":"Filter by cuisine","تصفية حسب النوع":"Filter by type","تصفية حسب الوقت":"Filter by time","ملح":"Salt","طريقة عمل صوص الثوم":"Creamy Garlic Sauce","تنبيه التقدير:":"Estimate note:","السعرات والبروتين تقديريان تقريبياً لكل حصة، محسوبان من متوسطات قيم المكونات النيئة الشائعة، ويتغيران حسب العلامة التجارية ونسبة الدهن الفعلية وكمية الزيت الممتصة وحجم الحصة. ليست هذه الوصفة نصيحة طبية ولا تحمل أي ادعاء علاجي، ومن لديه حالة صحية أو حساسية يراجع مختصاً وملصقات المنتجات.":"Calories and protein are rough per-serving estimates, calculated from average values for common raw ingredients; they vary with brand, actual fat percentage, absorbed oil and serving size. This recipe is not medical advice and makes no treatment claim; anyone with a health condition or allergy should check with a specialist and read product labels.","مسار التنقل":"Breadcrumb","طبق مطازيز نجدية باللحم والخضار يتصاعد منه البخار":"Najdi matazeez with meat and vegetables, steam rising","صينية بطاطس باللحمة والبصل المقلي والبشاميل والموزاريلا":"Baked potatoes with meat, fried onion, bechamel and mozzarella","أطباق عربية":"Arab dishes","أرز وأطباق رئيسية":"Rice and main dishes","أمريكي · تكفي 2–3":"American · Serves 2–3","أمريكي · تصنع 8 شرائح":"American · Makes 8 slices","عالمي · تصنع 8 شرائح":"International · Makes 8 slices","المطبخ السعودي · أرز ودجاج":"Saudi cuisine · Rice and chicken","المطبخ الهندي · تكفي 6 أشخاص":"Indian cuisine · Serves 6","المطبخ الأمريكي · تكفي 4 أشخاص":"American cuisine · Serves 4","المطبخ المصري · تكفي 4–6 أشخاص":"Egyptian cuisine · Serves 4–6","حلويات عالمية · قالب 22 سم":"International desserts · 22 cm pan","التحكم في الاستماع":"Listening controls","كمية الوصفة النصف ×0.5":"Recipe quantity: half ×0.5","كمية الوصفة الأصلية ×1":"Recipe quantity: original ×1","كمية الوصفة الضعف ×2":"Recipe quantity: double ×2","كمية الوصفة 3 أضعاف ×3":"Recipe quantity: triple ×3"};
+ var WT_OVERRIDES={"كمية الوصفة":"Recipe quantity","كمية الوصفة:":"Recipe quantity:","النصف ×0.5":"Half ×0.5","الأصلية ×1":"Original ×1","الضعف ×2":"Double ×2","3 أضعاف ×3":"Triple ×3","أضعاف":"times","كل المقادير بالجرام فقط":"All ingredients in grams only","بالجرام فقط":"in grams only","القسم:":"Category:","السلامة والحفظ والحساسية":"Safety, storage & allergies","حساسية:":"Allergies:","نتائج إضافية من كل الوصفات (552)":"More results from all recipes (552)","شاهد الفيديو":"Watch the video","نزلت · شاهدها دلوقتي":"Out now · Watch it","قريباً":"Coming soon","تصفّح حسب المطبخ":"Browse by cuisine","وصفاتك المحفوظة":"Your saved recipes","أكلات سعودية":"Saudi dishes","أكلات مصرية":"Egyptian dishes","اللحوم والمشاوي والبرجر والبحريات":"Meat, grills, burgers & seafood","المشروبات الباردة":"Cold drinks","المشروبات الساخنة":"Hot drinks","المعجنات الرئيسية":"Main pastries & pasta","المطابخ العالمية":"World kitchens","كل الوصفات المكتوبة":"All written recipes","الوصفات المكتوبة بالمقادير":"Written recipes with quantities","ابحث واطبخ":"Search & cook","الفهرس":"Index","→ الفهرس":"\u2190 Index","اختار المطبخ، وكل مطبخ فيه وصفاته الرئيسية بس.":"Pick a kitchen; each one holds only its own main dishes.","عندك إيه في التلاجة؟":"What\u2019s in your fridge?","مسح":"Clear","مكونات التلاجة":"Fridge ingredients","يمني":"Yemeni","إسباني":"Spanish","مكسيكي":"Mexican","سوداني":"Sudanese","بحريات":"Seafood dishes","البحريات":"Seafood dishes","حسب الوقت المسجل في بيانات الوصفة.":"Based on the time recorded in the recipe data.","وصفة اليوم":"Recipe of the day","أكمل من حيث وقفت":"Continue where you left off","أحدث الفيديوهات":"Latest videos","مداخل سريعة":"Quick links","تصفية حسب المطبخ":"Filter by cuisine","تصفية حسب النوع":"Filter by type","تصفية حسب الوقت":"Filter by time","ملح":"Salt","طريقة عمل صوص الثوم":"Creamy Garlic Sauce","تنبيه التقدير:":"Estimate note:","السعرات والبروتين تقديريان تقريبياً لكل حصة، محسوبان من متوسطات قيم المكونات النيئة الشائعة، ويتغيران حسب العلامة التجارية ونسبة الدهن الفعلية وكمية الزيت الممتصة وحجم الحصة. ليست هذه الوصفة نصيحة طبية ولا تحمل أي ادعاء علاجي، ومن لديه حالة صحية أو حساسية يراجع مختصاً وملصقات المنتجات.":"Calories and protein are rough per-serving estimates, calculated from average values for common raw ingredients; they vary with brand, actual fat percentage, absorbed oil and serving size. This recipe is not medical advice and makes no treatment claim; anyone with a health condition or allergy should check with a specialist and read product labels.","مسار التنقل":"Breadcrumb","طبق مطازيز نجدية باللحم والخضار يتصاعد منه البخار":"Najdi matazeez with meat and vegetables, steam rising","صينية بطاطس باللحمة والبصل المقلي والبشاميل والموزاريلا":"Baked potatoes with meat, fried onion, bechamel and mozzarella","أطباق عربية":"Arab dishes","أرز وأطباق رئيسية":"Rice and main dishes","أمريكي · تكفي 2–3":"American · Serves 2–3","أمريكي · تصنع 8 شرائح":"American · Makes 8 slices","عالمي · تصنع 8 شرائح":"International · Makes 8 slices","المطبخ السعودي · أرز ودجاج":"Saudi cuisine · Rice and chicken","المطبخ الهندي · تكفي 6 أشخاص":"Indian cuisine · Serves 6","المطبخ الأمريكي · تكفي 4 أشخاص":"American cuisine · Serves 4","المطبخ المصري · تكفي 4–6 أشخاص":"Egyptian cuisine · Serves 4–6","حلويات عالمية · قالب 22 سم":"International desserts · 22 cm pan","التحكم في الاستماع":"Listening controls","كمية الوصفة النصف ×0.5":"Recipe quantity: half ×0.5","كمية الوصفة الأصلية ×1":"Recipe quantity: original ×1","كمية الوصفة الضعف ×2":"Recipe quantity: double ×2","كمية الوصفة 3 أضعاف ×3":"Recipe quantity: triple ×3"};
  function applyOverrides(){if(window.WT_TRANSLATIONS)Object.assign(window.WT_TRANSLATIONS,WT_OVERRIDES);translations=window.WT_TRANSLATIONS||translations;}
  applyOverrides();
  var dictState=Object.keys(translations).length?"ready":"idle",dictWaiters=[],dictAttempts=0,DICT_MAX_ATTEMPTS=3,languageObserver=null;
@@ -1494,7 +1494,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225di"):"assets/takka-dict.js?v=20261225di";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225dj"):"assets/takka-dict.js?v=20261225dj";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -1891,7 +1891,7 @@ menuBtn.addEventListener('click',function(){
   var job=++languageJob;
   var finish=function(){
    if(job!==languageJob)return;
-   syncBrandAccessibility(english);syncCopyright(english);
+   syncBrandAccessibility(english);syncCopyright(english);if(!english||!/\/recipes\/[^/]+\.html$/.test(location.pathname)||/\/recipes\/(?:index|kitchens|section)\.html$/i.test(location.pathname)||document.documentElement.classList.contains("wt-en-full"))document.documentElement.classList.remove("wt-en-loading");
    if(location.pathname.toLowerCase().endsWith("/garlic-sauce.html")){var recipeHeading=document.querySelector("main h1");if(recipeHeading&&recipeHeading.firstChild&&recipeHeading.firstChild.nodeType===3){var headingNode=recipeHeading.firstChild,headingArabic="طريقة عمل صوص الثوم",headingEnglish="Creamy Garlic Sauce",headingOutput=english?headingEnglish:headingArabic;var headingState=originals.get(headingNode)||{source:headingArabic,last:headingNode.nodeValue};headingState.source=headingArabic;headingState.last=headingOutput;originals.set(headingNode,headingState);headingNode.nodeValue=headingOutput;}}
    var ratingBox=document.querySelector(".rating-box"),ratingWidget=document.getElementById("tiklocker-rating-widget");
    [ratingBox,ratingWidget].forEach(function(el){if(el){el.setAttribute("lang",english?"en":"ar");el.setAttribute("dir",english?"ltr":"rtl");}});
@@ -2146,7 +2146,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   }
  }
  if(window.WT_TRANSLATIONS)migrate();
- else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225di";s.onload=migrate;document.head.appendChild(s);}
+ else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225dj";s.onload=migrate;document.head.appendChild(s);}
 })();
 
 /* Device-final: dedupe/sync shopping stores, count badge, English leftovers */
@@ -2348,7 +2348,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
  setTimeout(run,900);
 })();
 
-(function(){function done(){if(document.documentElement.lang==="en")document.documentElement.classList.remove("wt-en-loading");}window.addEventListener("wt:language-changed",function(){setTimeout(done,50)});setTimeout(done,1200);})();
+(function(){function done(){if(document.documentElement.lang==="en"&&(window.WT_TRANSLATIONS||document.documentElement.classList.contains("wt-en-full")))document.documentElement.classList.remove("wt-en-loading");}window.addEventListener("wt:language-changed",function(){setTimeout(done,50)});setTimeout(function(){document.documentElement.classList.remove("wt-en-loading");},3000);})();
 
 
 /* Notifications: stable enable/state control (never appears once then vanishes) */
@@ -2431,7 +2431,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
       if(prep)items.push((en?'Prep: ':'تحضير: ')+prep);
       if(cook)items.push((en?'Cook: ':'تسوية: ')+cook);
       if(recipe.recipeYield)items.push((en?'Yield: ':'الكمية: ')+[].concat(recipe.recipeYield).join('، ').replace(/حصتان/g,en?'2 servings':'حصتان').replace(/شخصين/g,en?'2 people':'شخصين').replace(/حصص|حصة/g,en?'servings':'حصص').replace(/أشخاص|شخص/g,en?'people':'أشخاص'));
-      var catMap={"المطبخ الإسباني": "Spanish kitchen", "المطبخ المكسيكي": "Mexican kitchen", "اللحوم والمشاوي والبرجر": "Meat, grills & burgers", "الدايت": "Diet", "أرز ودجاج": "Rice and chicken", "أطباق الفرن": "Oven dishes", "أكلات سعودية": "Saudi Recipes", "أكلات مصرية": "Egyptian Recipes", "أكلة تراثية": "Traditional dish", "البحريات": "Seafood Recipes", "الدايت": "Diet Recipes", "الساندويتشات": "Sandwiches", "السلطات": "Salads", "الشوربات": "Soups", "الصوصات": "Sauces", "المخللات": "Pickles", "المشروبات": "Drinks", "المطبخ الأردني": "Jordanian Recipes", "المطبخ الأفغاني": "Afghan Recipes", "المطبخ الإيراني": "Iranian Recipes", "المطبخ الباكستاني": "Pakistani Recipes", "المطبخ التركي": "Turkish Recipes", "المطبخ التونسي": "Tunisian Recipes", "المطبخ الجزائري": "Algerian Recipes", "المطبخ السوداني": "Sudanese Recipes", "المطبخ الشامي": "Levantine Recipes", "المطبخ العراقي": "Iraqi Recipes", "المطبخ الليبي": "Libyan Recipes", "المطبخ المغربي": "Moroccan Recipes", "المطبخ الهندي": "Indian Recipes", "المطبخ اليمني": "Yemeni Recipes", "المعجنات الرئيسية": "Main Pastries and Bakes", "حارة": "Spicy", "حلويات": "Desserts", "ساندويتشات": "Sandwiches", "سريعة": "Quick", "سلطات": "Salads", "سلطة": "Salad", "شوربات": "Soups", "شوربة": "Soup", "شوربة اقتصادية": "Budget-friendly soup", "صوصات": "Sauces", "طاجن": "Tagine", "طبق رئيسي": "Main dish", "فخامة المناسبات": "Celebration dishes", "قسم الدايت": "Diet section", "مخللات": "Pickles", "مشبعة": "Filling", "مشروبات": "Drinks", "مشويات": "Grilled dishes", "معجنات": "Pastries", "من غير فرن": "No-bake", "أمريكي": "American", "إسبانيا، بالعجينة التقليدية بلا بيض وبلا زبدة كثيرة، لا بعجينة الشو الفرنسية.": "Spain, with the traditional dough — no egg and little butter, not French choux pastry.", "إيطالي": "Italian", "إيطاليا، بنسخة حلال بالأجار أجار بدل الجيلاتين.": "Italy, in a halal version with agar-agar instead of gelatin.", "إيطاليا، بنسخة حلال بلا كحول وبلا بيض نيء.": "Italy, in a halal version with no alcohol and no raw egg.", "إيطالية": "Italian", "السعودية (الحجاز)": "Saudi Arabia (Hijaz)", "الشام": "The Levant", "العراق": "Iraq", "المطبخ الآسيوي": "Asian cuisine", "المطبخ الأمريكي": "American cuisine", "المطبخ التركي والشامي.": "Turkish and Levantine kitchen", "المطبخ السعودي": "Saudi cuisine", "المطبخ المصري": "Egyptian cuisine", "المطبخ المكسيكي": "Mexican cuisine", "المغرب": "Morocco", "الولايات المتحدة.": "United States", "تايلاندي": "Thai", "تركي وشامي": "Turkish and Levantine", "حلوى عالمية بروح عربية، مناسبة للذوق السعودي والخليجي.": "An international dessert with an Arab spirit, suited to Saudi and Gulf tastes.", "حلويات عالمية": "International desserts", "سعودي وخليجي": "Saudi and Gulf", "سعودية حجازية": "Saudi Hijazi", "شامي": "Levantine", "شامية": "Levantine", "صينية": "baking pan", "عالمي": "International", "عالمية": "International", "عربي": "Arab", "فرنسا.": "France", "فرنسي": "French", "فرنسية (نسخة حلال معدّلة)": "French (adapted halal version)", "فلسطين والأردن": "Palestine and Jordan", "لبنان": "Lebanon", "لبنان وبلاد الشام.": "Lebanon and the Levant", "لبناني": "Lebanese", "مصر": "Egypt", "مصر وبلاد الشام.": "Egypt and the Levant", "مصر.": "Egypt", "مصري": "Egyptian", "مصري وسوداني": "Egyptian and Sudanese", "مصري وشامي": "Egyptian and Levantine", "مصرية": "Egyptian", "مطبخ شامي": "Levantine kitchen", "مطبخ عالمي": "International cuisine", "مغربي": "Moroccan", "مكسيكي": "Mexican", "هندي": "Indian", "يابانية": "Japanese", "يوناني": "Greek"};
+      var catMap={"المطبخ الإسباني": "Spanish kitchen", "المطبخ المكسيكي": "Mexican kitchen", "اللحوم والمشاوي والبرجر والبحريات": "Meat, grills, burgers & seafood", "الدايت": "Diet", "أرز ودجاج": "Rice and chicken", "أطباق الفرن": "Oven dishes", "أكلات سعودية": "Saudi Recipes", "أكلات مصرية": "Egyptian Recipes", "أكلة تراثية": "Traditional dish", "البحريات": "Seafood Recipes", "الدايت": "Diet Recipes", "الساندويتشات": "Sandwiches", "السلطات": "Salads", "الشوربات": "Soups", "الصوصات": "Sauces", "المخللات": "Pickles", "المشروبات": "Drinks", "المطبخ الأردني": "Jordanian Recipes", "المطبخ الأفغاني": "Afghan Recipes", "المطبخ الإيراني": "Iranian Recipes", "المطبخ الباكستاني": "Pakistani Recipes", "المطبخ التركي": "Turkish Recipes", "المطبخ التونسي": "Tunisian Recipes", "المطبخ الجزائري": "Algerian Recipes", "المطبخ السوداني": "Sudanese Recipes", "المطبخ الشامي": "Levantine Recipes", "المطبخ العراقي": "Iraqi Recipes", "المطبخ الليبي": "Libyan Recipes", "المطبخ المغربي": "Moroccan Recipes", "المطبخ الهندي": "Indian Recipes", "المطبخ اليمني": "Yemeni Recipes", "المعجنات الرئيسية": "Main Pastries and Bakes", "حارة": "Spicy", "حلويات": "Desserts", "ساندويتشات": "Sandwiches", "سريعة": "Quick", "سلطات": "Salads", "سلطة": "Salad", "شوربات": "Soups", "شوربة": "Soup", "شوربة اقتصادية": "Budget-friendly soup", "صوصات": "Sauces", "طاجن": "Tagine", "طبق رئيسي": "Main dish", "فخامة المناسبات": "Celebration dishes", "قسم الدايت": "Diet section", "مخللات": "Pickles", "مشبعة": "Filling", "مشروبات": "Drinks", "مشويات": "Grilled dishes", "معجنات": "Pastries", "من غير فرن": "No-bake", "أمريكي": "American", "إسبانيا، بالعجينة التقليدية بلا بيض وبلا زبدة كثيرة، لا بعجينة الشو الفرنسية.": "Spain, with the traditional dough — no egg and little butter, not French choux pastry.", "إيطالي": "Italian", "إيطاليا، بنسخة حلال بالأجار أجار بدل الجيلاتين.": "Italy, in a halal version with agar-agar instead of gelatin.", "إيطاليا، بنسخة حلال بلا كحول وبلا بيض نيء.": "Italy, in a halal version with no alcohol and no raw egg.", "إيطالية": "Italian", "السعودية (الحجاز)": "Saudi Arabia (Hijaz)", "الشام": "The Levant", "العراق": "Iraq", "المطبخ الآسيوي": "Asian cuisine", "المطبخ الأمريكي": "American cuisine", "المطبخ التركي والشامي.": "Turkish and Levantine kitchen", "المطبخ السعودي": "Saudi cuisine", "المطبخ المصري": "Egyptian cuisine", "المطبخ المكسيكي": "Mexican cuisine", "المغرب": "Morocco", "الولايات المتحدة.": "United States", "تايلاندي": "Thai", "تركي وشامي": "Turkish and Levantine", "حلوى عالمية بروح عربية، مناسبة للذوق السعودي والخليجي.": "An international dessert with an Arab spirit, suited to Saudi and Gulf tastes.", "حلويات عالمية": "International desserts", "سعودي وخليجي": "Saudi and Gulf", "سعودية حجازية": "Saudi Hijazi", "شامي": "Levantine", "شامية": "Levantine", "صينية": "baking pan", "عالمي": "International", "عالمية": "International", "عربي": "Arab", "فرنسا.": "France", "فرنسي": "French", "فرنسية (نسخة حلال معدّلة)": "French (adapted halal version)", "فلسطين والأردن": "Palestine and Jordan", "لبنان": "Lebanon", "لبنان وبلاد الشام.": "Lebanon and the Levant", "لبناني": "Lebanese", "مصر": "Egypt", "مصر وبلاد الشام.": "Egypt and the Levant", "مصر.": "Egypt", "مصري": "Egyptian", "مصري وسوداني": "Egyptian and Sudanese", "مصري وشامي": "Egyptian and Levantine", "مصرية": "Egyptian", "مطبخ شامي": "Levantine kitchen", "مطبخ عالمي": "International cuisine", "مغربي": "Moroccan", "مكسيكي": "Mexican", "هندي": "Indian", "يابانية": "Japanese", "يوناني": "Greek"};
       var cuiMap={'Palestinian':'فلسطيني','Levantine':'شامي','Egyptian':'مصري','Saudi':'سعودي','Moroccan':'مغربي','Iraqi':'عراقي','Turkish':'تركي','Yemeni':'يمني','Sudanese':'سوداني','Pakistani':'باكستاني','Indian':'هندي','Afghan':'أفغاني','Iranian':'إيراني','Algerian':'جزائري','Tunisian':'تونسي','Libyan':'ليبي','Jordanian':'أردني'};
       if(recipe.recipeCategory)items.push((en?'Type: ':'النوع: ')+(en?((window.WT_TRANSLATIONS&&window.WT_TRANSLATIONS[recipe.recipeCategory])||catMap[recipe.recipeCategory]||recipe.recipeCategory):recipe.recipeCategory));
       if(recipe.recipeCuisine)items.push((en?'Cuisine: ':'المطبخ: ')+(en?((window.WT_TRANSLATIONS&&window.WT_TRANSLATIONS[recipe.recipeCuisine])||catMap[recipe.recipeCuisine]||recipe.recipeCuisine):(cuiMap[recipe.recipeCuisine]||recipe.recipeCuisine)));
@@ -2738,7 +2738,7 @@ function mergeDict(){if(window.WT_TRANSLATIONS)Object.assign(window.WT_TRANSLATI
 mergeDict();var tries=0,iv=setInterval(function(){mergeDict();if(++tries>20)clearInterval(iv);},250);
 function cleanUrl(){var c=document.querySelector('link[rel="canonical"]');var u=c&&c.href?c.href:location.origin+location.pathname;try{var x=new URL(u);x.search="";x.hash="";return x.href;}catch(e){return u;}}
 function phase3(){
- document.documentElement.classList.remove("wt-en-loading");
+ if(!en())document.documentElement.classList.remove("wt-en-loading");
  var bar=document.querySelector(".wt-recipe-summary");
  if(bar&&!bar.dataset.phase3){bar.dataset.phase3="1";bar.classList.add("wt-trust-card");
   bar.querySelectorAll("span").forEach(function(sp){sp.textContent=sp.textContent.replace(/^تحضير:/,"زمن التحضير:").replace(/^تسوية:/,"زمن الطهي:").replace(/^الكمية:/,"عدد الحصص:").replace(/^Prep:/,"Prep time:").replace(/^Cook:/,"Cook time:").replace(/^Yield:/,"Servings:");});
@@ -2816,7 +2816,7 @@ var PHRASES=[
 ["وصفات مكتوبة بالمقادير وخطوات واضحة، وتابع أحدث وصفاتنا.","Written recipes with measured ingredients and clear steps, plus our latest recipes."],
 ["وصفات مكتوبة بالمقادير وخطوات واضحة.","Written recipes with ingredients and clear steps."],
 ["ابحث واطبخ","Search & cook"],["ابحث عن أكلة أو مكوّن","Search for a dish or ingredient"],
-["تصفّح حسب المطبخ","Browse by cuisine"],["أحدث الفيديوهات","Latest videos"],
+["تصفّح المطابخ والأقسام","Browse kitchens & sections"],["أحدث الفيديوهات","Latest videos"],
 ["وصفاتك المحفوظة","Your saved recipes"],["وصفات مكتوبة بالمقادير","Written recipes with quantities"],
 ["كمية الوصفة:","Recipe quantity:"],["كمية الوصفة","Recipe quantity"],
 ["النصف ×0.5","Half ×0.5"],["الأصلية ×1","Original ×1"],["الضعف ×2","Double ×2"],["3 أضعاف ×3","Triple ×3"],
@@ -2830,14 +2830,14 @@ var PHRASES=[
 ["اسمع الخطوات","Listen to the steps"],["ضيف الوصفة دي للمنيو","Add this recipe to the menu"],
 ["مكون مش فاهمه؟ شوف معجم اللهجات","Not sure about an ingredient? See the dialect glossary"],
 ["اختار تعديل وهنظبط لك المقادير والخطوات.","Choose an adjustment and we will update the ingredients and steps for you."],
-["اللحوم والمشاوي والبرجر","Meat, grills & burgers"],["المشروبات الباردة","Cold drinks"],["المشروبات الساخنة","Hot drinks"],
+["اللحوم والمشاوي والبرجر والبحريات","Meat, grills, burgers & seafood"],["المشروبات الباردة","Cold drinks"],["المشروبات الساخنة","Hot drinks"],
 ["المعجنات الرئيسية","Main pastries & pasta"],["المطابخ العالمية","World kitchens"],
 ["أكلات سعودية","Saudi dishes"],["أكلات مصرية","Egyptian dishes"],
 ["سليق وجريش وتلبينة","Saleeg, jareesh and talbina"],["شوربة عدس وطاجن لحمة بالبصل","Lentil soup and beef onion tagine"],
-["15 وصفة من مطابخ العالم","15 recipes from kitchens around the world"],
-["12 وصفة حلو بالمقادير بالجرام","12 desserts with gram quantities"],
-["6 صوصات بالمقادير بالجرام","6 sauces with gram quantities"],
-["5 وصفات بالمقادير بالجرام","5 recipes with gram quantities"],
+["11 وصفة من مطابخ العالم","11 recipes from kitchens around the world"],
+["20 وصفة حلو بالمقادير بالجرام","20 desserts with gram quantities"],
+["20 وصفة بالمقادير بالجرام","20 recipes with gram quantities"],
+["8 وصفات بالمقادير بالجرام","8 recipes with gram quantities"],
 ["شاورما وفلافل وطعمية وحواوشي","Shawarma, falafel, taameya and hawawshi"],
 ["فريكة وحب حجازية ومينستروني","Freekeh, Hijazi habb and minestrone"],
 ["تمر هندي وكركديه وقهوة عربية","Tamarind, hibiscus and Arabic coffee"],
@@ -2871,11 +2871,11 @@ var PHRASES=[
 ["تابعنا على فيسبوك","Follow us on Facebook"],["تابعنا على Threads","Follow us on Threads"],
 ["انضم للقناة","Join the channel"],["تابعنا على X","Follow us on X"],["تابعنا على Pinterest","Follow us on Pinterest"],
 ["شاهد على إنستجرام","Watch on Instagram"],["نتائج إضافية من كل الوصفات (552)","More results from all recipes (552)"],
-["وصفة واحدة","1 recipe"]
+["وصفة واحدة","1 recipe"],["إسباني","Spanish"],["مكسيكي","Mexican"],["المطبخ الإسباني","Spanish kitchen"],["المطبخ المكسيكي","Mexican kitchen"],["وصفة واحدة · باييا بحريات بالزعفران","1 recipe · Seafood paella with saffron"],["وصفة واحدة · تاكو سمك باجا المقرمش","1 recipe · Crispy Baja fish tacos"],["المعلومات الغذائية التقديرية","Estimated nutrition"],["للحصة الواحدة تقريباً:","Per serving, approximately:"],["بروتين تقديري لكل حصة: نحو","Estimated protein per serving: about"],["سعرات تقديرية لكل حصة: نحو","Estimated calories per serving: about"],["قيم تقديرية للاسترشاد، وتختلف حسب المكونات وحجم الحصة.","Estimated values for guidance; they vary by ingredients and serving size."],["كربوهيدرات","carbs"],["بروتين","protein"],["دهون","fat"],["سعرة","calories"],["جراماً","g"],["جرامات","g"],["جم","g"]
 ];
 function paintEnglishUI(){
  if(!en())return;
- var scope=document.querySelectorAll("h1,h2,h3,button,a,label,legend,summary,nav,header,footer,.meta,.wt-recipe-summary,.scale-bar,#remix,[class*=eyebrow],.section-head,.hero-cta");
+ var scope=document.querySelectorAll("h1,h2,h3,button,a,label,legend,summary,nav,header,footer,.meta,.wt-recipe-summary,.scale-bar,#remix,[class*=eyebrow],.section-head,.hero-cta,.nutrition-box,.group-card");
  scope.forEach(function(el){
   var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];
   while(walker.nextNode())nodes.push(walker.currentNode);
@@ -3381,6 +3381,7 @@ function apply(){
   }
   applied=true;
   document.documentElement.classList.add("wt-en-full");
+  document.documentElement.classList.remove("wt-en-loading");
   window.dispatchEvent(new CustomEvent("wt:recipe-content-updated"));
 }
 function restore(){
@@ -3405,7 +3406,7 @@ function load(){
   if(data){apply();return;}
   if(loading)return;loading=true;
   var s=document.createElement("script");
-  s.src="../assets/en/"+slug+".js?v=20261225di";
+  s.src="../assets/en/"+slug+".js?v=20261225dj";
   s.onload=function(){loading=false;data=window.__wtEnBody&&window.__wtEnBody[slug];if(isEn())apply();};
   s.onerror=function(){loading=false;};
   document.head.appendChild(s);
@@ -3540,7 +3541,7 @@ var titleCache={};
 function recipeTitle(slug,cb){
  if(titleCache[slug]){cb(titleCache[slug]);return;}
  var base=/\/recipes\//.test(location.pathname)?"../assets/en/":"assets/en/";
- fetch(base+slug+".js?v=20261225di").then(function(r){return r.text();}).then(function(s){
+ fetch(base+slug+".js?v=20261225dj").then(function(r){return r.text();}).then(function(s){
   var i=s.indexOf("={");if(i<0)return;
   var data=JSON.parse(s.slice(i+1).replace(/;\s*$/,""));
   var t=(data.nodes&&data.nodes[0])||(data.title||"").replace(/\s*\|\s*Wasfa w Takka\s*$/,"");
