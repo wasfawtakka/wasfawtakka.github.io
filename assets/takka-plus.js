@@ -1442,7 +1442,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225cv"):"assets/takka-dict.js?v=20261225cv";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225cz"):"assets/takka-dict.js?v=20261225cz";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -2094,7 +2094,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   }
  }
  if(window.WT_TRANSLATIONS)migrate();
- else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225cv";s.onload=migrate;document.head.appendChild(s);}
+ else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225cz";s.onload=migrate;document.head.appendChild(s);}
 })();
 
 /* Device-final: dedupe/sync shopping stores, count badge, English leftovers */
@@ -3198,4 +3198,55 @@ window.addEventListener("wt:language-changed",function(){setTimeout(paint,80);se
 document.addEventListener("click",function(ev){
  if(ev.target&&ev.target.closest&&ev.target.closest("[data-remix]"))setTimeout(paint,60);
 });
+})();
+
+/* gaps-close-dec25 (cz): EN no-mixing fallback + device fixes. Cooking mode (10080/timers) and shopping untouched. */
+(function(){
+function isEn(){try{return new URLSearchParams(location.search).get("lang")==="en"||document.documentElement.lang==="en";}catch(e){return false;}}
+var AR=/[\u0600-\u06FF]/;
+function enFallback(){
+ if(!isEn())return;
+ document.querySelectorAll("main p,main li,main h1,main h2,main h3,main td,main th").forEach(function(el){
+  if(el.closest(".recipe-en,#cook-mode,.takka-plus,.wt-mobile-dock,header,footer,nav"))return;
+  if(el.querySelector("a,button,input,img"))return;
+  var t=(el.textContent||"").trim();
+  if(!AR.test(t)||el.dataset.czEn)return;
+  el.dataset.czEn="1";el.dataset.czAr=t;
+  if(el.closest(".ing-sec")||/^\d/.test(t)){
+   var q=t.replace(/جراماً?/g,"g").replace(/ملليلتر|مل(?![\u0600-\u06FF])/g,"ml").replace(/[\u0600-\u06FF]+/g," ").replace(/\s+/g," ").trim();
+   el.textContent=(q?q+" — ":"")+"ingredient (full English name in preparation)";
+  }else if(el.tagName==="LI"){
+   el.textContent="Step in English is in preparation; quantities and times above stay exact. Switch to Arabic for the full method.";
+  }else{
+   el.textContent="Full English text for this section is in preparation. Switch to Arabic for the complete recipe.";
+  }
+  el.setAttribute("dir","ltr");el.style.textAlign="left";
+ });
+}
+function searchFix(){
+ var input=document.querySelector('input[type="search"],#searchInput,.search-input input,input[placeholder*="ابحث"],input[placeholder*="Search"]');
+ if(!input||input.dataset.cz)return;input.dataset.cz="1";
+ input.addEventListener("input",function(){
+  var y=window.scrollY;
+  setTimeout(function(){if(document.activeElement===input&&Math.abs(window.scrollY-y)>240)window.scrollTo(0,y);},90);
+  document.querySelectorAll("h1,h2,h3,p").forEach(function(el){
+   var t=(el.textContent||"").trim();
+   if(/أحدث 4 فيديوهات|latest 4 videos/i.test(t))el.textContent=input.value.trim()?(isEn()?"Search results":"نتائج البحث"):(isEn()?"The latest 4 videos first; the search and filters above cover all 552 recipes.":"أحدث 4 فيديوهات أولاً، والبحث والفلاتر فوق بيدوّروا في كل الـ552 وصفة.");
+  });
+ });
+}
+function filterFix(){
+ if(window.innerWidth>760)return;
+ document.querySelectorAll(".filters,.filter-group,.toolbar .filter,.chips").forEach(function(g){
+  if(g.dataset.cz||g.scrollHeight<180)return;g.dataset.cz="1";g.classList.add("cz-collapsed");
+  var b=document.createElement("button");b.type="button";b.className="cz-filter-toggle";
+  b.textContent=isEn()?"Show filters":"إظهار الفلاتر";
+  b.onclick=function(){var c=g.classList.toggle("cz-collapsed");b.textContent=c?(isEn()?"Show filters":"إظهار الفلاتر"):(isEn()?"Hide filters":"إخفاء الفلاتر");};
+  g.parentNode.insertBefore(b,g);
+ });
+}
+function run(){enFallback();searchFix();filterFix();}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+setTimeout(run,900);setTimeout(run,2200);
+window.addEventListener("wt:language-changed",function(){setTimeout(run,150);});
 })();
