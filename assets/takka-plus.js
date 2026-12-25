@@ -1476,7 +1476,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225da"):"assets/takka-dict.js?v=20261225da";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225db"):"assets/takka-dict.js?v=20261225db";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -2128,7 +2128,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   }
  }
  if(window.WT_TRANSLATIONS)migrate();
- else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225da";s.onload=migrate;document.head.appendChild(s);}
+ else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225db";s.onload=migrate;document.head.appendChild(s);}
 })();
 
 /* Device-final: dedupe/sync shopping stores, count badge, English leftovers */
@@ -2412,10 +2412,10 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
       if(prep)items.push((en?'Prep: ':'تحضير: ')+prep);
       if(cook)items.push((en?'Cook: ':'تسوية: ')+cook);
       if(recipe.recipeYield)items.push((en?'Yield: ':'الكمية: ')+[].concat(recipe.recipeYield).join('، ').replace(/حصص|حصة/g,en?'servings':'حصص').replace(/أشخاص|شخص/g,en?'people':'أشخاص'));
-      var catMap={'حلويات':'Desserts','أطباق رئيسية':'Main dishes','شوربات':'Soups','سلطات':'Salads','ساندويتشات':'Sandwiches','مشروبات':'Drinks','مخللات':'Pickles','صوصات':'Sauces','دايت':'Diet','بحريات':'Seafood','معجنات':'Pastries'};
+      var catMap={"أرز ودجاج": "Rice and chicken", "أطباق الفرن": "Oven dishes", "أكلات سعودية": "Saudi Recipes", "أكلات مصرية": "Egyptian Recipes", "أكلة تراثية": "Traditional dish", "البحريات": "Seafood Recipes", "الدايت": "Diet Recipes", "الساندويتشات": "Sandwiches", "السلطات": "Salads", "الشوربات": "Soups", "الصوصات": "Sauces", "المخللات": "Pickles", "المشروبات": "Drinks", "المطبخ الأردني": "Jordanian Recipes", "المطبخ الأفغاني": "Afghan Recipes", "المطبخ الإيراني": "Iranian Recipes", "المطبخ الباكستاني": "Pakistani Recipes", "المطبخ التركي": "Turkish Recipes", "المطبخ التونسي": "Tunisian Recipes", "المطبخ الجزائري": "Algerian Recipes", "المطبخ السوداني": "Sudanese Recipes", "المطبخ الشامي": "Levantine Recipes", "المطبخ العراقي": "Iraqi Recipes", "المطبخ الليبي": "Libyan Recipes", "المطبخ المغربي": "Moroccan Recipes", "المطبخ الهندي": "Indian Recipes", "المطبخ اليمني": "Yemeni Recipes", "المعجنات الرئيسية": "Main Pastries and Bakes", "حارة": "Spicy", "حلويات": "Desserts", "ساندويتشات": "Sandwiches", "سريعة": "Quick", "سلطات": "Salads", "سلطة": "Salad", "شوربات": "Soups", "شوربة": "Soup", "شوربة اقتصادية": "Budget-friendly soup", "صوصات": "Sauces", "طاجن": "Tagine", "طبق رئيسي": "Main dish", "فخامة المناسبات": "Celebration dishes", "قسم الدايت": "Diet section", "مخللات": "Pickles", "مشبعة": "Filling", "مشروبات": "Drinks", "مشويات": "Grilled dishes", "معجنات": "Pastries", "من غير فرن": "No-bake", "أمريكي": "American", "إسبانيا، بالعجينة التقليدية بلا بيض وبلا زبدة كثيرة، لا بعجينة الشو الفرنسية.": "Spain, with the traditional dough — no egg and little butter, not French choux pastry.", "إيطالي": "Italian", "إيطاليا، بنسخة حلال بالأجار أجار بدل الجيلاتين.": "Italy, in a halal version with agar-agar instead of gelatin.", "إيطاليا، بنسخة حلال بلا كحول وبلا بيض نيء.": "Italy, in a halal version with no alcohol and no raw egg.", "إيطالية": "Italian", "السعودية (الحجاز)": "Saudi Arabia (Hijaz)", "الشام": "The Levant", "العراق": "Iraq", "المطبخ الآسيوي": "Asian cuisine", "المطبخ الأمريكي": "American cuisine", "المطبخ التركي والشامي.": "Turkish and Levantine kitchen", "المطبخ السعودي": "Saudi cuisine", "المطبخ المصري": "Egyptian cuisine", "المطبخ المكسيكي": "Mexican cuisine", "المغرب": "Morocco", "الولايات المتحدة.": "United States", "تايلاندي": "Thai", "تركي وشامي": "Turkish and Levantine", "حلوى عالمية بروح عربية، مناسبة للذوق السعودي والخليجي.": "An international dessert with an Arab spirit, suited to Saudi and Gulf tastes.", "حلويات عالمية": "International desserts", "سعودي وخليجي": "Saudi and Gulf", "سعودية حجازية": "Saudi Hijazi", "شامي": "Levantine", "شامية": "Levantine", "صينية": "baking pan", "عالمي": "International", "عالمية": "International", "عربي": "Arab", "فرنسا.": "France", "فرنسي": "French", "فرنسية (نسخة حلال معدّلة)": "French (adapted halal version)", "فلسطين والأردن": "Palestine and Jordan", "لبنان": "Lebanon", "لبنان وبلاد الشام.": "Lebanon and the Levant", "لبناني": "Lebanese", "مصر": "Egypt", "مصر وبلاد الشام.": "Egypt and the Levant", "مصر.": "Egypt", "مصري": "Egyptian", "مصري وسوداني": "Egyptian and Sudanese", "مصري وشامي": "Egyptian and Levantine", "مصرية": "Egyptian", "مطبخ شامي": "Levantine kitchen", "مطبخ عالمي": "International cuisine", "مغربي": "Moroccan", "مكسيكي": "Mexican", "هندي": "Indian", "يابانية": "Japanese", "يوناني": "Greek"};
       var cuiMap={'Palestinian':'فلسطيني','Levantine':'شامي','Egyptian':'مصري','Saudi':'سعودي','Moroccan':'مغربي','Iraqi':'عراقي','Turkish':'تركي','Yemeni':'يمني','Sudanese':'سوداني','Pakistani':'باكستاني','Indian':'هندي','Afghan':'أفغاني','Iranian':'إيراني','Algerian':'جزائري','Tunisian':'تونسي','Libyan':'ليبي','Jordanian':'أردني'};
-      if(recipe.recipeCategory)items.push((en?'Type: ':'النوع: ')+(en?(catMap[recipe.recipeCategory]||recipe.recipeCategory):recipe.recipeCategory));
-      if(recipe.recipeCuisine)items.push((en?'Cuisine: ':'المطبخ: ')+(en?recipe.recipeCuisine:(cuiMap[recipe.recipeCuisine]||recipe.recipeCuisine)));
+      if(recipe.recipeCategory)items.push((en?'Type: ':'النوع: ')+(en?((window.WT_TRANSLATIONS&&window.WT_TRANSLATIONS[recipe.recipeCategory])||catMap[recipe.recipeCategory]||recipe.recipeCategory):recipe.recipeCategory));
+      if(recipe.recipeCuisine)items.push((en?'Cuisine: ':'المطبخ: ')+(en?((window.WT_TRANSLATIONS&&window.WT_TRANSLATIONS[recipe.recipeCuisine])||catMap[recipe.recipeCuisine]||recipe.recipeCuisine):(cuiMap[recipe.recipeCuisine]||recipe.recipeCuisine)));
       if(items.length){
         var bar=document.createElement('div');bar.className='wt-recipe-summary';
         bar.setAttribute('aria-label',en?'Recipe summary':'ملخص الوصفة');
@@ -2735,8 +2735,7 @@ function phase3(){
   share.addEventListener("click",function(){var u=cleanUrl();function done(){share.textContent=en()?"Link copied":"اتنسخ الرابط";}if(navigator.share){navigator.share({title:document.title,url:u}).then(done).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(done);}});
   bar.appendChild(share);}
  document.querySelectorAll(".wt-takka-box h2").forEach(function(h){if(/نصيحة الشيف|التكة|Chef/.test(h.textContent))h.textContent=en()?"Chef's takka":"تكة الشيف";});
- if(en()){var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-  nodes.forEach(function(n){if(n.parentElement&&n.parentElement.closest("script,style,.recipe-en"))return;var t=n.nodeValue;Object.keys(GLOSSARY).sort(function(a,b){return b.length-a.length;}).forEach(function(k){var esc=k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");t=t.replace(new RegExp("(^|[^\\u0600-\\u06FF])"+esc+"(?=$|[^\\u0600-\\u06FF])","g"),"$1"+GLOSSARY[k]);});n.nodeValue=t;});}
+ /* en-site-fix-dec25: word-level glossary replacement removed; it corrupted exact sentences (e.g. winter soups, remix note). Exact dictionary translation only. */
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",phase3);else phase3();
 setTimeout(phase3,600);
@@ -2798,6 +2797,8 @@ window.addEventListener("wt:language-changed",function(){setTimeout(run,60);});
 (function(){"use strict";
 function en(){return (document.documentElement.lang||"").indexOf("en")===0;}
 var PHRASES=[
+["وصفات مكتوبة بالمقادير وخطوات واضحة، وتابع أحدث وصفاتنا.","Written recipes with measured ingredients and clear steps, plus our latest recipes."],
+["وصفات مكتوبة بالمقادير وخطوات واضحة.","Written recipes with ingredients and clear steps."],
 ["ابحث واطبخ","Search & cook"],["ابحث عن أكلة أو مكوّن","Search for a dish or ingredient"],
 ["تصفّح حسب المطبخ","Browse by cuisine"],["أحدث الفيديوهات","Latest videos"],
 ["وصفاتك المحفوظة","Your saved recipes"],["وصفات مكتوبة بالمقادير","Written recipes with quantities"],
@@ -2866,7 +2867,7 @@ function paintEnglishUI(){
   nodes.forEach(function(n){
    var t=n.nodeValue;
    if(!/[\u0600-\u06FF]/.test(t))return;
-   PHRASES.forEach(function(p){if(t.indexOf(p[0])!==-1)t=t.split(p[0]).join(p[1]);});
+   PHRASES.slice().sort(function(a,b){return b[0].length-a[0].length;}).forEach(function(p){if(t.indexOf(p[0])!==-1)t=t.split(p[0]).join(p[1]);});
    if(t!==n.nodeValue)n.nodeValue=t;
   });
   ["aria-label","placeholder","title"].forEach(function(attr){
@@ -3240,6 +3241,18 @@ function isEn(){try{return new URLSearchParams(location.search).get("lang")==="e
 var AR=/[\u0600-\u06FF]/;
 function enFallback(){
  if(!isEn())return;
+ /* en-site-fix-dec25: no generic "in preparation" notice outside recipe
+    bodies. Static pages are fully translated from the dictionary; the
+    notice only remains if a recipe body itself failed to load. */
+ if(!/\/recipes\/[^\/]+\.html$/.test(location.pathname))return;
+ /* en-site-fix-dec25: no generic "in preparation" notice outside recipe
+    bodies. Static pages are fully translated from the dictionary; the
+    notice only remains if a recipe body itself failed to load. */
+ if(!/\/recipes\/[^\/]+\.html$/.test(location.pathname))return;
+ /* en-site-fix-dec25: no generic "in preparation" notice outside recipe
+    bodies. Static pages are fully translated from the dictionary; the
+    notice only remains if a recipe body itself failed to load. */
+ if(!/\/recipes\/[^\/]+\.html$/.test(location.pathname))return;
  if(/\/recipes\/[^\/]+\.html$/.test(location.pathname)&&!document.documentElement.classList.contains("wt-en-full")&&!window.__wtEnFallbackLate){
    window.__wtEnFallbackLate=setTimeout(function(){window.__wtEnFallbackLate=null;if(!document.documentElement.classList.contains("wt-en-full"))enFallback();},3500);
    return;
@@ -3375,7 +3388,7 @@ function load(){
   if(data){apply();return;}
   if(loading)return;loading=true;
   var s=document.createElement("script");
-  s.src="../assets/en/"+slug+".js?v=20261225da";
+  s.src="../assets/en/"+slug+".js?v=20261225db";
   s.onload=function(){loading=false;data=window.__wtEnBody&&window.__wtEnBody[slug];if(isEn())apply();};
   s.onerror=function(){loading=false;};
   document.head.appendChild(s);
@@ -3394,4 +3407,65 @@ window.addEventListener("wt:language-changed",function(ev){
     else sync();
   },120);
 });
+})();
+
+/* en-site-fix-dec25: English contact guard. The embedded form is Arabic and
+   shows the form owner's address inside the iframe, which page translation
+   cannot reach. In English, hide it and offer English routes instead;
+   Arabic keeps the form exactly as before. */
+(function(){
+function isEn(){try{var q=new URLSearchParams(location.search).get("lang");if(q==="en")return true;if(q==="ar")return false;}catch(e){}return (document.documentElement.lang||"").indexOf("en")===0;}
+function run(){
+ var frame=document.querySelector('iframe[src*="docs.google.com/forms"]');
+ if(!frame)return;
+ var note=document.getElementById("wt-contact-en");
+ if(isEn()){
+  frame.style.display="none";
+  if(!note){
+   note=document.createElement("div");note.id="wt-contact-en";note.setAttribute("dir","ltr");note.style.textAlign="left";
+   note.innerHTML='<p><strong>Write to us in English:</strong> leave your question or recipe suggestion in the comments under any video on our <a href="https://www.youtube.com/@WasfaWTakka" target="_blank" rel="noopener">YouTube channel</a>, and we will reply there. New recipes also land first on our <a href="https://whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24" target="_blank" rel="noopener">WhatsApp channel</a>.</p>';
+   frame.parentNode.insertBefore(note,frame);
+  }
+  note.style.display="";
+ }else{
+  frame.style.display="";
+  if(note)note.style.display="none";
+ }
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+setTimeout(run,900);
+window.addEventListener("wt:language-changed",function(){setTimeout(run,150);});
+})();
+
+/* en-site-fix-dec25: source links + listen buttons in English.
+   Source lists keep their real URLs; only the label becomes English
+   (derived from the link itself) so no Arabic remains inside LTR. */
+(function(){
+function isEn(){try{var q=new URLSearchParams(location.search).get("lang");if(q==="en")return true;if(q==="ar")return false;}catch(e){}return (document.documentElement.lang||"").indexOf("en")===0;}
+var AR=/[\u0600-\u06FF]/;
+function enLabel(a){
+ try{
+  var u=new URL(a.href);
+  var slug=decodeURIComponent(u.pathname).replace(/\/+$/,"").split("/").pop().replace(/\.[a-z]+$/i,"").replace(/[-_]+/g," ").trim();
+  var host=u.hostname.replace(/^www\./,"");
+  return "Source: "+(slug?slug+" — ":"")+host;
+ }catch(e){return "Source link";}
+}
+function run(){
+ var en=isEn();
+ document.querySelectorAll("main li a[href],main p a[href]").forEach(function(a){
+  var li=a.closest("li");
+  var inSources=li&&li.parentElement&&/المصادر|sources/i.test((li.parentElement.previousElementSibling||{}).textContent||"");
+  if(!inSources&&!/wikipedia\.org/.test(a.href))return;
+  if(!a.dataset.wtArLabel)a.dataset.wtArLabel=a.textContent;
+  if(en&&AR.test(a.dataset.wtArLabel))a.textContent=enLabel(a);
+  else if(!en)a.textContent=a.dataset.wtArLabel;
+ });
+ var labels=en?{tpPrev:"Previous",tpNext:"Next",tpPause:"Pause",tpStop:"Stop",tpListenClose:"Close",tpSpeak:"Listen to the steps"}
+              :{tpPrev:"السابق",tpNext:"التالي",tpPause:"إيقاف مؤقت",tpStop:"إيقاف",tpListenClose:"إغلاق",tpSpeak:"اسمع الخطوات"};
+ Object.keys(labels).forEach(function(id){var b=document.getElementById(id);if(b&&!b.classList.contains("tp-visual-active"))b.textContent=labels[id];});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+setTimeout(run,900);setTimeout(run,2200);
+window.addEventListener("wt:language-changed",function(){setTimeout(run,200);});
 })();
