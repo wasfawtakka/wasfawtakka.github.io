@@ -1520,3 +1520,27 @@ section[id],h2[id],#home-search{scroll-margin-top:124px!important}
  .fridge>span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
  main h1,main h2,.card h3,section.group h2{overflow:visible!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow-wrap:anywhere}
 }
+
+/* filters-dec25 (dd): phone filter rows were single-line horizontal
+   scrollers with hidden scrollbars, so chips looked clipped with no
+   scroll hint; the cz edge-fade mask on the whole .toolbar also faded
+   the helper line (.filter-scope) at both edges. Wrap filter chips
+   into an equal 3-column grid inside the frame (RTL/LTR, light/dark),
+   drop the toolbar mask, and let descriptive lines wrap fully.
+   Display CSS only; contrast/title (dc) rules above are untouched. */
+@media(max-width:760px){
+ .toolbar,.filter-row,.chips{-webkit-mask-image:none!important;mask-image:none!important;scrollbar-width:auto}
+ .filter-group .filters,#recipes .filters,.search-chips,#recipes .search-chips,#recipes .fridge-chips{
+   display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+   flex-wrap:wrap!important;overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;
+   gap:.45rem!important;max-width:100%!important;box-sizing:border-box!important}
+ .filter-group .filters>button,#recipes .filters>*,.search-chips>*,#recipes .search-chips>*,#recipes .fridge-chips>*{
+   flex:none!important;width:100%!important;max-width:100%!important;min-width:0!important;
+   height:auto!important;min-height:44px!important;max-height:none!important;
+   white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;
+   text-align:center!important;box-sizing:border-box!important}
+ .filter-scope,.filter-note,.fridge>span,.card p,.card-body p,.group-card p,section.group p{
+   white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+   -webkit-line-clamp:unset!important;line-clamp:unset!important;
+   max-width:100%!important;overflow-wrap:anywhere!important;box-sizing:border-box!important}
+}
