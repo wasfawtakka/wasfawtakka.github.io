@@ -1494,7 +1494,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225dg"):"assets/takka-dict.js?v=20261225dg";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225dh"):"assets/takka-dict.js?v=20261225dh";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -2146,7 +2146,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   }
  }
  if(window.WT_TRANSLATIONS)migrate();
- else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225dg";s.onload=migrate;document.head.appendChild(s);}
+ else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225dh";s.onload=migrate;document.head.appendChild(s);}
 })();
 
 /* Device-final: dedupe/sync shopping stores, count badge, English leftovers */
@@ -3406,7 +3406,7 @@ function load(){
   if(data){apply();return;}
   if(loading)return;loading=true;
   var s=document.createElement("script");
-  s.src="../assets/en/"+slug+".js?v=20261225dg";
+  s.src="../assets/en/"+slug+".js?v=20261225dh";
   s.onload=function(){loading=false;data=window.__wtEnBody&&window.__wtEnBody[slug];if(isEn())apply();};
   s.onerror=function(){loading=false;};
   document.head.appendChild(s);
@@ -3541,7 +3541,7 @@ var titleCache={};
 function recipeTitle(slug,cb){
  if(titleCache[slug]){cb(titleCache[slug]);return;}
  var base=/\/recipes\//.test(location.pathname)?"../assets/en/":"assets/en/";
- fetch(base+slug+".js?v=20261225dg").then(function(r){return r.text();}).then(function(s){
+ fetch(base+slug+".js?v=20261225dh").then(function(r){return r.text();}).then(function(s){
   var i=s.indexOf("={");if(i<0)return;
   var data=JSON.parse(s.slice(i+1).replace(/;\s*$/,""));
   var t=(data.nodes&&data.nodes[0])||(data.title||"").replace(/\s*\|\s*Wasfa w Takka\s*$/,"");
