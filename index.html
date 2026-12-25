@@ -521,6 +521,7 @@ footer .handles{margin-top:1.1rem;font-size:.92rem;color:#b89368;direction:ltr;u
 .groups-sec{padding-top:2.6rem;padding-bottom:1.4rem}
 .groups-title{font-size:clamp(1.9rem,5.6vw,2.6rem);font-weight:900;line-height:1.35;margin:0 0 1.4rem;text-align:center;color:var(--ink)}
 .groups-title .dot{color:var(--tomato)}
+.groups-note{color:var(--muted);margin:.35rem 0 1rem;line-height:1.7}
 .groups-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:1rem}
 .group-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.3rem;color:var(--ink);line-height:1.7;box-shadow:var(--shadow-sm);transition:transform .2s,border-color .2s}
 .group-card:hover{transform:translateY(-4px);border-color:var(--gold)}
@@ -626,9 +627,9 @@ section:has(> #fridge-request),.wt-notify{max-width:1100px!important;margin:1.6r
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
-<link rel="stylesheet" href="assets/takka-plus.css?v=20261225dk">
-  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261225dk">
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en";if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{visibility:hidden}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261225dk";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261225dk";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script><link rel="preload" as="image" type="image/webp" href="recipes/images/talbina-640.webp" imagesrcset="recipes/images/talbina-320.webp 320w, recipes/images/talbina-400.webp 400w, recipes/images/talbina-640.webp 640w" imagesizes="(max-width:719px) calc(100vw - 26px), 720px" fetchpriority="high"></head>
+<link rel="stylesheet" href="assets/takka-plus.css?v=20261225dl">
+  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261225dl">
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en";if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{visibility:hidden}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261225dl";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261225dl";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script><link rel="preload" as="image" type="image/webp" href="recipes/images/talbina-640.webp" imagesrcset="recipes/images/talbina-320.webp 320w, recipes/images/talbina-400.webp 400w, recipes/images/talbina-640.webp 640w" imagesizes="(max-width:719px) calc(100vw - 26px), 720px" fetchpriority="high"></head>
 <body>
 <a class="skip" href="#home-search">تخطَّ إلى الوصفات</a>
 
@@ -746,6 +747,7 @@ section:has(> #fridge-request),.wt-notify{max-width:1100px!important;margin:1.6r
 
 <section class="wrap groups-sec" id="groups" aria-label="مجموعات الوصفات">
   <h2 class="groups-title">تصفّح المطابخ والأقسام<span class="dot">.</span></h2>
+  <p class="groups-note">بطاقة المطبخ تعرض أطباقه الرئيسية، وفلتر المطبخ فوق يبحث في كل الأقسام؛ عشان كده عدد الفلتر ممكن يكون أكبر.</p>
   <div class="groups-grid">
     <a class="group-card" href="recipes/section.html?cat=saudi"><strong>أكلات سعودية</strong><br>33 وصفة · سليق وجريش وتلبينة</a>
     <a class="group-card" href="recipes/section.html?cat=egyptian"><strong>أكلات مصرية</strong><br>27 وصفة · شوربة عدس وطاجن لحمة بالبصل</a>
@@ -2350,8 +2352,8 @@ document.addEventListener("click",function(e){
 });
 })();
 </script>
-<script src="assets/takka-mobile-nav.js?v=20261225dk" defer></script>
-<script src="assets/takka-plus.js?v=20261225dk" defer></script>
+<script src="assets/takka-mobile-nav.js?v=20261225dl" defer></script>
+<script src="assets/takka-plus.js?v=20261225dl" defer></script>
 <script id="wt-hide-written-subscribe">document.querySelectorAll("article.card").forEach(function(c){var hasVideo=c.querySelector('a[href*="youtube.com/watch"],a[href*="youtube.com/shorts"],a[href*="instagram.com/reel"]');var written=/وصفة مكتوبة الآن|Written recipe now/.test(c.textContent);if(written&&!hasVideo){var s=c.querySelector(".subscribe-link");if(s)s.remove();}});</script><script id="wt-ingredient-index">
 /* وصفة وتكة — فهرس مكونات بحث التلاجة (معاينة، مولّد آلياً — لا يُحرَّر يدوياً)
    المصدر: recipeIngredient من Recipe Schema في صفحات الوصفات الـ552 المحلية

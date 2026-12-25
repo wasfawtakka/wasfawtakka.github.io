@@ -1494,7 +1494,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225dk"):"assets/takka-dict.js?v=20261225dk";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225dl"):"assets/takka-dict.js?v=20261225dl";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -2146,7 +2146,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   }
  }
  if(window.WT_TRANSLATIONS)migrate();
- else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225dk";s.onload=migrate;document.head.appendChild(s);}
+ else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225dl";s.onload=migrate;document.head.appendChild(s);}
 })();
 
 /* Device-final: dedupe/sync shopping stores, count badge, English leftovers */
@@ -2871,7 +2871,7 @@ var PHRASES=[
 ["تابعنا على فيسبوك","Follow us on Facebook"],["تابعنا على Threads","Follow us on Threads"],
 ["انضم للقناة","Join the channel"],["تابعنا على X","Follow us on X"],["تابعنا على Pinterest","Follow us on Pinterest"],
 ["شاهد على إنستجرام","Watch on Instagram"],["نتائج إضافية من كل الوصفات (552)","More results from all recipes (552)"],
-["وصفة واحدة","1 recipe"],["إسباني","Spanish"],["مكسيكي","Mexican"],["المطبخ الإسباني","Spanish kitchen"],["المطبخ المكسيكي","Mexican kitchen"],["وصفة واحدة · باييا بحريات بالزعفران","1 recipe · Seafood paella with saffron"],["وصفة واحدة · تاكو سمك باجا المقرمش","1 recipe · Crispy Baja fish tacos"],["المعلومات الغذائية التقديرية","Estimated nutrition"],["للحصة الواحدة تقريباً:","Per serving, approximately:"],["بروتين تقديري لكل حصة: نحو","Estimated protein per serving: about"],["سعرات تقديرية لكل حصة: نحو","Estimated calories per serving: about"],["قيم تقديرية للاسترشاد، وتختلف حسب المكونات وحجم الحصة.","Estimated values for guidance; they vary by ingredients and serving size."],["كربوهيدرات","carbs"],["بروتين","protein"],["دهون","fat"],["سعرة","calories"],["جراماً","g"],["جرامات","g"],["جم","g"]
+["وصفة واحدة","1 recipe"],["إسباني","Spanish"],["مكسيكي","Mexican"],["المطبخ الإسباني","Spanish kitchen"],["المطبخ المكسيكي","Mexican kitchen"],["وصفة واحدة · باييا بحريات بالزعفران","1 recipe · Seafood paella with saffron"],["وصفة واحدة · تاكو سمك باجا المقرمش","1 recipe · Crispy Baja fish tacos"],["13 وصفة · تمر هندي وكركديه وليمون بالنعناع","13 recipes · Tamarind, hibiscus and lemon with mint"],["8 وصفات · قهوة عربية وشاي وسحلب","8 recipes · Arabic coffee, tea and sahlab"],["بطاقة المطبخ تعرض أطباقه الرئيسية، وفلتر المطبخ فوق يبحث في كل الأقسام؛ عشان كده عدد الفلتر ممكن يكون أكبر.","A kitchen card shows its main dishes, while the kitchen filter above searches every section, so the filter count can be higher."],["المعلومات الغذائية التقديرية","Estimated nutrition"],["للحصة الواحدة تقريباً:","Per serving, approximately:"],["بروتين تقديري لكل حصة: نحو","Estimated protein per serving: about"],["سعرات تقديرية لكل حصة: نحو","Estimated calories per serving: about"],["قيم تقديرية للاسترشاد، وتختلف حسب المكونات وحجم الحصة.","Estimated values for guidance; they vary by ingredients and serving size."],["كربوهيدرات","carbs"],["بروتين","protein"],["دهون","fat"],["سعرة","calories"],["جراماً","g"],["جرامات","g"],["جم","g"]
 ];
 function paintEnglishUI(){
  if(!en())return;
@@ -3305,8 +3305,8 @@ function searchFix(){
 }
 function filterFix(){
  if(window.innerWidth>760)return;
- document.querySelectorAll(".filters,.filter-group,.toolbar .filter,.chips").forEach(function(g){
-  if(g.dataset.cz||g.scrollHeight<180)return;g.dataset.cz="1";g.classList.add("cz-collapsed");
+ document.querySelectorAll(".filters,.toolbar .filter,.chips").forEach(function(g){
+  if(g.closest("details,.filter-group")||g.dataset.cz||g.scrollHeight<180)return;g.dataset.cz="1";g.classList.add("cz-collapsed");
   var b=document.createElement("button");b.type="button";b.className="cz-filter-toggle";
   b.textContent=isEn()?"Show filters":"إظهار الفلاتر";
   b.onclick=function(){var c=g.classList.toggle("cz-collapsed");b.textContent=c?(isEn()?"Show filters":"إظهار الفلاتر"):(isEn()?"Hide filters":"إخفاء الفلاتر");};
@@ -3406,7 +3406,7 @@ function load(){
   if(data){apply();return;}
   if(loading)return;loading=true;
   var s=document.createElement("script");
-  s.src="../assets/en/"+slug+".js?v=20261225dk";
+  s.src="../assets/en/"+slug+".js?v=20261225dl";
   s.onload=function(){loading=false;data=window.__wtEnBody&&window.__wtEnBody[slug];if(isEn())apply();};
   s.onerror=function(){loading=false;};
   document.head.appendChild(s);
@@ -3541,7 +3541,7 @@ var titleCache={};
 function recipeTitle(slug,cb){
  if(titleCache[slug]){cb(titleCache[slug]);return;}
  var base=/\/recipes\//.test(location.pathname)?"../assets/en/":"assets/en/";
- fetch(base+slug+".js?v=20261225dk").then(function(r){return r.text();}).then(function(s){
+ fetch(base+slug+".js?v=20261225dl").then(function(r){return r.text();}).then(function(s){
   var i=s.indexOf("={");if(i<0)return;
   var data=JSON.parse(s.slice(i+1).replace(/;\s*$/,""));
   var t=(data.nodes&&data.nodes[0])||(data.title||"").replace(/\s*\|\s*Wasfa w Takka\s*$/,"");

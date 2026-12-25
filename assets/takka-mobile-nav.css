@@ -1561,3 +1561,14 @@ html[data-theme="dark"] body:not(.wt-has-navbar)::before{background:#180c04}
 
 /* phone-notes-dec25: time filter readable 2x2, equal buttons */
 @media(max-width:760px){.filter-group:last-child .filters{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important}.filter-group:last-child .filters>button{width:100%!important;white-space:normal!important;min-height:48px!important;height:auto!important;padding:.45rem .5rem!important;line-height:1.35!important}}
+
+
+/* homepage-fixes-dec25: kitchen filter labels stay on one line in the
+   equal 3-column phone grid (no broken words, no page overflow). */
+@media(max-width:760px){
+ .filter-group .filters>button{
+  white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;
+  font-size:.84rem!important;padding-inline:.25rem!important;letter-spacing:0!important}
+ .filter-group:last-child .filters>button{white-space:normal!important;overflow-wrap:anywhere!important}
+}
