@@ -1494,7 +1494,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225dj"):"assets/takka-dict.js?v=20261225dj";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225dk"):"assets/takka-dict.js?v=20261225dk";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -2146,7 +2146,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   }
  }
  if(window.WT_TRANSLATIONS)migrate();
- else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225dj";s.onload=migrate;document.head.appendChild(s);}
+ else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225dk";s.onload=migrate;document.head.appendChild(s);}
 })();
 
 /* Device-final: dedupe/sync shopping stores, count badge, English leftovers */
@@ -2468,7 +2468,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
 
 /* Home order: search first, recipe-of-day after it */
 (function(){try{var hs=document.getElementById('home-search'),rod=document.querySelector('.wt-recipe-of-day');
- if(hs&&rod&&rod.parentNode===hs.parentNode)hs.parentNode.insertBefore(rod,hs.nextSibling);}catch(e){}})();
+ if(hs&&rod&&!rod.classList.contains('wt-editorial-pick')&&rod.parentNode===hs.parentNode)hs.parentNode.insertBefore(rod,hs.nextSibling);}catch(e){}})();
 
 /* ===== groups-dec24: search-first, shopping unify, recipe top, home shorten,
    index images+pagination, deeper remix ===== */
@@ -3406,7 +3406,7 @@ function load(){
   if(data){apply();return;}
   if(loading)return;loading=true;
   var s=document.createElement("script");
-  s.src="../assets/en/"+slug+".js?v=20261225dj";
+  s.src="../assets/en/"+slug+".js?v=20261225dk";
   s.onload=function(){loading=false;data=window.__wtEnBody&&window.__wtEnBody[slug];if(isEn())apply();};
   s.onerror=function(){loading=false;};
   document.head.appendChild(s);
@@ -3541,7 +3541,7 @@ var titleCache={};
 function recipeTitle(slug,cb){
  if(titleCache[slug]){cb(titleCache[slug]);return;}
  var base=/\/recipes\//.test(location.pathname)?"../assets/en/":"assets/en/";
- fetch(base+slug+".js?v=20261225dj").then(function(r){return r.text();}).then(function(s){
+ fetch(base+slug+".js?v=20261225dk").then(function(r){return r.text();}).then(function(s){
   var i=s.indexOf("={");if(i<0)return;
   var data=JSON.parse(s.slice(i+1).replace(/;\s*$/,""));
   var t=(data.nodes&&data.nodes[0])||(data.title||"").replace(/\s*\|\s*Wasfa w Takka\s*$/,"");

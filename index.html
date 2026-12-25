@@ -601,12 +601,34 @@ html:not([data-theme="dark"]) .hero{--hero-bg:radial-gradient(1100px 520px at 85
 html:not([data-theme="dark"]) .hero .hook{color:#5a3410}html:not([data-theme="dark"]) .hero p.lead{color:#6b4a2a}
 html:not([data-theme="dark"]) .hero-note{color:#7c5c40}html:not([data-theme="dark"]) .btn-ghost{border-color:#b98a4a;color:#5a3410;background:rgba(255,255,255,.55)}
 html:not([data-theme="dark"]) .hero h1{text-shadow:none}
+
+/* Editorial Polish (Option B: Magazine Style) */
+.wt-editorial-pick{margin:1.6rem auto .4rem}
+.wt-pick-card{display:grid;gap:1rem;align-items:center;padding:1.35rem 1.5rem;border-radius:1.4rem;background:linear-gradient(135deg,var(--surface),rgba(240,165,0,.09));border:1.5px solid rgba(240,165,0,.55);box-shadow:var(--shadow-sm)}
+@media(min-width:760px){.wt-pick-card{grid-template-columns:1fr auto;gap:1.5rem;padding:1.6rem 2rem}}
+.wt-pick-kicker{display:inline-flex;align-items:center;gap:.45rem;width:fit-content;padding:.22rem .85rem;border-radius:999px;background:rgba(240,165,0,.18);color:var(--saffron);font-family:"Cairo",sans-serif;font-size:.84rem;font-weight:800;margin-bottom:.45rem}
+.wt-pick-card h2{font-size:clamp(1.35rem,3.6vw,1.85rem);font-weight:900;margin:0}
+.wt-pick-card p{margin:.35rem 0 0;color:var(--muted);font-size:.98rem;line-height:1.65}
+.wt-pick-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:48px;padding:.65rem 1.5rem;border-radius:999px;background:var(--gold-grad);color:#2a1500!important;font-family:"Cairo",sans-serif;font-weight:800;white-space:nowrap;box-shadow:0 8px 20px rgba(240,165,0,.28)}
+.wt-pick-btn:hover{transform:translateY(-2px)}
+.wt-search-hub{background:var(--surface);border:1px solid var(--line);border-radius:1.5rem;padding:1.25rem;box-shadow:var(--shadow-sm)}
+@media(min-width:760px){.wt-search-hub{padding:1.6rem 1.75rem}}
+.wt-search-hub .toolbar{margin-bottom:0}
+.wt-search-hub .filter-group{background:var(--bg);border-color:var(--line)}
+.wt-search-hub .fridge{margin-top:.8rem;background:var(--bg);border:1px solid var(--line)}
+html[data-theme="dark"] .wt-search-hub .fridge{background:rgba(255,243,223,.04)}
+.hero-badge{transition:transform .2s,border-color .2s}
+.hero-badge:hover{transform:translateY(-2px);border-color:var(--gold)}
+.hero-badge small{display:inline-block;font-family:"Cairo",sans-serif;font-size:.76rem;font-weight:800;color:var(--gold-2);letter-spacing:.02em;margin-bottom:.15rem}
+section:has(> #fridge-request),.wt-notify{max-width:1100px!important;margin:1.6rem auto!important;padding:1.35rem 1.4rem!important;border-radius:1.4rem;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);box-sizing:border-box}
+@media(max-width:760px){section:has(> #fridge-request),.wt-notify{width:calc(100% - 2rem)!important;margin:1.2rem auto!important}}
+#fridge-request{margin-top:.6rem;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font:inherit;box-sizing:border-box}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="وصفة وتكة" href="https://wasfawtakka.github.io/rss.xml">
-<link rel="stylesheet" href="assets/takka-plus.css?v=20261225dj">
-  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261225dj">
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en";if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{visibility:hidden}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261225dj";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261225dj";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script><link rel="preload" as="image" type="image/webp" href="recipes/images/talbina-640.webp" imagesrcset="recipes/images/talbina-320.webp 320w, recipes/images/talbina-400.webp 400w, recipes/images/talbina-640.webp 640w" imagesizes="(max-width:719px) calc(100vw - 26px), 720px" fetchpriority="high"></head>
+<link rel="stylesheet" href="assets/takka-plus.css?v=20261225dk">
+  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261225dk">
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en";if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{visibility:hidden}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261225dk";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261225dk";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script><link rel="preload" as="image" type="image/webp" href="recipes/images/talbina-640.webp" imagesrcset="recipes/images/talbina-320.webp 320w, recipes/images/talbina-400.webp 400w, recipes/images/talbina-640.webp 640w" imagesizes="(max-width:719px) calc(100vw - 26px), 720px" fetchpriority="high"></head>
 <body>
 <a class="skip" href="#home-search">تخطَّ إلى الوصفات</a>
 
@@ -634,6 +656,11 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
       <div class="hero-visual">
         <div class="hero-arch">
           <img src="recipes/images/talbina.jpg" alt="التلبينة النبوية بالحليب والعسل من وصفات وصفة وتكة السعودية" width="720" height="540" fetchpriority="high" decoding="async" />
+          <a class="hero-badge" id="heroLatestBadge" href="recipes/talbina.html">
+            <small id="heroBadgeKicker">أحدث وصفة في المطبخ</small>
+            <strong id="heroBadgeTitle">التلبينة النبوية</strong>
+            <span id="heroBadgeSub">افتح الوصفة بالمقادير ←</span>
+          </a>
         </div>
       </div>
     </div>
@@ -660,8 +687,19 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
 </div>
 
 <main>
+<section class="wrap wt-recipe-of-day wt-editorial-pick" aria-labelledby="wtPickHeading">
+  <div class="wt-pick-card">
+    <div>
+      <span class="wt-pick-kicker" id="wtPickKicker">★ اختيار الشيف اليوم</span>
+      <h2 id="wtPickHeading"><a id="wtPickLink" href="recipes/lentil-soup.html">شوربة العدس الأصفر</a></h2>
+      <p id="wtPickDesc">وصفة مختارة من مكتبة وصفة وتكة بمقادير دقيقة بالجرام وتكة الشيف.</p>
+    </div>
+    <a class="wt-pick-btn" id="wtPickBtn" href="recipes/lentil-soup.html">اقرأ الوصفة ←</a>
+  </div>
+</section>
 <section class="wrap wt-home-search" id="home-search" aria-labelledby="home-search-title">
 <div class="sec-head"><div class="orn">ابحث واطبخ</div><h2 id="home-search-title">ابحث عن أكلة أو مكوّن<span class="dot">.</span></h2><p>اكتب اسم الأكلة أو مكوّن عندك، أو اختار مطبخاً أو حلويات أو دوّر بالتلاجة.</p></div>
+<div class="wt-search-hub">
 <div class="toolbar">
       <div class="search" id="searchBox">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -684,7 +722,7 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
         <button type="button" data-q="صوص">صوص</button>
         <button type="button" data-q="حلويات">حلويات</button>
       </div>
-      <div class="filter-groups"><details class="filter-group" open><summary>المطبخ</summary><div class="filters" role="group" aria-label="تصفية حسب المطبخ"><button type="button" data-dim="kitchen" data-filter="all" aria-pressed="true">كل المطابخ</button><button type="button" data-dim="kitchen" data-filter="saudi" aria-pressed="false">سعودي</button><button type="button" data-dim="kitchen" data-filter="moroccan" aria-pressed="false">مغربي</button><button type="button" data-dim="kitchen" data-filter="levantine" aria-pressed="false">شامي</button><button type="button" data-dim="kitchen" data-filter="egyptian" aria-pressed="false">مصري</button><button type="button" data-dim="kitchen" data-filter="turkish" aria-pressed="false">تركي</button><button type="button" data-dim="kitchen" data-filter="iraqi" aria-pressed="false">عراقي</button><button type="button" data-dim="kitchen" data-filter="yemeni" aria-pressed="false">يمني</button><button type="button" data-dim="kitchen" data-filter="sudanese" aria-pressed="false">سوداني</button><button type="button" data-dim="kitchen" data-filter="indian" aria-pressed="false">هندي</button><button type="button" data-dim="kitchen" data-filter="pakistani" aria-pressed="false">باكستاني</button><button type="button" data-dim="kitchen" data-filter="afghan" aria-pressed="false">أفغاني</button><button type="button" data-dim="kitchen" data-filter="iranian" aria-pressed="false">إيراني</button><button type="button" data-dim="kitchen" data-filter="algerian" aria-pressed="false">جزائري</button><button type="button" data-dim="kitchen" data-filter="tunisian" aria-pressed="false">تونسي</button><button type="button" data-dim="kitchen" data-filter="libyan" aria-pressed="false">ليبي</button><button type="button" data-dim="kitchen" data-filter="jordanian" aria-pressed="false">أردني</button><button type="button" data-dim="kitchen" data-filter="spanish" aria-pressed="false">إسباني</button><button type="button" data-dim="kitchen" data-filter="mexican" aria-pressed="false">مكسيكي</button></div></details><details class="filter-group" open><summary>النوع</summary><div class="filters" role="group" aria-label="تصفية حسب النوع"><button type="button" data-dim="type" data-filter="all" aria-pressed="true">كل الأنواع</button><button type="button" data-dim="type" data-filter="main" aria-pressed="false">أطباق رئيسية</button><button type="button" data-dim="type" data-filter="desserts" aria-pressed="false">حلويات</button><button type="button" data-dim="type" data-filter="pastries" aria-pressed="false">معجنات رئيسية</button><button type="button" data-dim="type" data-filter="chicken" aria-pressed="false">دجاج</button></div></details><details class="filter-group" open><summary>الوقت</summary><div class="filters" role="group" aria-label="تصفية حسب الوقت"><button type="button" data-dim="time" data-filter="all" aria-pressed="true">كل الأوقات</button><button type="button" data-dim="time" data-filter="t30" aria-pressed="false">حتى 30 دقيقة</button><button type="button" data-dim="time" data-filter="t60" aria-pressed="false">31–60 دقيقة</button><button type="button" data-dim="time" data-filter="t90" aria-pressed="false">أكثر من ساعة</button></div><p class="filter-note">حسب الوقت المسجل في بيانات الوصفة.</p></details></div>
+      <div class="filter-groups"><details class="filter-group" open><summary>المطبخ</summary><div class="filters" role="group" aria-label="تصفية حسب المطبخ"><button type="button" data-dim="kitchen" data-filter="all" aria-pressed="true">كل المطابخ</button><button type="button" data-dim="kitchen" data-filter="saudi" aria-pressed="false">سعودي</button><button type="button" data-dim="kitchen" data-filter="moroccan" aria-pressed="false">مغربي</button><button type="button" data-dim="kitchen" data-filter="levantine" aria-pressed="false">شامي</button><button type="button" data-dim="kitchen" data-filter="egyptian" aria-pressed="false">مصري</button><button type="button" data-dim="kitchen" data-filter="turkish" aria-pressed="false">تركي</button><button type="button" data-dim="kitchen" data-filter="iraqi" aria-pressed="false">عراقي</button><button type="button" data-dim="kitchen" data-filter="yemeni" aria-pressed="false">يمني</button><button type="button" data-dim="kitchen" data-filter="sudanese" aria-pressed="false">سوداني</button><button type="button" data-dim="kitchen" data-filter="indian" aria-pressed="false">هندي</button><button type="button" data-dim="kitchen" data-filter="pakistani" aria-pressed="false">باكستاني</button><button type="button" data-dim="kitchen" data-filter="afghan" aria-pressed="false">أفغاني</button><button type="button" data-dim="kitchen" data-filter="iranian" aria-pressed="false">إيراني</button><button type="button" data-dim="kitchen" data-filter="algerian" aria-pressed="false">جزائري</button><button type="button" data-dim="kitchen" data-filter="tunisian" aria-pressed="false">تونسي</button><button type="button" data-dim="kitchen" data-filter="libyan" aria-pressed="false">ليبي</button><button type="button" data-dim="kitchen" data-filter="jordanian" aria-pressed="false">أردني</button><button type="button" data-dim="kitchen" data-filter="spanish" aria-pressed="false">إسباني</button><button type="button" data-dim="kitchen" data-filter="mexican" aria-pressed="false">مكسيكي</button></div></details><details class="filter-group"><summary>النوع</summary><div class="filters" role="group" aria-label="تصفية حسب النوع"><button type="button" data-dim="type" data-filter="all" aria-pressed="true">كل الأنواع</button><button type="button" data-dim="type" data-filter="main" aria-pressed="false">أطباق رئيسية</button><button type="button" data-dim="type" data-filter="desserts" aria-pressed="false">حلويات</button><button type="button" data-dim="type" data-filter="pastries" aria-pressed="false">معجنات رئيسية</button><button type="button" data-dim="type" data-filter="chicken" aria-pressed="false">دجاج</button></div></details><details class="filter-group"><summary>الوقت</summary><div class="filters" role="group" aria-label="تصفية حسب الوقت"><button type="button" data-dim="time" data-filter="all" aria-pressed="true">كل الأوقات</button><button type="button" data-dim="time" data-filter="t30" aria-pressed="false">حتى 30 دقيقة</button><button type="button" data-dim="time" data-filter="t60" aria-pressed="false">31–60 دقيقة</button><button type="button" data-dim="time" data-filter="t90" aria-pressed="false">أكثر من ساعة</button></div><p class="filter-note">حسب الوقت المسجل في بيانات الوصفة.</p></details></div>
       <p class="filter-scope">البحث بيدوّر في كل الـ552 وصفة، والوصفات اللي مش معروضة كبطاقات هنا بتظهر في «نتائج إضافية» بروابطها.</p>
       <div class="fridge" id="fridgeSearch">
         <strong>بحث التلاجة</strong>
@@ -697,6 +735,7 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
         <div id="fridgeResults" hidden aria-live="polite"></div>
       </div>
     </div>
+</div>
 </section>
 
   <section id="recent-recipes" hidden style="max-width:1100px;margin:2rem auto;padding:0 1rem">
@@ -1060,7 +1099,7 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
         </div>
       </article>
 
-      <article class="card reveal d1" data-tags="chicken" data-publish="2026-12-24T12:00:00+03:00" data-kitchen="world" data-search="كاساديا الدجاج المكسيكية كاساديا دجاج جبنة فلفل مكسيكي تورتيلا">
+      <article class="card reveal d1" data-tags="chicken" data-publish="2026-12-24T12:00:00+03:00" data-kitchen="mexican" data-search="كاساديا الدجاج المكسيكية كاساديا دجاج جبنة فلفل مكسيكي تورتيلا">
         <a class="thumb" href="https://www.youtube.com/watch?v=G0J1oYUJHsw" target="_top" rel="noopener" aria-label="شاهد فيديو كاساديا الدجاج المكسيكية">
           <picture><source type="image/webp" srcset="recipes/images/chicken-quesadilla-320.webp 320w, recipes/images/chicken-quesadilla-400.webp 400w, recipes/images/chicken-quesadilla-640.webp 640w, recipes/images/chicken-quesadilla.webp 720w" sizes="(max-width:719px) calc(100vw - 26px), (max-width:1079px) calc(50vw - 26px), (max-width:1200px) calc((100vw - 94px) / 3), 362px"><img src="recipes/images/chicken-quesadilla.jpg" alt="كاساديا دجاج مكسيكية بجبنة سايحة وحشوة متبلة" width="720" height="540" loading="lazy" decoding="async" /></picture>
           <span class="kitchen">مطبخ مكسيكي</span>
@@ -1838,15 +1877,6 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
     <a href="quick-dinner.html">عشاء سريع</a>
     <a href="budget-recipes.html">وصفات اقتصادية</a>
     <a href="#follow">تابعنا</a>
-    <a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a>
-    <a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a>
-    <a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a>
-    <a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a>
-    <a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a>
-    <a href="https://t.me/wasfawtakka" target="_top" rel="noopener">قناة تيليجرام</a>
-    <a href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24" rel="noopener">قناة واتساب</a>
-    <a href="https://x.com/wasfawtakka" target="_top" rel="noopener"><bdi>X</bdi></a>
-    <a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener"><bdi>Pinterest</bdi></a>
   </nav>
   <p class="blessing">صلوا على النبي ﷺ</p>
   <p>واشتركوا وفعّلوا الإشعارات عشان يوصلكم كل جديد من وصفة وتكة</p>
@@ -1899,7 +1929,13 @@ html:not([data-theme="dark"]) .hero h1{text-shadow:none}
   Object.keys(SYN).forEach(function(k){var nk=normalize(k);if(nk!==k&&!SYN[nk])SYN[nk]=SYN[k];SYN[k]=normalize(SYN[k]);if(SYN[nk])SYN[nk]=normalize(SYN[nk]);});
 
   function tagsOf(el){return ((el.getAttribute("data-kitchen")||"")+" "+(el.getAttribute("data-tags")||"")).split(" ").filter(Boolean);}
-  function matchDim(tags,dim,val){if(val==="all")return true;if(dim==="type"&&val==="main")return tags.indexOf("desserts")===-1;return tags.indexOf(val)>-1;}
+  function matchDim(tags,dim,val){
+    if(val==="all")return true;
+    if(dim==="type"&&val==="main")return tags.indexOf("desserts")===-1;
+    if(dim==="kitchen"&&val==="moroccan")return tags.indexOf("moroccan")>-1||tags.indexOf("maghrebi")>-1;
+    if(dim==="kitchen"&&val==="levantine")return tags.indexOf("levantine")>-1||tags.indexOf("shami")>-1;
+    return tags.indexOf(val)>-1;
+  }
   function matchTime(slug){var v=activeDims.time;if(v==="all")return true;var t=WT_TIMES[slug];if(t==null)return false;return v==="t30"?t<=30:(v==="t60"?(t>30&&t<=60):t>60);}
   function matches(el){var tags=tagsOf(el);return matchDim(tags,"kitchen",activeDims.kitchen)&&matchDim(tags,"type",activeDims.type)&&matchTime(slugOf(el));}
   function recipeWord(n){
@@ -2241,6 +2277,17 @@ function applySchedule(){
   if(latest){
     var heroImage=document.querySelector(".hero-arch img");
     if(heroImage&&latest.img){heroImage.src=latest.img;heroImage.alt=latest.name+" — أحدث وصفة من وصفة وتكة";}
+    var hb=document.getElementById("heroLatestBadge"),ht=document.getElementById("heroBadgeTitle"),hk=document.getElementById("heroBadgeKicker"),hs=document.getElementById("heroBadgeSub");
+    var writtenLink=latest.card?latest.card.querySelector("a.written-watch"):null;
+    if(hb&&ht){
+      var isEnNow=(document.documentElement.lang||"").indexOf("en")===0;
+      var trLatest=(isEnNow&&window.WT_TRANSLATIONS&&window.WT_TRANSLATIONS[latest.name])||latest.name;
+      ht.textContent=trLatest;
+      if(hk)hk.textContent=isEnNow?"Latest in the kitchen":"أحدث وصفة في المطبخ";
+      if(hs)hs.textContent=isEnNow?(writtenLink?"Open written recipe →":"Watch video →"):(writtenLink?"افتح الوصفة بالمقادير ←":"شاهد الفيديو ←");
+      if(writtenLink){var wh=writtenLink.getAttribute("href");hb.href=wh+(isEnNow?(wh.indexOf("?")>-1?"&":"?")+"lang=en":"");hb.removeAttribute("target");}
+      else{hb.href="https://www.youtube.com/watch?v="+latest.video;hb.target="_top";hb.rel="noopener";}
+    }
     document.querySelectorAll(".mb-watch").forEach(function(a){
       a.href="https://www.youtube.com/watch?v="+latest.video;
       a.setAttribute("aria-label","شاهد أحدث وصفة: "+latest.name);
@@ -2260,6 +2307,31 @@ document.querySelectorAll(".year-now").forEach(function(el){
   try{el.textContent=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Riyadh",year:"numeric"}).format(new Date());}
   catch(_){el.textContent=String(new Date().getFullYear());}
 });
+(function(){
+  var PICKS=[
+    ['lentil-soup','شوربة العدس الأصفر','Yellow Lentil Soup'],
+    ['beef-onion-tagine','طاجن لحمة بالبصل','Beef and Onion Tagine'],
+    ['chicken-biryani','برياني الدجاج','Chicken Biryani'],
+    ['saleeg-taifi','السليق الطائفي','Taif Saleeg'],
+    ['jareesh-najdi','الجريش النجدي بالدجاج والمسمنة','Najdi Jareesh'],
+    ['kibbeh-bil-laban','الكبة باللبن','Kibbeh bil Laban'],
+    ['buffalo-wings','أجنحة البافلو','Buffalo Wings'],
+    ['chicken-maqluba','المقلوبة الملكية','Royal Chicken Maqluba'],
+    ['salted-caramel-cheesecake','تشيز كيك الكراميل المملح','Salted Caramel Cheesecake']
+  ];
+  var p=PICKS[Math.floor(Date.now()/86400000)%PICKS.length];
+  function paintPick(){
+    var isEn=(document.documentElement.lang||"").indexOf("en")===0;
+    var lk=document.getElementById("wtPickLink"),btn=document.getElementById("wtPickBtn"),kk=document.getElementById("wtPickKicker"),ds=document.getElementById("wtPickDesc");
+    var href="recipes/"+p[0]+".html"+(isEn?"?lang=en":"");
+    if(lk){lk.href=href;lk.textContent=isEn?p[2]:p[1];}
+    if(btn){btn.href=href;btn.textContent=isEn?"Read recipe →":"اقرأ الوصفة ←";}
+    if(kk)kk.textContent=isEn?"★ Chef's pick today":"★ اختيار الشيف اليوم";
+    if(ds)ds.textContent=isEn?"Handpicked from the Wasfa w Takka library with exact gram quantities and the chef's takka.":"وصفة مختارة من مكتبة وصفة وتكة بمقادير دقيقة بالجرام وتكة الشيف.";
+  }
+  paintPick();
+  window.addEventListener("wt:language-changed",function(){setTimeout(paintPick,0);setTimeout(paintPick,900);});
+})();
 applySchedule();
 /* Timers are throttled in hidden tabs; re-check when the page is visible again. */
 document.addEventListener("visibilitychange",function(){
@@ -2278,8 +2350,8 @@ document.addEventListener("click",function(e){
 });
 })();
 </script>
-<script src="assets/takka-mobile-nav.js?v=20261225dj" defer></script>
-<script src="assets/takka-plus.js?v=20261225dj" defer></script>
+<script src="assets/takka-mobile-nav.js?v=20261225dk" defer></script>
+<script src="assets/takka-plus.js?v=20261225dk" defer></script>
 <script id="wt-hide-written-subscribe">document.querySelectorAll("article.card").forEach(function(c){var hasVideo=c.querySelector('a[href*="youtube.com/watch"],a[href*="youtube.com/shorts"],a[href*="instagram.com/reel"]');var written=/وصفة مكتوبة الآن|Written recipe now/.test(c.textContent);if(written&&!hasVideo){var s=c.querySelector(".subscribe-link");if(s)s.remove();}});</script><script id="wt-ingredient-index">
 /* وصفة وتكة — فهرس مكونات بحث التلاجة (معاينة، مولّد آلياً — لا يُحرَّر يدوياً)
    المصدر: recipeIngredient من Recipe Schema في صفحات الوصفات الـ552 المحلية
