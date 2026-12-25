@@ -643,9 +643,14 @@ menuBtn.addEventListener('click',function(){
   function paintScaleNote(){
     if(factor===1){scaleNote.hidden=true;scaleNote.textContent="";return;}
     scaleNote.hidden=false;
-    scaleNote.textContent=factor>1
-      ?"المقادير والحصص اتضاعفت بس: أبعاد الصينية وسمك الطبقة ودرجة الحرارة ووقت التسوية ما بيتضاعفوش. استخدم صينية أكبر أو قسّم الخليط على صينيتين بنفس السمك، وراقب التسوية من نفس وقت الوصفة الأصلية."
-      :"المقادير والحصص بقت النصف بس: أبعاد الصينية وسمك الطبقة ودرجة الحرارة ما بتتغيرش. استخدم صينية أصغر عشان السمك يفضل زي الأصل، وراقب التسوية بدري شوية عن وقت الوصفة الأصلية.";
+    var enNote=document.documentElement.lang==="en";
+    scaleNote.textContent=enNote
+      ?(factor>1
+        ?"Only quantities and servings are scaled: pan size, layer thickness, temperature and cooking time do not multiply. Use a larger pan or split the mixture between two pans at the same thickness, and start checking doneness at the original recipe time."
+        :"Only quantities and servings are halved: pan size, layer thickness and temperature stay the same. Use a smaller pan so the thickness matches the original, and start checking doneness a little earlier.")
+      :(factor>1
+        ?"المقادير والحصص اتضاعفت بس: أبعاد الصينية وسمك الطبقة ودرجة الحرارة ووقت التسوية ما بيتضاعفوش. استخدم صينية أكبر أو قسّم الخليط على صينيتين بنفس السمك، وراقب التسوية من نفس وقت الوصفة الأصلية."
+        :"المقادير والحصص بقت النصف بس: أبعاد الصينية وسمك الطبقة ودرجة الحرارة ما بتتغيرش. استخدم صينية أصغر عشان السمك يفضل زي الأصل، وراقب التسوية بدري شوية عن وقت الوصفة الأصلية.");
   }
   function fmt(n){
     if(Math.abs(n-Math.round(n))<0.01)return String(Math.round(n));
@@ -707,6 +712,32 @@ menuBtn.addEventListener('click',function(){
     t=t.replace(re,function(all,num,u){
       var n=num==="نصف"?0.5:(num==="ربع"?0.25:(num==="ثلاثة أرباع"?0.75:parseFloat(num.replace(",","."))));
       return scaledWeight(n*f,u);
+    });
+    /* en-full-dec25: English quantities scale too; time/temperature/size never do. */
+    t=t.replace(/\d+(?:\.\d+)?\s*(?:–|-|to)\s*\d+(?:\.\d+)?\s*(?:minutes?|mins?|hours?|hrs?|seconds?|secs?|°C|cm|mm)\b/gi,function(x){return protect(x);});
+    t=t.replace(/\d+(?:\.\d+)?\s*(?:minutes?|mins?|hours?|hrs?|seconds?|secs?|°C|cm|mm)\b/gi,function(x){return protect(x);});
+    var enFmt=function(n){if(Math.abs(n-Math.round(n))<0.01)return String(Math.round(n));var fr=[[0.25,"¼"],[0.5,"½"],[0.75,"¾"]];for(var i=0;i<fr.length;i++)if(Math.abs(n-fr[i][0])<0.01)return fr[i][1];return String(Math.round(n*100)/100);};
+    var enWeight=function(n,u){
+      if(u==="g"&&Math.abs(n)>=1000)return enFmt(n/1000)+" kg";
+      if(u==="ml"&&Math.abs(n)>=1000)return enFmt(n/1000)+" L";
+      return enFmt(n)+" "+u;
+    };
+    var enUnits="(?:kg|g|ml|L|tablespoons?|teaspoons?|cups?|cloves?|slices?|pieces?|eggs?|cans?|bags?|bunches|sticks?|pinches|loaves|heads?|pods?|cubes?|packets?|handfuls?)";
+    t=t.replace(new RegExp("(\\d+(?:\\.\\d+)?)\\s*(?:–|-)\\s*(\\d+(?:\\.\\d+)?)\\s*("+enUnits+")\\b","gi"),function(_,a,b,u){
+      var va=parseFloat(a)*f,vb=parseFloat(b)*f;
+      if((u==="g"||u==="ml")&&va>=1000&&vb>=1000)return protect(enFmt(va/1000)+"–"+enFmt(vb/1000)+" "+(u==="g"?"kg":"L"));
+      return protect(enWeight(va,u)+"–"+enWeight(vb,u));
+    });
+    t=t.replace(new RegExp("(^|[\\s,:(])(\\d+)\\s*([½¼¾])\\s*("+enUnits+")\\b","gi"),function(_,p,whole,glyph,u){
+      var v=parseFloat(whole)+(glyph==="½"?0.5:(glyph==="¼"?0.25:0.75));
+      return protect(p+enWeight(v*f,u));
+    });
+    t=t.replace(new RegExp("(^|[\\s,:(])([½¼¾])\\s*("+enUnits+")\\b","gi"),function(_,p,glyph,u){
+      var v=glyph==="½"?0.5:(glyph==="¼"?0.25:0.75);
+      return protect(p+enWeight(v*f,u));
+    });
+    t=t.replace(new RegExp("(\\d+(?:\\.\\d+)?)\\s*("+enUnits+")\\b","gi"),function(_,num,u){
+      return protect(enWeight(parseFloat(num)*f,u));
     });
     return t.replace(/\u0001(\d+)\u0002/g,function(_,i){return ranges[parseInt(i,10)];});
   }
@@ -783,6 +814,8 @@ menuBtn.addEventListener('click',function(){
     t=t.replace(/(^|·\s*)كيلو(?=\s)/g,function(m,p){return p+fmt(factor)+" كيلو";});
     var fmtEn=function(n){if(Math.abs(n-Math.round(n))<0.01)return String(Math.round(n));var fr=[[0.25,"¼"],[0.5,"½"],[0.75,"¾"]];for(var i=0;i<fr.length;i++)if(Math.abs(n-fr[i][0])<0.01)return fr[i][1];return String(Math.round(n*100)/100);};
     t=t.replace(/(Serves\s+)(\d+(?:\.\d+)?)(\s*[–-]\s*)?(\d+(?:\.\d+)?)?/g,function(m,p,a,sep,b){var out=p+fmtEn(parseFloat(a)*factor);if(sep&&b)out+=sep+fmtEn(parseFloat(b)*factor);return out;});
+    t=t.replace(/((?:Yield|Servings|Makes|Quantity)\s*:\s*(?:about\s+)?)(\d+(?:\.\d+)?)(\s*[–-]\s*)?(\d+(?:\.\d+)?)?/g,function(m,p,a,sep,b){var out=p+fmtEn(parseFloat(a)*factor);if(sep&&b)out+=sep+fmtEn(parseFloat(b)*factor);return out;});
+    t=t.replace(/(\d+(?:\.\d+)?)(\s+(?:servings|people))\b/g,function(m,a,u){return fmtEn(parseFloat(a)*factor)+u;});
     t=t.replace(/(Makes(?:\s+about)?\s+)([\d,]+(?:\.\d+)?)(\s*(?:g|ml|kg|slices?))/g,function(m,p,a,u){return p+fmtEn(parseFloat(a.replace(/,/g,""))*factor)+u;});
     t=t.replace(/(\d+(?:\.\d+)?)(\s+kg)(?=\s|·|$)/g,function(m,a,u){return fmtEn(parseFloat(a)*factor)+u;});
     t=t.replace(/(^|·\s*)½(\s+kg)/g,function(m,p,u){return p+fmtEn(0.5*factor)+u;});
@@ -798,6 +831,7 @@ menuBtn.addEventListener('click',function(){
   }
   window.addEventListener("wt:language-changed",function(ev){if(ev&&ev.detail&&ev.detail.language==="en"&&factor===1)return;applyScale();});
   window.addEventListener("wt:recipe-content-updated",function(){
+    if(yieldEl)yieldBase=yieldEl.textContent.trim();
     items.forEach(function(li){li.dataset.wtScaleBase=li.textContent.trim();});
     stepBases=steps.map(function(li){var c=li.cloneNode(true);c.querySelectorAll(".timer-btn").forEach(function(tb){tb.remove();});return c.textContent.trim();});
     applyScale();
@@ -1442,7 +1476,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225cz"):"assets/takka-dict.js?v=20261225cz";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261225da"):"assets/takka-dict.js?v=20261225da";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -2094,7 +2128,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   }
  }
  if(window.WT_TRANSLATIONS)migrate();
- else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225cz";s.onload=migrate;document.head.appendChild(s);}
+ else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261225da";s.onload=migrate;document.head.appendChild(s);}
 })();
 
 /* Device-final: dedupe/sync shopping stores, count badge, English leftovers */
@@ -3206,6 +3240,10 @@ function isEn(){try{return new URLSearchParams(location.search).get("lang")==="e
 var AR=/[\u0600-\u06FF]/;
 function enFallback(){
  if(!isEn())return;
+ if(/\/recipes\/[^\/]+\.html$/.test(location.pathname)&&!document.documentElement.classList.contains("wt-en-full")&&!window.__wtEnFallbackLate){
+   window.__wtEnFallbackLate=setTimeout(function(){window.__wtEnFallbackLate=null;if(!document.documentElement.classList.contains("wt-en-full"))enFallback();},3500);
+   return;
+ }
  document.querySelectorAll("main p,main li,main h1,main h2,main h3,main td,main th").forEach(function(el){
   if(el.closest(".recipe-en,#cook-mode,.takka-plus,.wt-mobile-dock,header,footer,nav"))return;
   if(el.querySelector("a,button,input,img"))return;
@@ -3249,4 +3287,111 @@ function run(){enFallback();searchFix();filterFix();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 setTimeout(run,900);setTimeout(run,2200);
 window.addEventListener("wt:language-changed",function(){setTimeout(run,150);});
+})();
+
+/* en-full-dec25 (da): complete English recipe bodies for all 552 recipes.
+   Data per recipe in assets/en/<slug>.js (generated from the Arabic source
+   by tools/build-en-bodies.py); applied in place so scaler, shopping,
+   cooking mode and timers keep working on the English text. Arabic is
+   restored from the stored originals when switching back. */
+(function(){
+"use strict";
+var m=location.pathname.match(/\/recipes\/([^\/]+)\.html$/);
+if(!m)return;
+var slug=m[1];
+if(slug==="index"||slug==="kitchens"||slug==="section")return;
+var EXCL=".related,.sim,.comments-section,.recipe-en,.takka-plus,.wt-recipe-actions,.recipe-actions,.recipe-actions-x,.btns,.nutrition-box,.rating-box,.tested-badge,.scale-bar,.scale-actions,.scale-note,#shopBox,#tpListenBar,.wt-recipe-summary,.wt-toast,#cook-mode";
+var AR=/[\u0600-\u06FF]/;
+function isEn(){
+  try{
+    var q=new URLSearchParams(location.search).get("lang");
+    if(q==="en")return true;
+    if(q==="ar")return false;
+  }catch(e){}
+  return (document.documentElement.lang||"").indexOf("en")===0;
+}
+function targets(){
+  var main=document.querySelector("main");
+  if(!main)return[];
+  var els=Array.prototype.slice.call(main.querySelectorAll("h1,h2,h3,p,li,.meta span"));
+  return els.filter(function(el){
+    if(el.closest(EXCL))return false;
+    if(el.querySelector("a,img"))return false;
+    var btns=el.querySelectorAll("button");
+    for(var i=0;i<btns.length;i++)if(!btns[i].classList.contains("timer-btn"))return false;
+    return true;
+  });
+}
+var data=null,applied=false,originals=null,loading=false;
+function setText(el,text){
+  var keep=[];
+  Array.prototype.slice.call(el.querySelectorAll("input.ing-check,button.timer-btn")).forEach(function(n){keep.push(n);});
+  el.textContent=text;
+  keep.forEach(function(n){el.appendChild(n);});
+}
+function apply(){
+  if(!data||applied)return;
+  var els=targets();
+  if(els.length!==data.nodes.length){
+    if(window.console)console.warn("en-full: node count mismatch",slug,els.length,data.nodes.length);
+    return;
+  }
+  originals=els.map(function(el){return el.innerHTML;});
+  els.forEach(function(el,i){
+    setText(el,data.nodes[i]);
+    el.setAttribute("dir","ltr");
+    el.style.textAlign="left";
+  });
+  if(data.title){
+    document.title=data.title;
+    document.querySelectorAll('meta[property="og:title"]').forEach(function(el){el.setAttribute("content",data.title);});
+  }
+  if(data.desc){
+    document.querySelectorAll('meta[name="description"],meta[property="og:description"]').forEach(function(el){el.setAttribute("content",data.desc);});
+  }
+  applied=true;
+  document.documentElement.classList.add("wt-en-full");
+  window.dispatchEvent(new CustomEvent("wt:recipe-content-updated"));
+}
+function restore(){
+  if(!applied||!originals)return;
+  var els=targets();
+  /* after translation the Arabic test in targets() finds nothing; reselect
+     by the stored order instead */
+  var main=document.querySelector("main");
+  var all=Array.prototype.slice.call(main.querySelectorAll("h1,h2,h3,p,li,.meta span")).filter(function(el){
+    return el.getAttribute("dir")==="ltr"&&!el.closest(EXCL);
+  });
+  all.forEach(function(el,i){
+    if(originals[i]!=null)el.innerHTML=originals[i];
+    el.removeAttribute("dir");
+    el.style.textAlign="";
+  });
+  applied=false;originals=null;
+  document.documentElement.classList.remove("wt-en-full");
+  window.dispatchEvent(new CustomEvent("wt:recipe-content-updated"));
+}
+function load(){
+  if(data){apply();return;}
+  if(loading)return;loading=true;
+  var s=document.createElement("script");
+  s.src="../assets/en/"+slug+".js?v=20261225da";
+  s.onload=function(){loading=false;data=window.__wtEnBody&&window.__wtEnBody[slug];if(isEn())apply();};
+  s.onerror=function(){loading=false;};
+  document.head.appendChild(s);
+}
+function sync(){
+  if(isEn())load();
+  else restore();
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(sync,60);});
+else setTimeout(sync,60);
+setTimeout(sync,900);
+window.addEventListener("wt:language-changed",function(ev){
+  setTimeout(function(){
+    if(ev&&ev.detail&&ev.detail.language==="en")load();
+    else if(ev&&ev.detail&&ev.detail.language==="ar")restore();
+    else sync();
+  },120);
+});
 })();
