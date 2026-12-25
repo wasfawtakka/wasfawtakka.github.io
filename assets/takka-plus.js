@@ -2755,7 +2755,8 @@ function target(name){
 var m=location.pathname.match(/\/([a-z]+)\.html$/);
 if(m&&!inRecipes()&&(MAP[m[1]]||m[1]==="seafood")){
   var t=target(m[1]);
-  if(t){location.replace(t+location.hash);return;}
+  if(t){var q=new URLSearchParams(location.search).get("lang");
+   location.replace(t+(q==="en"?"&lang=en":"")+location.hash);return;}
 }
 /* rewrite category links sitewide */
 document.querySelectorAll('a[href]').forEach(function(a){
@@ -2763,7 +2764,8 @@ document.querySelectorAll('a[href]').forEach(function(a){
   var mm=href.match(/(?:^|\/)([a-z]+)\.html(?:[?#].*)?$/);
   if(!mm)return;
   var tt=target(mm[1]);
-  if(tt)a.setAttribute("href",tt);
+  if(tt){var lang=new URLSearchParams(location.search).get("lang");
+   a.setAttribute("href",tt+(lang==="en"?"&lang=en":""));}
 });
 })();
 
