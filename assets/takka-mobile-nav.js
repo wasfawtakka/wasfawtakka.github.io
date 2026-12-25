@@ -74,7 +74,7 @@
       '<a class="wt-nav-brand" href="'+root+'"><span>وصفة</span> <b>وتكة</b></a>'+
       '<div class="wt-nav-links">'+
       '<a href="'+root+'recipes/" data-nlink="recipes">كل الوصفات</a>'+
-      '<a href="'+root+'saudi.html" data-nlink="saudi">أكلات سعودية</a>'+
+      '<a href="'+root+'saudi.html" data-nlink="saudi">المطبخ السعودي</a>'+
       '<a href="'+root+'grills.html" data-nlink="grills">المشويات</a>'+
       '<a href="'+root+'sauces.html" data-nlink="sauces">الصوصات</a>'+
       '<a href="'+root+'tools.html" data-nlink="tools">أدوات التكة</a></div>'+
@@ -110,7 +110,7 @@
     var wantBrand=en?'<span>Wasfa</span> <b>w Takka</b>':'<span>وصفة</span> <b>وتكة</b>';
     if(brand&&brand.innerHTML!==wantBrand)brand.innerHTML=wantBrand;
     var map=en?{recipes:'All Recipes',saudi:'Saudi',grills:'Grills',sauces:'Sauces',tools:'Tools'}
-              :{recipes:'كل الوصفات',saudi:'أكلات سعودية',grills:'المشويات',sauces:'الصوصات',tools:'أدوات التكة'};
+              :{recipes:'كل الوصفات',saudi:'المطبخ السعودي',grills:'المشويات',sauces:'الصوصات',tools:'أدوات التكة'};
     nav.querySelectorAll('[data-nlink]').forEach(function(a){
       if(a.textContent!==map[a.dataset.nlink])a.textContent=map[a.dataset.nlink];
     });
