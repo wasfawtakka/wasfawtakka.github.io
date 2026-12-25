@@ -22,6 +22,10 @@
       var key=link.getAttribute('data-nav');
       link.querySelector('span').textContent=labels[key];
       link.setAttribute('aria-label',labels[key]);
+      var raw=link.getAttribute('href')||'';
+      if(raw&&raw.charAt(0)!=='#'){
+        try{var u=new URL(raw,location.href);if(en)u.searchParams.set('lang','en');else u.searchParams.delete('lang');link.setAttribute('href',u.pathname+u.search+u.hash);}catch(e){}
+      }
     });
   }
   updateLanguage();
@@ -31,6 +35,7 @@
   var links=dock.querySelectorAll('a');
   if(!inRecipes&&(location.pathname==='/'||location.pathname.endsWith('/')||location.pathname.endsWith('/index.html')))links[0].setAttribute('aria-current','page');
   else if(inRecipes&&(location.pathname.endsWith('/recipes/')||location.pathname.endsWith('/recipes/index.html')))links[1].setAttribute('aria-current','page');
+  else if(/\/shopping\.html$/i.test(location.pathname))links[3].setAttribute('aria-current','page');
   links[2].addEventListener('click',function(e){
     if(searchTarget.charAt(0)==='#'){
       var box=document.getElementById('recipeSearch')||document.getElementById('searchInput')||document.getElementById('searchBox');
@@ -108,6 +113,9 @@
               :{recipes:'كل الوصفات',saudi:'أكلات سعودية',grills:'المشويات',sauces:'الصوصات',tools:'أدوات التكة'};
     nav.querySelectorAll('[data-nlink]').forEach(function(a){
       if(a.textContent!==map[a.dataset.nlink])a.textContent=map[a.dataset.nlink];
+    });
+    nav.querySelectorAll('a[href]').forEach(function(a){
+      try{var u=new URL(a.getAttribute('href'),location.href);if(en)u.searchParams.set('lang','en');else u.searchParams.delete('lang');a.setAttribute('href',u.pathname+u.search+u.hash);}catch(e){}
     });
     applyTheme(html.getAttribute('data-theme')||'light');
   }
@@ -194,7 +202,7 @@
     'ابحث عن أكلة أو مكوّن':'Search for a dish or ingredient',
     'اكتب اسم الأكلة أو مكوّن عندك، أو اختار مطبخاً أو حلويات أو دوّر بالتلاجة.':'Type a dish name or an ingredient you have, or choose a cuisine, desserts, or search by fridge.',
     'أحدث الفيديوهات':'Latest videos',
-    'أحدث 4 فيديوهات أولاً، والبحث والفلاتر فوق بيدوّروا في كل الـ450 وصفة.':'The latest 4 videos first; search and filters above cover all 450 recipes.'
+    'أحدث 4 فيديوهات أولاً، والبحث والفلاتر فوق بيدوّروا في كل الـ552 وصفة.':'The latest 4 videos first; search and filters above cover all 552 recipes.'
   };
   function fix(){
     document.querySelectorAll('#home-search h2,#home-search .sec-head p,#recipes h2,#recipes .sec-head p').forEach(function(el){

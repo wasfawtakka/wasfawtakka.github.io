@@ -5,9 +5,10 @@ var ITEMS={"egyptian": [["koshari-egyptian", "كشري مصري بالصلصة �
 function en(){return (document.documentElement.lang||"").indexOf("en")===0;}
 function cat(k){for(var i=0;i<CATS.length;i++)if(CATS[i].k===k)return CATS[i];return null;}
 function label(c){return en()?c.en:c.ar;}
-function langQ(){var q=new URLSearchParams(location.search).get("lang");return q?("&lang="+q):"";}
+function langQ(){var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ar")return "&lang="+q;return en()?"&lang=en":"";}
+function titleOf(ar){if(!en())return ar;var d=window.WT_TRANSLATIONS;return (d&&d[ar])||ar;}
 function norm(v){return (v||"").toLowerCase().replace(/[\u064b-\u065f\u0670\u0640]/g,"").replace(/[إأآا]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/\s+/g," ").trim();}
-var SYN={"فراخ":"دجاج","رز":"ارز","لحمه":"لحم","بندوره":"طماطم","بطاطا":"بطاطس","توم":"ثوم","حبهان":"هيل","طحين":"دقيق","روب":"زبادي","معدنوس":"بقدونس","جبنه":"جبن"};
+var SYN={"فراخ":"دجاج","رز":"ارز","لحمه":"لحم","بندوره":"طماطم","بطاطا":"بطاطس","توم":"ثوم","حبهان":"هيل","طحين":"دقيق","روب":"زبادي","معدنوس":"بقدونس","جبنه":"جبن","aubergine":"eggplant","courgette":"zucchini","cilantro":"coriander","garbanzo":"chickpea","garbanzos":"chickpeas","yoghurt":"yogurt","prawns":"shrimp","prawn":"shrimp","mince":"minced"};
 /* Level 1 search over all 552 */
 (function(){
   var input=document.getElementById("recipeSearch");if(!input)return;
@@ -17,14 +18,16 @@ var SYN={"فراخ":"دجاج","رز":"ارز","لحمه":"لحم","بندوره
     var q=norm(input.value);var terms=q?q.split(" "):[];
     try{var u=new URL(location.href);if(input.value.trim())u.searchParams.set("q",input.value.trim());else u.searchParams.delete("q");history.replaceState(history.state,"",u.toString());}catch(e){}
     if(!q){box.hidden=true;box.innerHTML="";if(portals)portals.hidden=false;count.textContent="";clear.hidden=true;return;}
-    var hits=all.filter(function(r){var hay=norm(r.title+" "+r.slug.replace(/-/g," ")+" "+r.cat.ar+" "+r.cat.en);return terms.every(function(w){return hay.indexOf(w)>-1||(SYN[w]&&hay.indexOf(norm(SYN[w]))>-1);});});
-    hits.sort(function(a,b){function sc(r){var t=norm(r.title);return (t===q?100:0)+(t.indexOf(q)===0?70:0)+(t.indexOf(q)>-1?45:0);}return sc(b)-sc(a);});
+    var hits=all.filter(function(r){var tr=titleOf(r.title);var hay=norm(r.title+" "+(tr!==r.title?tr+" ":"")+r.slug.replace(/-/g," ")+" "+r.cat.ar+" "+r.cat.en);return terms.every(function(w){return hay.indexOf(w)>-1||(SYN[w]&&hay.indexOf(norm(SYN[w]))>-1);});});
+    hits.sort(function(a,b){function sc(r){var t=norm(en()?titleOf(r.title):r.title),s=norm(r.slug.replace(/-/g," "));return (t===q||s===q?100:0)+(t.indexOf(q)===0||s.indexOf(q)===0?70:0)+(t.indexOf(q)>-1||s.indexOf(q)>-1?45:0);}return sc(b)-sc(a);});
     if(portals)portals.hidden=true;box.hidden=false;clear.hidden=false;
     count.textContent=hits.length?(en()?("Found "+hits.length+" recipes"):("لقينا "+hits.length+" وصفة")):(en()?"No matching recipe. Try a dish or main ingredient.":"مفيش وصفة مطابقة. جرّب اسم أكلة أو مكون أساسي.");
-    box.innerHTML=hits.map(function(r){return '<li><a href="'+r.slug+'.html'+(langQ()?"?"+langQ().slice(1):"")+'"><span>'+r.title+'</span><small>'+label(r.cat)+'</small></a></li>';}).join("");
+    box.innerHTML=hits.map(function(r){return '<li><a href="'+r.slug+'.html'+(langQ()?"?"+langQ().slice(1):"")+'"><span>'+titleOf(r.title)+'</span><small>'+label(r.cat)+'</small></a></li>';}).join("");
   }
   try{var qp=new URLSearchParams(location.search).get("q");if(qp)input.value=qp;}catch(e){}
   input.addEventListener("input",apply);
+  window.addEventListener("wt:language-changed",apply);
+  if(en()&&!window.WT_TRANSLATIONS){var wtTries=0,wtIv=setInterval(function(){if(window.WT_TRANSLATIONS||++wtTries>40){clearInterval(wtIv);apply();}},250);}
   clear.addEventListener("click",function(){input.value="";apply();input.focus();});
   apply();
 })();
@@ -45,7 +48,7 @@ var SYN={"فراخ":"دجاج","رز":"ارز","لحمه":"لحم","بندوره
   var PAGE=20,page=1,pages=Math.max(1,Math.ceil(items.length/PAGE));
   function render(){
     var slice=items.slice((page-1)*PAGE,page*PAGE);
-    host.innerHTML=slice.map(function(it){return '<li><a href="'+it[0]+'.html'+(langQ()?"?"+langQ().slice(1):"")+'"><span>'+it[1]+'</span></a></li>';}).join("");
+    host.innerHTML=slice.map(function(it){return '<li><a href="'+it[0]+'.html'+(langQ()?"?"+langQ().slice(1):"")+'"><span>'+titleOf(it[1])+'</span></a></li>';}).join("");
     pager.innerHTML="";
     if(pages<2){pager.hidden=true;return;}
     pager.hidden=false;
@@ -55,6 +58,8 @@ var SYN={"فراخ":"دجاج","رز":"ارز","لحمه":"لحم","بندوره
     for(var n=1;n<=pages;n++)btn(String(n),n,false,n===page);
     btn(en()?"Next":"التالي",page+1,page>=pages);
   }
+  window.addEventListener("wt:language-changed",render);
+  if(en()&&!window.WT_TRANSLATIONS){var wtTries2=0,wtIv2=setInterval(function(){if(window.WT_TRANSLATIONS||++wtTries2>40){clearInterval(wtIv2);render();}},250);}
   render();
 })();
 /* EN labels for static portal cards */
