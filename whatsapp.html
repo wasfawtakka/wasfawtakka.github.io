@@ -24,7 +24,7 @@ p{line-height:1.9;margin:.4rem 0 1.2rem}
 <div class="box">
 <h1>قناة وصفة وتكة على واتساب</h1>
 <p>وصفات كاملة... وتكة تظبط الطعم 🍳<br>أحدث الوصفات توصلك على واتساب.</p>
-<a class="btn" href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24">افتح القناة في واتساب</a>
+<a class="btn" href="https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24">افتح القناة في واتساب</a>
 <button class="btn copy" id="copyBtn" type="button">انسخ رابط القناة</button>
 <p class="note" id="note">لو الزر الأخضر مفتحش من متصفح التطبيق: ١- دوس «انسخ رابط القناة» ٢- الصق الرابط في أي محادثة واتساب عندك ٣- دوس عليه وهيفتح القناة. أو افتح الصفحة دي في كروم والزر هيشتغل.</p>
 
@@ -32,13 +32,13 @@ p{line-height:1.9;margin:.4rem 0 1.2rem}
 </div>
 <script>
 document.getElementById('copyBtn').addEventListener('click',function(){
-  var link='https://whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24';
+  var link='https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24';
   function done(){document.getElementById('note').textContent='اتنسخ الرابط ✅ الصقه في واتساب وهيفتح القناة.';}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done,function(){fallback();});}else{fallback();}
   function fallback(){var t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){document.getElementById('note').textContent=link;}t.remove();}
 });
   document.querySelector('.box > a.btn').addEventListener('click',function(){
-    if(typeof gtag==='function')gtag('event','whatsapp_channel_open',{link_url:'https://whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24'});
+    if(typeof gtag==='function')gtag('event','whatsapp_channel_open',{link_url:'https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24'});
   });
   document.getElementById('copyBtn').addEventListener('click',function(){
     if(typeof gtag==='function')gtag('event','whatsapp_channel_copy');

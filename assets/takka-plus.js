@@ -459,7 +459,7 @@ menuBtn.addEventListener('click',function(){
 (function(){
   function fixWhatsApp(){
     document.querySelectorAll('a[href*="whatsapp.com/channel/"]').forEach(function(a){
-      a.href='whatsapp://channel/0029VbETNaaFsn0igE6r0z24';
+      a.href='https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24';
       a.removeAttribute('target');
     });
   }
@@ -2064,7 +2064,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   if(Object.keys(hosts).length>=5){cleanFooterDupes();cleanFooterSeparators(f);return;}
   var nav=document.createElement('nav');nav.className='plat-nav wt-platforms-injected';
   nav.setAttribute('aria-label','تابع وصفة وتكة على كل المنصات');
-  nav.innerHTML='<a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">قناة تيليجرام</a><a href="whatsapp://channel/0029VbETNaaFsn0igE6r0z24" rel="noopener">قناة واتساب</a><a href="https://x.com/wasfawtakka" target="_top" rel="noopener"><bdi>X</bdi></a><a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener"><bdi>Pinterest</bdi></a>';
+  nav.innerHTML='<a href="https://www.youtube.com/@WasfaWTakka" target="_top" rel="noopener">يوتيوب</a><a href="https://www.tiktok.com/@wasfawtakka" target="_top" rel="noopener">تيك توك</a><a href="https://www.instagram.com/wasfawtakka" target="_top" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/WasfaWTakka" target="_top" rel="noopener">فيسبوك</a><a href="https://www.threads.com/@wasfawtakka" target="_top" rel="noopener"><bdi>Threads</bdi></a><a href="https://t.me/wasfawtakka" target="_top" rel="noopener">قناة تيليجرام</a><a href="https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24" rel="noopener">قناة واتساب</a><a href="https://x.com/wasfawtakka" target="_top" rel="noopener"><bdi>X</bdi></a><a href="https://www.pinterest.com/wasfawtakka/" target="_top" rel="noopener"><bdi>Pinterest</bdi></a>';
   f.insertBefore(nav,f.firstChild);cleanFooterDupes();cleanFooterSeparators(f);
  }
  function imageFallback(){document.querySelectorAll('picture img').forEach(function(img){img.addEventListener('error',function(){var pic=img.closest('picture');if(pic)pic.querySelectorAll('source').forEach(function(x){x.remove();});if(img.dataset.fallback!==img.src){img.dataset.fallback=img.src;img.src=img.src.replace(/\.webp(\?.*)?$/,'.jpg$1');}});if(img.complete&&img.naturalWidth===0)img.dispatchEvent(new Event('error'));});}
@@ -3441,7 +3441,7 @@ function run(){
   frame.style.display="none";
   if(!note){
    note=document.createElement("div");note.id="wt-contact-en";note.setAttribute("dir","ltr");note.style.textAlign="left";
-   note.innerHTML='<p><strong>Write to us in English:</strong> leave your question or recipe suggestion in the comments under any video on our <a href="https://www.youtube.com/@WasfaWTakka" target="_blank" rel="noopener">YouTube channel</a>, and we will reply there. New recipes also land first on our <a href="https://whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24" target="_blank" rel="noopener">WhatsApp channel</a>.</p>';
+   note.innerHTML='<p><strong>Write to us in English:</strong> leave your question or recipe suggestion in the comments under any video on our <a href="https://www.youtube.com/@WasfaWTakka" target="_blank" rel="noopener">YouTube channel</a>, and we will reply there. New recipes also land first on our <a href="https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24" target="_blank" rel="noopener">WhatsApp channel</a>.</p>';
    frame.parentNode.insertBefore(note,frame);
   }
   note.style.display="";
