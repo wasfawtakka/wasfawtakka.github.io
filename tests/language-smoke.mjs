@@ -8,7 +8,6 @@ async function waitForLanguage(page, lang) {
 async function preparePage(page) {
   page.on("pageerror", error => console.error("PAGE ERROR:", error.message));
   await page.route("https://tiklocker.com/**", r => r.fulfill({status:200,contentType:"application/javascript",body:""}));
-  await page.route("https://wasfawtakka.disqus.com/**", r => r.fulfill({status:200,contentType:"application/javascript",body:""}));
 }
 async function toggle(page, lang) {
   await Promise.all([

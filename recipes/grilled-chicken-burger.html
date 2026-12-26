@@ -97,16 +97,6 @@ if(btn)btn.addEventListener("click",function(){
 </script>
 
 
-<section class="comments-section" style="max-width:820px;margin:2rem auto;padding:0 1rem">
-<h2>تعليقاتكم وأسئلتكم 💬</h2>
-<p>جربتوها قبل كده ولا أول مرة؟ اكتبوا رأيكم أو سؤالكم عن الوصفة هنا.</p>
-<div id="disqus_thread"></div>
-<script>
-var disqus_config=function(){this.page.url="https://wasfawtakka.github.io/recipes/grilled-chicken-burger.html";this.page.identifier="recipe-grilled-chicken-burger";this.language=(function(){try{var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ar")return q;return localStorage.getItem("wt-language")==="en"?"en":"ar";}catch(e){return "ar";}})();};
-(function(){var d=document,s=d.createElement('script');s.src='https://wasfawtakka.disqus.com/embed.js';s.setAttribute('data-timestamp',+new Date());(d.head||d.body).appendChild(s);})();
-</script>
-<noscript>فعّلوا JavaScript لعرض التعليقات.</noscript>
-</section>
 </main>
 <footer class="site-footer">
 <p class="foot-brand">وصفة <b>وتكة</b></p>
@@ -374,6 +364,6 @@ exitBtn.addEventListener("click",function(){setCook(false);});
 try{localStorage.setItem("wt-last",JSON.stringify({path:path,title:title}));}catch(e){}
 })();
 </script>
-<script src="../assets/takka-plus.js?v=20261226a" defer></script>
+<script src="../assets/takka-plus.js?v=20261226c" defer></script>
 </body>
 </html>

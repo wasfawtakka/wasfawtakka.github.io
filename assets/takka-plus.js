@@ -1103,10 +1103,9 @@ menuBtn.addEventListener('click',function(){
 "talbina":"25abb9dc-1f81-4a50-ae5f-8c6b76cfaff9"};
  var slug=(location.pathname.split("/").pop()||"").replace(".html","");
  if(!keys[slug])return;
- var comments=document.getElementById("disqus_thread"); if(comments){var sec=comments.closest("section"); comments=sec||comments;}
  var box=document.createElement("section");box.className="rating-box";box.lang=document.documentElement.lang||"ar";box.dir=document.documentElement.dir||"rtl";
- var _en=document.documentElement.lang==="en";box.innerHTML=_en?"<h2>Rate this recipe ⭐</h2><p>Tried it? Give it a star rating and share your thoughts in the comments below.</p><p class=\"rating-loading\" aria-live=\"polite\">Loading ratings…</p><p class=\"rating-stars\" aria-hidden=\"true\">☆☆☆☆☆</p><div id=\"tiklocker-rating-widget\"></div>":"<h2>قيّم الوصفة ⭐</h2><p>جربتها؟ اديها نجوم وقولنا رأيك في التعليقات تحت.</p><p class=\"rating-loading\" aria-live=\"polite\">جاري تحميل التقييم…</p><p class=\"rating-stars\" aria-hidden=\"true\">☆☆☆☆☆</p><div id=\"tiklocker-rating-widget\"></div>";
- if(comments&&comments.parentNode)comments.parentNode.insertBefore(box,comments);else document.body.appendChild(box);
+ var _en=document.documentElement.lang==="en";box.innerHTML=_en?"<h2>Rate this recipe ⭐</h2><p>Tried it? Give it a star rating.</p><p class=\"rating-loading\" aria-live=\"polite\">Loading ratings…</p><p class=\"rating-stars\" aria-hidden=\"true\">☆☆☆☆☆</p><div id=\"tiklocker-rating-widget\"></div>":"<h2>قيّم الوصفة ⭐</h2><p>جربتها؟ اديها نجوم.</p><p class=\"rating-loading\" aria-live=\"polite\">جاري تحميل التقييم…</p><p class=\"rating-stars\" aria-hidden=\"true\">☆☆☆☆☆</p><div id=\"tiklocker-rating-widget\"></div>";
+ var host=document.querySelector("main")||document.body;host.appendChild(box);
  var sc=document.createElement("script");
  sc.src="https://tiklocker.com/embed/rating-widget.js";
  sc.setAttribute("data-widget-key",keys[slug]);
@@ -1126,7 +1125,7 @@ menuBtn.addEventListener('click',function(){
  var tries=0;var iv=setInterval(function(){tries++;cleanStrayRating();
    var w=document.getElementById("tiklocker-rating-widget");
    if(w&&w.children.length){var rl=box.querySelector('.rating-loading');if(rl)rl.remove();if(w.querySelector('button,svg,[role="button"]')){var rs=box.querySelector('.rating-stars');if(rs)rs.remove();}}
-   if(tries>120){clearInterval(iv);cleanStrayRating();var rl2=box.querySelector('.rating-loading');if(rl2)rl2.textContent=document.documentElement.lang==='en'?'Ratings are unavailable right now; tell us in the comments below.':'التقييم مش متاح دلوقتي؛ قولنا رأيك في التعليقات تحت.';}
+   if(tries>120){clearInterval(iv);cleanStrayRating();var rl2=box.querySelector('.rating-loading');if(rl2)rl2.textContent=document.documentElement.lang==='en'?'Ratings are unavailable right now.':'التقييم مش متاح دلوقتي.';}
  },500);
 })();
 
@@ -2871,23 +2870,28 @@ var PHRASES=[
 ["تابعنا على فيسبوك","Follow us on Facebook"],["تابعنا على Threads","Follow us on Threads"],
 ["انضم للقناة","Join the channel"],["تابعنا على X","Follow us on X"],["تابعنا على Pinterest","Follow us on Pinterest"],
 ["شاهد على إنستجرام","Watch on Instagram"],["نتائج إضافية من كل الوصفات (606)","More results from all recipes (606)"],
-["وصفة واحدة","1 recipe"],["إسباني","Spanish"],["مكسيكي","Mexican"],["المطبخ الإسباني","Spanish kitchen"],["المطبخ المكسيكي","Mexican kitchen"],["4 وصفات · باييا وروبيان ولوبستر وفيليه سمك","4 recipes · Paella, shrimp, lobster and fish fillet"],["وصفة واحدة · تاكو سمك باجا المقرمش","1 recipe · Crispy Baja fish tacos"],["13 وصفة · تمر هندي وكركديه وليمون بالنعناع","13 recipes · Tamarind, hibiscus and lemon with mint"],["8 وصفات · قهوة عربية وشاي وسحلب","8 recipes · Arabic coffee, tea and sahlab"],["20 وصفة حلو بالمقادير بالجرام","20 dessert recipes with gram quantities"],["8 وصفات بالمقادير بالجرام","8 recipes with gram quantities"],["بطاقة المطبخ تعرض أطباقه الرئيسية، وفلتر المطبخ فوق يبحث في كل الأقسام؛ عشان كده عدد الفلتر ممكن يكون أكبر.","A kitchen card shows its main dishes, while the kitchen filter above searches every section, so the filter count can be higher."],["المعلومات الغذائية التقديرية","Estimated nutrition"],["للحصة الواحدة تقريباً:","Per serving, approximately:"],["بروتين تقديري لكل حصة: نحو","Estimated protein per serving: about"],["سعرات تقديرية لكل حصة: نحو","Estimated calories per serving: about"],["قيم تقديرية للاسترشاد، وتختلف حسب المكونات وحجم الحصة.","Estimated values for guidance; they vary by ingredients and serving size."],["كربوهيدرات","carbs"],["بروتين","protein"],["دهون","fat"],["سعرة","calories"],["جراماً","g"],["جرامات","g"],["جم","g"]
+["وصفة ·", "recipes ·"],["صور البطاقات من أغلفة الفيديوهات. «شاهد الفيديو» يحوّلك ليوتيوب، و«شاهد على إنستجرام» يحوّلك لإنستجرام، وتقدر تشترك في القناة من أي بطاقة.", "Card images are video covers. “Watch the video” opens YouTube, “Watch on Instagram” opens Instagram, and you can subscribe from any card."],["روابط منصاتنا (يوتيوب وتيك توك وإنستجرام وفيسبوك وThreads وتيليجرام وواتساب وX وPinterest): لما تدوس عليها بتخرج لموقع المنصة، وخصوصيتك هناك بتخضع لسياسة المنصة نفسها.", "Our platform links (YouTube, TikTok, Instagram, Facebook, Threads, Telegram, WhatsApp, X and Pinterest) take you to that platform, where its own privacy policy applies."],["تقييم النجوم من خدمة", "Star ratings are provided by"],["، وبتشتغل بسياسة الخصوصية الخاصة بيها.", ", under its own privacy policy."],["وصفة واحدة","1 recipe"],["إسباني","Spanish"],["مكسيكي","Mexican"],["المطبخ الإسباني","Spanish kitchen"],["المطبخ المكسيكي","Mexican kitchen"],["4 وصفات · باييا وروبيان ولوبستر وفيليه سمك","4 recipes · Paella, shrimp, lobster and fish fillet"],["وصفة واحدة · تاكو سمك باجا المقرمش","1 recipe · Crispy Baja fish tacos"],["13 وصفة · تمر هندي وكركديه وليمون بالنعناع","13 recipes · Tamarind, hibiscus and lemon with mint"],["8 وصفات · قهوة عربية وشاي وسحلب","8 recipes · Arabic coffee, tea and sahlab"],["20 وصفة حلو بالمقادير بالجرام","20 dessert recipes with gram quantities"],["8 وصفات بالمقادير بالجرام","8 recipes with gram quantities"],["بطاقة المطبخ تعرض أطباقه الرئيسية، وفلتر المطبخ فوق يبحث في كل الأقسام؛ عشان كده عدد الفلتر ممكن يكون أكبر.","A kitchen card shows its main dishes, while the kitchen filter above searches every section, so the filter count can be higher."],["المعلومات الغذائية التقديرية","Estimated nutrition"],["للحصة الواحدة تقريباً:","Per serving, approximately:"],["بروتين تقديري لكل حصة: نحو","Estimated protein per serving: about"],["سعرات تقديرية لكل حصة: نحو","Estimated calories per serving: about"],["قيم تقديرية للاسترشاد، وتختلف حسب المكونات وحجم الحصة.","Estimated values for guidance; they vary by ingredients and serving size."],["كربوهيدرات","carbs"],["بروتين","protein"],["دهون","fat"],["سعرة","calories"],["جراماً","g"],["جرامات","g"],["جم","g"]
 ];
+/* replace a phrase only when it is not part of a longer Arabic word */
+function wholeWord(t,p){
+ var re=new RegExp("(^|[^\\u0621-\\u065F])"+p[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\u0621-\\u065F])","g");
+ return t.replace(re,function(_,a){return a+p[1];});
+}
 function paintEnglishUI(){
  if(!en())return;
- var scope=document.querySelectorAll("h1,h2,h3,button,a,label,legend,summary,nav,header,footer,.meta,.wt-recipe-summary,.scale-bar,#remix,[class*=eyebrow],.section-head,.hero-cta,.nutrition-box,.group-card");
+ var scope=document.querySelectorAll("h1,h2,h3,button,a,label,legend,summary,nav,header,footer,.meta,p.note,.wt-recipe-summary,.scale-bar,#remix,[class*=eyebrow],.section-head,.hero-cta,.nutrition-box,.group-card");
  scope.forEach(function(el){
   var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];
   while(walker.nextNode())nodes.push(walker.currentNode);
   nodes.forEach(function(n){
    var t=n.nodeValue;
    if(!/[\u0600-\u06FF]/.test(t))return;
-   PHRASES.slice().sort(function(a,b){return b[0].length-a[0].length;}).forEach(function(p){if(t.indexOf(p[0])!==-1)t=t.split(p[0]).join(p[1]);});
+   PHRASES.slice().sort(function(a,b){return b[0].length-a[0].length;}).forEach(function(p){if(t.indexOf(p[0])!==-1)t=wholeWord(t,p);});
    if(t!==n.nodeValue)n.nodeValue=t;
   });
   ["aria-label","placeholder","title"].forEach(function(attr){
    var v=el.getAttribute&&el.getAttribute(attr);
-   if(v&&/[\u0600-\u06FF]/.test(v)){PHRASES.forEach(function(p){v=v.split(p[0]).join(p[1]);});el.setAttribute(attr,v);}
+   if(v&&/[\u0600-\u06FF]/.test(v)){PHRASES.forEach(function(p){if(v.indexOf(p[0])!==-1)v=wholeWord(v,p);});el.setAttribute(attr,v);}
   });
  });
 }
