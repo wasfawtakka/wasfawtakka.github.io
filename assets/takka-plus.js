@@ -863,9 +863,7 @@ menuBtn.addEventListener('click',function(){
   var NUT={"asian-beef-noodles":[520,28,55,20],"bbq-garlic-sauce":[90,1,8,6],"beef-onion-tagine":[480,32,18,28],"buffalo-wings":[420,30,6,30],"cheese-sauce":[120,4,3,10],"chicken-biryani":[650,35,70,22],"chicken-maqluba":[680,34,72,26],"chicken-quesadilla":[540,30,38,28],"chicken-tandoori":[380,42,8,18],"coriander-mint-sauce":[80,1,4,7],"crispy-chicken-burger":[620,30,48,32],"garlic-sauce":[110,1,3,11],"grilled-chicken-burger":[480,36,34,20],"jareesh-najdi":[520,26,58,18],"kibbeh-bil-laban":[560,28,42,30],"lentil-soup":[280,13,42,6],"mango-sauce":[70,0,12,2],"moroccan-pastilla":[580,30,52,26],"philly-cheesesteak":[640,36,42,36],"rotisserie-chicken":[450,42,6,28],"saleeg-taifi":[600,34,62,22],"salted-caramel-cheesecake":[420,7,38,27],"shish-kebab":[540,36,8,40],"shish-tawook":[360,40,6,18],"smash-burger":[680,34,36,44],"spinach-pasta":[560,26,58,24],"sumac-sauce":[100,1,5,9],"talbina":[260,8,42,6]};
   var h=document.querySelector("h1");
   if(h){
-    var badge=document.createElement("p");badge.className="tested-badge";
-    badge.textContent="وصفة من أرشيف وصفة وتكة";
-    window.__wtBadge=badge;
+
   }
   var comments=document.querySelector(".comments-section");
   if(NUT[slug]&&comments){
@@ -2761,9 +2759,9 @@ function inRecipes(){return location.pathname.indexOf("/recipes/")!==-1;}
 function prefix(){return inRecipes()?"":"recipes/";}
 function langParam(){try{var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ar")return q;}catch(e){}return (document.documentElement.lang||"").indexOf("en")===0?"en":"";}
 function target(name){
-  var l=langParam(),q=l?("lang="+l):"";
-  if(name==="seafood")return prefix()+"kitchens.html"+(q?"?"+q:"");
-  if(MAP[name])return prefix()+"section.html?cat="+MAP[name]+(q?"&"+q:"");
+  var l=langParam(),q=l?("?lang="+l):"",up=inRecipes()?"../":"";
+  if(name==="seafood")return up+"recipes/index.html"+q;
+  if(MAP[name])return up+"kitchen-"+MAP[name]+".html"+q;
   return null;
 }
 /* old section page landed directly: go to new level-3 page (no images there) */
