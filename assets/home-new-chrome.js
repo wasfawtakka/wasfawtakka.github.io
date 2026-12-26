@@ -26,6 +26,7 @@ function paint(){
   });
   var t=document.body.getAttribute("data-trial-title");
   if(en&&t&&document.title!==t)document.title=t;
+  [].forEach.call(document.querySelectorAll('a[href^="whatsapp://channel/"],a[href="whatsapp.html"]'),function(a){a.href="https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24";a.target="_blank";a.rel="noopener";});
   if(trial){
     var home=document.querySelector('.wt-mobile-dock [data-nav="home"]'),s=document.querySelector('.wt-mobile-dock [data-nav="search"]');
     [[home,""],[s,"#search"]].forEach(function(p){
