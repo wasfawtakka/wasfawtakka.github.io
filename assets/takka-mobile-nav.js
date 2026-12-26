@@ -202,7 +202,7 @@
     'ابحث عن أكلة أو مكوّن':'Search for a dish or ingredient',
     'اكتب اسم الأكلة أو مكوّن عندك، أو اختار مطبخاً أو حلويات أو دوّر بالتلاجة.':'Type a dish name or an ingredient you have, or choose a cuisine, desserts, or search by fridge.',
     'أحدث الفيديوهات':'Latest videos',
-    'أحدث 4 فيديوهات أولاً، والبحث والفلاتر فوق بيدوّروا في كل الـ552 وصفة.':'The latest 4 videos first; search and filters above cover all 552 recipes.'
+    'أحدث 4 فيديوهات أولاً، والبحث والفلاتر فوق بيدوّروا في كل الـ552 وصفة.':'The latest 4 videos first; search and filters above cover all 606 recipes.'
   };
   function fix(){
     document.querySelectorAll('#home-search h2,#home-search .sec-head p,#recipes h2,#recipes .sec-head p').forEach(function(el){
