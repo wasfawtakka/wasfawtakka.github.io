@@ -84,11 +84,11 @@ html[data-theme=dark] .rbtn.off{color:var(--mut);background:transparent}
 @media(max-width:640px){.kmain{grid-template-columns:32% 1fr}.list .rtitle{font-size:13px}.ract{grid-template-columns:44px 44px}}
 
 body{max-width:980px}
-.kmain{display:grid;grid-template-columns:minmax(300px,38%) 1fr;gap:18px;align-items:start;padding:12px 16px}
-.kheritage{position:sticky;top:74px;height:calc(100dvh - 170px);min-height:500px;border-radius:28px;overflow:hidden;border:1px solid var(--line);margin:0}
-.kheritage img{width:100%;height:100%;object-fit:cover;display:block}
+.kmain{display:grid;grid-template-columns:minmax(300px,38%) 1fr;gap:18px;align-items:stretch;padding:12px 16px}
+.kheritage{position:relative;align-self:stretch;height:auto;min-height:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);margin:0}
+.kheritage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .kmain .list{margin-top:0;min-width:0}
-@media(max-width:640px){.kmain{grid-template-columns:37% 1fr;gap:10px;padding:10px}.kheritage{top:66px;height:calc(100dvh - 158px);min-height:430px;border-radius:20px}h1.k{padding-inline:10px}}
+@media(max-width:640px){.kmain{grid-template-columns:37% 1fr;gap:10px;padding:10px}.kheritage{border-radius:20px}h1.k{padding-inline:10px}}
 </style></head><body>
 <header class="sub"><a class="back" href="home-new.html#kitchens" data-in data-en="Back to kitchens">الرجوع للمطابخ</a><button id="theme" type="button" aria-label="الوضع الليلي"></button><button id="lang" type="button">English</button></header>
 <h1 class="k" data-en="Pickles">المخللات</h1>
