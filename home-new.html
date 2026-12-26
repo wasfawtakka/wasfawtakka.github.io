@@ -150,7 +150,7 @@ function recLink(r){var a=el("a",L(r[1],r[2]));a.href=withLang("recipes/"+r[0]+"
 function norm(s){return s.replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase()}
 function load(){if(data||loading)return;loading=true;var s=el("script");s.src="home-search-data.js";s.onload=function(){data=window.RECIPES;search();saved();fridge()};s.onerror=function(){loading=false;$("#res").textContent=L("تعذر تحميل الوصفات، جرّب تاني","Could not load recipes, try again")};document.body.appendChild(s)}
 function fill(box,list,empty){box.textContent="";if(!list.length){box.appendChild(el("p",empty,"note"));return}list.forEach(function(r){box.appendChild(recLink(r))})}
-function search(){var box=$("#res"),w=norm($("#q").value.replace(/كبس[ةه]/g,"مكبوس")).trim().split(/\s+/).filter(Boolean),k=$("#fk").value,c=$("#fs").value,t=+$("#ft").value,v=$("#fv").checked;box.textContent="";
+function search(){var box=$("#res"),w=norm($("#q").value.replace(/كبس[ةه]/g,"مجبوس")).trim().split(/\s+/).filter(Boolean),k=$("#fk").value,c=$("#fs").value,t=+$("#ft").value,v=$("#fv").checked;box.textContent="";
  if(!w.length&&!k&&!c&&!t&&!v)return;if(!data){load();return}var T=window.WT_TIMES||{},vs=VIDS.map(function(x){return x[3]}),a=[],b=[];
  data.forEach(function(r){if(k&&r[3].indexOf(k)<0)return;if(c&&r[3].indexOf(c)<0)return;if(t&&!(T[r[0]]&&T[r[0]]<=t))return;if(v&&vs.indexOf(r[0])<0)return;
   var tt=norm(r[1]+" "+r[2]),h=tt+" "+norm(r[4].concat(r[5]).join(" "));
