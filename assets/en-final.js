@@ -1,0 +1,43 @@
+/* Last pass for English pages: labels, image text and share metadata that other scripts leave in Arabic. */
+(function(){
+var AR=/[\u0621-\u064A]/;
+var TERMS={"المطبخ الفلسطيني":"Palestinian kitchen","المعجنات والمكرونة":"Pastries and pasta","شرق أوسطي":"Middle Eastern","سعودي":"Saudi","بيروفي":"Peruvian","استوائي":"Tropical","تركي":"Turkish","فيتنامي":"Vietnamese","وصفة وتكة":"Wasfa w Takka"};
+function isEn(){return (document.documentElement.lang||"").indexOf("en")===0;}
+function latin(s){return s&&!AR.test(s);}
+function h1(){var h=document.querySelector("h1"),t=h?h.textContent.replace(/\s+/g," ").trim():"";return latin(t)?t:"";}
+var saved=[];
+function set(el,attr,val){if(!val||el.getAttribute(attr)===val)return;saved.push([el,attr,el.getAttribute(attr)]);el.setAttribute(attr,val);}
+function run(){
+  if(!isEn())return;
+  var head=h1(),title=latin(document.title)?document.title:(head?head+" | Wasfa w Takka":"Wasfa w Takka");
+  if(document.title!==title)document.title=title;
+  var p=Array.prototype.slice.call(document.querySelectorAll("main p")).map(function(x){return x.textContent.replace(/\s+/g," ").trim();}).filter(function(t){return t.length>30&&latin(t);})[0];
+  var desc=(p||(head?head+" — recipes with gram measurements from Wasfa w Takka.":"Recipes with gram measurements from Wasfa w Takka.")).slice(0,200);
+  document.querySelectorAll("meta[content]").forEach(function(m){
+    var k=m.getAttribute("property")||m.getAttribute("name")||"";
+    if(!AR.test(m.content))return;
+    if(/description/.test(k))set(m,"content",desc);
+    else if(/site_name/.test(k))set(m,"content","Wasfa w Takka");
+    else if(/title|image:alt/.test(k))set(m,"content",title);
+  });
+  document.querySelectorAll("img[alt]").forEach(function(img){
+    if(!AR.test(img.alt))return;
+    var box=img.closest("a,figure,article,.card"),n=box&&box.querySelector("h2,h3,h4,strong,b,figcaption");
+    var t=n?n.textContent.trim():"";
+    set(img,"alt",latin(t)?t:(head||"Recipe photo"));
+  });
+  document.querySelectorAll('[aria-label="الوضع الليلي"]').forEach(function(e){set(e,"aria-label","Dark mode");});
+  document.querySelectorAll('[aria-label="اختيار الشيف اليوم"]').forEach(function(e){set(e,"aria-label","Chef's pick today");});
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+  while((n=w.nextNode())){
+    var raw=n.nodeValue,t=raw.trim(),m=t.match(/^((?:Type|Cuisine): )?(.+)$/);
+    if(m&&TERMS[m[2]]&&!n.parentNode.closest("script,style,.lang-ar,[data-ar-keep]")){saved.push([n,null,raw]);n.nodeValue=raw.replace(m[2],TERMS[m[2]]);}
+    else if(t==="Wasfa"&&n.nextSibling){if(raw!=="Wasfa\u00a0")n.nodeValue="Wasfa\u00a0";}
+  }
+}
+function restore(){saved.splice(0).reverse().forEach(function(s){if(s[1])s[0].setAttribute(s[1],s[2]);else s[0].nodeValue=s[2];});}
+function sync(){isEn()?run():restore();}
+[700,1800,3200].forEach(function(d){setTimeout(sync,d);});
+window.addEventListener("wt:language-changed",function(){setTimeout(sync,200);setTimeout(sync,1200);});
+window.addEventListener("wt:recipe-content-updated",function(){setTimeout(sync,100);});
+})();

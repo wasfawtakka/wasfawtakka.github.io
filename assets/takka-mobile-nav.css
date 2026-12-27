@@ -1572,3 +1572,5 @@ html[data-theme="dark"] body:not(.wt-has-navbar)::before{background:#180c04}
   font-size:.84rem!important;padding-inline:.25rem!important;letter-spacing:0!important}
  .filter-group:last-child .filters>button{white-space:normal!important;overflow-wrap:anywhere!important}
 }
+
+.wt-mobile-dock{grid-template-columns:repeat(5,minmax(0,1fr))!important}

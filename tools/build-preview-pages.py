@@ -212,3 +212,17 @@ for p in glob.glob('*.html') + glob.glob('recipes/*.html'):
             i = n.rindex('</body>'); n = n[:i] + DOCK_CSS + n[i:]
     if n != t:
         open(p, 'w', encoding='utf-8').write(n)
+
+# last-pass English cleanup on every page
+for _p in glob.glob('*.html')+glob.glob('recipes/*.html'):
+    _t=open(_p,encoding='utf-8').read()
+    if 'assets/en-final.js' not in _t and '</body>' in _t:
+        _pre='../' if _p.startswith('recipes/') else ''
+        i=_t.rindex('</body>')
+        open(_p,'w',encoding='utf-8').write(_t[:i]+'<script src="%sassets/en-final.js" defer></script>'%_pre+_t[i:])
+
+# five-item dock stays on one row on every rebuilt page
+for _p in glob.glob('recipes/index.html') + glob.glob('recipes/kitchens.html'):
+    _t = open(_p, encoding='utf-8').read()
+    if 'id="wt-dock5"' not in _t:
+        open(_p, 'w', encoding='utf-8').write(_t.replace('</head>', '<style id="wt-dock5">.wt-mobile-dock{grid-template-columns:repeat(5,minmax(0,1fr))!important}</style></head>', 1))

@@ -276,11 +276,22 @@ listenClose.addEventListener('click',function(){listenBar.hidden=true;listenClos
 var note=panel.querySelector('#tpNote');
 var stepOriginals=steps.map(function(li){return li.innerHTML;});
 function enNow2(){return (document.documentElement.lang||'').toLowerCase().indexOf('en')===0;}
-function reset(){var en=enNow2(),arOrig=/[\u0600-\u06FF]/.test(originals.join(' '));if(en===arOrig){originals=lis.map(function(li){return li.innerHTML;});stepOriginals=steps.map(function(li){return li.innerHTML;});}lis.forEach(function(li,i){var cb=li.querySelector('.ing-check');li.innerHTML=originals[i];if(cb)li.insertBefore(cb,li.firstChild);});steps.forEach(function(li,i){li.innerHTML=stepOriginals[i];li.style.outline='';});}
-function mark(li,text){var cb=li.querySelector('.ing-check');li.innerHTML='<mark>'+esc(text)+'</mark>';if(cb)li.insertBefore(cb,li.firstChild);}
+function reset(){var en=enNow2(),arOrig=/[\u0600-\u06FF]/.test(originals.join(' '));if(en===arOrig){originals=lis.map(function(li){return li.innerHTML;});stepOriginals=steps.map(function(li){return li.innerHTML;});}lis.forEach(function(li,i){var cb=li.querySelector('.ing-check');li.innerHTML=originals[i];li.classList.remove('wt-swapped');});steps.forEach(function(li,i){li.innerHTML=stepOriginals[i];li.style.outline='';});}
+function mark(li,text){var cb=li.querySelector('.ing-check');li.classList.add('wt-swapped');li.innerHTML='<mark>'+esc(text)+'</mark>';if(cb)li.insertBefore(cb,li.firstChild);}
 function syncRecipeState(){lis.forEach(function(li){li.dataset.orig=li.textContent.trim();});window.dispatchEvent(new CustomEvent('wt:recipe-content-updated'));}
-var CHEAP_EN=[[/\bbutter\b/gi,'ghee or vegetable oil (cheaper, slightly lighter flavour)'],[/pine nuts/gi,'flaked almonds or roasted peanuts (cheaper)'],[/pecans?/gi,'walnuts or roasted peanuts (cheaper)'],[/whipping cream|cooking cream|\bcream\b/gi,'milk with 8 g starch (cheaper, lighter texture)'],[/cream cheese/gi,'processed cheese triangles or cream (cheaper, softer texture)'],[/saffron/gi,'turmeric for colour (cheaper, without saffron aroma)']];
-var CHEAP=[[/زبدة/g,'سمن أو زيت نباتي (أرخص، والطعم أخف شوية)'],[/سمن بلدي/g,'سمن عادي أو زيت (أرخص)'],[/صنوبر/g,'لوز شرائح أو سوداني محمص (أرخص)'],[/بيكان/g,'جوز أو سوداني محمص (أرخص)'],[/كريمة خفق|كريمة طبخ|كريمة/g,'حليب مع 8 جرام نشا (أرخص، والقوام أخف)'],[/جبن كريمي/g,'جبن مثلثات أو قشطة (أرخص، والقوام أنعم)'],[/زعفران/g,'كركم للون (أرخص، من غير ريحة الزعفران)']];
+var CHEAP_EN=[[/\bbutter\b/gi,'vegetable ghee (same amount, lighter flavour)'],[/pine nuts/gi,'flaked almonds or roasted peanuts (cheaper)'],[/pecans?/gi,'walnuts or roasted peanuts (cheaper)'],[/whipping cream|cooking cream|\bcream\b/gi,'milk with 8 g starch (cheaper, lighter texture)'],[/cream cheese/gi,'processed cheese triangles or cream (cheaper, softer texture)'],[/saffron/gi,'turmeric for colour (cheaper, without saffron aroma)']];
+var CHEAP=[[/زبدة/g,'سمن نباتي (بدل الزبدة بنفس الكمية، والطعم أخف)'],[/سمن بلدي/g,'سمن نباتي (بدل البلدي بنفس الكمية)'],[/صنوبر/g,'لوز شرائح أو سوداني محمص (أرخص)'],[/بيكان/g,'جوز أو سوداني محمص (أرخص)'],[/كريمة خفق|كريمة طبخ|كريمة/g,'حليب مع 8 جرام نشا (أرخص، والقوام أخف)'],[/جبن كريمي/g,'جبن مثلثات أو قشطة (أرخص، والقوام أنعم)'],[/زعفران/g,'كركم للون (أرخص، من غير ريحة الزعفران)']];
+var EGG=/(^|[^\u0621-\u064A])((?:و|ب)?(?:ال)?(?:بيضتان|بيضتين|بيضات|بيضة|بيض))(?![\u0621-\u064A])|\beggs?\b/i;
+var EGGPHRASE=/(^|[^\u0621-\u064A])((?:صفار |بياض )?(?:ال)?(?:بيضتان|بيضتين|بيضات|بيضة|بيض)(?: واحدة| كبيرة| كبير| مخفوق)?)(?![\u0621-\u064A])(\s*\d+\s*(?:جم|جرام))?/;
+(function(){
+  var title=(document.querySelector('h1')||{}).textContent||'';
+  function any(list,re){return list.some(function(n){return re.test(n.textContent);});}
+  var can={noegg:any(lis,EGG)&&!EGG.test(title),
+    cheap:CHEAP.concat(CHEAP_EN).some(function(p){var r=new RegExp(p[0].source,p[0].flags.replace('g',''));return any(lis,r);}),
+    airfryer:any(steps,/(^|[^\u0621-\u064A])(?:في الفرن|بالفرن|الفرن|اقلي|اقلِ|قلي)|\boven\b|deep.?fry/i)&&!/لقيمات|زلابية|عوامة|لقمة القاضي/.test(title)};
+  Object.keys(can).forEach(function(k){var b=panel.querySelector('[data-remix="'+k+'"]');if(b)b.hidden=!can[k];});
+  if(!can.noegg&&!can.cheap&&!can.airfryer){panel.querySelector('.tp-btns').hidden=true;panel.querySelector('h2').hidden=true;panel.querySelector('p').hidden=true;note.hidden=true;}
+})();
 function remix(kind){
   reset();
   panel.querySelectorAll('[data-remix]').forEach(function(b){b.classList.toggle('on',b.dataset.remix===kind);});
@@ -294,12 +305,17 @@ function remix(kind){
         :'بديل بيض مناسب للوصفة؛ راجع القوام قبل الإضافة');
     lis.forEach(function(li){
       var t=li.textContent;
-      if(/بيض|\beggs?\b|egg whites?/i.test(t)){mark(li,t.replace(/(?:بياض بيضة|بيضة|بيضتان|بيضتين|\d+\s*بيضات?|\d+\s*eggs?|egg whites?|\beggs?\b)/gi,eggSwap));changed++;}
+      if(!EGG.test(t))return;
+      var g=(t.match(/(\d+)\s*(?:جم|جرام|g\b)/)||[])[1],n=(t.match(/(\d+)\s*(?:بيض|eggs?)/i)||[])[1];
+      g=g||String((n?+n:(/بيضتان|بيضتين/.test(t)?2:1))*50);
+      if(enNow2())mark(li,slug==='kibbeh-bil-laban'||slug==='moroccan-pastilla'?eggSwap:t.replace(/(?:\d+\s*g\s*)?(?:\d+\s*)?(?:large\s+)?(?:egg whites?|eggs?)/i,g+' g plain yogurt (egg substitute)'));
+      else mark(li,slug==='kibbeh-bil-laban'||slug==='moroccan-pastilla'?eggSwap:t.replace(EGGPHRASE,function(m,pre){return pre+'زبادي '+g+' جم (بديل البيض)';}));
+      changed++;
     });
     steps.forEach(function(li){
       var t=li.textContent;
-      if(/بيض|\beggs?\b/i.test(t)){
-        li.textContent=t.replace(/(?:بياض البيضة|بياض البيض|البيض|بيضاً|بيضًا|egg whites?|\beggs?\b)/gi,enNow2()?'the egg substitute listed in the ingredients':'بديل البيض المحدد في المقادير');
+      if(EGG.test(t)){
+        li.textContent=t.replace(/(?:بياض البيضة|بياض البيض|(?<![\u0621-\u064A])البيض(?![\u0621-\u064A])|egg whites?|\beggs?\b)/gi,enNow2()?'the egg substitute listed in the ingredients':'بديل البيض المحدد في المقادير');
         changed++;
       }
     });
@@ -319,7 +335,11 @@ function remix(kind){
       if(/فرن|قلي|اقلي|تحمير|حمّر|\boven\b|\bfry|frying|browning/i.test(li.textContent)){
         var tip=document.createElement('small');
         tip.className='tp-step-note';
-        tip.textContent=enNow2()?'Air-fryer tip: use a light coating of oil if needed, check doneness early and turn the food. Do not automatically use the same oven time or temperature.':'تكة القلاية: استخدم طبقة خفيفة زيت عند الحاجة، وافحص النضج مبكراً وقلّب الطعام. لا تستخدم نفس وقت أو حرارة الفرن تلقائياً.';
+        var st=li.textContent,deg=(st.match(/(\d{3})\s*(?:درجة|°|degrees)/)||[])[1],min=(st.match(/(\d+)\s*(?:دقيقة|دقائق|minutes?)/)||[])[1];
+        var baked=/فرن|\boven\b/i.test(st);
+        var temp=deg?Math.max(150,+deg-20):(baked?170:185);
+        var when=min?Math.max(3,Math.round(+min*0.7)):0;
+        tip.textContent=enNow2()?('Air fryer: '+temp+'°C'+(when?', first check after '+when+' minutes':'')+', in a single layer'+(baked?'.':' with 10 g oil brushed on.')):('القلاية: '+temp+' درجة'+(when?'، وأول فحص بعد '+when+' دقيقة':'')+'، طبقة واحدة'+(baked?'.':' مع دهن 10 جم زيت.'));
         li.appendChild(tip);
         li.style.outline='2px solid #e8b84b';
         changed++;
@@ -1057,7 +1077,7 @@ menuBtn.addEventListener('click',function(){
   else if(added)toast.textContent=en?("Added "+added+" new ingredient"+(added===1?"":"s")+" ✓"+(already?(" ("+already+" already in your list)"):"")):("اتضاف "+added+" مكوّن جديد ✓"+(already?(" ("+already+" موجود أصلاً في القائمة)"):""));
   else toast.textContent=en?"No new ingredients — everything is already in your list ✓":"مفيش مقادير جديدة — كلها موجودة أصلاً في القائمة ✓";
   clearTimeout(window.__wtShopToastTimer);window.__wtShopToastTimer=setTimeout(function(){toast.textContent="";},4000);
-  var msg=ok?(en?"✓ All ingredients are in my shopping list ("+items.length+")":"✓ كل المقادير موجودة في قائمة مشترياتي ("+items.length+")"):(en?"Could not save the list; please try again":"تعذر حفظ القائمة؛ حاول مرة أخرى");
+  var dup=document.querySelectorAll(".ing-sec li").length-items.length;var merged=dup>0?(en?" — "+dup+" repeated lines were merged and their amounts added up":" — دمجنا "+dup+" بنود مكررة وجمعنا كمياتها، لذلك العدد أقل من مقادير الوصفة"):"";var msg=ok?(en?"✓ All ingredients are in my shopping list ("+items.length+")"+merged:"✓ كل المقادير موجودة في قائمة مشترياتي ("+items.length+")"+merged):(en?"Could not save the list; please try again":"تعذر حفظ القائمة؛ حاول مرة أخرى");
   if(oldTop)oldTop.textContent=msg;if(bottomBtn)bottomBtn.textContent=msg;
   if(typeof gtag==="function")gtag("event","shopping_list_add",{page_path:location.pathname,items_count:items.length});
  }
@@ -1196,19 +1216,24 @@ menuBtn.addEventListener('click',function(){
  }
  var cookTimerIv=null,cookTimerEnd=0,cookTimerMins=0;
  function cookStepMins(){
-   var m=visibleSteps[i].textContent.match(/(\d+)\s*(?:دقيقة|دقائق|دقيقه|minutes?|mins?)/i);
-   var n=m?parseInt(m[1],10):0;return (n>0&&n<=240)?n:0;
+   var t=visibleSteps[i].textContent,m=t.match(/(\d+)\s*(?:دقيقة|دقائق|دقيقه|minutes?|mins?)/i),h=t.match(/(\d+)\s*(?:ساعة|ساعات|hours?)/i);
+   var n=m?parseInt(m[1],10):(h?parseInt(h[1],10)*60:(/ساعتين|ساعتان/.test(t)?120:0));return (n>0&&n<=720)?n:0;
  }
+ var cookTimerLeft=0;
  function paintCookTimer(){
-   var tb=overlay.querySelector('#cook-timer'),en=cookEnglish();
-   if(!cookTimerMins){tb.hidden=true;return;}
+   var tb=overlay.querySelector('#cook-timer'),cb=overlay.querySelector('#cook-cancel'),en=cookEnglish();
+   if(!cb){cb=document.createElement('button');cb.type='button';cb.id='cook-cancel';tb.parentNode.insertBefore(cb,tb.nextSibling);
+     cb.style.cssText=tb.style.cssText+';min-height:44px;padding:8px 18px;border-radius:12px;margin:8px auto';
+     cb.addEventListener('click',function(){stopCookTimer();});}
+   cb.textContent=en?'Cancel timer':'إلغاء المؤقت';cb.hidden=!(cookTimerIv||cookTimerLeft);
+   if(!cookTimerMins){tb.hidden=true;cb.hidden=true;return;}
    tb.hidden=false;
-   if(cookTimerIv){
-     var left=Math.max(0,cookTimerEnd-Date.now()),sec=Math.ceil(left/1000);
-     tb.textContent='⏱ '+Math.floor(sec/60)+':'+('0'+(sec%60)).slice(-2)+(en?' — tap to stop':' — دوس للإيقاف');
-   }else tb.textContent=en?('⏱ Start '+cookTimerMins+'-minute timer'):('⏱ ابدأ مؤقت '+cookTimerMins+' دقيقة');
+   var sec=Math.ceil((cookTimerIv?Math.max(0,cookTimerEnd-Date.now()):cookTimerLeft)/1000),clock=Math.floor(sec/60)+':'+('0'+(sec%60)).slice(-2);
+   if(cookTimerIv)tb.textContent='⏸ '+clock+(en?' — pause':' — إيقاف مؤقت');
+   else if(cookTimerLeft)tb.textContent='▶ '+clock+(en?' — resume':' — استئناف');
+   else tb.textContent=en?('⏱ Start '+cookTimerMins+'-minute timer'):('⏱ ابدأ مؤقت '+cookTimerMins+' دقيقة');
  }
- function stopCookTimer(){if(cookTimerIv){clearInterval(cookTimerIv);cookTimerIv=null;}paintCookTimer();}
+ function stopCookTimer(){if(cookTimerIv){clearInterval(cookTimerIv);cookTimerIv=null;}cookTimerLeft=0;paintCookTimer();}
  function show(){
    if(!visibleSteps.length)return;
    overlay.querySelector('#cook-count').textContent=cookEnglish()?('Step '+(i+1)+' of '+visibleSteps.length):('خطوة '+(i+1)+' من '+visibleSteps.length);
@@ -1264,9 +1289,9 @@ menuBtn.addEventListener('click',function(){
  overlay.querySelector('#cook-next').addEventListener('click',function(){if(i<visibleSteps.length-1){i++;show();}});
  overlay.querySelector('#cook-prev').addEventListener('click',function(){if(i>0){i--;show();}});
  overlay.querySelector('#cook-timer').addEventListener('click',function(){
-   if(cookTimerIv){stopCookTimer();return;}
+   if(cookTimerIv){clearInterval(cookTimerIv);cookTimerIv=null;cookTimerLeft=Math.max(0,cookTimerEnd-Date.now());paintCookTimer();return;}
    if(!cookTimerMins)return;
-   cookTimerEnd=Date.now()+cookTimerMins*60000;
+   cookTimerEnd=Date.now()+(cookTimerLeft||cookTimerMins*60000);cookTimerLeft=0;
    cookTimerIv=setInterval(function(){
      if(Date.now()>=cookTimerEnd){
        stopCookTimer();
@@ -1735,6 +1760,7 @@ menuBtn.addEventListener('click',function(){
   else if(raw!==state.last){
    var skel=function(x){return String(x).replace(/[\d½¼¾]+(?:[.,]\d+)?/g,"#");};
    if(toEnglish&&!/[\u0600-\u06FF]/.test(raw)&&!/[\u0600-\u06FF]/.test(state.last)&&skel(raw)===skel(state.last)){state.last=raw;return;}
+   if(toEnglish&&!/[\u0600-\u06FF]/.test(raw)&&/[\u0600-\u06FF]/.test(state.source)){var own=translatePhrase(state.source.trim());if(!own||/[\u0600-\u06FF]/.test(own)){state.last=raw;return;}}
    if(/[\u0600-\u06FF]/.test(raw)||!/[\u0600-\u06FF]/.test(state.source))state.source=raw;
   }
   var source=state.source;key=source.trim();
@@ -1794,7 +1820,7 @@ menuBtn.addEventListener('click',function(){
    if(a==="aria-label"&&el.classList&&el.classList.contains("ing-check")){
     var li=el.closest("li");var liText=li?li.textContent.trim():"";
     if(liText){var want=toEnglish?("I have: "+liText):("عندي "+liText);if(el.getAttribute(a)!==want)el.setAttribute(a,want);return;}
-   }var v=el.getAttribute(a);if(!attrOriginals.has(el))attrOriginals.set(el,{});var store=attrOriginals.get(el);if(!(a in store)||(/[\u0600-\u06FF]/.test(v)&&v!==store[a]))store[a]=v;var original=store[a];var tr=translatePhrase(original);var next=toEnglish&&tr?tr:original;if(el.getAttribute(a)!==next)el.setAttribute(a,next);});});
+   }var v=el.getAttribute(a);if(!attrOriginals.has(el))attrOriginals.set(el,{});var store=attrOriginals.get(el);if(!(a in store)||(/[\u0600-\u06FF]/.test(v)&&v!==store[a]))store[a]=v;var original=store[a];var tr=translatePhrase(original);var next=toEnglish&&tr?tr:(toEnglish&&!/[\u0600-\u06FF]/.test(v)?v:original);if(el.getAttribute(a)!==next)el.setAttribute(a,next);});});
  }
  function translateTree(root,toEnglish){
   if(root.nodeType===3){translateTextNode(root,toEnglish);return;}
@@ -2440,7 +2466,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
         anchor.parentNode.insertBefore(bar,anchor);
       }
     }
-    var takkaHead=findHead(/التكة|نصيحة الشيف|ليه تنجح|Chef/);
+    var takkaHead=findHead(/(^|[?؟] *)التكة|تكة الشيف|نصيحة الشيف|ليه تنجح|Chef/);
     if(takkaHead&&!takkaHead.closest('.wt-takka-box')){
       var parent=takkaHead.closest('section');
       if(parent){parent.classList.add('wt-takka-box');}
@@ -2591,24 +2617,59 @@ var en=function(){return (document.documentElement.lang||"").indexOf("en")===0;}
   var ingSec=document.querySelector(".ing-sec");if(!ingSec)return;
   var lis=[].slice.call(ingSec.querySelectorAll("li"));
   var text=lis.map(function(li){return li.textContent;}).join(" ");
+  var AL="(?![\\u0621-\\u064A])",BL="(^|[^\\u0621-\\u064A])";
+  function isEn(t){return !/[\u0600-\u06FF]/.test(t);}
+  function amt(t){var m=t.match(/(\d+(?:\.\d+)?)\s*(?:جم|جرام|g\b)/);return m?+m[1]:0;}
+  function half(t,re,arName,enName){return t.replace(re,function(m,pre,n){var g=Math.round(+n/2);return pre+(isEn(m)?g+" g "+enName:g+" جم "+arName);});}
+  var BUTTER=new RegExp(BL+"(\\d+)\\s*(?:جم|جرام)\\s+(?:ال)?(?:زبدة|سمن)(?: بلدي| طبيعي| حيواني| مذابة| مذاب)*"+AL,"g");
+  var CREAM=new RegExp(BL+"(?:ال)?(?:كريمة خفق|كريمة طبخ|كريمة طهي|كريمة|قشطة)"+AL,"g");
+  var NUT=new RegExp(BL+"(?:و)?(?:ال)?(?:صنوبر|لوز|فستق حلبي|فستق|بندق|كاجو|فول سوداني|سوداني|بيكان|مكسرات|جوز(?!ة| الهند| هند))(?: شرائح| محمص| مجروش| مفروم| مشكلة| مقشر)*"+AL,"g");
+  var NUT1=new RegExp(NUT.source);
+  var HEAT=new RegExp(BL+"(?:ال)?(?:شطة|فلفل حار|هريسة حارة|هريسة)"+AL,"g");
+  var MEAT=new RegExp(BL+"(?:و)?(?:ال)?(?:لحم|لحمة|دجاج|دجاجة|فراخ|سمك|جمبري|روبيان|كبدة|سجق|ضأن)"+AL);
+  var BROTH=/(مرق|مرقة|شوربة)\s+(?:ال)?(?:دجاج|لحم|لحمة|سمك|فراخ)/g;
+  var EN_MEAT=/\b(beef|lamb|chicken|fish|shrimps?|prawns?|liver|sausages?|meat|veal|mutton)\b/i;
+  var EN_BROTH=/\b(?:chicken|beef|lamb|fish|meat)\s+(stock|broth)/gi;
+  function plant(t){
+    var g=amt(t);
+    var minced=/مفروم|minced|ground/i.test(t),poultry=/دجاج|فراخ|chicken/i.test(t),liver=/كبدة|liver/i.test(t);
+    var name=isEn(t)?(minced?"cooked brown lentils":poultry?"cauliflower florets":liver?"sliced mushrooms":"oyster mushrooms"):(minced?"عدس بني مسلوق":poultry?"زهرات قرنبيط":liver?"فطر شرائح":"فطر محاري");
+    if(!g)return null;
+    return isEn(t)?(g+" g "+name+" (instead of the meat)"):(g+" جم "+name+" (بدل اللحم أو الدجاج)");
+  }
   var MODES=[
-    {kind:"light",label:en()?"Lighter":"أخف دهون",test:/زبدة|سمن|كريمة|قشطة|جبن/,swaps:[[/زبدة/g,"زيت زيتون بنصف الكمية (أخف، ونكهة الزبدة أقل)"],[/سمن بلدي|سمن/g,"زيت نباتي بنصف الكمية (أخف)"],[/كريمة خفق|كريمة طبخ|كريمة/g,"زبادي يوناني قليل الدسم (أخف، وحموضة بسيطة)"],[/قشطة/g,"زبادي مصفى (أخف)"]],note:"خففنا الدهون مع كتابة تأثير كل بديل على الطعم والقوام.",noteEn:"Fats were lightened, with each swap\u2019s effect on flavour and texture noted.",swapsEn:[[/\bbutter\b/gi,"olive oil at half the amount (lighter, less butter flavour)"],[/\bghee\b/gi,"vegetable oil at half the amount (lighter)"],[/whipping cream|cooking cream|\bcream\b/gi,"low-fat Greek yogurt (lighter, slight tang)"],[/\bcream\b/gi,"strained yogurt (lighter)"]]},
-    {kind:"nonuts",label:en()?"Without nuts":"من غير مكسرات",test:/مكسرات|لوز|جوز|فستق|صنوبر|بندق|كاجو|سوداني|بيكان/,swaps:[[/صنوبر|لوز شرائح|لوز|جوز|فستق|بندق|كاجو|سوداني|بيكان|مكسرات/g,"بذور قرع محمصة أو احذفها (من غير مكسرات، وقرمشة أخف)"]],note:"شيلنا المكسرات وحطينا بديل قرمشة أو حذف آمن.",noteEn:"Nuts were removed with a crunch substitute or safe omission.",swapsEn:[[/pine nuts|flaked almonds|\balmonds?\b|\bwalnuts?\b|pistachios?|hazelnuts?|cashews?|peanuts?|pecans?|\bnuts?\b/gi,"toasted pumpkin seeds or omit them (nut-free, lighter crunch)"]]},
-    {kind:"noheat",label:en()?"No heat":"من غير حار",test:/(?:^|\s)(?:شطة|فلفل حار|هريسة|حار)(?:\s|:|،|$)/,swaps:[[/شطة|فلفل حار|هريسة/g,"بابريكا حلوة (لون من غير حرارة)"]],note:"شيلنا الحرارة وسيبنا اللون بالبابريكا الحلوة.",noteEn:"Heat was removed and colour kept with sweet paprika.",swapsEn:[[/chilli|chili|hot pepper|harissa/gi,"sweet paprika (colour without heat)"]]},
-    {kind:"veg",label:en()?"Vegetarian":"نباتي",test:/لحم|دجاج|سمك|جمبري|كبدة|سجق/,swaps:[[/لحم مفروم|لحم|دجاج|سمك|جمبري|كبدة|سجق/g,"عدس مسلوق أو فطر مشوح بنفس الوزن (نباتي، ووقت التسوية أقصر)"]],note:"بديل نباتي بنفس الوزن؛ راقب وقت التسوية لأنه أقصر من اللحم.",noteEn:"A vegetarian swap at the same weight; watch cooking time as it is shorter than meat.",swapsEn:[[/skinless,? boneless chicken breast|boneless chicken breast|chicken breast|minced (?:beef|meat)|\bbeef\b|\bmeat\b|\bchicken\b|\bfish\b|shrimp|\bliver\b|sausages?/gi,"cooked lentils or sauteed mushrooms at the same weight (vegetarian, shorter cooking time)"]]}
+    {kind:"light",label:en()?"Lighter":"أخف دهون",apply:function(t){
+      if(isEn(t))return half(t,/(^|\W)(\d+)\s*g\s+(?:unsalted |melted )?(?:butter|ghee)\b/gi,"","olive oil (half the butter or ghee)").replace(/\b(?:whipping |cooking |heavy )?cream\b(?! cheese| of)/gi,"low-fat Greek yogurt (same weight)");
+      return half(t,BUTTER,"زيت زيتون (نصف كمية الزبدة أو السمن)","").replace(CREAM,"$1زبادي يوناني قليل الدسم (بنفس الوزن)");},
+     note:"نصف وزن الزبدة أو السمن زيت زيتون، والكريمة زبادي يوناني بنفس الوزن؛ أضف الزبادي بعيداً عن الغليان.",noteEn:"Butter or ghee became half the weight in olive oil; cream became the same weight of Greek yogurt. Add it off the boil."},
+    {kind:"nonuts",label:en()?"Without nuts":"من غير مكسرات",apply:function(t){
+      var g=amt(t);
+      if(isEn(t))return /\b(almonds?|walnuts?|pistachios?|pine nuts|hazelnuts?|cashews?|peanuts?|pecans?|nuts)\b/i.test(t)?(g?g+" g toasted pumpkin seeds (instead of nuts)":"Toasted pumpkin seeds, 30 g (instead of nuts)"):t;
+      return NUT1.test(t)?((g||30)+" جم بذور قرع محمصة (بدل المكسرات)"):t;},
+     note:"المكسرات اتبدلت ببذور قرع محمصة بنفس الوزن.",noteEn:"Nuts were replaced with the same weight of toasted pumpkin seeds."},
+    {kind:"noheat",label:en()?"No heat":"من غير حار",apply:function(t){
+      return isEn(t)?t.replace(/\b(?:hot chill?i|chill?i(?: flakes| powder)?|hot pepper|harissa)\b/gi,"sweet paprika"):t.replace(HEAT,"$1بابريكا حلوة");},
+     note:"الحار اتبدل ببابريكا حلوة بنفس الكمية.",noteEn:"Heat was replaced with the same amount of sweet paprika."},
+    {kind:"veg",label:en()?"Vegetarian":"نباتي",apply:function(t){
+      var broth=isEn(t)?t.replace(EN_BROTH,"vegetable $1"):t.replace(BROTH,"$1 خضار");
+      if(broth!==t)return broth;
+      if(!(isEn(t)?EN_MEAT:MEAT).test(t))return t;
+      return plant(t)||t;},
+     note:"البديل النباتي بنفس الوزن مكان اللحم أو الدجاج في الخطوات، ومرق الخضار بدل المرق؛ وقت التسوية أقصر فافحص مبكراً.",noteEn:"Use the plant swap at the same weight wherever the steps mention the meat, with vegetable stock; it cooks faster, so check early."}
   ];
   var btns=panel.querySelector(".tp-btns");if(!btns)return;
+  var sw=document.createElement("style");sw.textContent=".ing-sec li.wt-swapped{background:rgba(232,184,75,.28);border-radius:8px}";document.head.appendChild(sw);
   var originals=lis.map(function(li){return li.innerHTML;});
   var note=panel.querySelector("#tpNote");
   MODES.forEach(function(mode){
-    if(!mode.test.test(text))return;
+    if(!lis.some(function(li){return mode.apply(li.textContent)!==li.textContent;}))return;
     var b=document.createElement("button");b.type="button";b.dataset.remix=mode.kind;b.textContent=mode.label;
     b.addEventListener("click",function(){
       if(en()===/[\u0600-\u06FF]/.test(originals.join(" ")))originals=lis.map(function(li){return li.innerHTML;});
-      lis.forEach(function(li,i){var cb=li.querySelector(".ing-check");li.innerHTML=originals[i];if(cb)li.insertBefore(cb,li.firstChild);});
+      lis.forEach(function(li,i){var cb=li.querySelector(".ing-check");li.innerHTML=originals[i];li.classList.remove('wt-swapped');});
       var changed=0;
-      lis.forEach(function(li){var t=li.textContent,nt=t;(en()&&mode.swapsEn?mode.swapsEn:mode.swaps).forEach(function(p){nt=nt.replace(p[0],p[1]);});
-        if(nt!==t){var cb=li.querySelector(".ing-check");li.innerHTML="<mark></mark>";li.querySelector("mark").textContent=nt;if(cb)li.insertBefore(cb,li.firstChild);changed++;}});
+      lis.forEach(function(li){var t=li.textContent,nt=mode.apply(t);
+        if(nt!==t){li.classList.add("wt-swapped");var cb=li.querySelector(".ing-check");li.innerHTML="<mark></mark>";li.querySelector("mark").textContent=nt;if(cb)li.insertBefore(cb,li.firstChild);changed++;}});
       panel.querySelectorAll("[data-remix]").forEach(function(x){x.classList.toggle("on",x===b);});
       if(note)note.textContent=(en()&&mode.noteEn?mode.noteEn:mode.note)+" ("+changed+")";
       lis.forEach(function(li){li.dataset.orig=li.textContent.trim();});
@@ -2745,7 +2806,7 @@ function phase3(){
   var share=document.createElement("button");share.type="button";share.className="wt-clean-share";share.textContent=en()?"Copy clean recipe link":"انسخ رابط الوصفة النظيف";
   share.addEventListener("click",function(){var u=cleanUrl();function done(){share.textContent=en()?"Link copied":"اتنسخ الرابط";}if(navigator.share){navigator.share({title:document.title,url:u}).then(done).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(done);}});
   bar.appendChild(share);}
- document.querySelectorAll(".wt-takka-box h2").forEach(function(h){if(/نصيحة الشيف|التكة|Chef/.test(h.textContent))h.textContent=en()?"Chef's takka":"تكة الشيف";});
+ document.querySelectorAll(".wt-takka-box h2").forEach(function(h){if(h.closest(".takka-plus"))return;if(/نصيحة الشيف|التكة|Chef/.test(h.textContent))h.textContent=en()?"Chef's takka":"تكة الشيف";});
  /* en-site-fix-dec25: word-level glossary replacement removed; it corrupted exact sentences (e.g. winter soups, remix note). Exact dictionary translation only. */
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",phase3);else phase3();
@@ -2985,6 +3046,20 @@ function syncServings(){
    sp.textContent="Servings: "+val+" "+unitEn;
  });
 }
+function syncMetric(){
+ var f=window.__wtScaleFactor||1;
+ document.querySelectorAll('.metric').forEach(function(m){
+  if(!/تكفي|Serves|الحصص|Servings/.test((m.querySelector('b')||{}).textContent||''))return;
+  m.querySelectorAll('span').forEach(function(sp){
+   if(!sp.dataset.base)sp.dataset.base=sp.textContent;
+   var v=sp.dataset.base.replace(/\d+(?:\.\d+)?/g,function(n){return String(Math.round(n*f*100)/100);});
+   var num=parseFloat((v.match(/\d+/)||[])[0]);
+   if(f!==1&&num>=11)v=v.replace('أشخاص','شخصاً');
+   if(sp.textContent!==v)sp.textContent=v;
+  });
+ });
+}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.scale-bar button'))setTimeout(syncMetric,30);});
 function run(){paintEnglishUI();syncServings();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 setTimeout(run,700);setTimeout(run,1800);
