@@ -32,7 +32,8 @@
 <script src="../assets/takka-plus.js?v=20261226c" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://wasfawtakka.github.io/"}, {"@type": "ListItem", "position": 2, "name": "كل الوصفات", "item": "https://wasfawtakka.github.io/recipes/"}, {"@type": "ListItem", "position": 3, "name": "الدايت", "item": "https://wasfawtakka.github.io/diet.html"}, {"@type": "ListItem", "position": 4, "name": "شكشوكة بيض بالسبانخ والجبن القريش", "item": "https://wasfawtakka.github.io/recipes/spinach-shakshuka.html"}]}</script>
 <script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{visibility:hidden}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="../assets/takka-dict.js?v=20261226a";document.head.appendChild(l);var s=document.createElement("script");s.src="../assets/takka-dict.js?v=20261226a";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script>
-<style id="wt-rfix">body>header{background:#23402e!important;padding:10px 16px}body>header a,body>header .brand{color:#ffe9a8!important;opacity:1!important}.metric b{display:block}.wt-nav-brand{white-space:nowrap;overflow:visible}html:not([data-theme="dark"]) .wt-nav-brand b{color:#b8400a!important}</style></head>
+<style id="wt-rfix">body>header{background:#23402e!important;padding:10px 16px}body>header a,body>header .brand{color:#ffe9a8!important;opacity:1!important}.metric b{display:block}.wt-nav-brand{white-space:nowrap;overflow:visible}html:not([data-theme="dark"]) .wt-nav-brand b{color:#b8400a!important}</style><link rel="stylesheet" href="../assets/wt-unify.css?v=2">
+</head>
 <body>
 <script>(function(){var en=false;try{var q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();en=q==='en'||(q!=='ar'&&localStorage.getItem('wt-language')==='en');}catch(e){}document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';document.body.classList.toggle('en',en);})();</script>
 <header>
@@ -43,7 +44,7 @@
 <p>بيض يتماسك في صوص طماطم وسبانخ بالكمون والبابريكا مع جبن قريش وخبز قمح كامل، لحصتين ونحو 435 سعرة و36 جرام بروتين تقديريين لكل حصة.</p>
 <picture>
 <source type="image/webp" srcset="images/spinach-shakshuka-320.webp 320w, images/spinach-shakshuka-400.webp 400w, images/spinach-shakshuka-640.webp 640w, images/spinach-shakshuka.webp 960w, images/spinach-shakshuka-1600.webp 1600w" sizes="(max-width:892px) calc(100vw - 24px), 860px">
-<img src="images/spinach-shakshuka.jpg" alt="مقلاة شكشوكة سبانخ وطماطم بأربع بيضات وجبن قريش مفتت بجانب شريحتَي خبز قمح كامل" fetchpriority="high" width="960" height="720">
+<img alt="الطبق جاهزاً للتقديم" data-alt-en="The finished dish, ready to serve" src="images/spinach-shakshuka.jpg" fetchpriority="high" width="960" height="720">
 </picture>
 <div class="recipe-actions-x">
 <button type="button" class="print-btn">طباعة الوصفة</button> <button type="button" class="share-btn">مشاركة الوصفة</button>
@@ -107,5 +108,6 @@
 </footer>
 <script>(function(){function printRecipe(){window.print();}function shareRecipe(){var title=document.title,url=location.href;if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(title+' '+url);}}document.querySelectorAll(".print-btn").forEach(function(el){el.addEventListener("click",printRecipe);});document.querySelectorAll(".share-btn").forEach(function(el){el.addEventListener("click",shareRecipe);});})();</script>
 <script>(function(){try{var h=document.querySelector('main h1'),img=document.querySelector('meta[property="og:image"]'),hero=document.querySelector('main img');if(!h)return;var key='wasfa-recent',list=[];try{list=JSON.parse(localStorage.getItem(key)||'[]');}catch(e){}if(!Array.isArray(list))list=[];var path=location.pathname,slug=path.split('/').pop().replace(/\.html$/i,'');list=list.filter(function(x){return !x||!x.url||String(x.url).split('?')[0].split('/').pop().replace(/\.html$/i,'')!==slug;});list.unshift({url:path,title:h.textContent.trim(),img:img?img.getAttribute('content'):(hero?hero.getAttribute('src'):'')});localStorage.setItem(key,JSON.stringify(list.slice(0,8)));}catch(e){}})();</script>
-<script src="../assets/wa.js" defer></script><script src="../assets/en-final.js" defer></script></body>
+<script src="../assets/wa.js" defer></script><script src="../assets/en-final.js" defer></script><script src="../assets/wt-unify.js?v=3" defer></script>
+</body>
 </html>

@@ -907,7 +907,7 @@ html:not([data-theme="dark"]) section.group nav>a{
   @page{margin:14mm}
   html,body{background:#fff!important;color:#111!important;padding:0!important}
   .wt-navbar,.wt-mobile-dock,.mobile-bar,footer,.site-footer,.plat-nav,.sim,.related,
-  .rating-box,.comments-section,#disqus_thread,.scale-bar,.takka-plus,.tools,
+  .rating-box,.comments-section,.scale-bar,.takka-plus,.tools,
   .recipe-actions,.recipe-actions-x,.wt-recipe-actions,.wt-print-share,.tp-btns,
   .btn,.btns,.hero-cta,.cook-bar,#cook-mode,.wt-install-btn,.tested-badge,.shop-add,
   #shopBox,.timer-btn,.ing-check,.marquee,.wt-recipe-of-day,#fridge-request,

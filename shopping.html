@@ -66,8 +66,9 @@ footer p{margin:.35rem auto;max-width:36rem}
 </style>
 <link rel="stylesheet" href="assets/takka-plus.css?v=20261226d">  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261226d">
   <script src="assets/takka-mobile-nav.js?v=20261226d" defer></script>
-<script src="assets/shop-en.js"></script>
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{opacity:.92}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261226d";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261226d";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script><style id="wt-intro">main>p.meta{display:block!important}</style></head><body>
+<script src="assets/shop-en.js?v=2"></script>
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{opacity:.92}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261226d";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261226d";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script><style id="wt-intro">main>p.meta{display:block!important}</style><link rel="stylesheet" href="assets/wt-unify.css?v=2">
+</head><body>
 <header><div class="top"><a class="brand" href="./">وصفة <b>وتكة</b></a><a href="./">كل الوصفات ←</a></div></header>
 <main><h1>قائمة مشترياتي</h1><p class="meta">المقادير اللي ضفتها من صفحات الوصفات، علّم على اللي اشتريته.</p>
 <section><div id="shopList"></div>
@@ -84,6 +85,16 @@ var KEY="wasfa-shopping";
 function canonTitle(s){var t=String(s||"وصفة").trim().replace(/^طريقة عمل\s*/,"").replace(/^\d+(?:[.,]\d+)?\s*(?:جرام|كيلو(?:جرام)?|مل|لتر|g|kg|ml|l)\s+/i,"").trim();
  var alias={"garlic sauce":"صوص الثوم","spinach sauce pasta":"مكرونة بصوص السبانخ","spinach pasta":"مكرونة بصوص السبانخ","kibbeh in yogurt sauce":"الكبة باللبن","kibbeh bil laban":"الكبة باللبن","kibbeh in laban":"الكبة باللبن","الكبة باللبن الشامية بالصنوبر والنعناع":"الكبة باللبن","الكبة باللبن الشامية":"الكبة باللبن","levintine kibbeh in yogurt sauce with pine nuts and mint":"الكبة باللبن","levantine kibbeh in yogurt sauce with pine nuts and mint":"الكبة باللبن","طريقة عمل الكبة باللبن الشامية بالصنوبر والنعناع":"الكبة باللبن","homemade smash burger":"سماش برجر البيت","smash burger":"سماش برجر البيت","طريقة عمل سماش برجر في البيت":"سماش برجر البيت","prophetic talbina":"التلبينة النبوية","talbina":"التلبينة النبوية","طريقة عمل التلبينة النبوية بدقيق الشعير والحليب والعسل":"التلبينة النبوية","chicken biryani":"برياني الدجاج","طريقة عمل برياني الدجاج":"برياني الدجاج","garlic sauce":"صوص الثوم","taif style rice with roasted chicken":"السليق الطائفي بالدجاج المحمّر","taif style rice with browned chicken saleeg":"السليق الطائفي بالدجاج المحمّر","taifi saleeg":"السليق الطائفي بالدجاج المحمّر","السليق الطائفي":"السليق الطائفي بالدجاج المحمّر"};
  return alias[t.toLowerCase()]||t;}
+/* Old or mixed saved rows: show and store them in Arabic grams. */
+function gramItem(v){
+ var t=String(v||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);});
+ var words={"chicken":"دجاج","beef":"لحم بقري","lamb":"لحم ضأن","meat":"لحم","rice":"أرز","flour":"دقيق","sugar":"سكر","salt":"ملح","oil":"زيت","olive":"زيتون","water":"ماء","milk":"حليب","butter":"زبدة","onion":"بصل","garlic":"ثوم","tomato":"طماطم","tomatoes":"طماطم","yogurt":"زبادي","lemon":"ليمون","egg":"بيض","eggs":"بيض","pepper":"فلفل","black":"أسود"};
+ var cup=/أرز|رز|rice/i.test(t)?185:/دقيق|flour/i.test(t)?125:/سكر|sugar/i.test(t)?200:240;
+ var units=[["kg|كيلو\\s*جرام|كيلو|كجم",1000],["ملليلتر|ml|مل",1],["liters?|لتر|l",1000],["tbsp|tablespoons?|ملعقة\\s+كبيرة|ملاعق\\s+كبيرة",15],["tsp|teaspoons?|ملعقة\\s+صغيرة|ملاعق\\s+صغيرة",5],["cups?|أكواب|كوب",cup],["g|جم|غ",1]];
+ units.forEach(function(u){t=t.replace(new RegExp("(\\d+(?:\\.\\d+)?)\\s*(?:"+u[0]+")(?![A-Za-z\\u0621-\\u064A])","gi"),function(_,n){return (Math.round(parseFloat(n)*u[1]*10)/10)+" جرام";});});
+ if(/[\u0621-\u064A]|^\d+(\.\d+)? جرام/.test(t))t=t.replace(/[A-Za-z]+/g,function(w){return words[w.toLowerCase()]||w;});
+ return t.replace(/(^|\s)([\u0621-\u064A]+)(\s+\2)(?=\s|$)/g,"$1$2").replace(/لحم لحم/g,"لحم").trim();
+}
 function load(){
  var flat=[];try{var raw=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(raw))flat=raw;}catch(e){}
  /* Merge grouped recipe-page storage, matching ingredients independently of amount/unit. */
@@ -115,7 +126,8 @@ function load(){
   return parts.join("+");
  }
  function rowKey(recipe,item){return canonTitle(recipe)+"::"+ingredientKey(item)+"::"+amountSig(item);}
- try{var groups=JSON.parse(localStorage.getItem("wt-shop")||"[]");if(Array.isArray(groups))groups.forEach(function(g){if(!g||!Array.isArray(g.items))return;g.items.forEach(function(item){item=String(item||"").trim();if(!item)return;var key=rowKey(g.title,item),existing=flat.find(function(x){return x&&rowKey(x.recipe,x.item||"")===key;});if(!existing)flat.push({recipe:canonTitle(g.title),recipeKey:"",item:item,done:false});});});}catch(e){}
+ try{var groups=JSON.parse(localStorage.getItem("wt-shop")||"[]");if(Array.isArray(groups))groups.forEach(function(g){if(!g||!Array.isArray(g.items))return;g.items.forEach(function(item){item=gramItem(item);if(!item)return;var key=rowKey(g.title,item),existing=flat.find(function(x){return x&&rowKey(x.recipe,x.item||"")===key;});if(!existing)flat.push({recipe:canonTitle(g.title),recipeKey:"",item:item,done:false});});});}catch(e){}
+ flat.forEach(function(x){if(x&&x.item)x.item=gramItem(x.item);});
  var seenKeys={};flat=flat.filter(function(entry){if(!entry||typeof entry!=="object")return false;entry.recipe=canonTitle(entry.recipe);var k=rowKey(entry.recipe,entry.item||"");if(seenKeys[k])return false;seenKeys[k]=1;return true;});
  flat=flat.filter(function(entry){var item=String(entry&&entry.item||"");return entry&&typeof entry==="object"&&!(/اختياري|حسب الرغبة/.test(item)&&!/\d/.test(item));});
  try{localStorage.setItem(KEY,JSON.stringify(flat));}catch(e){}
@@ -184,4 +196,5 @@ document.getElementById("shareBtn").onclick=function(){
  else{copyText(value,en?"Sharing was not available, so the list was copied ✓":"المشاركة مش متاحة، فاتنسخت القائمة ✓");}
 };
 document.getElementById("clearBtn").onclick=function(){var en=document.documentElement.lang==="en";if(!confirm(en?"Clear the whole shopping list?":"تمسح قائمة التسوق كلها؟"))return;var old=load();save([]);try{localStorage.removeItem("wt-shop");}catch(e){}render();window.dispatchEvent(new CustomEvent("wt:shopping-updated"));var m=document.getElementById("shopMsg");m.textContent=en?"List cleared. ":"اتمسحت القائمة. ";var u=document.createElement("button");u.type="button";u.textContent=en?"Undo":"تراجع";u.onclick=function(){save(old);render();window.dispatchEvent(new CustomEvent("wt:shopping-updated"));m.textContent=en?"Restored ✓":"رجعت القائمة ✓";};m.appendChild(u);};
-</script><script src="assets/wa.js" defer></script><script src="assets/en-final.js" defer></script></body></html>
+</script><script src="assets/wa.js" defer></script><script src="assets/en-final.js" defer></script><script src="assets/wt-unify.js?v=3" defer></script>
+</body></html>
