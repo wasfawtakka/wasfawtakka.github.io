@@ -691,17 +691,17 @@ menuBtn.addEventListener('click',function(){
     /* cv: time/temperature/pan dimensions never scale, in ingredients or steps */
     t=t.replace(/\d+(?:[.,]\d+)?\s*(?:إلى|–|-)\s*\d+(?:[.,]\d+)?\s*(?:مليمترات?|مليمتراً|سنتيمترات?|سنتيمتراً|سم|دقائق|دقيقة|ساعات|ساعة|درجة(?:\s+مئوية)?)/g,function(x){return protect(x);});
     t=t.replace(/\d+(?:[.,]\d+)?\s*(?:مليمترات?|مليمتراً|سنتيمترات?|سنتيمتراً|سم|دقائق|دقيقة|ساعات|ساعة|درجة(?:\s+مئوية)?)/g,function(x){return protect(x);});
-    function scaledWeight(n,u){u=u.replace(/اً$/,"");return fmt(n)+" "+u;}
+    function scaledWeight(n,u){u=u.replace(/(اً|ًا)$/,"");if(/رامات$/.test(u)&&(n>10||n<3))u=u.slice(0,-2);return fmt(n)+" "+u;}
     function scaledWeightRange(a,b,u){return scaledWeight(a,u)+"–"+scaledWeight(b,u);}
     if(slug==="grilled-chicken-burger"){
       t=t.replace(/صدرا دجاج بنصف كيلو، يصنعان 8 شرائح/g,function(){return protect(fmt(0.5*f)+" كيلو من صدور الدجاج، تكفي "+fmt(8*f)+" شريحة");});
       t=t.replace(/رشة من كل من/g,function(){return protect(f===2?"رشتان من كل من":(f===3?"3 رشات من كل من":(f===0.5?"نصف رشة من كل من":"رشة من كل من")));});
       t=t.replace(/عصرة ليمون وعصرة برتقال/g,f===2?"عصرتان ليمون وعصرتان برتقال":(f===3?"3 عصرات ليمون و3 عصرات برتقال":(f===0.5?"نصف عصرة ليمون ونصف عصرة برتقال":"عصرة ليمون وعصرة برتقال")));
     }
-    var units="(?:ملعقة\\s+(?:كبيرة|صغيرة|طعام|شاي)|ملاعق\\s+(?:كبيرة|صغيرة)|كيلوجراماً|كيلو(?:جرام)?|جراماً|غراماً|جرام|جم|ملليلتراً|ملليلتر|مل|لتراً|لتر|ملاعق|ملعقة|أكواب|كوب|فصوص|فص|ورقات|ورقة|بصلات|بصلة|بيضات|بيضة|شرائح|شريحة|قطع|قطعة|صدور|صدر|حزم|حزمة|أعواد|عود|حبات|حبة|ثمرات|ثمرة|علب|علبة|أكياس|كيس|أرغفة|رغيف|أشخاص|شخص|رشة|ليمونات|ليمونة|مثلثات|مثلث|قرون|قرن|رؤوس|رأس|حفنات|حفنة|عصرات|عصرة|مكعبات|مكعب|ظروف|ظرف|كجم|غرام)";
+    var units="(?:ملعقة\\s+(?:كبيرة|صغيرة|طعام|شاي)|ملاعق\\s+(?:كبيرة|صغيرة)|كيلوجراماً|كيلو(?:جرام)?|جراماً|غراماً|جرامًا|غرامًا|جرامات|غرامات|جرام|غ|جم|ملليلتراً|ملليلتر|مل|لتراً|لتر|ملاعق|ملعقة|أكواب|كوب|فصوص|فص|ورقات|ورقة|بصلات|بصلة|بيضات|بيضة|شرائح|شريحة|قطع|قطعة|صدور|صدر|حزم|حزمة|أعواد|عود|حبات|حبة|ثمرات|ثمرة|علب|علبة|أكياس|كيس|أرغفة|رغيف|أشخاص|شخص|رشة|ليمونات|ليمونة|مثلثات|مثلث|قرون|قرن|رؤوس|رأس|حفنات|حفنة|عصرات|عصرة|مكعبات|مكعب|ظروف|ظرف|كجم|غرام)";
     t=t.replace(/(فصان|ورقتا|ورقتان|بصلتان|ملعقتان|ملعقتين)\s+إلى\s+(\d+)\s*(فصوص|ورقات|بصلات|ملاعق)?/g,function(_,a,b,u){return protect(fmt(2*f)+" إلى "+fmt(parseFloat(b)*f)+(u?" "+u:""));});
     t=t.replace(/(\d+(?:[.,]\d+)?)\s*(?:إلى|–|-)\s*(\d+(?:[.,]\d+)?)\s*شرائح/g,function(_,a,b){return protect(fmt(parseFloat(a.replace(",","."))*f)+"–"+fmt(parseFloat(b.replace(",","."))*f)+" شريحة");});
-    t=t.replace(new RegExp("(\\d+(?:[.,]\\d+)?)\\s*(?:إلى|–|-)\\s*(\\d+(?:[.,]\\d+)?)\\s*("+units+")(?![\\u0600-\\u06FF])","g"),function(_,a,b,u){return protect(scaledWeightRange(parseFloat(a.replace(",","."))*f,parseFloat(b.replace(",","."))*f,u));});
+    t=t.replace(new RegExp("(\\d+(?:[.,]\\d+)?)\\s*(?:إلى|–|-)\\s*(\\d+(?:[.,]\\d+)?)\\s*("+units+")(?![\\u0621-\\u065F\\u066E-\\u06D3])","g"),function(_,a,b,u){return protect(scaledWeightRange(parseFloat(a.replace(",","."))*f,parseFloat(b.replace(",","."))*f,u));});
     t=t.replace(new RegExp("(^|[\\s،])((?:\\d+)\\s*[/]\\s*(?:\\d+))\\s*("+units+")","g"),function(_,p,frac,u){var v=frac.split("/");return protect(p+fmt((parseFloat(v[0])/parseFloat(v[1]))*f)+" "+u);});
     t=t.replace(new RegExp("(^|[\\s،])(\\d+)\\s*([½¼¾])\\s*("+units+")","g"),function(_,p,whole,glyph,u){var v=parseFloat(whole)+(glyph==="½"?0.5:(glyph==="¼"?0.25:0.75));return protect(p+scaledWeight(v*f,u));});
     t=t.replace(new RegExp("(^|[\\s،])([½¼¾])\\s*("+units+")","g"),function(_,p,glyph,u){var v=glyph==="½"?0.5:(glyph==="¼"?0.25:0.75);return protect(p+scaledWeight(v*f,u));});
@@ -721,7 +721,7 @@ menuBtn.addEventListener('click',function(){
     t=t.replace(/(^|[\s،])فصان(?=[\s،]|$)/g,function(_,p){return p+"2 فص";});
     t=t.replace(/(^|[\s،])بصلة(?=[\s،]|$)/g,function(match,p,offset,whole){return /(?:نصف|ربع|ثلاثة أرباع)\s*$/.test(whole.slice(0,offset))?match:p+"1 بصلة";});
     t=t.replace(/(^|[\s،])كيلو(?=[\s،]|$)/g,function(match,p,offset,whole){return /(?:\d|نصف|ربع|ثلاثة أرباع)\s*$/.test(whole.slice(0,offset))?match:p+"1 كيلو";});
-    var re=new RegExp("(نصف|ربع|ثلاثة أرباع|\\d+(?:[.,]\\d+)?)\\s*("+units+")(?![\\u0600-\\u06FF])","g");
+    var re=new RegExp("(نصف|ربع|ثلاثة أرباع|\\d+(?:[.,]\\d+)?)\\s*("+units+")(?![\\u0621-\\u065F\\u066E-\\u06D3])","g");
     t=t.replace(re,function(all,num,u){
       var n=num==="نصف"?0.5:(num==="ربع"?0.25:(num==="ثلاثة أرباع"?0.75:parseFloat(num.replace(",","."))));
       return scaledWeight(n*f,u);
@@ -734,8 +734,9 @@ menuBtn.addEventListener('click',function(){
             return enFmt(n)+" "+u;
     };
     var enUnits="(?:kg|g|ml|L|tbsp|tsp|tablespoons?|teaspoons?|cups?|cloves?|slices?|pieces?|eggs?|cans?|bags?|bunches|sticks?|pinches|loaves|heads?|pods?|cubes?|packets?|handfuls?)";
-    t=t.replace(new RegExp("(\\d+(?:\\.\\d+)?)\\s*(?:–|-)\\s*(\\d+(?:\\.\\d+)?)\\s*("+enUnits+")\\b","gi"),function(_,a,b,u){
+    t=t.replace(new RegExp("(\\d+(?:\\.\\d+)?)(\\s*(?:–|-)\\s*|\\s+to\\s+)(\\d+(?:\\.\\d+)?)\\s*("+enUnits+")\\b","gi"),function(_,a,sep,b,u){
       var va=parseFloat(a)*f,vb=parseFloat(b)*f;
+            if(/to/.test(sep))return protect(enFmt(va)+sep+enWeight(vb,u));
             return protect(enWeight(va,u)+"–"+enWeight(vb,u));
     });
     t=t.replace(new RegExp("(^|[\\s,:(])(\\d+)\\s*([½¼¾])\\s*("+enUnits+")\\b","gi"),function(_,p,whole,glyph,u){
@@ -2440,7 +2441,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
       var prep=fmtTime(recipe.prepTime),cook=fmtTime(recipe.cookTime);
       if(prep)items.push((en?'Prep: ':'تحضير: ')+prep);
       if(cook)items.push((en?'Cook: ':'تسوية: ')+cook);
-      if(recipe.recipeYield)items.push((en?'Yield: ':'الكمية: ')+[].concat(recipe.recipeYield).join('، ').replace(/حصتان/g,en?'2 servings':'حصتان').replace(/شخصين/g,en?'2 people':'شخصين').replace(/حصص|حصة/g,en?'servings':'حصص').replace(/أشخاص|شخص/g,en?'people':'أشخاص'));
+      if(recipe.recipeYield&&!/جرام|جم|\d\s*g\b/.test(String(recipe.recipeYield)))items.push((en?'Yield: ':'الكمية: ')+[].concat(recipe.recipeYield).join('، ').replace(/حصتان/g,en?'2 servings':'حصتان').replace(/شخصين/g,en?'2 people':'شخصين').replace(/حصص|حصة/g,en?'servings':'حصص').replace(/أشخاص|شخص/g,en?'people':'أشخاص'));
       var catMap={"المطبخ الإسباني": "Spanish kitchen", "المطبخ المكسيكي": "Mexican kitchen", "الدايت": "Diet", "أرز ودجاج": "Rice and chicken", "أطباق الفرن": "Oven dishes", "المطبخ السعودي": "Saudi kitchen", "المطبخ المصري": "Egyptian kitchen", "أكلة تراثية": "Traditional dish", "البحريات": "Seafood Recipes", "الدايت": "Diet Recipes", "الساندويتشات": "Sandwiches", "السلطات": "Salads", "الشوربات": "Soups", "الصوصات": "Sauces", "المخللات": "Pickles", "المشروبات": "Drinks", "المطبخ الأردني": "Jordanian Recipes", "المطبخ الأفغاني": "Afghan Recipes", "المطبخ الإيراني": "Iranian Recipes", "المطبخ الباكستاني": "Pakistani Recipes", "المطبخ التركي": "Turkish Recipes", "المطبخ التونسي": "Tunisian Recipes", "المطبخ الجزائري": "Algerian Recipes", "المطبخ السوداني": "Sudanese Recipes", "المطبخ الشامي": "Levantine Recipes", "المطبخ العراقي": "Iraqi Recipes", "المطبخ الليبي": "Libyan Recipes", "المطبخ المغربي": "Moroccan Recipes", "المطبخ الهندي": "Indian Recipes", "المطبخ اليمني": "Yemeni Recipes", "المعجنات الرئيسية": "Main Pastries and Bakes", "حارة": "Spicy", "حلويات": "Desserts", "ساندويتشات": "Sandwiches", "سريعة": "Quick", "سلطات": "Salads", "سلطة": "Salad", "شوربات": "Soups", "شوربة": "Soup", "شوربة اقتصادية": "Budget-friendly soup", "صوصات": "Sauces", "طاجن": "Tagine", "طبق رئيسي": "Main dish", "فخامة المناسبات": "Celebration dishes", "قسم الدايت": "Diet section", "مخللات": "Pickles", "مشبعة": "Filling", "مشروبات": "Drinks", "مشويات": "Grilled dishes", "معجنات": "Pastries", "من غير فرن": "No-bake", "أمريكي": "American", "إسبانيا، بالعجينة التقليدية بلا بيض وبلا زبدة كثيرة، لا بعجينة الشو الفرنسية.": "Spain, with the traditional dough — no egg and little butter, not French choux pastry.", "إيطالي": "Italian", "إيطاليا، بنسخة حلال بالأجار أجار بدل الجيلاتين.": "Italy, in a halal version with agar-agar instead of gelatin.", "إيطاليا، بنسخة حلال بلا كحول وبلا بيض نيء.": "Italy, in a halal version with no alcohol and no raw egg.", "إيطالية": "Italian", "السعودية (الحجاز)": "Saudi Arabia (Hijaz)", "الشام": "The Levant", "العراق": "Iraq", "المطبخ الآسيوي": "Asian cuisine", "المطبخ الأمريكي": "American cuisine", "المطبخ التركي والشامي.": "Turkish and Levantine kitchen", "المطبخ السعودي": "Saudi cuisine", "المطبخ المصري": "Egyptian cuisine", "المطبخ المكسيكي": "Mexican cuisine", "المغرب": "Morocco", "الولايات المتحدة.": "United States", "تايلاندي": "Thai", "تركي وشامي": "Turkish and Levantine", "حلوى عالمية بروح عربية، مناسبة للذوق السعودي والخليجي.": "An international dessert with an Arab spirit, suited to Saudi and Gulf tastes.", "حلويات عالمية": "International desserts", "سعودي وخليجي": "Saudi and Gulf", "سعودية حجازية": "Saudi Hijazi", "شامي": "Levantine", "شامية": "Levantine", "صينية": "baking pan", "عالمي": "International", "عالمية": "International", "عربي": "Arab", "فرنسا.": "France", "فرنسي": "French", "فرنسية (نسخة حلال معدّلة)": "French (adapted halal version)", "فلسطين والأردن": "Palestine and Jordan", "لبنان": "Lebanon", "لبنان وبلاد الشام.": "Lebanon and the Levant", "لبناني": "Lebanese", "مصر": "Egypt", "مصر وبلاد الشام.": "Egypt and the Levant", "مصر.": "Egypt", "مصري": "Egyptian", "مصري وسوداني": "Egyptian and Sudanese", "مصري وشامي": "Egyptian and Levantine", "مصرية": "Egyptian", "مطبخ شامي": "Levantine kitchen", "مطبخ عالمي": "International cuisine", "مغربي": "Moroccan", "مكسيكي": "Mexican", "هندي": "Indian", "يابانية": "Japanese", "يوناني": "Greek"};
       var cuiMap={'Palestinian':'فلسطيني','Levantine':'شامي','Egyptian':'مصري','Saudi':'سعودي','Moroccan':'مغربي','Iraqi':'عراقي','Turkish':'تركي','Yemeni':'يمني','Sudanese':'سوداني','Pakistani':'باكستاني','Indian':'هندي','Afghan':'أفغاني','Iranian':'إيراني','Algerian':'جزائري','Tunisian':'تونسي','Libyan':'ليبي','Jordanian':'أردني'};
       if(recipe.recipeCategory)items.push((en?'Type: ':'النوع: ')+(en?((window.WT_TRANSLATIONS&&window.WT_TRANSLATIONS[recipe.recipeCategory])||catMap[recipe.recipeCategory]||recipe.recipeCategory):recipe.recipeCategory));
@@ -2807,7 +2808,7 @@ function phase3(){
  if(!en())document.documentElement.classList.remove("wt-en-loading");
  var bar=document.querySelector(".wt-recipe-summary");
  if(bar&&!bar.dataset.phase3){bar.dataset.phase3="1";bar.classList.add("wt-trust-card");
-  bar.querySelectorAll("span").forEach(function(sp){sp.textContent=sp.textContent.replace(/^تحضير:/,"زمن التحضير:").replace(/^تسوية:/,"زمن الطهي:").replace(/^الكمية:/,"عدد الحصص:").replace(/^Prep:/,"Prep time:").replace(/^Cook:/,"Cook time:").replace(/^Yield:/,"Servings:");});
+  bar.querySelectorAll("span").forEach(function(sp){sp.textContent=sp.textContent.replace(/^تحضير:/,"زمن التحضير:").replace(/^تسوية:/,"زمن الطهي:").replace(/^الكمية:(?!.*(?:جرام|جم))/,"عدد الحصص:").replace(/^Prep:/,"Prep time:").replace(/^Cook:/,"Cook time:").replace(/^Yield:(?!.*(?:gram|\d\s*g\b))/,"Servings:");});
   var note=document.createElement("p");note.className="wt-trust-note";
   note.innerHTML=en()?'Reviewed before publishing. <a href="../methodology.html?lang=en">How we review recipes</a>':'تُراجَع قبل نشرها. <a href="../methodology.html">منهجية المراجعة</a>';
   bar.appendChild(note);
@@ -3030,6 +3031,7 @@ function schemaYield(){
 function fmtNum(n){return Math.abs(n-Math.round(n))<0.01?String(Math.round(n)):String(Math.round(n*100)/100);}
 function syncServings(){
  var y=schemaYield();if(!y)return;
+ if(/جرام|جم|gram|\d\s*g\b/i.test(String(y)))return; /* a weight is not a servings count */
  var m=String(y).replace(/حصتان/g,"2 حصص").replace(/شخصين/g,"2 أشخاص")
    .replace(/حصة واحدة/g,"1 حصة").replace(/شخص واحد/g,"1 شخص")
    .replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);})
@@ -3723,4 +3725,15 @@ function run(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 setTimeout(run,900);setTimeout(run,2200);
 window.addEventListener("wt:language-changed",function(){setTimeout(run,150);setTimeout(run,900);});
+})();
+
+/* Vegetarian maftoul: the chicken-rub marinade section does not apply. */
+(function(){
+  if(!/\/maftoul-chicken\.html$/.test(location.pathname))return;
+  document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("[data-remix]");if(!b)return;
+    [].forEach.call(document.querySelectorAll("main h2"),function(h){
+      if(/التتبيل|marinad/i.test(h.textContent))h.parentNode.style.display=b.getAttribute("data-remix")==="veg"?"none":"";
+    });
+  });
 })();

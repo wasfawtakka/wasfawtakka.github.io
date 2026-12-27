@@ -100,3 +100,30 @@ function scale(box,f){
 [900,2200,3600].forEach(function(d){setTimeout(init,d);});
 window.addEventListener("wt:language-changed",function(){setTimeout(init,600);});
 })();
+
+/* Recipe body styling. */
+(function(){
+  if(!/\/recipes\/(?!index|section|kitchens)[^\/]+\.html$/.test(location.pathname))return;
+  var base=(document.querySelector('script[src*="wt-unify.js"]')||{}).src||"";
+  if(!base)return;
+  var l=document.createElement("link");l.rel="stylesheet";l.href=base.replace(/wt-unify\.js.*/,"wt-recipe.css?v=3");
+  var s=document.createElement("script");s.src=base.replace(/wt-unify\.js.*/,"wt-recipe.js?v=3");
+  l.onload=function(){document.head.appendChild(s);};document.head.appendChild(l);
+})();
+
+/* Hand-written English blocks: keep their gram amounts in step with the scale buttons. */
+(function(){
+  var SEL=".lang-en li,.matazeez-en li,.recipe-en li,article#en li";
+  function nodes(){var out=[];[].forEach.call(document.querySelectorAll(SEL),function(li){var w=document.createTreeWalker(li,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode()))if(!n.parentNode.closest("button"))out.push(n);});return out;}
+  document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("[data-factor]");
+    if(!b)return;
+    var f=parseFloat(b.getAttribute("data-factor")),list=nodes();
+    list.forEach(function(n){if(n.wtBase===undefined)n.wtBase=n.nodeValue;});
+    setTimeout(function(){list.forEach(function(n){
+      var s=n.wtBase.replace(/\d+(?:\.\d+)?(?=(?:\s*(?:[–-]|to)\s*\d+(?:\.\d+)?)?\s*g\b)/g,function(v){return String(Math.round(v*f*100)/100);})
+        .replace(/(cut into )(\d+)(?=[^.]*pieces)/i,function(m,p,v){return p+Math.round(v*f);});
+      if(n.nodeValue!==s)n.nodeValue=s;
+    });},150);
+  },true);
+})();

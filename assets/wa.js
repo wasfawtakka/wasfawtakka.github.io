@@ -10,7 +10,8 @@ function fix(e){
   var h=a.getAttribute("href")||"";
   if(/whatsapp\.com\/channel\/|^whatsapp:\/\/channel\/|(^|\/)whatsapp\.html($|[?#])|^intent:\/\/whatsapp\.com\/channel\//.test(h)){
     a.setAttribute("href",android?INTENT:WEB);
-    if(phone)a.removeAttribute("target");
+    /* keep the site in this tab: the app (or its web fallback) opens from a new one */
+    a.target="_blank";a.rel="noopener";
   }else if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h)){
     a.target="_blank";a.rel="noopener";
   }
