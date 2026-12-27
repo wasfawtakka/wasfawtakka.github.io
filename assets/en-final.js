@@ -28,6 +28,7 @@ function run(){
   });
   document.querySelectorAll('[aria-label="الوضع الليلي"]').forEach(function(e){set(e,"aria-label","Dark mode");});
   document.querySelectorAll('[aria-label="اختيار الشيف اليوم"]').forEach(function(e){set(e,"aria-label","Chef's pick today");});
+  document.querySelectorAll('[title="وصفة وتكة"]').forEach(function(e){set(e,"title","Wasfa w Takka");});
   var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
   while((n=w.nextNode())){
     var raw=n.nodeValue,t=raw.trim(),m=t.match(/^((?:Type|Cuisine): )?(.+)$/);
