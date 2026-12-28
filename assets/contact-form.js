@@ -1,8 +1,8 @@
 /* Contact form: sends through Web3Forms, so no email address appears on the site.
-   Set ACCESS_KEY to the key Web3Forms mails to the brand inbox. Until then sending stays off. */
+   ACCESS_KEY is the public Web3Forms key tied to the brand inbox. Keep it: an empty value turns sending off. */
 (function(){
 "use strict";
-var ACCESS_KEY="";
+var ACCESS_KEY="28f02b95-df84-4e95-bec8-0f9275e0b64f";
 var f=document.getElementById("cform");if(!f)return;
 var btn=f.querySelector("button[type=submit]"),out=document.getElementById("cf-out"),loaded=Date.now();
 function L(a,e){return document.documentElement.lang==="en"?e:a}

@@ -196,5 +196,5 @@ document.getElementById("shareBtn").onclick=function(){
  else{copyText(value,en?"Sharing was not available, so the list was copied ✓":"المشاركة مش متاحة، فاتنسخت القائمة ✓");}
 };
 document.getElementById("clearBtn").onclick=function(){var en=document.documentElement.lang==="en";if(!confirm(en?"Clear the whole shopping list?":"تمسح قائمة التسوق كلها؟"))return;var old=load();save([]);try{localStorage.removeItem("wt-shop");}catch(e){}render();window.dispatchEvent(new CustomEvent("wt:shopping-updated"));var m=document.getElementById("shopMsg");m.textContent=en?"List cleared. ":"اتمسحت القائمة. ";var u=document.createElement("button");u.type="button";u.textContent=en?"Undo":"تراجع";u.onclick=function(){save(old);render();window.dispatchEvent(new CustomEvent("wt:shopping-updated"));m.textContent=en?"Restored ✓":"رجعت القائمة ✓";};m.appendChild(u);};
-</script><script src="assets/wa.js?v=3" defer></script><script src="assets/en-final.js" defer></script><script src="assets/wt-unify.js?v=11" defer></script>
+</script><script src="assets/wa.js?v=4" defer></script><script src="assets/en-final.js" defer></script><script src="assets/wt-unify.js?v=11" defer></script>
 </body></html>

@@ -3,7 +3,10 @@
 "use strict";
 var ID="0029VbETNaaFsn0igE6r0z24",WEB="https://whatsapp.com/channel/"+ID;
 var android=/Android/i.test(navigator.userAgent||"");
-var APP="intent://channel/"+ID+"#Intent;scheme=whatsapp;end";
+/* The web address after S.browser_fallback_url is used only when no app can open the link. */
+function app(path,web){return "intent://"+path+"#Intent;scheme=whatsapp;S.browser_fallback_url="+encodeURIComponent(web)+";end";}
+function send(text){return app("send?text="+text.replace(/;/g,"%3B"),"https://api.whatsapp.com/send?text="+text);}
+var APP=app("channel/"+ID,WEB);
 var CH=/whatsapp\.com\/channel\/|^whatsapp:\/\/channel\/|(^|\/)whatsapp\.html($|[?#])|^intent:\/\/(whatsapp\.com\/)?channel\//;
 var SHARE=/^https:\/\/(wa\.me\/|api\.whatsapp\.com\/send)\/?\?(?:.*&)?text=([^&#]*)/;
 function set(a,k,v){if(a.getAttribute(k)!==v)a.setAttribute(k,v)}
@@ -13,7 +16,7 @@ function fix(a){
     if(android){set(a,"href",APP);a.removeAttribute("target");}
     else{set(a,"href",WEB);set(a,"target","_blank");set(a,"rel","noopener");}
   }else if((m=h.match(SHARE))){
-    if(android){set(a,"href","intent://send?text="+m[2]+"#Intent;scheme=whatsapp;end");a.removeAttribute("target");}
+    if(android){set(a,"href",send(m[2]));a.removeAttribute("target");}
     else{set(a,"target","_blank");set(a,"rel","noopener");}
   }
 }
@@ -23,7 +26,7 @@ function onTap(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):n
 var open=window.open;
 window.open=function(u){
   var m=android&&String(u||"").match(SHARE);
-  if(m){location.href="intent://send?text="+m[2]+"#Intent;scheme=whatsapp;end";return null;}
+  if(m){location.href=send(m[2]);return null;}
   return open.apply(window,arguments);
 };
 function start(){all();new MutationObserver(all).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["href"]});}
