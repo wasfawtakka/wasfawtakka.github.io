@@ -109,7 +109,7 @@ body{max-width:980px}
 .ccard{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:76px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:center;font-size:14px;line-height:1.5}
 .ccard small{color:var(--mut);font-size:12px}main.idx h2{margin:22px 0 10px;font-size:19px}
 .idx .find{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-#hits a{display:block;padding:10px 4px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}</style><style id="wt-dock5">.wt-mobile-dock{grid-template-columns:repeat(5,minmax(0,1fr))!important}</style><link rel="stylesheet" href="../assets/wt-unify.css?v=4">
+#hits a{display:block;padding:10px 4px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}</style><style id="wt-dock5">.wt-mobile-dock{grid-template-columns:repeat(5,minmax(0,1fr))!important}</style><link rel="stylesheet" href="../assets/wt-unify.css?v=5">
 </head><body>
 <header class="sub"><a class="back" href="../home-new.html" data-in data-en="Back to home">الرجوع للرئيسية</a><button id="theme" type="button" aria-label="الوضع الليلي"></button><button id="lang" type="button">English</button></header>
 <h1 class="k" data-en="Kitchens">المطابخ</h1>
@@ -128,5 +128,5 @@ function apply(){r.lang=lang;r.dir=lang==="en"?"ltr":"rtl";set("wt-language",lan
 $("#lang").onclick=function(){lang=lang==="en"?"ar":"en";set("wt-language",lang);var u=new URL(location.href);u.searchParams.delete("lang");history.replaceState(null,"",u);apply()};
 $("#theme").onclick=function(){var t=r.getAttribute("data-theme")==="dark"?"light":"dark";set("wt-theme",t);theme(t)};
 function badge(){var n=0;try{n=JSON.parse(get("wasfa-shopping")||"[]").length}catch(e){}var a=$('.wt-mobile-dock [data-nav=shopping]'),b=a.querySelector(".wt-shop-count");if(!n){if(b)b.remove();return}if(!b){b=document.createElement("span");b.className="wt-shop-count";a.appendChild(b)}b.textContent=n}
-try{sessionStorage.setItem("wt-trial","1")}catch(e){}theme(get("wt-theme")==="dark"?"dark":"light");apply();badge();window.addEventListener("pageshow",badge)})();</script><script src="../assets/wa.js?v=4" defer></script><script src="../assets/en-final.js" defer></script><script src="../assets/wt-unify.js?v=11" defer></script>
+try{sessionStorage.setItem("wt-trial","1")}catch(e){}theme(get("wt-theme")==="dark"?"dark":"light");apply();badge();window.addEventListener("pageshow",badge)})();</script><script src="../assets/wa.js?v=4" defer></script><script src="../assets/en-final.js" defer></script><script src="../assets/wt-unify.js?v=12" defer></script>
 </body></html>

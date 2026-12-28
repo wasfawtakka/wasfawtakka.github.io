@@ -99,7 +99,7 @@ h1.k{padding-inline:10px!important}
 .list .rrow{margin-bottom:8px}.list .rtitle{font-size:13px}
 .ract{grid-template-columns:44px 44px!important}
 @media(max-width:380px){.list .rrow{grid-template-columns:1fr!important}.ract{justify-content:start}}
-</style><link rel="stylesheet" href="assets/wt-unify.css?v=4">
+</style><link rel="stylesheet" href="assets/wt-unify.css?v=5">
 </head><body>
 <header class="sub"><a class="back" href="home-new.html#kitchens" data-in data-en="Back to kitchens">الرجوع للمطابخ</a><button id="theme" type="button" aria-label="الوضع الليلي"></button><button id="lang" type="button">English</button></header>
 <h1 class="k" data-en="Tunisian kitchen">المطبخ التونسي</h1>
@@ -120,5 +120,14 @@ function apply(){all("[data-alt-en]").forEach(function(n){if(n.dataset.altAr===u
 $("#lang").onclick=function(){lang=lang==="en"?"ar":"en";set("wt-language",lang);var u=new URL(location.href);u.searchParams.delete("lang");history.replaceState(null,"",u);apply()};
 $("#theme").onclick=function(){var t=r.getAttribute("data-theme")==="dark"?"light":"dark";set("wt-theme",t);theme(t)};
 function badge(){var n=0;try{n=JSON.parse(get("wasfa-shopping")||"[]").length}catch(e){}var a=$('.wt-mobile-dock [data-nav=shopping]'),b=a.querySelector(".wt-shop-count");if(!n){if(b)b.remove();return}if(!b){b=document.createElement("span");b.className="wt-shop-count";a.appendChild(b)}b.textContent=n}
-try{sessionStorage.setItem("wt-trial","1")}catch(e){}theme(get("wt-theme")==="dark"?"dark":"light");apply();badge();window.addEventListener("pageshow",badge)})();</script><script src="assets/wa.js?v=4" defer></script><style id="wt-dock5">.wt-mobile-dock{grid-template-columns:repeat(5,minmax(0,1fr))!important}</style><script src="assets/en-final.js" defer></script><script src="assets/wt-unify.js?v=11" defer></script>
+try{sessionStorage.setItem("wt-trial","1")}catch(e){}theme(get("wt-theme")==="dark"?"dark":"light");apply();badge();window.addEventListener("pageshow",badge)})();</script><script src="assets/wa.js?v=4" defer></script><style id="wt-dock5">.wt-mobile-dock{grid-template-columns:repeat(5,minmax(0,1fr))!important}</style><script src="assets/en-final.js" defer></script><script src="assets/wt-unify.js?v=12" defer></script>
+<style id="wt-kphone">@media(max-width:700px){
+.kmain{margin-inline-start:0!important;padding:10px 12px!important}
+.kheritage{display:block!important;position:relative!important;top:auto!important;inset-inline-start:auto!important;width:100%!important;height:170px!important;margin:0 0 12px!important;border-radius:18px!important;overflow:hidden}
+.kheritage img{width:100%!important;height:100%!important;object-fit:cover}
+h1.k,body>footer{margin-inline-start:0!important}
+.list .rrow{grid-template-columns:1fr!important}
+.list .rtitle{font-size:15px}
+.ract{grid-template-columns:1fr 1fr!important;width:100%}
+}</style>
 </body></html>

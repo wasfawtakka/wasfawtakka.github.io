@@ -40,3 +40,10 @@ html.wtu[lang=en] .wtu-bar{gap:4px;padding-inline:8px}html.wtu[lang=en] .wtu-bar
 html.wtu .wtu-bar .wtu-menu-btn,html.wtu .wtu-bar .wtu-ic,html.wtu .wtu-bar .wtu-theme,html.wtu .wtu-bar .wtu-lang{width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;margin:0!important;box-sizing:border-box!important;flex:none!important;display:inline-flex!important;align-items:center;justify-content:center}
 html.wtu .wtu-bar .wtu-lang{font-size:11px!important;overflow:hidden}
 html.wtu .wtu-platforms a[data-al="Threads"] svg{fill:none!important;stroke:currentColor!important;stroke-width:2!important}
+
+/* very narrow phones: keep the header inside the screen */
+@media(max-width:340px){
+html.wtu .wtu-bar,html.wtu[lang=en] .wtu-bar{gap:3px;padding-inline:6px}
+html.wtu .wtu-bar .wtu-menu-btn,html.wtu .wtu-bar .wtu-ic,html.wtu .wtu-bar .wtu-theme,html.wtu .wtu-bar .wtu-lang{width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important}
+html.wtu .wtu-bar .wtu-logo,html.wtu[lang=en] .wtu-bar .wtu-logo{font-size:13px}
+}

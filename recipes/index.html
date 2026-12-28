@@ -914,7 +914,7 @@ body{max-width:980px}
 .ccard{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:76px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:center;font-size:14px;line-height:1.5}
 .ccard small{color:var(--mut);font-size:12px}main.idx h2{margin:22px 0 10px;font-size:19px}
 .idx .find{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-#hits a{display:block;padding:10px 4px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}</style><style id="wt-dock5">.wt-mobile-dock{grid-template-columns:repeat(5,minmax(0,1fr))!important}</style><link rel="stylesheet" href="../assets/wt-unify.css?v=4">
+#hits a{display:block;padding:10px 4px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}</style><style id="wt-dock5">.wt-mobile-dock{grid-template-columns:repeat(5,minmax(0,1fr))!important}</style><link rel="stylesheet" href="../assets/wt-unify.css?v=5">
 </head><body>
 <header class="sub"><a class="back" href="../home-new.html" data-in data-en="Back to home">الرجوع للرئيسية</a><button id="theme" type="button" aria-label="الوضع الليلي"></button><button id="lang" type="button">English</button></header>
 <h1 class="k" data-en="All sections">كل الأقسام</h1>
@@ -939,5 +939,5 @@ function run(){var en=document.documentElement.lang==="en",w=n(q.value).split(/\
 var f=(window.RECIPES||[]).filter(function(r){var h=n(r[1]+" "+r[2]+" "+(r[4]||[]).join(" ")+" "+(r[5]||[]).join(" "));return w.every(function(x){return h.indexOf(x)>=0})});
 var c=document.createElement("p");c.textContent=en?"Found "+f.length+" recipes":"لقينا "+f.length+" وصفة";box.appendChild(c);
 f.slice(0,60).forEach(function(r){var a=document.createElement("a");a.href=r[0]+".html"+(en?"?lang=en":"");a.textContent=en?r[2]:r[1];box.appendChild(a)})}
-var p=new URLSearchParams(location.search).get("q");if(p)q.value=p;q.addEventListener("input",run);document.getElementById("lang").addEventListener("click",function(){setTimeout(run,0)});run()})();</script><script src="../assets/wa.js?v=4" defer></script><script src="../assets/en-final.js" defer></script><script src="../assets/wt-unify.js?v=11" defer></script>
+var p=new URLSearchParams(location.search).get("q");if(p)q.value=p;q.addEventListener("input",run);document.getElementById("lang").addEventListener("click",function(){setTimeout(run,0)});run()})();</script><script src="../assets/wa.js?v=4" defer></script><script src="../assets/en-final.js" defer></script><script src="../assets/wt-unify.js?v=12" defer></script>
 </body></html>

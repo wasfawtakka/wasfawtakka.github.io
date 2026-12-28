@@ -2660,7 +2660,7 @@ var en=function(){return (document.documentElement.lang||"").indexOf("en")===0;}
     ["يُسكب المفتول في طبق واسع، ويُوزع فوقه الحمص والبصل والقرنبيط والجزر، ويُسقى بجزء من سائل الطبخ، ويُقدم الباقي بجانبه.","Turn the maftoul onto a wide platter, top with the chickpeas, onion, cauliflower and carrot, moisten with some cooking liquid and serve the rest alongside."]];
   var STEP_SWAP={
     light:function(t){return isEn(t)?t.replace(/\b(?:butter|ghee)\b/gi,"olive oil").replace(/\b(?:whipping |cooking |heavy )?cream\b(?! cheese| of)/gi,"Greek yogurt"):t.replace(/(^|[^\u0621-\u064A])(و|ب)?(ال)?(?:زبدة|سمن)(?![\u0621-\u064A])/g,"$1$2$3زيت").replace(CREAM,"$1زبادي يوناني");},
-    nonuts:function(t){return isEn(t)?t.replace(/\b(?:pine nuts|almonds?|walnuts?|pistachios?|hazelnuts?|cashews?|peanuts?|pecans?|nuts)\b/gi,"toasted pumpkin seeds"):t.replace(NUT,"$1بذور القرع المحمصة");},
+    nonuts:function(t){t=t.replace(/تُرش بالفستق الحلبي المجروش/g,"تُرش ببذور قرع محمصة أو تُترك من غير تزيين").replace(/crushed pistachios?/gi,"toasted pumpkin seeds");return isEn(t)?t.replace(/\b(?:pine nuts|almonds?|walnuts?|pistachios?|hazelnuts?|cashews?|peanuts?|pecans?|nuts)\b/gi,"toasted pumpkin seeds"):t.replace(NUT,"$1بذور القرع المحمصة");},
     noheat:function(t){return isEn(t)?t.replace(/\b(?:hot chill?i|chill?i(?: flakes| powder)?|hot pepper|harissa)\b/gi,"sweet paprika"):t.replace(HEAT,"$1بابريكا حلوة");}};
   var stepLis=[].slice.call(document.querySelectorAll("section ol > li")),stepOrig=stepLis.map(function(li){return li.innerHTML;});
   var sw=document.createElement("style");sw.textContent=".ing-sec li.wt-swapped{background:rgba(232,184,75,.28);border-radius:8px}";document.head.appendChild(sw);
@@ -2990,13 +2990,32 @@ function applyNutFree(){
   }
  });
  t.steps.forEach(function(li){
+  /* the garnish sentence is held aside so the general nut swap can't rewrite its "من غير مكسرات" */
   var tx=li.textContent,nt=tx
-   .replace(/تُرش بالفستق الحلبي المجروش/g,"تُرش ببذور قرع محمصة أو تُترك من غير تزيين (من غير مكسرات)")
-   .replace(/فستق حلبي|فستق|لوز شرائح|لوز|جوز|صنوبر|بندق|كاجو|سوداني|بيكان|مكسرات/g,"بذور قرع محمصة أو احذفها (من غير مكسرات)")
-   .replace(/pistachio|almonds?|walnuts?|cashews?|hazelnuts?|pine nuts?|peanuts?|pecans?/gi,"toasted pumpkin seeds or omit (nut-free)");
+   .replace(/تُرش (?:بالفستق الحلبي المجروش|ب?بذور القرع المحمصة(?: الحلبي)?(?: المجروش)?)/g,"\u0003")
+   .replace(/(^|[^\u0621-\u064A])(و|ب)?(?:ال)?(?:فستق حلبي|فستق|لوز شرائح|لوز|جوز(?!ة| الطيب| الهند)|صنوبر|بندق|كاجو|فول سوداني|بيكان|مكسرات)(?![\u0621-\u064A])/g,"$1$2بذور قرع محمصة")
+   .replace(/pistachios?|almonds?|walnuts?|cashews?|hazelnuts?|pine nuts?|peanuts?|pecans?/gi,"toasted pumpkin seeds")
+   .replace(/\u0003/g,"تُرش ببذور قرع محمصة أو تُترك من غير تزيين");
   if(nt!==tx)li.textContent=nt;
  });
+ /* hand-written English blocks keep their own ingredient list: swap there too */
+ var NUTS=/\b(?:pistachios?|almonds?|walnuts?|cashews?|hazelnuts?|pine nuts?|peanuts?|pecans?|nuts)\b/i;
+ document.querySelectorAll(".lang-en li,.matazeez-en li,.recipe-en li,article#en li").forEach(function(li){
+  if(li.closest("ol")||!NUTS.test(li.textContent))return;
+  var w=document.createTreeWalker(li,NodeFilter.SHOW_TEXT),n,first=true;
+  while((n=w.nextNode())){
+   if(n.parentNode.closest("button"))continue;
+   if(n.__nutOrig===undefined)n.__nutOrig=n.wtBase!==undefined?n.wtBase:n.nodeValue;
+   var base=n.__nutOrig,g=base.match(/^\s*(\d+(?:\.\d+)?)\s*g\b/);
+   var swapped=first?((g?g[1]:"30")+" g toasted pumpkin seeds (instead of nuts)"):"";
+   first=false;n.wtBase=swapped;
+   var f=window.__wtScaleFactor||1,pressed=document.querySelector('.wtu-scale [aria-pressed="true"]');
+   if(pressed)f=parseFloat(pressed.textContent.slice(1));
+   n.nodeValue=swapped.replace(/^\d+(?:\.\d+)?/,function(v){return String(Math.round(v*f*100)/100);});
+  }
+ });
  t.notes.forEach(function(p){
+  if(/Nut-free version|نسخة من غير مكسرات/.test(p.textContent))return;
   var tx=p.textContent,nt=tx
    .replace(/،?\s*وفستق حلبي/g,"").replace(/،?\s*وفستق/g,"").replace(/،?\s*ومكسرات/g,"")
    .replace(/,?\s*(and\s+)?pistachio/gi,"").replace(/,?\s*(and\s+)?nuts/gi,"");
@@ -3008,16 +3027,25 @@ function applyNutFree(){
  if(note&&en())note.textContent="Nuts removed from the ingredients, steps and allergy note, with a crunchy swap or safe omission.";
 }
 function restoreNutOriginals(){
+ document.querySelectorAll(".lang-en li,.matazeez-en li,.recipe-en li,article#en li").forEach(function(li){
+  var w=document.createTreeWalker(li,NodeFilter.SHOW_TEXT),n;
+  while((n=w.nextNode())){
+   if(n.__nutOrig===undefined)continue;
+   var f=window.__wtScaleFactor||1,pressed=document.querySelector('.wtu-scale [aria-pressed="true"]');
+   if(pressed)f=parseFloat(pressed.textContent.slice(1));
+   n.wtBase=n.__nutOrig;delete n.__nutOrig;
+   n.nodeValue=n.wtBase.replace(/\d+(?:\.\d+)?(?=(?:\s*(?:[–-]|to)\s*\d+(?:\.\d+)?)?\s*g\b)/g,function(v){return String(Math.round(v*f*100)/100);});
+  }
+ });
  if(!nutOriginals)return;
  var t=nutTargets();
- t.steps.forEach(function(li,i){if(nutOriginals.steps[i]!=null)li.innerHTML=nutOriginals.steps[i];});
  t.notes.forEach(function(p,i){if(nutOriginals.notes[i]!=null)p.innerHTML=nutOriginals.notes[i];});
 }
 document.addEventListener("click",function(ev){
  var b=ev.target.closest&&ev.target.closest("[data-remix]");
  if(!b)return;
  if(b.dataset.remix==="nonuts")setTimeout(applyNutFree,0);
- if(b.dataset.remix==="reset")setTimeout(restoreNutOriginals,0);
+ else setTimeout(restoreNutOriginals,0);
 });
 /* servings sync: schema recipeYield is the base; top meta + summary follow factor */
 function schemaYield(){
