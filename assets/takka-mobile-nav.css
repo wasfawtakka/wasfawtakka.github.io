@@ -493,7 +493,7 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px;padding-inli
 #shopList .shop-del{flex:0 0 auto;min-height:44px!important;min-width:64px}
 @media(max-width:560px){.plat-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.6rem!important}.plat-card{padding:.9rem .35rem!important}.plat-card .pic{width:2.6rem!important;height:2.6rem!important}.plat-card h3{font-size:.95rem!important}.plat-card .handle{font-size:.72rem!important;overflow-wrap:anywhere}.plat-card .go{font-size:.78rem!important}}
 
-/* Cards unified (Mohamed 23 Dec): every card in a row has the same width
+/* Cards unified (23 Dec): every card in a row has the same width
    and the same height, in sequence, however many/few words it holds.
    auto-fill (not auto-fit) keeps last-row cards the same width instead of
    stretching them; grid stretch + height:100% + flex body with the footer
@@ -596,7 +596,7 @@ html[data-theme="dark"] body.wt-404{background:#171008!important;color:#f5ead2!i
   footer{padding-bottom:1rem}
 }
 
-/* أزرار وبطاقات متناسقة متساوية في الموقع كله (طلب محمد 23 ديسمبر، من لقطاته):
+/* أزرار وبطاقات متناسقة متساوية في الموقع كله (23 ديسمبر):
    كل مجموعة أزرار شبكة بأعمدة متساوية العرض وصفوف متساوية الطول، مهما
    اختلف طول الكلام، بدل عرض حسب النص ومحاذاة يمين رثة. !important لأن
    صفحات وصفات قديمة تحمل ستايل داخلي .tools{display:flex} بعد الروابط. */
