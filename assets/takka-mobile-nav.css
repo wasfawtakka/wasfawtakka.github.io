@@ -375,7 +375,7 @@ body:has(main>.matazeez-actions-ar) header,body:has(main>.matazeez-actions-ar) f
  /* CLS reserve: generic recipe template injects actions+badge+tools+shopping
     details after the h1 (measured 349px mobile / 233px desktop, garlic/shish/
     lentil). Reserve that exact slot until .wt-recipe-actions is inserted. */
-main:has(>.ing-sec):not(:has(>article#ar)):not(:has(>.tools))>h1:not(.lang-ar)::after{
+main:has(>.ing-sec):not(:has(>article#ar)):not(:has(>.tools)):not(:has(>.recipe-actions-x))>h1:not(.lang-ar)::after{
   content:"";display:block;height:349px;
 }
 /* Tools+details land first (238px); shrink the reserve until actions+badge arrive. */
@@ -383,7 +383,7 @@ main:has(>.ing-sec):not(:has(>article#ar)):has(>.tools):not(:has(>.wt-recipe-act
   content:"";display:block;height:103px;
 }
 @media(min-width:761px){
-  main:has(>.ing-sec):not(:has(>article#ar)):not(:has(>.tools))>h1:not(.lang-ar)::after{height:233px}
+  main:has(>.ing-sec):not(:has(>article#ar)):not(:has(>.tools)):not(:has(>.recipe-actions-x))>h1:not(.lang-ar)::after{height:233px}
   main:has(>.ing-sec):not(:has(>article#ar)):has(>.tools):not(:has(>.wt-recipe-actions))>h1:not(.lang-ar)::after{height:78px}
 }
 @media print{
@@ -541,7 +541,7 @@ section.group li a{height:100%;box-sizing:border-box}
 .wt-quick-copy{flex:1;min-width:0}
 .feature>div{min-width:0}
 /* Uniform card images: same ratio, never stretched or cropped unevenly */
-.card img,.card .thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card img,.card .thumb img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
 .recent-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 /* Titles/descriptions wrap inside the card, never push it wider */
 .card h3,.card-body h3,.recipe-card h3,.group-card,.plat-card h3,.tip,.feature{
@@ -863,6 +863,11 @@ html:not([data-theme="dark"]) #cook-mode{background:#fff8ea!important;color:#2a1
 html:not([data-theme="dark"]) #cook-mode .cook-nav button{
   background:#fff3d6!important;color:#6b3d05!important;border:1px solid #d9b96a!important;
 }
+html:not([data-theme="dark"]) #cook-mode .cook-tabs button,html:not([data-theme="dark"]) #cook-mode .cook-font button{background:#fff3d6!important;color:#6b3d05!important;border:1px solid #d9b96a!important}
+html:not([data-theme="dark"]) #cook-mode .cook-tabs button.on{background:#c9a227!important;color:#1a1408!important}
+html:not([data-theme="dark"]) #cook-mode #cook-count{color:#8a5a00!important}
+#cook-mode .cook-nav button:disabled{opacity:.35!important}
+html:not([data-theme="dark"]) #cook-mode .cook-tabs,html:not([data-theme="dark"]) #cook-mode .cook-nav{background:#fff8ea!important}
 #cook-mode .cook-nav{grid-auto-rows:56px!important}
 #cook-mode .cook-nav button{height:56px!important;border-radius:16px!important}
 
@@ -902,11 +907,11 @@ html:not([data-theme="dark"]) section.group nav>a{
   @page{margin:14mm}
   html,body{background:#fff!important;color:#111!important;padding:0!important}
   .wt-navbar,.wt-mobile-dock,.mobile-bar,footer,.site-footer,.plat-nav,.sim,.related,
-  .rating-box,.comments-section,#disqus_thread,.scale-bar,.takka-plus,.tools,
+  .rating-box,.comments-section,.scale-bar,.takka-plus,.tools,
   .recipe-actions,.recipe-actions-x,.wt-recipe-actions,.wt-print-share,.tp-btns,
   .btn,.btns,.hero-cta,.cook-bar,#cook-mode,.wt-install-btn,.tested-badge,.shop-add,
   #shopBox,.timer-btn,.ing-check,.marquee,.wt-recipe-of-day,#fridge-request,
-  section:has(>.plat-nav),p:has(>.plat-nav){display:none!important}
+  section:has(>.plat-nav),p:has(>.plat-nav),.cta,.shop-del{display:none!important}
   main,article,section{box-shadow:none!important;background:#fff!important;color:#111!important}
   section{border:1px solid #ddd!important;border-radius:10px!important;break-inside:avoid;margin:0 0 12px!important}
   h1,h2,h3{color:#111!important}
@@ -1086,10 +1091,486 @@ section>#menuQrWrap,#menuQrWrap{display:flex!important;flex-direction:column!imp
 #menuQrTip{position:static!important;height:auto!important;min-height:0!important;max-height:none!important;display:block!important;margin:12px 0 0!important}
 #menuQrWrap[hidden],#menuQrTip[hidden]{display:none!important}
 
-/* Loading indicator while English translation prepares (theme-aware) */
-html.wt-en-loading{background:#f7ead2}
-html.wt-en-loading[data-theme="dark"]{background:#171008}
-html.wt-en-loading::before{content:"";position:fixed;inset:0;z-index:20000;background:inherit}
-html.wt-en-loading::after{content:"";position:fixed;z-index:20001;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:4px solid rgba(201,162,39,.3);border-top-color:#c9a227;animation:wt-spin .8s linear infinite}
-@keyframes wt-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){html.wt-en-loading::after{animation:none}}
+/* fix-dec24: dark meta badges on new recipes (inline .meta span was light
+   cream, so light dark-theme text sat on it with weak contrast) */
+html[data-theme="dark"] main .meta span{
+  background:#2b1a0c!important;color:#f6ebd4!important;
+  border:1px solid #8a6428!important;
+}
+/* fix-dec24: new recipes carry both .related and .sim with the same links;
+   Arabic already hid .sim, English showed both. Hide .sim in English too,
+   scoped to the new template so bilingual legacy pages keep their sim. */
+html[lang="en"] main:has(>.recipe-actions-x):has(>.related)>.sim,
+body.en main:has(>.recipe-actions-x):has(>.related)>.sim,
+body.wt-english main:has(>.recipe-actions-x):has(>.related)>.sim{display:none!important}
+
+/* cards-fix-dec24: long related/button labels were clipped by fixed
+   60px rows + overflow:hidden. Rows now grow to the tallest item and
+   grid stretch keeps every card/button in a row exactly equal. */
+.tools,.wt-recipe-actions,.recipe-actions,.recipe-actions-x,.actions,
+.wt-print-share,.tp-btns,.btns,.hero-cta,.scale-bar,.card-foot,
+.related,.sim,.similar,.similar-links,.matazeez-actions-ar,.matazeez-actions-en,
+section>p:has(>.btn){
+  grid-auto-rows:minmax(60px,auto)!important;align-items:stretch!important;
+}
+.tools>*,.wt-recipe-actions>*,.recipe-actions>*,.recipe-actions-x>*,.actions>*,
+.wt-print-share>*,.tp-btns>*,.btns>*,.hero-cta>*,.scale-bar>button,.card-foot>*,
+.related>a,.sim>a,.similar>a,.similar-links>a,.matazeez-actions-ar>*,.matazeez-actions-en>*,
+section>p:has(>.btn)>.btn,.btn,.jump-btn,.cook-btn,.fav-btn,.ra-btn{
+  height:auto!important;min-height:60px!important;max-height:none!important;
+  overflow:visible!important;align-self:stretch!important;
+  overflow-wrap:anywhere!important;
+}
+.search-chips,.filters{grid-auto-rows:minmax(48px,auto)!important;align-items:stretch!important}
+.search-chips>*,.filters>*{
+  height:auto!important;min-height:48px!important;max-height:none!important;
+  overflow:visible!important;align-self:stretch!important;overflow-wrap:anywhere!important;
+}
+@media(min-width:761px){
+  .tools,.wt-recipe-actions,.recipe-actions,.recipe-actions-x,.actions,
+  .wt-print-share,.tp-btns,.btns,.hero-cta,.related,.sim,.similar,.similar-links{
+    grid-auto-rows:minmax(56px,auto)!important;
+  }
+  .tools>*,.wt-recipe-actions>*,.recipe-actions>*,.recipe-actions-x>*,.actions>*,
+  .wt-print-share>*,.tp-btns>*,.btns>*,.hero-cta>*,.related>a,.sim>a,.similar>a,.similar-links>a{
+    min-height:56px!important;
+  }
+}
+
+/* broken-alt-cards-dec24: preview b85 images must never show alt text while
+   loading; reserve the 4/3 box with a warm placeholder. Section cards are
+   one full-width column on phones so titles/descriptions are not squeezed. */
+.card img,.recipe-card img,main>img,.hero img{color:transparent!important;background:linear-gradient(135deg,#f3e2bd,#e8c98a)!important}
+.card img{aspect-ratio:4/3!important;object-fit:cover!important;width:100%!important;height:auto!important}
+@media(max-width:700px){
+ .grid:not(#grid):not(:has(>.metric)),.card-grid,.written-grid{grid-template-columns:minmax(0,1fr)!important}
+ .card,.recipe-card{width:100%!important;max-width:100%!important}
+}
+
+/* hero-gap-faded-dec24: phone hero frame matches its image (no empty
+   gradient under it); light-theme feature lines get readable contrast.
+   Dark theme and desktop untouched. */
+@media(max-width:820px){
+ .hero-arch{aspect-ratio:16/10!important}
+ .hero-arch img{height:100%!important;max-height:none!important;object-fit:cover!important}
+}
+html:not([data-theme="dark"]) .features{background:rgba(255,255,255,.5)!important;border-color:rgba(152,79,0,.35)!important}
+html:not([data-theme="dark"]) .feature span{color:#6b4a2a!important}
+html:not([data-theme="dark"]) .feature .fic{color:#984f00!important;background:rgba(240,165,0,.22)!important}
+
+/* fridge search (preview): ingredient picker above existing search */
+.fridge{margin-top:1rem;padding:1rem;border:1px solid rgba(152,79,0,.35);border-radius:1rem;background:rgba(255,255,255,.5)}
+html[data-theme="dark"] .fridge{background:rgba(255,243,223,.06);border-color:rgba(240,165,0,.35)}
+.fridge strong{font-family:"Cairo",sans-serif;font-size:1.05rem;display:block}
+.fridge>span{color:var(--muted);font-size:.92rem;display:block;margin:.2rem 0 .7rem}
+.fridge-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.7rem}
+.fridge-chips button{min-height:2.6rem;padding:.35rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.fridge-chips button[aria-pressed="true"]{background:var(--gold-grad);color:#2a1500;border-color:transparent}
+.fridge-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.fridge-row input{flex:1 1 12rem;min-height:3rem;padding:.5rem 1rem;border-radius:.9rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.fridge-row button{min-height:3rem;padding:.5rem 1.2rem;border-radius:.9rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;cursor:pointer}
+#fridgeGo{background:var(--gold-grad);color:#2a1500;border-color:transparent}
+
+/* fridge ingredient results (preview) */
+#fridgeResults{margin-top:.8rem}
+.fridge-results-head{font-weight:800;margin:.2rem 0 .5rem}
+.fridge-results-list{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.fridge-results-list li{border:1px solid var(--line);border-radius:.8rem;padding:.55rem .8rem;background:var(--surface)}
+.fridge-results-list a{font-weight:800;color:var(--ink);text-decoration:none;display:block}
+.fridge-results-list span{color:var(--muted);font-size:.88rem;display:block;margin-top:.15rem}
+
+/* Phone check 24 Dec: index card text was clipped (79px in 74px),
+   intro gold-on-cream was faded, subscribe links were 26px tap targets. */
+section.group li a{min-height:84px;line-height:1.65;padding-block:10px;overflow:visible}
+html:not([data-theme="dark"]) .intro,html:not([data-theme="dark"]) .muted{color:#6b4a2a!important}
+.subscribe-link{min-height:44px;padding-block:9px;box-sizing:border-box}
+footer .handles{word-spacing:.35em}
+section.group ul{grid-auto-rows:minmax(84px,auto)!important}
+section.group ul>li>a{overflow:visible!important;line-height:1.6!important}
+
+/* kunafa-shopping-arabic-filters-dec24: bilingual recipe sections must
+   never stack. The generic .card display rule used to override the
+   template's .recipe-en{display:none}, showing Arabic then English. */
+main>.recipe-en{display:none!important}
+body.en main>.recipe-en,body.wt-english main>.recipe-en{display:block!important}
+html[lang="ar"] main>.recipe-en{display:none!important}
+html[lang="en"] body.en main>.recipe-en,
+html[lang="en"] body.wt-english main>.recipe-en{display:block!important}
+
+/* Compact phone search/filter toolbar: one swipeable row per group
+   instead of tall multi-row grids, so recipes are reached sooner.
+   Desktop layout is untouched. */
+@media(max-width:760px){
+  #recipes .toolbar{gap:.55rem!important;margin-bottom:1rem!important}
+  #recipes .search input{min-height:48px!important;padding-block:.45rem!important}
+  #recipes .search-chips,#recipes .filters,#recipes .fridge-chips{
+    display:flex!important;flex-wrap:nowrap!important;gap:.4rem!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    padding:.1rem .1rem .35rem!important;margin-top:0!important;
+    scrollbar-width:thin;scrollbar-color:rgba(240,165,0,.65) transparent;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  }
+  #recipes .search-chips::-webkit-scrollbar,
+  #recipes .filters::-webkit-scrollbar,
+  #recipes .fridge-chips::-webkit-scrollbar{height:3px}
+  #recipes .search-chips::-webkit-scrollbar-thumb,
+  #recipes .filters::-webkit-scrollbar-thumb,
+  #recipes .fridge-chips::-webkit-scrollbar-thumb{background:rgba(240,165,0,.65);border-radius:4px}
+  #recipes .search-chips>*,#recipes .filters>*,#recipes .fridge-chips>*{
+    flex:0 0 auto!important;width:auto!important;min-width:0!important;
+    height:44px!important;min-height:44px!important;max-height:44px!important;
+    padding:.35rem .8rem!important;font-size:.92rem!important;
+    white-space:nowrap!important;overflow:visible!important;
+  }
+  #recipes .filter-scope{margin:0!important;font-size:.84rem!important;line-height:1.55!important}
+  #recipes .fridge{margin-top:0!important;padding:.75rem!important}
+  #recipes .fridge>span{margin:.1rem 0 .5rem!important;font-size:.88rem!important;line-height:1.55!important}
+  #recipes .fridge-chips{margin-bottom:.5rem!important}
+  #recipes .fridge-row{gap:.4rem!important;flex-wrap:nowrap!important}
+  #recipes .fridge-row input{min-width:0!important;min-height:44px!important;padding:.4rem .75rem!important}
+  #recipes .fridge-row button{min-height:44px!important;padding:.4rem .8rem!important;white-space:nowrap!important}
+}
+
+/* Shorter phone search block: keep every control, remove duplicated
+   explanatory copy and excess padding only on small screens. */
+@media(max-width:760px){
+  #recipes .toolbar{gap:.42rem!important;margin-bottom:.8rem!important}
+  #recipes .filter-scope{display:none!important}
+  #recipes .fridge{padding:.62rem!important}
+  #recipes .fridge>strong{font-size:1rem!important;line-height:1.35!important;margin-bottom:.45rem!important}
+  #recipes .fridge>span{display:none!important}
+  #recipes .fridge-chips{margin-bottom:.42rem!important}
+}
+
+/* ===== Comprehensive preview update 2026-12-24 (cc): home search first, separated filters, recipe summary/takka ===== */
+.wt-home-search{padding-top:1.2rem}
+.wt-home-search .toolbar{max-width:860px;margin-inline:auto}
+.wt-home-search .search{min-height:58px}
+.wt-home-search .search input{font-size:18px;min-height:56px;width:100%}
+.wt-home-quick{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
+.wt-home-quick a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:999px;border:1.5px solid #c9a227;font-weight:700;text-decoration:none}
+.filter-groups{display:grid;gap:8px;margin-top:10px}
+.filter-group{border:1px solid rgba(201,162,39,.45);border-radius:14px;padding:6px 10px}
+.filter-group summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.filter-group .filters{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.filter-group .filters button{flex:0 0 auto;min-height:44px}
+.filter-note{font-size:.85em;opacity:.8;margin:2px 0 6px}
+.wt-show-all{text-align:center;margin:18px 0}
+.wt-show-all button{min-height:48px;padding:12px 28px;border-radius:999px;border:1.5px solid #c9a227;background:transparent;font-weight:800;cursor:pointer}
+.wt-recipe-summary{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:12px;border:1px solid rgba(201,162,39,.5);border-radius:14px}
+.wt-recipe-summary span{display:inline-flex;gap:6px;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;background:rgba(201,162,39,.14);font-weight:700}
+.wt-takka-box{border:1.5px solid #c9a227;border-radius:16px;padding:14px 16px;margin:18px 0}
+.wt-takka-box>h2:first-child{margin-top:0}
+@media (max-width:760px){
+  .wt-home-search{padding-top:.8rem}
+  .wt-home-quick a{flex:1 1 30%;padding:10px 8px}
+  .filter-group{padding:2px 8px}
+  main .card,main .recipe-card{max-width:100%}
+  img{max-width:100%;height:auto}
+}
+
+/* ===== Preview cards/RTL/order fix 2026-12-24 (cd) ===== */
+/* Written-recipe section cards: consistent 4:3 compressed image, never clipped */
+article.card>a{display:block}
+article.card>a>picture{display:block}
+article.card>a>picture>img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+/* Social platform cards: Arabic label, Latin name isolated, arrow last (RTL) */
+.plat-card .go{direction:rtl;unicode-bidi:isolate}
+.plat-card .go bdi,.plat-card h3 bdi{direction:ltr;unicode-bidi:isolate}
+.plat-card .handle{direction:ltr;unicode-bidi:isolate}
+html[lang="en"] .plat-card .go{direction:ltr}
+html[lang="en"] .plat-card .go .arrow{transform:scaleX(-1)}
+/* Separated filters: one swipeable row each, comfortable 44px buttons, no counters */
+.filter-group .filters{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.filter-group .filters::-webkit-scrollbar{display:none}
+.filter-group .filters>button{flex:0 0 auto!important;width:auto!important;min-height:44px!important;height:44px!important;white-space:nowrap!important;padding:.35rem .9rem!important}
+/* Language buttons: equal, comfortable touch targets */
+#wasfa-translate .wt-globe{min-height:48px!important}
+#wasfa-translate .wt-languages{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#wasfa-translate .wt-language{min-height:48px!important;width:100%!important}
+@media(max-width:760px){
+  /* Bottom dock never covers last line/card */
+  html{scroll-padding-bottom:calc(7.5rem + env(safe-area-inset-bottom,0px))!important}
+  body{padding-bottom:calc(7.5rem + env(safe-area-inset-bottom,0px))!important}
+  footer{padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))!important}
+  .plat-card .go{flex-wrap:wrap;justify-content:center;text-align:center}
+}
+.wt-home-search .toolbar>*{min-width:0!important;max-width:100%!important}
+.filter-groups,.filter-group{min-width:0!important;max-width:100%!important;box-sizing:border-box}
+.filter-group .filters{max-width:100%!important;box-sizing:border-box}
+
+
+/* ===== Mobile preview defect fix 2026-12-24 =====
+   Search must be reachable on the first phone screen; recipe actions
+   must form equal rows without stray gaps. Desktop is untouched. */
+@media(max-width:760px){
+  .hero-inner.wrap{padding:.7rem 14px .65rem!important}
+  .hero .latin{font-size:.72rem!important;letter-spacing:.18em!important;margin:0!important}
+  .hero h1{font-size:2.05rem!important;line-height:1.15!important;margin:.1rem 0!important}
+  .hero .hook{font-size:1.05rem!important;line-height:1.45!important;margin:.2rem 0!important}
+  .hero-note{font-size:.88rem!important;line-height:1.55!important;margin:.35rem auto!important}
+  .hero p.lead{font-size:.9rem!important;line-height:1.5!important;margin:.35rem 0!important}
+  .hero-copy>.hero-note:last-of-type{display:none!important}
+  .hero-cta{margin-top:.55rem!important;gap:8px!important}
+  .hero-cta .btn{min-height:52px!important;height:52px!important;padding:.45rem .6rem!important;font-size:.86rem!important}
+  .hero-visual{margin-top:.6rem!important}
+  .hero-arch{aspect-ratio:16/7!important}
+  .hero-arch img{height:100%!important;object-fit:cover!important}
+  .features{display:none!important}
+  .wt-home-search{padding-top:.7rem!important}
+  .wt-home-search .sec-head h2{font-size:1.55rem!important;line-height:1.35!important;margin:.2rem 0!important}
+  .wt-home-search .sec-head p{font-size:.92rem!important;line-height:1.5!important;margin:.25rem 0 .6rem!important}
+  .wt-recipe-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .wt-recipe-actions .jump-btn{order:initial!important;margin:0!important}
+  .wt-recipe-actions .fav-btn{grid-column:1/-1!important}
+  .tested-badge{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;box-sizing:border-box!important;text-align:center!important}
+  main .meta{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  main .meta span{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-height:44px!important;box-sizing:border-box!important}
+  .scale-bar>span{grid-column:1/-1!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:36px!important;height:36px!important}
+  .ing-sec li{cursor:pointer}
+  .ing-sec li .ing-check{width:26px!important;height:26px!important;flex:0 0 26px!important}
+}
+
+/* fix-dec24b: scale note, fridge show-more, shopping badge breathing room */
+.scale-note{margin:.5rem 0 0;padding:.6rem .9rem;border:1px solid rgba(201,162,39,.55);border-radius:12px;line-height:1.8;font-size:.92rem}
+html:not([data-theme="dark"]) .scale-note{background:#fff8e6;color:#4a2c10}
+.fridge-more{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:.6rem 0;padding:.45rem 1.2rem;border-radius:999px;border:1.5px solid var(--gold,#c9a227);background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer}
+.wt-mobile-dock .wt-shop-count{min-width:1.35rem;padding:.05rem .3rem;text-align:center;font-size:.72rem;line-height:1.25;border-radius:999px}
+@media print{.scale-note,.fridge-more{display:none!important}}
+
+/* fix-dec24cg: shopping badge + breadcrumb contrast */
+.wt-mobile-dock .wt-shop-count{top:-.35rem!important;inset-inline-end:.15rem!important;box-shadow:0 0 0 2px var(--surface,#fff)}
+.breadcrumb,.breadcrumbs,[aria-label="breadcrumb"],[aria-label="مسار التنقل"]{color:#fff!important}.breadcrumb a,.breadcrumbs a,[aria-label="breadcrumb"] a,[aria-label="مسار التنقل"] a{color:#ffe9a8!important}
+
+/* groups-dec24 */
+body.wt-searching #groups,body.wt-searching #recent-recipes,body.wt-searching .wt-quick-start,body.wt-searching #favorites,body.wt-searching #written-recipes{display:none!important}
+.search input{padding-inline-start:3rem!important;padding-inline-end:3rem!important;font-size:.98rem;text-overflow:ellipsis}
+.search input::placeholder{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.wt-shop-count{inset-inline-end:2px!important;top:2px!important;min-width:18px!important;height:18px!important;font-size:11px!important;line-height:18px!important;padding:0 4px!important}
+footer .handles{display:flex!important;gap:10px 18px;justify-content:center;flex-wrap:wrap;align-items:center}
+footer .handles bdi{display:inline-block;padding:2px 8px;border:1px solid rgba(201,162,39,.45);border-radius:999px}
+.wt-show-more{display:block;margin:14px auto;min-height:48px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--gold,#c9a227);background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer}
+.wt-index-item{display:flex;align-items:center;gap:12px}
+.wt-index-thumb{width:96px;height:72px;object-fit:cover;border-radius:10px;flex:0 0 auto;background:rgba(201,162,39,.15)}
+.wt-pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:24px 0 8px}
+.wt-pager button{min-width:44px;min-height:44px;padding:8px 12px;border-radius:999px;border:1.5px solid rgba(201,162,39,.6);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.wt-pager button.on{background:#c9a227;color:#1a1408}
+.wt-pager button:disabled{opacity:.45}
+@media(max-width:760px){
+ body:has(main .ing-sec) main{padding-top:6px!important}
+ body:has(main .ing-sec) main>h1{margin:.15rem 0!important}
+ body:has(main .ing-sec) main>p.meta{margin:.15rem 0!important;font-size:.9rem}
+ .wt-index-thumb{width:76px;height:57px}
+}
+
+
+/* hero-platform-footer-dec24 (ci): no clipped hero bottom on phones,
+   platform cards one equal height, footer links not duplicated. */
+@media(max-width:760px){
+  .hero-grid{gap:1rem!important}
+  .hero-visual{margin-top:.35rem!important;margin-bottom:.35rem!important}
+  .hero-arch{aspect-ratio:16/10!important;overflow:hidden!important}
+  .hero-arch img{height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center 42%!important;animation:none!important;transform:none!important;display:block!important}
+  .hero-arch::after{background:linear-gradient(to top,rgba(24,12,4,.28),transparent 34%)!important}
+  .hero-inner.wrap{padding-bottom:1rem!important}
+  .marquee{margin-top:0!important}
+}
+.plat-grid{grid-auto-rows:1fr!important;align-items:stretch!important}
+.plat-card{height:100%!important;box-sizing:border-box!important}
+.plat-card h3{min-height:1.5em!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.plat-card .handle{min-height:1.5em!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.plat-card .go{margin-top:auto!important;min-height:2.6em!important;align-items:center!important;justify-content:center!important}
+@media(max-width:560px){.plat-card{min-height:11.75rem!important}}
+@media(min-width:561px){.plat-card{min-height:15.5rem!important}}
+
+/* shop-menu-tools-header-dec24 (cj): one header, wide menu/tools on phones */
+body.wt-has-navbar>header:not(.hero) .top{display:none!important}
+body.wt-has-navbar>header:not(.hero){padding-top:.4rem!important;padding-bottom:0!important}
+@media(max-width:760px){
+  body:has(select[data-day]) main,body:has(#subSel) main,
+  body:has(select[data-day]) header,body:has(#subSel) header,
+  body:has(select[data-day]) footer,body:has(#subSel) footer{width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding-inline:1rem!important}
+  body:has(select[data-day]) main>p.meta,body:has(#subSel) main>p.meta{width:100%!important;max-width:none!important}
+  body:has(select[data-day]) main section,body:has(#subSel) main section{width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding:1rem!important}
+  body:has(select[data-day]) main section label{display:flex!important;flex-direction:column!important;gap:.4rem!important;width:100%!important}
+  body:has(select[data-day]) main section select{width:100%!important;max-width:100%!important;min-height:3rem!important;box-sizing:border-box!important}
+  .tool-controls{display:grid!important;grid-template-columns:1fr!important;gap:.9rem!important;width:100%!important}
+  .tool-field{display:flex!important;flex-direction:column!important;gap:.4rem!important;width:100%!important;min-width:0!important;line-height:1.6!important}
+  .tool-field select,.tool-field input{width:100%!important;max-width:100%!important;min-height:3rem!important;box-sizing:border-box!important}
+  .tool-input-row{display:flex!important;gap:.5rem!important;align-items:center!important;width:100%!important}
+  .tool-input-row input{flex:1 1 auto!important;min-width:0!important}
+  #shopList,#shopList label{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+}
+
+/* phase1-dec24 (ck): uniform index cards, equal platform cards, clear pager */
+section.group ul{align-items:stretch!important}
+section.group ul>li.wt-index-item{display:flex!important;align-items:center;gap:12px;min-height:88px;height:100%;box-sizing:border-box}
+.wt-index-item>a{flex:1 1 auto;min-width:0;display:flex;align-items:center}
+.wt-index-thumb{width:96px!important;height:72px!important;aspect-ratio:4/3;object-fit:cover;flex:0 0 96px;border-radius:10px}
+.wt-thumb-empty{background:linear-gradient(135deg,rgba(201,162,39,.28),rgba(201,162,39,.08))}
+@media(max-width:760px){.wt-index-thumb{width:76px!important;height:57px!important;flex-basis:76px}section.group ul>li.wt-index-item{min-height:72px}}
+.plat-grid{grid-auto-rows:1fr!important;align-items:stretch!important}
+.plat-card{height:100%!important;box-sizing:border-box!important}
+.wt-pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:24px 0 8px}
+.wt-pager-info{flex-basis:100%;text-align:center;font-weight:800;font-size:1rem;margin-bottom:2px}
+.wt-pager button{min-width:44px;min-height:44px;padding:8px 10px}
+.wt-pager button.on{background:#c9a227;color:#1a1408;border-color:#c9a227;box-shadow:0 0 0 2px rgba(201,162,39,.45);transform:scale(1.06)}
+.wt-pager-dots{padding:0 2px;opacity:.7;font-weight:800}
+
+/* batch-dec25 co: pager one row on mobile, index thumbs, platform equal */
+.wt-pager{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.wt-pager::-webkit-scrollbar{display:none}
+.wt-pager-info{flex:0 0 auto!important}
+.wt-pager button{flex:0 0 auto}
+@media(max-width:760px){.wt-pager{gap:4px!important;justify-content:flex-start!important}.wt-pager button{min-width:40px!important;padding:8px 8px!important}.wt-index-thumb{width:76px!important;height:57px!important;flex-basis:76px!important}}
+.plat-grid{grid-auto-rows:1fr!important}.plat-card{height:100%!important}
+
+/* layout-dec25 cp: compact fridge, uniform index rows, one-row pager, quiet footer */
+.fridge{padding:.85rem 1rem!important;margin-top:.8rem!important}
+.fridge strong{margin:0!important;line-height:1.3}
+.fridge>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:.15rem 0 .6rem!important;font-size:.9rem}
+.fridge-row{display:grid!important;grid-template-columns:1fr auto auto;gap:.5rem;flex-wrap:nowrap!important}
+.fridge-row input{min-width:0!important;min-height:2.9rem!important}
+.fridge-row button{min-height:2.9rem!important;padding:.5rem 1rem!important;white-space:nowrap}
+@media(max-width:760px){
+ .fridge{padding:.8rem!important}
+ .fridge-row{grid-template-columns:1fr 1fr!important}
+ .fridge-row input{grid-column:1/-1}
+ section.group ul{grid-template-columns:1fr!important;grid-auto-rows:76px!important;gap:8px!important}
+ section.group ul>li.wt-index-item{min-height:76px!important;height:76px!important;padding:8px 10px!important;box-sizing:border-box}
+ .wt-index-thumb{width:76px!important;height:57px!important;flex:0 0 76px!important}
+ .wt-index-item>a{font-size:1rem!important;line-height:1.45!important;overflow:hidden;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ .wt-pager{flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important;gap:4px!important;scrollbar-width:none}
+ .wt-pager-info{flex:0 0 auto!important;font-size:.9rem!important}
+ .wt-pager button{flex:0 0 auto!important;min-width:40px!important;min-height:44px!important}
+ footer{padding:1.4rem 1rem 1rem!important}
+ footer .contact-note,footer .latin{display:none!important}
+ footer nav{display:flex!important;flex-wrap:wrap;justify-content:center;gap:.35rem .9rem!important;line-height:1.9}
+ footer p{margin:.35rem 0!important}
+ .plat-grid{grid-auto-rows:1fr!important;align-items:stretch!important}
+ .plat-card{height:100%!important;box-sizing:border-box!important}
+}
+
+/* margins-dec25 cq: final mobile spacing, no reversal of cp fixes */
+@media(max-width:760px){
+ .fridge{padding:.7rem .8rem!important;margin:.65rem 0 0!important}
+ .fridge strong{display:block;margin:0!important;line-height:1.3!important}
+ .fridge>span{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:.12rem 0 .5rem!important;font-size:.88rem!important;line-height:1.45!important}
+ .fridge-row{gap:.45rem!important}
+ .fridge-row input{min-height:2.75rem!important;padding:.4rem .75rem!important}
+ .fridge-row button{min-height:2.75rem!important;padding:.4rem .9rem!important}
+ section.group{margin:1rem 0!important}
+ section.group ul{gap:8px!important;margin:.55rem 0 0!important;padding:0!important}
+ section.group ul>li.wt-index-item{gap:10px!important;padding:8px 10px!important;margin:0!important}
+ .wt-pager{margin:1rem 0 .35rem!important;padding:.15rem .1rem .3rem!important;align-items:center!important}
+ .wt-pager-info{margin:0 .15rem 0 0!important;line-height:1.3!important}
+ .plat-grid{gap:.6rem!important;grid-auto-rows:1fr!important;align-items:stretch!important;margin:.65rem 0 0!important}
+ .plat-card{height:100%!important;box-sizing:border-box!important;margin:0!important}
+ footer{margin-top:1.1rem!important;padding:1.15rem 1rem calc(1rem + env(safe-area-inset-bottom,0px))!important}
+ footer nav{gap:.3rem .85rem!important;margin:.45rem 0!important}
+ footer p{margin:.3rem 0!important;line-height:1.7!important}
+}
+
+/* index-images-dec25 (cr): compact header pages 2-12 */
+.wt-index-compact{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.4rem 0 .8rem;font-weight:700}
+.wt-index-compact[hidden]{display:none}
+.wt-index-compact a,.wt-index-compact button{min-height:44px;display:inline-flex;align-items:center;padding:.35rem .8rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+
+/* gaps-close-dec25 (cz): device defects */
+html:not([data-theme="dark"]) body{--cz-gold:#7a5200}
+html:not([data-theme="dark"]) .eyebrow,html:not([data-theme="dark"]) .section-kicker,html:not([data-theme="dark"]) .breadcrumb,html:not([data-theme="dark"]) .meta{color:#6b4a00!important}
+html:not([data-theme="dark"]) a{color:#7a3b00}
+.wt-mobile-dock{position:fixed!important;z-index:10000!important;overflow:visible!important}
+.wt-mobile-dock .badge,.wt-mobile-dock [class*="badge"],.wt-mobile-dock [class*="count"]{position:absolute!important;top:2px!important;inset-inline-end:6px!important;max-width:2.2rem!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.cz-collapsed{max-height:9.5rem!important;overflow:hidden!important;position:relative}
+.cz-filter-toggle{display:block;margin:.5rem auto;min-height:44px;padding:.45rem 1.1rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:760px){
+ header,.wt-navbar{min-height:56px!important;box-sizing:border-box!important}
+ header button,.wt-navbar button{min-height:44px!important}
+ .filter-row,.chips,.toolbar{scrollbar-width:none;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 28px);mask-image:linear-gradient(to left,transparent 0,#000 28px)}
+}
+
+/* en-site-fix-dec25: summary pills must not become giant ovals with long
+   English text; equal grid cards in both directions. Bottom bar must not
+   hide the last lines: reserve safe space + scroll padding. */
+.wt-recipe-summary{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch}
+.wt-recipe-summary span{display:flex!important;align-items:center;justify-content:center;text-align:center;border-radius:14px!important;min-height:52px;height:100%;box-sizing:border-box;overflow-wrap:anywhere;line-height:1.45}
+@media(min-width:761px){.wt-recipe-summary{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+.tp-btns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
+.tp-btns button,.tp-btns a{display:flex!important;align-items:center;justify-content:center;text-align:center;height:100%;box-sizing:border-box;overflow-wrap:anywhere;line-height:1.4}
+html{scroll-padding-bottom:calc(7.5rem + env(safe-area-inset-bottom,0px))}
+@media(max-width:760px){body{padding-bottom:calc(10.5rem + env(safe-area-inset-bottom,0px))!important}main{padding-bottom:2rem}}
+
+/* contrast-title-dec25 (dc): breadcrumb/header links on the dark-green
+   recipe header were overridden brown-on-green by the cz light-theme
+   rules; restore pale-on-dark there only (light footer/navbar keep
+   their dark-on-cream colours). Titles must never be clipped on
+   phones: drop the 2-line clamp + fixed index row height, let the
+   fridge hint wrap, and give anchored sections enough scroll margin
+   so the search heading is not cut under the sticky header. */
+body:has(main .ing-sec)>header,body:has(main .ing-sec)>header a{color:#ffe9a8!important}
+header .breadcrumb,header .breadcrumbs,.hero .breadcrumb,.hero .breadcrumbs{color:#fff!important}
+header .breadcrumb a,header .breadcrumbs a,.hero .breadcrumb a,.hero .breadcrumbs a{color:#ffe9a8!important}
+html{scroll-padding-top:124px}
+section[id],h2[id],#home-search{scroll-margin-top:124px!important}
+@media(max-width:760px){
+ .wt-index-item>a{overflow:visible!important;display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow-wrap:anywhere}
+ section.group ul{grid-auto-rows:auto!important}
+ section.group ul>li.wt-index-item{height:auto!important;min-height:76px!important}
+ .fridge>span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+ main h1,main h2,.card h3,section.group h2{overflow:visible!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow-wrap:anywhere}
+}
+
+/* filters-dec25 (dd): phone filter rows were single-line horizontal
+   scrollers with hidden scrollbars, so chips looked clipped with no
+   scroll hint; the cz edge-fade mask on the whole .toolbar also faded
+   the helper line (.filter-scope) at both edges. Wrap filter chips
+   into an equal 3-column grid inside the frame (RTL/LTR, light/dark),
+   drop the toolbar mask, and let descriptive lines wrap fully.
+   Display CSS only; contrast/title (dc) rules above are untouched. */
+@media(max-width:760px){
+ .toolbar,.filter-row,.chips{-webkit-mask-image:none!important;mask-image:none!important;scrollbar-width:auto}
+ .filter-group .filters,#recipes .filters,.search-chips,#recipes .search-chips,#recipes .fridge-chips{
+   display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+   flex-wrap:wrap!important;overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;
+   gap:.45rem!important;max-width:100%!important;box-sizing:border-box!important}
+ .filter-group .filters>button,#recipes .filters>*,.search-chips>*,#recipes .search-chips>*,#recipes .fridge-chips>*{
+   flex:none!important;width:100%!important;max-width:100%!important;min-width:0!important;
+   height:auto!important;min-height:44px!important;max-height:none!important;
+   white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;
+   text-align:center!important;box-sizing:border-box!important}
+ .filter-scope,.filter-note,.fridge>span,.card p,.card-body p,.group-card p,section.group p{
+   white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+   -webkit-line-clamp:unset!important;line-clamp:unset!important;
+   max-width:100%!important;overflow-wrap:anywhere!important;box-sizing:border-box!important}
+}
+
+/* ai-studio-remaining-dec25 (dg): pre-JS navbar placeholder follows the
+   default light theme instead of flashing a dark strip; fixed-height
+   phone buttons become minimum heights so long EN labels cannot clip.
+   Filter masks were already removed on phones in dd. */
+body:not(.wt-has-navbar)::before{background:#fff8ea}
+html[data-theme="dark"] body:not(.wt-has-navbar)::before{background:#180c04}
+@media(max-width:760px){
+  .hero-cta .btn{height:auto!important;min-height:52px!important;overflow:visible!important;box-sizing:border-box!important}
+  .cook-bar button{height:auto!important;min-height:56px!important;overflow:visible!important;box-sizing:border-box!important}
+  #cook-mode .cook-nav{grid-auto-rows:minmax(56px,auto)!important}
+  #cook-mode .cook-nav button{height:auto!important;min-height:56px!important;overflow:visible!important;box-sizing:border-box!important}
+  section.group ul>li>a{height:auto!important;min-height:56px!important;overflow:visible!important}
+}
+
+/* phone-notes-dec25: time filter readable 2x2, equal buttons */
+@media(max-width:760px){.filter-group:last-child .filters{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important}.filter-group:last-child .filters>button{width:100%!important;white-space:normal!important;min-height:48px!important;height:auto!important;padding:.45rem .5rem!important;line-height:1.35!important}}
+
+
+/* homepage-fixes-dec25: kitchen filter labels stay on one line in the
+   equal 3-column phone grid (no broken words, no page overflow). */
+@media(max-width:760px){
+ .filter-group .filters>button{
+  white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;
+  font-size:.84rem!important;padding-inline:.25rem!important;letter-spacing:0!important}
+ .filter-group:last-child .filters>button{white-space:normal!important;overflow-wrap:anywhere!important}
+}
+
+.wt-mobile-dock{grid-template-columns:repeat(5,minmax(0,1fr))!important}

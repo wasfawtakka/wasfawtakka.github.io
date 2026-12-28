@@ -1,0 +1,42 @@
+/* Recipe page body: from below the back box to safety. Presentation only. */
+html.wtu main.wtr{display:flex!important;flex-direction:column;gap:14px;max-width:760px;width:100%;box-sizing:border-box;margin:0 auto!important;padding:10px 12px 20px!important}
+html.wtu main.wtr>*{margin-top:0!important;margin-bottom:0!important;max-width:100%;box-sizing:border-box}
+html.wtu main.wtr>h1,html.wtu main.wtr h1{font-size:23px;line-height:1.5;text-align:center;height:auto!important;min-height:0!important}
+html.wtu main.wtr>picture,html.wtu main.wtr>img,html.wtu main.wtr>figure{display:block;border-radius:24px;overflow:hidden;border:1px solid var(--wtu-line);background:var(--wtu-card);aspect-ratio:4/3}
+html.wtu main.wtr>picture img,html.wtu main.wtr>img,html.wtu main.wtr>figure img{display:block;width:100%!important;height:100%!important;object-fit:cover;margin:0!important;border:0!important;border-radius:0!important}
+html.wtu main.wtr .identity{font-size:15px;line-height:1.9}
+/* summary cards, action and scale buttons: equal cells */
+html.wtu main.wtr .meta,html.wtu main.wtr .wt-recipe-summary{display:grid!important;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html.wtu main.wtr .meta>*,html.wtu main.wtr .wt-recipe-summary>*{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;min-height:58px;margin:0!important;padding:8px!important;box-sizing:border-box;width:100%;border:1px solid var(--wtu-line)!important;border-radius:16px!important;background:var(--wtu-card)!important;color:var(--wtu-ink)!important;font:700 13px/1.6 Cairo,system-ui,sans-serif!important}
+html.wtu main.wtr .wt-recipe-summary>:last-child:nth-child(odd),html.wtu main.wtr .meta>:last-child:nth-child(odd){grid-column:1/-1}
+html.wtu main.wtr .wt-recipe-actions,html.wtu main.wtr .recipe-actions-x,html.wtu main.wtr .scale-actions{display:grid!important;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;padding:0!important;background:none!important;border:0!important}
+html.wtu main.wtr .wt-recipe-actions>:last-child:nth-child(odd){grid-column:1/-1}
+html.wtu main.wtr .scale-bar,html.wtu main.wtr .wtu-scale{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0;padding:10px!important;border:1px solid var(--wtu-line)!important;border-radius:20px!important;background:var(--wtu-card)!important}
+html.wtu main.wtr .scale-bar>span{grid-column:1/-1;text-align:center;font-weight:800;color:var(--wtu-ink)}
+html.wtu main.wtr .wt-recipe-actions button,html.wtu main.wtr .recipe-actions-x button,html.wtu main.wtr .scale-actions>*,html.wtu main.wtr .scale-bar button,html.wtu main.wtr .wtu-scale button,html.wtu main.wtr .tp-btns>*,html.wtu main.wtr .shop-add{display:flex!important;align-items:center;justify-content:center;text-align:center;width:100%!important;height:100%;min-height:46px;margin:0!important;padding:6px!important;box-sizing:border-box;border:1px solid var(--wtu-line)!important;border-radius:14px!important;background:var(--wtu-card)!important;color:var(--wtu-ink)!important;font:700 13px/1.5 Cairo,system-ui,sans-serif!important;text-decoration:none;box-shadow:none!important}
+html.wtu main.wtr .scale-bar button.on,html.wtu main.wtr .scale-bar button[aria-pressed=true],html.wtu main.wtr .wtu-scale button[aria-pressed=true],html.wtu main.wtr .tp-btns>button.on,html.wtu main.wtr .scale-add-all,html.wtu main.wtr .shop-add{background:#e8540f!important;border-color:#e8540f!important;color:#fff!important}
+/* section cards */
+html.wtu main.wtr section.wtr-sec{padding:16px 14px!important;box-shadow:0 2px 10px rgba(60,30,0,.06)!important}
+html.wtu main.wtr section.wtr-sec>h2,html.wtu main.wtr section.wtr-sec h2{display:flex;align-items:center;gap:8px;margin:0 0 12px!important;font-size:19px;border:0!important;padding:0!important}
+html.wtu main.wtr section.wtr-sec h2::before{content:"";flex:none;width:6px;height:22px;border-radius:6px;background:#e8540f}
+html.wtu main.wtr .wtr-ing ul{list-style:none;padding:0!important;margin:0}
+html.wtu main.wtr .wtr-ing li{display:flex;align-items:center;gap:10px;margin:0!important;padding:11px 2px!important;border-bottom:1px solid var(--wtu-line);line-height:1.7}
+html.wtu main.wtr .wtr-ing li:last-child{border-bottom:0}
+html.wtu main.wtr .wtr-ing li .amount{margin-inline-start:auto;flex:none;padding:2px 10px;border-radius:99px;background:var(--wtu-bg);border:1px solid var(--wtu-line);color:var(--wtu-acc)!important;font-weight:800}
+html.wtu main.wtr .wtr-ing li .ing-check{flex:none;width:20px;height:20px;accent-color:#e8540f}
+html.wtu main.wtr .tp-btns{display:grid!important;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;margin:8px 0!important}
+html.wtu main.wtr .wtr-steps ol{list-style:none;counter-reset:wtr;padding:0!important;margin:0;display:flex;flex-direction:column;gap:10px}
+html.wtu main.wtr .wtr-steps ol>li{counter-increment:wtr;margin:0!important;padding:12px!important;border:1px solid var(--wtu-line);border-radius:16px;background:var(--wtu-bg);line-height:1.9}
+html.wtu main.wtr .wtr-steps ol>li::before{content:counter(wtr);display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin-bottom:6px;border-radius:50%;background:#e8540f;color:#fff;font-weight:900}
+html.wtu main.wtr .timer-btn{display:block!important;width:100%!important;min-height:44px;margin:10px 0 0!important;border:1.5px solid var(--wtu-acc)!important;border-radius:99px!important;background:var(--wtu-card)!important;color:var(--wtu-acc)!important;font:800 13px Cairo,system-ui,sans-serif!important}
+html.wtu main.wtr section.wtr-tip{border-color:#e8a33d!important;border-inline-start-width:6px!important}
+html.wtu main.wtr section.wtr-safe{border-style:dashed!important;border-color:var(--wtu-acc)!important}
+html.wtu main.wtr a.cta{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;box-sizing:border-box;border-radius:99px;background:#c8102e;color:#fff!important;font-weight:800;text-decoration:none}
+html.wtu main.wtr [hidden][hidden],html.wtu main.wtr .wtr-empty{display:none!important}
+html.wtu main.wtr>nav,html.wtu main.wtr>nav a{color:var(--wtu-ink)!important;background:none!important}
+html.wtu main.wtr>article{display:flex;flex-direction:column;gap:14px;margin:0!important;padding:0!important}
+html.wtu main.wtr>article>*{margin-top:0!important;margin-bottom:0!important}
+html.wtu main.wtr>h1::after,html.wtu main.wtr>h1::before{content:none!important;display:none!important}
+html.wtu main.wtr .wtr-dup.wtr-dup{display:none!important}
+html.wtu main.wtr{padding-top:10px!important}
+html.wtu main.wtr>.wtu-row{display:grid!important}

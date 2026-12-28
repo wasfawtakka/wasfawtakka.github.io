@@ -1,0 +1,427 @@
+{
+ "section": "yemeni",
+ "slugs": [
+  "mandi-lamb",
+  "fahsa-lamb",
+  "saltah-lamb",
+  "agda-chicken",
+  "agda-lamb",
+  "zurbian-chicken",
+  "samak-mofa",
+  "burma-lamb",
+  "burma-chicken",
+  "matfaya-fish",
+  "aseed-lamb",
+  "hareesh-lamb",
+  "madfoon-lamb",
+  "madghout-lamb",
+  "kibda-yemeni",
+  "lahm-sughar",
+  "chicken-sughar",
+  "foul-yemeni",
+  "galaba-tuna",
+  "galaba-shrimp"
+ ],
+ "files": [
+  {
+   "path": "recipes/images/mandi-lamb-320.webp",
+   "bytes": 25360,
+   "sha256": "d9e39b753c42483bc1bab5c4f2b1c57c0abb2c07aee29dc198e2e265c24b25c8"
+  },
+  {
+   "path": "recipes/images/mandi-lamb-400.webp",
+   "bytes": 37306,
+   "sha256": "9ff2a8ca5e0d72ff0e33d08cce268c54478c02cfcfe67f5b78e24570a8378c9e"
+  },
+  {
+   "path": "recipes/images/mandi-lamb-640.webp",
+   "bytes": 79106,
+   "sha256": "f28041d63108a87ff556ec1b8b975cbc18c3a4906aa894b0ec5e4a58aad36639"
+  },
+  {
+   "path": "recipes/images/mandi-lamb.jpg",
+   "bytes": 195679,
+   "sha256": "8681eac34c7309f96e5cf26c3766cd3994c505a3c0c8c130cd6a0494e9e3e0b8"
+  },
+  {
+   "path": "recipes/images/fahsa-lamb-320.webp",
+   "bytes": 21212,
+   "sha256": "b06e6746490f22d1c4300d43076cbee881e847266ef37901b6d26140efa12e15"
+  },
+  {
+   "path": "recipes/images/fahsa-lamb-400.webp",
+   "bytes": 30984,
+   "sha256": "0d8cd8d3fa43dbe2e491c9cebb5c9c36fe268c2f1feb0459b8b51d0009e1cf60"
+  },
+  {
+   "path": "recipes/images/fahsa-lamb-640.webp",
+   "bytes": 65894,
+   "sha256": "168b408ff293f4e903282fadad8145ddae3803718b365db3cdeb368abf2300d1"
+  },
+  {
+   "path": "recipes/images/fahsa-lamb.jpg",
+   "bytes": 170461,
+   "sha256": "af87c4644c57881accdb6f97345453c687c832042daf87894a29c653dbd819c9"
+  },
+  {
+   "path": "recipes/images/saltah-lamb-320.webp",
+   "bytes": 20286,
+   "sha256": "cceceab02b20f19f7bad8aaf36353e98e27497c93e9446b6de6971da3d8e956e"
+  },
+  {
+   "path": "recipes/images/saltah-lamb-400.webp",
+   "bytes": 29330,
+   "sha256": "a22736cc272655fb3ab1400c8f86e9590d1d2c67f66d26eeea607ee279da629e"
+  },
+  {
+   "path": "recipes/images/saltah-lamb-640.webp",
+   "bytes": 62946,
+   "sha256": "bc49858f03bd18b993cc94dcadab1649a88d3123de8e1c895676a842dfd94b46"
+  },
+  {
+   "path": "recipes/images/saltah-lamb.jpg",
+   "bytes": 164951,
+   "sha256": "34d5bf6be31916255f0c0480a0ae405ca60cbf4e5e3ac831443be24297e5013a"
+  },
+  {
+   "path": "recipes/images/agda-chicken-320.webp",
+   "bytes": 20422,
+   "sha256": "abd672b7b8807ef23ac21cd1d9dba184ef6f40b808718a6143949ded93a768d3"
+  },
+  {
+   "path": "recipes/images/agda-chicken-400.webp",
+   "bytes": 29704,
+   "sha256": "b9c357830efea929106b18281295522707d9cc083e0f89e75a63407c967f40c9"
+  },
+  {
+   "path": "recipes/images/agda-chicken-640.webp",
+   "bytes": 62434,
+   "sha256": "f90773d5314423a6dda44473e2170be8f78459445f7536a59a1e8bf5cbec217d"
+  },
+  {
+   "path": "recipes/images/agda-chicken.jpg",
+   "bytes": 160903,
+   "sha256": "797a3fdfe506886e076d1f8d6481c0d5687c27796327a16d5b5ff60943c0aa4e"
+  },
+  {
+   "path": "recipes/images/agda-lamb-320.webp",
+   "bytes": 20218,
+   "sha256": "5e9705658452dbb330eb451700fe503235e779e59016a6433c147197451afd57"
+  },
+  {
+   "path": "recipes/images/agda-lamb-400.webp",
+   "bytes": 29386,
+   "sha256": "88e6503338f37ec01574680f6a400a274f0eec0100e746bc3138a01f5e701e82"
+  },
+  {
+   "path": "recipes/images/agda-lamb-640.webp",
+   "bytes": 63282,
+   "sha256": "432595845f3f860475a046051145d10bf3818e612349436507a0313be1e564cb"
+  },
+  {
+   "path": "recipes/images/agda-lamb.jpg",
+   "bytes": 163658,
+   "sha256": "6fa54d02e13a5141bf33104a006456f39dc51c20e74a20a494a82b9984042d78"
+  },
+  {
+   "path": "recipes/images/zurbian-chicken-320.webp",
+   "bytes": 27500,
+   "sha256": "4246c7d6c9cb583a9c801875006a027458dc2f64c64a90d69b1ee6a51046e4cb"
+  },
+  {
+   "path": "recipes/images/zurbian-chicken-400.webp",
+   "bytes": 40044,
+   "sha256": "82cd5bc7a4a2857b2db069bd4198f38d9d7073d58a0756733ddfe5f3639a2c3f"
+  },
+  {
+   "path": "recipes/images/zurbian-chicken-640.webp",
+   "bytes": 83958,
+   "sha256": "7671bbe7ee889085163d09d6728d326452bcc737e5f61df47852ae8638a0fcba"
+  },
+  {
+   "path": "recipes/images/zurbian-chicken.jpg",
+   "bytes": 205497,
+   "sha256": "4b3dba2d440fd0770ea170135e73e6b37241939c2503d81c7bc520f332eb3410"
+  },
+  {
+   "path": "recipes/images/samak-mofa-320.webp",
+   "bytes": 27502,
+   "sha256": "c2fadac5ab0a6277dd73718e48178959fa789b2fdca2c158ad086c0e76ee592c"
+  },
+  {
+   "path": "recipes/images/samak-mofa-400.webp",
+   "bytes": 39478,
+   "sha256": "b469033332324d890d283a4cbf1ee5cd2de39395e097bd6c9e091862e7952eb9"
+  },
+  {
+   "path": "recipes/images/samak-mofa-640.webp",
+   "bytes": 86618,
+   "sha256": "7ca23d5b2ef40f20ff35f3b02215eb39761a3192d296ceb0048d3761f33c655d"
+  },
+  {
+   "path": "recipes/images/samak-mofa.jpg",
+   "bytes": 209296,
+   "sha256": "422507256095866227352629badd815c9d6526e19125150997ed5bd7ae8c785e"
+  },
+  {
+   "path": "recipes/images/burma-lamb-320.webp",
+   "bytes": 23248,
+   "sha256": "817c89d9d7c69048a65c5f8b2ba78cd42bd707934a6f27e64af8adbda27bb396"
+  },
+  {
+   "path": "recipes/images/burma-lamb-400.webp",
+   "bytes": 33918,
+   "sha256": "a283db1736e2104bdc5c84a6377216f5210afff6eab1b86a3579c0e25e7a072c"
+  },
+  {
+   "path": "recipes/images/burma-lamb-640.webp",
+   "bytes": 72540,
+   "sha256": "8c0607541b6dd168dc86fa767f50ad776e5709c77b2d6e44ebd57674d0aad05b"
+  },
+  {
+   "path": "recipes/images/burma-lamb.jpg",
+   "bytes": 181853,
+   "sha256": "e8e60acdd4a5610f3a042dbbd994e9b0224f0038ec101c771f2571ef66b4d1e4"
+  },
+  {
+   "path": "recipes/images/burma-chicken-320.webp",
+   "bytes": 22282,
+   "sha256": "894096fbb7208336b001e8bf9e5a11c33f297ed41b81b2c51fc1dcc318c51a7e"
+  },
+  {
+   "path": "recipes/images/burma-chicken-400.webp",
+   "bytes": 31706,
+   "sha256": "2a37751d6f02042fe182ba9d6ecd30437036cd852a785d5261c1276a4ffd0fab"
+  },
+  {
+   "path": "recipes/images/burma-chicken-640.webp",
+   "bytes": 64974,
+   "sha256": "2f22383515afe3d0e1566788588d9f8b36cc0008f6d056f79361da400a87a790"
+  },
+  {
+   "path": "recipes/images/burma-chicken.jpg",
+   "bytes": 166980,
+   "sha256": "aa5819b0587c08e9f269314bdc28246b15db0c8fa2c50cd63244d5d7589eff80"
+  },
+  {
+   "path": "recipes/images/matfaya-fish-320.webp",
+   "bytes": 26022,
+   "sha256": "9e34df9a2822a477bf911db2191b319044460ac265b184116e2af05fa88b5de1"
+  },
+  {
+   "path": "recipes/images/matfaya-fish-400.webp",
+   "bytes": 37460,
+   "sha256": "e5f91d52c977afbfaa4f73fa4bef44b820c7ba71855dd42c154544fc8da61c2f"
+  },
+  {
+   "path": "recipes/images/matfaya-fish-640.webp",
+   "bytes": 79170,
+   "sha256": "e92f8369c8b4bfdd72657006ff691d3a14281a8c31c8d191cd507c117e3a73fc"
+  },
+  {
+   "path": "recipes/images/matfaya-fish.jpg",
+   "bytes": 191626,
+   "sha256": "8fc7dafbe3451a08ae7c6293da0f128243cdbef4945bce47932759180af6f8db"
+  },
+  {
+   "path": "recipes/images/aseed-lamb-320.webp",
+   "bytes": 23230,
+   "sha256": "15109f8d4565a74ac14511102392f5815aa39c7fa941d01b62c294b75c1c0483"
+  },
+  {
+   "path": "recipes/images/aseed-lamb-400.webp",
+   "bytes": 34564,
+   "sha256": "ffcae292215c35a01fbede03ab4df69e6e11cb5f5c3391a19cad9f6cc39850ea"
+  },
+  {
+   "path": "recipes/images/aseed-lamb-640.webp",
+   "bytes": 77182,
+   "sha256": "0d33e3bb0d1cd1afe389b9b284e6e9c0506901c736d1ee498d4b38150d28a1cc"
+  },
+  {
+   "path": "recipes/images/aseed-lamb.jpg",
+   "bytes": 189880,
+   "sha256": "7663583434651fa4f47a3d203c9925a1ddb5148c373bf12489f5489f67efc61f"
+  },
+  {
+   "path": "recipes/images/hareesh-lamb-320.webp",
+   "bytes": 22918,
+   "sha256": "c9344790188f4adc1739faf83e1684bf02d71ac6a0ef4497f3dc16608bb358f8"
+  },
+  {
+   "path": "recipes/images/hareesh-lamb-400.webp",
+   "bytes": 33496,
+   "sha256": "7fe8079bb4e369e349047321d0bd3d5e7052e04f42ad9222bb2771f77eed5c3c"
+  },
+  {
+   "path": "recipes/images/hareesh-lamb-640.webp",
+   "bytes": 72034,
+   "sha256": "28d45b4ecb784c688be517758a5d7680184745e377aed7cd6933ede9eb2acf6a"
+  },
+  {
+   "path": "recipes/images/hareesh-lamb.jpg",
+   "bytes": 179301,
+   "sha256": "56e360f21d8f51c9e8c51ae3bc0607abb94548a2423386e46f4ef87e8f47d24b"
+  },
+  {
+   "path": "recipes/images/madfoon-lamb-320.webp",
+   "bytes": 26522,
+   "sha256": "26603628482af9b167e9a6453e50c4c1b89658fced441e8f287d5439ef134809"
+  },
+  {
+   "path": "recipes/images/madfoon-lamb-400.webp",
+   "bytes": 38080,
+   "sha256": "46fbcaf332ec8ebc226a91ae0a7f5111b5e801ffb22c22e685d1a65e280e074f"
+  },
+  {
+   "path": "recipes/images/madfoon-lamb-640.webp",
+   "bytes": 82288,
+   "sha256": "265e69d3cbc7f331f72c15bb11787af03e20864e71cc4523325f69d46a686f7f"
+  },
+  {
+   "path": "recipes/images/madfoon-lamb.jpg",
+   "bytes": 199877,
+   "sha256": "31bd579a44263b830936e27817a94254de0c7307bb1838e630a48ebc2c8a0d8b"
+  },
+  {
+   "path": "recipes/images/madghout-lamb-320.webp",
+   "bytes": 27736,
+   "sha256": "fb25e876ffe42b587a1a1628773a0bb54d39f36ee5e03356d6dcf5a5c61d7146"
+  },
+  {
+   "path": "recipes/images/madghout-lamb-400.webp",
+   "bytes": 40018,
+   "sha256": "79fdf877198612242621a458afefdcee4fdb8603c4937e12663345acc91e65b1"
+  },
+  {
+   "path": "recipes/images/madghout-lamb-640.webp",
+   "bytes": 84790,
+   "sha256": "3683bf46d66b7ebf490520a05d4d8fa6ccfb482f53340562165bc2f7b810db37"
+  },
+  {
+   "path": "recipes/images/madghout-lamb.jpg",
+   "bytes": 204997,
+   "sha256": "37d300f3acd9a436bbf0badfef720ecee94e158f132630693139721fbda949b7"
+  },
+  {
+   "path": "recipes/images/kibda-yemeni-320.webp",
+   "bytes": 25336,
+   "sha256": "53ef6dea5e49e933ae436a7fbe546f57dbf827352a4372e417a966403d1bad45"
+  },
+  {
+   "path": "recipes/images/kibda-yemeni-400.webp",
+   "bytes": 37034,
+   "sha256": "18500fbf6f4cbbe847b8809b2e6e015bc6e461581ac23d15a573b8a8f312a9e1"
+  },
+  {
+   "path": "recipes/images/kibda-yemeni-640.webp",
+   "bytes": 80956,
+   "sha256": "5a94bb3cb8b16bc59a6f122a3510751ee2f1066238480293890fb9bf36318452"
+  },
+  {
+   "path": "recipes/images/kibda-yemeni.jpg",
+   "bytes": 195907,
+   "sha256": "c90e7c055be2a6c2b5e2dc86c81225c83224027e990c9035570f65fc91923edc"
+  },
+  {
+   "path": "recipes/images/lahm-sughar-320.webp",
+   "bytes": 24202,
+   "sha256": "2c94ead31aef165ee7b1dfddf84db023fdd9c561f1c659d0cc497d0ed7209954"
+  },
+  {
+   "path": "recipes/images/lahm-sughar-400.webp",
+   "bytes": 35458,
+   "sha256": "c81169a74a648240f70f23909fcd40b66d5df8731ae0aeac813cb72dec0ff81b"
+  },
+  {
+   "path": "recipes/images/lahm-sughar-640.webp",
+   "bytes": 73488,
+   "sha256": "6670123b706b59b40036f03021328c2889e04af4bf557f9b8e015e6645c5800e"
+  },
+  {
+   "path": "recipes/images/lahm-sughar.jpg",
+   "bytes": 181994,
+   "sha256": "bb9e928a62edcc769e49f003282499a5176f88fa8b497bb67dac62b0e87aee4a"
+  },
+  {
+   "path": "recipes/images/chicken-sughar-320.webp",
+   "bytes": 25124,
+   "sha256": "cd7d879ce69da154599c1c5150e732139e96791f7fa64309c83f429cdbc9d0ca"
+  },
+  {
+   "path": "recipes/images/chicken-sughar-400.webp",
+   "bytes": 36502,
+   "sha256": "8f45c22e3b2844b77877648448e2ed85591885a3a9ea2c12070ce7ec043beba5"
+  },
+  {
+   "path": "recipes/images/chicken-sughar-640.webp",
+   "bytes": 78260,
+   "sha256": "7ec36e792428964234d4945f23d3fc432544a1df80aceb7075737071aee8f62d"
+  },
+  {
+   "path": "recipes/images/chicken-sughar.jpg",
+   "bytes": 191634,
+   "sha256": "e0b2ac11d86c4258484310a58fac0fa20cc2699ec9fb4b3b9de8627a1f47bb7c"
+  },
+  {
+   "path": "recipes/images/foul-yemeni-320.webp",
+   "bytes": 22536,
+   "sha256": "864466a5d3c48ec41913c9ee2fea26f255a61ea4afab55a92f289a655576893b"
+  },
+  {
+   "path": "recipes/images/foul-yemeni-400.webp",
+   "bytes": 32068,
+   "sha256": "8907997b455f27d67f1ef8b091ae10b9fdbd324ef5810ca5f828a42e7adc6c22"
+  },
+  {
+   "path": "recipes/images/foul-yemeni-640.webp",
+   "bytes": 66968,
+   "sha256": "f52f684a749a97c7fa5f9fd5e6c60157bf58acb9daf7430b526bd3ab4d3cc0c8"
+  },
+  {
+   "path": "recipes/images/foul-yemeni.jpg",
+   "bytes": 169516,
+   "sha256": "69e97baecf678ad8768594acbafd74a1421966c200e48a1c64386578e0b68b4a"
+  },
+  {
+   "path": "recipes/images/galaba-tuna-320.webp",
+   "bytes": 22274,
+   "sha256": "2baa22620b8443bf6845a213d56c57597302258ea00cd11a0b9f2e6bc16ecdb7"
+  },
+  {
+   "path": "recipes/images/galaba-tuna-400.webp",
+   "bytes": 32016,
+   "sha256": "24dd0c44801a719ec3e5db3af0291a153ac88002f9e1efb4fc1aa2112eed82d5"
+  },
+  {
+   "path": "recipes/images/galaba-tuna-640.webp",
+   "bytes": 66658,
+   "sha256": "6c052f6b4daa9a5a1e39fd494c2e81bd4b0232db575658bc154962cfd24b4011"
+  },
+  {
+   "path": "recipes/images/galaba-tuna.jpg",
+   "bytes": 167479,
+   "sha256": "6f04f47dd70391962d3638f3f7d38e9ade9baca40b7997a7d007af0b3a435737"
+  },
+  {
+   "path": "recipes/images/galaba-shrimp-320.webp",
+   "bytes": 23962,
+   "sha256": "4d9d1aa50514f855edb31b0ab98c6020d615f2474c03597b7db7725790819e0e"
+  },
+  {
+   "path": "recipes/images/galaba-shrimp-400.webp",
+   "bytes": 33686,
+   "sha256": "795a1369f9f1d69f662871c43c0dd310e33f28dfb9aa80bbe772a36efc572669"
+  },
+  {
+   "path": "recipes/images/galaba-shrimp-640.webp",
+   "bytes": 70346,
+   "sha256": "49c42f5bbbb932fd48832c593ec4ddd26f2361e7af7b729ad8c97353cca2078f"
+  },
+  {
+   "path": "recipes/images/galaba-shrimp.jpg",
+   "bytes": 176815,
+   "sha256": "7bb985fd4d205224ee5f3bafbeab59e58b30b4bf4b817b76b0a80527dcfaec96"
+  }
+ ]
+}
