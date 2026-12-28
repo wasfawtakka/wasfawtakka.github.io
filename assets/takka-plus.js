@@ -685,7 +685,7 @@ menuBtn.addEventListener('click',function(){
   }
   function scaleText(source,f,stepMode){
     if(f===1)return source;
-    var t=String(source).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);});
+    var t=String(source).replace(/(\d),(?=\d{3}(?!\d))/g,"$1").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);});
     var ranges=[];
     function protect(x){ranges.push(x);return "\u0001"+(ranges.length-1)+"\u0002";}
     /* cv: time/temperature/pan dimensions never scale, in ingredients or steps */
