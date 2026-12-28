@@ -36,8 +36,8 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;
 .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#171008;border:1px solid #3a2a12;border-radius:12px;padding:16px}
 @media print{.btns,.plat-nav{display:none!important}body{background:#fff;color:#111}section{background:#fff;border-color:#ccc}h1,h2{color:#111}}input[type=number]{direction:ltr!important;text-align:left;font-family:Arial,sans-serif!important;font-variant-numeric:lining-nums tabular-nums!important}</style>
 <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261227a">
-<script src="assets/takka-mobile-nav.js?v=20261226d" defer></script>
-<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{opacity:.92}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261226d";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261226d";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script><link rel="stylesheet" href="assets/wt-unify.css?v=2">
+<script src="assets/takka-mobile-nav.js?v=20261228a" defer></script>
+<script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{opacity:.92}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261226d";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261226d";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script><link rel="stylesheet" href="assets/wt-unify.css?v=4">
 </head>
 <body class="wt-dark-page">
 <header><div class="top"><a class="brand" href="./">وصفة <b>وتكة</b></a><a href="./">كل الوصفات ←</a></div></header>
@@ -59,7 +59,7 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;
 </main>
 <footer><p>وصفات مكتوبة بالمقادير وخطوات واضحة، وتابع أحدث وصفاتنا.</p><p>صلوا على النبي ﷺ</p><p>© 2026 وصفة وتكة — جميع الحقوق محفوظة.</p><p class="foot-links"><a href="about.html">من نحن</a> · <a href="contact.html">تواصل معنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="winter-soups.html">شوربات شتوية</a> · <a href="quick-dinner.html">عشاء سريع</a> · <a href="budget-recipes.html">وصفات اقتصادية</a></p>
 </footer>
-<script src="assets/takka-plus.js?v=20261227c" defer></script>
+<script src="assets/takka-plus.js?v=20261228a" defer></script>
 <script>
 var SUBS=[
  {name:'لبن رائب',unit:'كوب',make:function(q){var n=fmtQty(q);return 'بديل '+n+' كوب لبن رائب: '+n+' كوب حليب ناقص '+n+' ملعقة كبيرة، وزوّد '+n+' ملعقة كبيرة عصير ليمون أو خل، وسيبه 5–10 دقائق لحد ما يروب خفيف.';},warn:'مناسب غالباً للكيك والتتبيلات؛ أضف الحمض للحليب واتركه 5–10 دقائق قبل الاستخدام.'},
@@ -111,6 +111,6 @@ function updCup(){var input=document.getElementById('cupQty'),q=Number(input.val
  out.textContent=en?fmtQty(q)+' cup(s) of '+CUPS_EN[cs.value]+' ≈ '+Math.round(q*CUPS[cs.value])+' g. Approximate weight; results vary with the ingredient and how the cup is filled.':fmtQty(q)+' كوب '+cs.value+' = '+Math.round(q*CUPS[cs.value])+' جرام تقريباً. الوزن تقريبي وقد يختلف حسب نوع المكون وطريقة ملء الكوب.';}
 cs.onchange=updCup;document.getElementById('cupQty').oninput=updCup;updCup();
 </script>
-<script>(function(){function norm(v){return String(v).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);}).replace('٫','.');}document.querySelectorAll('input[type=number]').forEach(function(i){i.setAttribute('lang','en');i.setAttribute('dir','ltr');i.addEventListener('input',function(){var n=norm(i.value);if(n!==i.value)i.value=n;});});})();</script><script src="assets/wa.js?v=2" defer></script><script src="assets/en-final.js" defer></script><script src="assets/wt-unify.js?v=8" defer></script>
+<script>(function(){function norm(v){return String(v).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);}).replace('٫','.');}document.querySelectorAll('input[type=number]').forEach(function(i){i.setAttribute('lang','en');i.setAttribute('dir','ltr');i.addEventListener('input',function(){var n=norm(i.value);if(n!==i.value)i.value=n;});});})();</script><script src="assets/wa.js?v=3" defer></script><script src="assets/en-final.js" defer></script><script src="assets/wt-unify.js?v=11" defer></script>
 </body>
 </html>

@@ -5,7 +5,8 @@ var KIND=[["wtr-ing",/المقادير|المكونات|ingredients/i],["wtr-ste
 function order(el){
   if(el.matches("nav"))return 0;
   if(el.matches(".recipe-en")&&el.getClientRects().length)return 1;
-  if(el.matches("h1,.wtu-row"))return 1;
+  if(el.matches(".wtu-row"))return -1;
+  if(el.matches("h1"))return 1;
   if(el.matches("picture,figure,img"))return 2;
   if(el.matches("p")&&!el.querySelector("a.cta"))return el.compareDocumentPosition(el.parentNode.querySelector("section")||el)&4?3:9;
   if(el.matches(".meta,.wt-recipe-summary,.grid"))return 4;
@@ -16,11 +17,20 @@ function order(el){
 }
 function put(el,o){o=String(o);if(el.style.order!==o)el.style.order=o;}
 function run(main){
+  var row=document.querySelector(".wtu-row");
+  if(row&&main.firstElementChild!==row)main.insertBefore(row,main.firstChild);
+  [].forEach.call(main.querySelectorAll(":scope>.jump-btn,article>.jump-btn"),function(b){b.classList.add("wtr-dup");});
+  [].forEach.call(main.querySelectorAll(".wt-recipe-actions,.tools"),function(box){
+    var kids=box.querySelectorAll("button,a"),left=0;
+    [].forEach.call(kids,function(b){var d=/انزل للمقادير|اتخطى|وضع الطبخ|احفظ|jump to|skip to|cook(ing)? mode|save recipe/i.test(b.textContent);b.classList.toggle("wtr-dup",d);if(!d)left++;});
+    box.classList.toggle("wtr-dup",kids.length>0&&!left);
+  });
   var art=main.querySelector(":scope>article");
   if(art&&!main.querySelector(":scope>h1")){
     put(art,1);[].forEach.call(main.children,function(el){if(el!==art)put(el,8);});
     [].forEach.call(art.children,function(el){put(el,order(el));});
   }else [].forEach.call(main.children,function(el){put(el,order(el));});
+  if(row){put(row,-1);row.style.setProperty("display","grid","important");}
   [].forEach.call(main.querySelectorAll("section"),function(s){
     if(s.matches(".related,.sim,.wt-notify,.wtu-platforms")||s.closest(".related,.sim"))return;
     var h=s.querySelector("h2,h3");

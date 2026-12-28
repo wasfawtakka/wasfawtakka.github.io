@@ -37,3 +37,6 @@ html.wtu main.wtr>nav,html.wtu main.wtr>nav a{color:var(--wtu-ink)!important;bac
 html.wtu main.wtr>article{display:flex;flex-direction:column;gap:14px;margin:0!important;padding:0!important}
 html.wtu main.wtr>article>*{margin-top:0!important;margin-bottom:0!important}
 html.wtu main.wtr>h1::after,html.wtu main.wtr>h1::before{content:none!important;display:none!important}
+html.wtu main.wtr .wtr-dup.wtr-dup{display:none!important}
+html.wtu main.wtr{padding-top:10px!important}
+html.wtu main.wtr>.wtu-row{display:grid!important}

@@ -26,7 +26,7 @@
       link.setAttribute('aria-label',labels[key]);
       var raw=link.getAttribute('href')||'';
       if(raw&&raw.charAt(0)!=='#'){
-        try{var u=new URL(raw,location.href);if(en)u.searchParams.set('lang','en');else u.searchParams.delete('lang');link.setAttribute('href',u.pathname+u.search+u.hash);}catch(e){}
+        try{var u=new URL(raw,location.href);if(u.origin!==location.origin)throw 0;if(en)u.searchParams.set('lang','en');else u.searchParams.delete('lang');link.setAttribute('href',u.pathname+u.search+u.hash);}catch(e){}
       }
     });
   }
@@ -117,7 +117,7 @@
       if(a.textContent!==map[a.dataset.nlink])a.textContent=map[a.dataset.nlink];
     });
     nav.querySelectorAll('a[href]').forEach(function(a){
-      try{var u=new URL(a.getAttribute('href'),location.href);if(en)u.searchParams.set('lang','en');else u.searchParams.delete('lang');a.setAttribute('href',u.pathname+u.search+u.hash);}catch(e){}
+      try{var u=new URL(a.getAttribute('href'),location.href);if(u.origin!==location.origin)throw 0;if(en)u.searchParams.set('lang','en');else u.searchParams.delete('lang');a.setAttribute('href',u.pathname+u.search+u.hash);}catch(e){}
     });
     applyTheme(html.getAttribute('data-theme')||'light');
   }

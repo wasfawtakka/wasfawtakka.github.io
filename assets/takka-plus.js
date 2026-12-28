@@ -573,7 +573,7 @@ menuBtn.addEventListener('click',function(){
         grid.textContent="";
         valid.forEach(function(result){
           var x=result.item,href=localRecipeUrl(x.url);
-          if(document.documentElement.lang==="en"){try{var uu=new URL(href,location.href);uu.searchParams.set("lang","en");href=uu.pathname+uu.search+uu.hash;}catch(e){}}
+          if(document.documentElement.lang==="en"){try{var uu=new URL(href,location.href);if(uu.origin!==location.origin)throw 0;uu.searchParams.set("lang","en");href=uu.pathname+uu.search+uu.hash;}catch(e){}}
           var a=document.createElement("a");a.className="recent-card";a.href=href;
           var imageUrl=localImageUrl(result.image||x.img);
           if(imageUrl){
@@ -1913,7 +1913,7 @@ menuBtn.addEventListener('click',function(){
     document.querySelectorAll("a[href$='.html'],a[href*='.html?'],a[href*='.html#'],a[href$='/'],a[href*='/?']").forEach(function(a){
      var raw=a.getAttribute("href")||"";if(/^(?:https?:|mailto:|tel:|whatsapp:|#)/i.test(raw))return;
      if(!a.dataset.wtLanguageBase)a.dataset.wtLanguageBase=a.getAttribute("href");
-     try{var link=new URL(a.dataset.wtLanguageBase,location.href);if(english)link.searchParams.set("lang","en");else link.searchParams.delete("lang");var dir=location.pathname.replace(/[^/]*$/,""),rel=link.pathname.indexOf(dir)===0?link.pathname.slice(dir.length):link.pathname;if(!rel)rel='./';a.setAttribute("href",rel+link.search+link.hash);}catch(e){}
+     try{var link=new URL(a.dataset.wtLanguageBase,location.href);if(link.origin!==location.origin)throw 0;if(english)link.searchParams.set("lang","en");else link.searchParams.delete("lang");var dir=location.pathname.replace(/[^/]*$/,""),rel=link.pathname.indexOf(dir)===0?link.pathname.slice(dir.length):link.pathname;if(!rel)rel='./';a.setAttribute("href",rel+link.search+link.hash);}catch(e){}
     });
     var wa=document.getElementById("waShare");if(wa){var h1=document.querySelector("h1");var shareTitle=h1?h1.textContent.trim():document.title;wa.href="https://wa.me/?text="+encodeURIComponent(shareTitle+" — "+(english?"Wasfa w Takka":"وصفة وتكة")+"\n"+location.href);}
     if(languageObserver){languageObserver.takeRecords();languageObserver.observe(document.body,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["alt","aria-label","title","placeholder"]});}
@@ -2286,7 +2286,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
  if(lang!=="en"&&lang!=="ar")return;
  function fix(){document.querySelectorAll('a[href]').forEach(function(a){
    var href=a.getAttribute("href");if(!href||a.hasAttribute("download")||/^(https?:|mailto:|tel:|whatsapp:|data:|blob:|#)/i.test(href))return;
-   try{var u=new URL(href,location.href);if(u.searchParams.get("lang")===lang)return;u.searchParams.set("lang",lang);a.setAttribute("href",u.pathname+u.search+u.hash);}catch(e){}
+   try{var u=new URL(href,location.href);if(u.origin!==location.origin)throw 0;if(u.searchParams.get("lang")===lang)return;u.searchParams.set("lang",lang);a.setAttribute("href",u.pathname+u.search+u.hash);}catch(e){}
  });}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();
  setTimeout(fix,800);setTimeout(fix,2000);
