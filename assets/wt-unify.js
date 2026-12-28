@@ -66,8 +66,10 @@ function run(){
   document.documentElement.classList.add("wtu");
   [].forEach.call(document.querySelectorAll("body>header,main>header.top"),function(h){if(!h.querySelector("h1"))h.classList.add("wtu-oldhead")});
   header();footer();if(slug)recipe();
+  window.__wtChromeReady=true;window.dispatchEvent(new Event("wt:chrome-ready"));
 }
-if(document.readyState==="complete")run();else window.addEventListener("load",run);
+/* Apply the design as soon as the HTML is parsed, not after every photo has loaded. */
+if(document.readyState==="complete")run();else document.addEventListener("DOMContentLoaded",run);
 })();
 
 /* English-only recipe blocks (.recipe-en) get their own gram scale buttons. */
@@ -103,12 +105,15 @@ window.addEventListener("wt:language-changed",function(){setTimeout(init,600);})
 
 /* Recipe body styling. */
 (function(){
-  if(!/\/recipes\/(?!index|section|kitchens)[^\/]+\.html$/.test(location.pathname))return;
+  function show(){document.documentElement.classList.remove("wt-boot");}
+  if(!/\/recipes\/(?!index|section|kitchens)[^\/]+\.html$/.test(location.pathname)){if(window.__wtChromeReady)show();else window.addEventListener("wt:chrome-ready",show);return;}
   var base=(document.querySelector('script[src*="wt-unify.js"]')||{}).src||"";
-  if(!base)return;
-  var l=document.createElement("link");l.rel="stylesheet";l.href=base.replace(/wt-unify\.js.*/,"wt-recipe.css?v=8");
-  var s=document.createElement("script");s.src=base.replace(/wt-unify\.js.*/,"wt-recipe.js?v=8");
-  l.onload=function(){document.head.appendChild(s);};document.head.appendChild(l);
+  if(!base){show();return;}
+  function load(){
+    if(!document.querySelector('link[href*="wt-recipe.css"]')){var l=document.createElement("link");l.rel="stylesheet";l.href=base.replace(/wt-unify\.js.*/,"wt-recipe.css?v=8");document.head.appendChild(l);}
+    var s=document.createElement("script");s.src=base.replace(/wt-unify\.js.*/,"wt-recipe.js?v=8");s.onload=s.onerror=show;document.head.appendChild(s);
+  }
+  if(window.__wtChromeReady)load();else window.addEventListener("wt:chrome-ready",load);
 })();
 
 /* Hand-written English blocks: keep their gram amounts in step with the scale buttons. */
