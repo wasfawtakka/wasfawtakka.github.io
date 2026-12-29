@@ -3486,7 +3486,9 @@ function apply(){
   els.forEach(function(el,i){
     setText(el,data.nodes[i]);
     el.setAttribute("dir","ltr");
-    el.style.textAlign="left";
+    var ar=/^[^A-Za-z]*[\u0621-\u064A]/.test(data.nodes[i]);
+    el.style.textAlign=ar?"right":"left";
+    el.style.unicodeBidi=ar?"plaintext":"";
   });
   if(data.title){
     document.title=data.title;
@@ -3513,6 +3515,7 @@ function restore(){
     if(originals[i]!=null)el.innerHTML=originals[i];
     el.removeAttribute("dir");
     el.style.textAlign="";
+    el.style.unicodeBidi="";
   });
   applied=false;originals=null;
   document.documentElement.classList.remove("wt-en-full");

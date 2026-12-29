@@ -44,7 +44,7 @@ function recipe(){
   var sv=btn("",function(){var v=favs(),i=v.indexOf(path);if(i>-1)v.splice(i,1);else v.push(path);try{localStorage.setItem("wt-favs",JSON.stringify(v))}catch(e){}paint()});
   function favs(){try{var v=JSON.parse(localStorage.getItem("wt-favs")||"[]");return Array.isArray(v)?v:[]}catch(e){return []}}
   function paint(){var on=favs().indexOf(path)>-1;sv.textContent=on?L("محفوظة ♥","Saved ♥"):L("حفظ","Save");sv.setAttribute("aria-pressed",on)}paint();
-  btn(L("مشاركة","Share"),function(){var u=location.href;if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(){});else window.open("https://wa.me/?text="+encodeURIComponent(document.title+"\n"+u),"_blank","noopener")});
+  btn(L("مشاركة","Share"),function(){var u=location.href;if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(){});else window.open("https://wa.me/?text="+encodeURIComponent(document.title+"\n"+u),"_top")});
   var menu=document.querySelector(".wtu-menu");if(!/^(kitchens|section)$/.test(slug))menu.parentNode.insertBefore(bar,menu.nextSibling);
   var h1=find("h1",/./);
   var row=el("div","wtu-row");

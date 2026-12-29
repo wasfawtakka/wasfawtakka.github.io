@@ -158,7 +158,7 @@ body.cooking .wt-mobile-dock { display: none !important; }
 }
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wasfawtakka.github.io/#org", "name": "وصفة وتكة", "alternateName": "Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "logo": "https://wasfawtakka.github.io/favicon.png", "sameAs": ["https://www.youtube.com/@WasfaWTakka", "https://www.tiktok.com/@wasfawtakka", "https://www.instagram.com/wasfawtakka", "https://www.facebook.com/WasfaWTakka", "https://www.threads.com/@wasfawtakka", "https://t.me/wasfawtakka", "https://www.whatsapp.com/channel/0029VbETNaaFsn0igE6r0z24", "https://x.com/wasfawtakka", "https://www.pinterest.com/wasfawtakka/"]}, {"@type": "WebSite", "@id": "https://wasfawtakka.github.io/#website", "name": "وصفة وتكة | Wasfa w Takka", "url": "https://wasfawtakka.github.io/", "inLanguage": "ar", "publisher": {"@id": "https://wasfawtakka.github.io/#org"}}]}</script>
-<style id="wt-wide-dec29">@media(min-width:701px){body{max-width:1180px!important;margin-inline:auto!important}section{padding-inline:24px}.grid{gap:14px}.list{gap:10px}.soc{gap:16px}.btn{margin:4px}.strip{gap:16px}}</style></head>
+<style id="wt-wide-dec29">@media(min-width:701px){body{max-width:none!important;margin-inline:auto!important}section{padding-inline:24px}.grid{gap:14px}.list{gap:10px}.soc{gap:16px}.btn{margin:4px}.strip{gap:16px}}</style></head>
 <body id="top">
 <header class="bar">
 <button id="mbtn" type="button" aria-expanded="false" aria-label="القائمة" data-al="Menu" data-al-ar="القائمة">☰</button>
@@ -210,9 +210,16 @@ function recLink(r){var a=el("a",L(r[1],r[2]));a.href=withLang("recipes/"+r[0]+"
 function norm(s){return s.replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase()}
 function load(){if(data||loading)return;loading=true;var s=el("script");s.src="home-search-data.js?v=20261230a";s.onload=function(){data=window.RECIPES;search();saved();fridge()};s.onerror=function(){loading=false;$("#res").textContent=L("تعذر تحميل الوصفات، جرّب تاني","Could not load recipes, try again")};document.body.appendChild(s)}
 function fill(box,list,empty){box.textContent="";if(!list.length){box.appendChild(el("p",empty,"note"));return}list.forEach(function(r){box.appendChild(recLink(r))})}
-function search(){var box=$("#res"),w=norm($("#q").value.replace(/ازاي اعمل|كيف اعمل|طريقه تحضير|طريقه عمل|طريقة عمل|اسرار|تكات|زي المحلات|زي المطاعم|في البيت/g," ").replace(/\b(kabsa|kabsah|kabseh|kapsa|majboos|majbous|machboos|machbous)\b/gi,"مجبوس").replace(/كبس[ةه]/g,"مجبوس")).trim().split(/\s+/).filter(Boolean).map(function(x){return SYN[x]||x}),k=$("#fk").value,c=$("#fs").value,t=+$("#ft").value,v=$("#fv").checked;box.textContent="";
- if(!w.length&&!k&&!c&&!t&&!v)return;if(!data){load();return}var T=window.WT_TIMES||{},vs=VIDS.map(function(x){return x[3]}),a=[],b=[];
- data.forEach(function(r){if(k&&r[3].indexOf(k)<0)return;if(c&&r[3].indexOf(c)<0)return;if(t&&!(T[r[0]]&&T[r[0]]<=t))return;if(v&&vs.indexOf(r[0])<0)return;
+var AIRQ=/(ال)?قلايه (ال)?هوائيه|(ال)?اير ?فراير|air ?fryer/g,AIR=["crispy-restaurant-fries","joojeh-kabab","tavuk-sis-bulgur","moussaka-beef","crispy-meat-samosa","grilled-kofta-tahini","egyptian-taameya-fava","fluffy-sugar-donuts","crispy-mozzarella-potato-balls-kids","cauliflower-minced-beef-tomato-sauce"];
+var PHR=[[/طعميه ?\/ ?فلافل/g,"فلافل"],[/شيز ?كيك|تشيزكيك/g,"تشيز كيك"],[/نيجرسكو|نجرسكوا/g,"نجرسكو"],[/بقلوا|بقلوه/g,"بقلاوه"],[/تيرميسو/g,"تيراميسو"],[/دوناه/g,"دونات"],[/كوب كيك|كاب كيك/g,"كب كيك"],[/كوكيس/g,"كوكيز"],[/وفيل|وافيلز/g,"وافل"],[/فاهيته|فاهيتا/g,"فاهيتا"],[/(كوردون|كوردن|كردون) (بلوا|بلو)/g,"كوردن بلو"],[/شيش (طاووك|طاوق|توق)/g,"شيش طاووق"],[/شاورمه|شاورمة/g,"شاورما"],[/صمبوصه|سمبوسك|سمبوسه/g,"سمبوسه"],[/لازنيا|لازانيه/g,"لازانيا"],[/فراخ باني|بنيه/g,"بانيه"],[/سنابون|سينابول|سينامون رول|لفايف القرفه|لفائف القرفه/g,"سينابون"],[/بشميل|باشميل/g,"بشاميل"],[/بيتزه|بتزه|بيزا/g,"بيتزا"],[/كشرى/g,"كشري"],[/حوشي|حواشي/g,"حواوشي"],[/مكلوبه/g,"مقلوبه"],[/بكبكه/g,"مبكبكه"],[/برغر|برجل/g,"برجر"],[/باف باستري|بف بستري/g,"بف باستري"],[/ميونيز/g,"مايونيز"],[/كتشف/g,"كاتشب"],[/رز بلبن/g,"ارز باللبن"],[/وايت صوص/g,"صوص"],[/كريب (حادق|مالح)/g,"كريب"],[/بطاطس (محمره|مقليه)/g,"بطاطس مقرمشه"]];
+var STOP=["احلي","انجح","مضبوطه","مظبوطه","هشه","طريه","سريعه","سهله","اقتصاديه","بالبيت","سر","تكه"];
+function query(q){var s=norm(q).replace(/ازاي اعمل|كيف اعمل|طريقه تحضير|طريقه عمل|اسرار|تكات|زي المحلات|زي المطاعم|في البيت/g," ").replace(/\b(kabsa|kabsah|kabseh|kapsa|majboos|majbous|machboos|machbous)\b/g,"مجبوس").replace(/(ال)?كبسه/g,"مجبوس");
+ var air=AIRQ.test(s);AIRQ.lastIndex=0;if(air)s=s.replace(AIRQ," ").replace(/(^| )(في|ب)(?= |$)/g," ");PHR.forEach(function(p){s=s.replace(p[0],p[1])});
+ var w=s.trim().split(/\s+/).filter(Boolean),f=w.filter(function(x){return STOP.indexOf(x)<0});if(f.length)w=f;
+ return{air:air,w:w.map(function(x){var b=x.replace(/^ال/,"");return SYN[x]||SYN[b]||x})}}
+function search(){var box=$("#res"),Q=query($("#q").value),w=Q.w,air=Q.air,k=$("#fk").value,c=$("#fs").value,t=+$("#ft").value,v=$("#fv").checked;box.textContent="";
+ if(!w.length&&!air&&!k&&!c&&!t&&!v)return;if(!data){load();return}var T=window.WT_TIMES||{},vs=VIDS.map(function(x){return x[3]}),a=[],b=[];
+ data.forEach(function(r){if(air&&AIR.indexOf(r[0])<0)return;if(k&&r[3].indexOf(k)<0)return;if(c&&r[3].indexOf(c)<0)return;if(t&&!(T[r[0]]&&T[r[0]]<=t))return;if(v&&vs.indexOf(r[0])<0)return;
   var tt=norm(r[1]+" "+r[2]),h=tt+" "+norm(r[4].concat(r[5]).join(" "));
   if(w.every(function(x){return tt.indexOf(x)>=0}))a.push(r);else if(w.every(function(x){return h.indexOf(x)>=0}))b.push(r)});
  var f=a.concat(b);box.appendChild(el("p",f.length?L("لقينا "+f.length+" وصفة","Found "+f.length+" recipes"):L("مفيش نتيجة، جرّب كلمة أو فلتر تاني","No results, try another word or filter"),"note"));
@@ -267,6 +274,6 @@ try{sessionStorage.setItem("wt-trial","1")}catch(e){}badge();
 theme(get("wt-theme")==="dark"?"dark":"light");apply();
 })();
 </script>
-<script src="assets/wa.js?v=4" defer></script><style id="wt-dock5">.wt-mobile-dock{grid-template-columns:repeat(5,minmax(0,1fr))!important}</style><script src="assets/en-final.js" defer></script><script>(function(){var q=new URLSearchParams(location.search).get("q"),box=document.getElementById("q");if(q&&box){location.hash="#search";box.value=q;box.dispatchEvent(new Event("input",{bubbles:true}));}if(location.hash==="#written-recipes"){var s=document.getElementById("sections");if(s)s.scrollIntoView();}})();</script>
+<script src="assets/wa.js?v=20261230b" defer></script><style id="wt-dock5">.wt-mobile-dock{grid-template-columns:repeat(5,minmax(0,1fr))!important}</style><script src="assets/en-final.js" defer></script><script>(function(){var q=new URLSearchParams(location.search).get("q"),box=document.getElementById("q");if(q&&box){location.hash="#search";box.value=q;box.dispatchEvent(new Event("input",{bubbles:true}));}if(location.hash==="#written-recipes"){var s=document.getElementById("sections");if(s)s.scrollIntoView();}})();</script>
 </body>
 </html>

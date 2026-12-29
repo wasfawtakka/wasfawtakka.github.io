@@ -28,7 +28,7 @@ function fix(a){
     set(a,"href",desktopMode?"whatsapp://channel/"+ID:WEB);set(a,"target","_top");set(a,"rel","noopener");
   }else if((m=h.match(SHARE))){
     if(android){set(a,"href",send(m[2]));a.removeAttribute("target");}
-    else{set(a,"target","_blank");set(a,"rel","noopener");}
+    else{set(a,"target","_top");set(a,"rel","noopener");}
   }
 }
 function all(){[].forEach.call(document.querySelectorAll("a[href]"),fix)}
