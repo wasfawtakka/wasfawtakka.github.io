@@ -84,3 +84,7 @@ h1.k,body>footer{margin-inline-start:0!important}
 .kheritage img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center 42%!important;display:block!important;filter:saturate(1.14) contrast(1.06) brightness(1.02)}
 @media(max-width:700px){.kheritage{height:clamp(230px,58vw,300px)!important;min-height:230px!important;max-height:300px!important}}
 @media(min-width:701px){.kheritage{height:clamp(320px,34vw,420px)!important;min-height:320px!important}}
+
+/* wt-no-blur-dec29: Mohamed decision 2026-12-29 21:38.
+   Recipe image clear from the first moment, no blurred LQIP placeholder. */
+img[data-lqip]{background-image:none!important}
