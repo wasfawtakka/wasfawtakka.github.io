@@ -40,3 +40,7 @@ html.wtu main.wtr>h1::after,html.wtu main.wtr>h1::before{content:none!important;
 html.wtu main.wtr .wtr-dup.wtr-dup{display:none!important}
 html.wtu main.wtr{padding-top:10px!important}
 html.wtu main.wtr>.wtu-row{display:grid!important}
+
+/* wt-no-blur-dec29: Mohamed decision 2026-12-29 21:38.
+   Recipe image clear from the first moment, no blurred LQIP placeholder. */
+img[data-lqip]{background-image:none!important}
