@@ -335,7 +335,7 @@ window.addEventListener("wt:language-changed",function(){setTimeout(init,600);})
 /* wt-back-dec29: one back box on every page except the home page. */
 (function(){
   var p=location.pathname.replace(/\/+$/,'');
-  if(p===''||/\/(index|home-new)(\.html)?$/.test(p)||/\/wasfa-takka-preview$/.test(p))return;
+  if(p===''||(/\/(index|home-new)(\.html)?$/.test(p)&&!/\/recipes\/index(\.html)?$/.test(p))||/\/wasfa-takka-preview$/.test(p))return;
   if(document.querySelector('.wt-back'))return;
   function add(){
     if(document.querySelector('.wt-back'))return;

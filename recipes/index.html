@@ -1029,5 +1029,5 @@ function run(){var en=document.documentElement.lang==="en",w=n(q.value.replace(/
 var f=(window.RECIPES||[]).filter(function(r){var h=n(r[1]+" "+r[2]+" "+(r[4]||[]).join(" ")+" "+(r[5]||[]).join(" "));return w.every(function(x){return h.indexOf(x)>=0})});
 var c=document.createElement("p");c.textContent=en?"Found "+f.length+" recipes":"لقينا "+f.length+" وصفة";box.appendChild(c);
 f.slice(0,60).forEach(function(r){var a=document.createElement("a");a.href=r[0]+".html"+(en?"?lang=en":"");a.textContent=en?r[2]:r[1];box.appendChild(a)})}
-var p=new URLSearchParams(location.search).get("q");if(p)q.value=p;q.addEventListener("input",run);document.getElementById("lang").addEventListener("click",function(){setTimeout(run,0)});run()})();</script><script src="../assets/wa.js?v=20261230b" defer></script><script src="../assets/en-final.js" defer></script><script src="../assets/wt-unify.js?v=20261230b" defer></script>
+var p=new URLSearchParams(location.search).get("q");if(p)q.value=p;q.addEventListener("input",run);document.getElementById("lang").addEventListener("click",function(){setTimeout(run,0)});run()})();</script><script src="../assets/wa.js?v=20261230b" defer></script><script src="../assets/en-final.js" defer></script><script src="../assets/wt-unify.js?v=20261230c" defer></script>
 </body></html>
