@@ -47,3 +47,25 @@ html.wtu .wtu-bar,html.wtu[lang=en] .wtu-bar{gap:3px;padding-inline:6px}
 html.wtu .wtu-bar .wtu-menu-btn,html.wtu .wtu-bar .wtu-ic,html.wtu .wtu-bar .wtu-theme,html.wtu .wtu-bar .wtu-lang{width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important}
 html.wtu .wtu-bar .wtu-logo,html.wtu[lang=en] .wtu-bar .wtu-logo{font-size:13px}
 }
+
+/* wt-shape-fixes-dec29 */
+/* Wasfa w Takka shape fixes, Mohamed decision 2026-12-29.
+   Heritage image on top on every screen, never at the side.
+   Wide screens use the full width, buttons/cards keep clear gaps. */
+.kmain{margin-inline-start:0!important;padding:10px 12px!important}
+.kheritage{display:block!important;position:relative!important;top:auto!important;bottom:auto!important;inset-inline-start:auto!important;width:100%!important;height:220px!important;min-height:0!important;margin:0 0 14px!important;border-radius:20px!important;overflow:hidden}
+.kheritage img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;display:block}
+h1.k,body>footer{margin-inline-start:0!important}
+.list .rrow{margin-bottom:10px}
+.ract{gap:10px!important}
+@media(min-width:701px){
+  body{max-width:1180px!important;margin-inline:auto!important}
+  .kheritage{height:300px!important}
+  section{padding-inline:24px}
+  .grid{gap:14px}
+  .list{gap:10px}
+  .soc{gap:16px}
+  .btn{margin:4px}
+  .c{margin-inline-end:4px}
+}
+.wt-back{display:inline-flex;align-items:center;gap:6px;margin:10px 12px;padding:9px 16px;border:1px solid var(--line,#f1ddbf);border-radius:999px;background:var(--card,#fff);font-weight:800;text-decoration:none}
