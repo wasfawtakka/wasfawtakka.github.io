@@ -1,4 +1,4 @@
-/* WhatsApp: on Android hand links straight to the app (no web interstitial); never replace the page. */
+/* WhatsApp channel: official https link, top frame (in-app browsers block _blank/intent). */
 (function(){
 "use strict";
 var ID="0029VbETNaaFsn0igE6r0z24",WEB="https://whatsapp.com/channel/"+ID;
@@ -13,8 +13,9 @@ function set(a,k,v){if(a.getAttribute(k)!==v)a.setAttribute(k,v)}
 function fix(a){
   var h=a.getAttribute("href")||"",m;
   if(CH.test(h)){
-    if(android){set(a,"href",APP);a.removeAttribute("target");}
-    else{set(a,"href",WEB);set(a,"target","_blank");set(a,"rel","noopener");}
+    /* Official https channel link in the top frame: in-app browsers block
+       new windows and intent:// hand-offs, so never use either here. */
+    set(a,"href",WEB);set(a,"target","_top");set(a,"rel","noopener");
   }else if((m=h.match(SHARE))){
     if(android){set(a,"href",send(m[2]));a.removeAttribute("target");}
     else{set(a,"target","_blank");set(a,"rel","noopener");}
