@@ -59,7 +59,7 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #3a2a12;
 </main>
 <footer><p>وصفات مكتوبة بالمقادير وخطوات واضحة، وتابع أحدث وصفاتنا.</p><p>صلوا على النبي ﷺ</p><p>© 2026 وصفة وتكة — جميع الحقوق محفوظة.</p><p class="foot-links"><a href="about.html">من نحن</a> · <a href="contact.html">تواصل معنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="winter-soups.html">شوربات شتوية</a> · <a href="quick-dinner.html">عشاء سريع</a> · <a href="budget-recipes.html">وصفات اقتصادية</a></p>
 </footer>
-<script src="assets/takka-plus.js?v=20261229a" defer></script>
+<script src="assets/takka-plus.js?v=20261229b" defer></script>
 <script>
 var SUBS=[
  {name:'لبن رائب',unit:'كوب',make:function(q){var n=fmtQty(q);return 'بديل '+n+' كوب لبن رائب: '+n+' كوب حليب ناقص '+n+' ملعقة كبيرة، وزوّد '+n+' ملعقة كبيرة عصير ليمون أو خل، وسيبه 5–10 دقائق لحد ما يروب خفيف.';},warn:'مناسب غالباً للكيك والتتبيلات؛ أضف الحمض للحليب واتركه 5–10 دقائق قبل الاستخدام.'},
@@ -111,6 +111,6 @@ function updCup(){var input=document.getElementById('cupQty'),q=Number(input.val
  out.textContent=en?fmtQty(q)+' cup(s) of '+CUPS_EN[cs.value]+' ≈ '+Math.round(q*CUPS[cs.value])+' g. Approximate weight; results vary with the ingredient and how the cup is filled.':fmtQty(q)+' كوب '+cs.value+' = '+Math.round(q*CUPS[cs.value])+' جرام تقريباً. الوزن تقريبي وقد يختلف حسب نوع المكون وطريقة ملء الكوب.';}
 cs.onchange=updCup;document.getElementById('cupQty').oninput=updCup;updCup();
 </script>
-<script>(function(){function norm(v){return String(v).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);}).replace('٫','.');}document.querySelectorAll('input[type=number]').forEach(function(i){i.setAttribute('lang','en');i.setAttribute('dir','ltr');i.addEventListener('input',function(){var n=norm(i.value);if(n!==i.value)i.value=n;});});})();</script><script src="assets/wa.js?v=4" defer></script><script src="assets/en-final.js" defer></script><script src="assets/wt-unify.js?v=20261229a" defer></script>
+<script>(function(){function norm(v){return String(v).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);}).replace('٫','.');}document.querySelectorAll('input[type=number]').forEach(function(i){i.setAttribute('lang','en');i.setAttribute('dir','ltr');i.addEventListener('input',function(){var n=norm(i.value);if(n!==i.value)i.value=n;});});})();</script><script src="assets/wa.js?v=4" defer></script><script src="assets/en-final.js" defer></script><script src="assets/wt-unify.js?v=20261229b" defer></script>
 </body>
 </html>

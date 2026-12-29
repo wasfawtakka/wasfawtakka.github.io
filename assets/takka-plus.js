@@ -3058,7 +3058,7 @@ function schemaYield(){
 function fmtNum(n){return Math.abs(n-Math.round(n))<0.01?String(Math.round(n)):String(Math.round(n*100)/100);}
 function syncServings(){
  var y=schemaYield();if(!y)return;
- if(/جرام|جم|gram|\d\s*g\b|×|سم|قالب|صينية|طبق/i.test(String(y)))return; /* weights and pan sizes are not a servings count */
+ if(/جرام|جم|gram|\d\s*g\b|×|سم|قالب|صينية|طبق|قطع/i.test(String(y)))return; /* weights and pan sizes are not a servings count */
  var m=String(y).replace(/حصتان/g,"2 حصص").replace(/شخصين/g,"2 أشخاص")
    .replace(/حصة واحدة/g,"1 حصة").replace(/شخص واحد/g,"1 شخص")
    .replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);})
@@ -3522,7 +3522,7 @@ function load(){
   if(data){apply();return;}
   if(loading)return;loading=true;
   var s=document.createElement("script");
-  s.src="../assets/en/"+slug+".js?v=20261226a";
+  s.src="../assets/en/"+slug+".js?v=20261229b";
   s.onload=function(){loading=false;data=window.__wtEnBody&&window.__wtEnBody[slug];if(isEn())apply();};
   s.onerror=function(){loading=false;};
   document.head.appendChild(s);

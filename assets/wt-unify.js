@@ -218,7 +218,7 @@ window.addEventListener("wt:language-changed",function(){setTimeout(init,600);})
     var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),n;
     while((n=w.nextNode())){
       if(base.has(n)||n.parentNode.closest(SKIP))continue;
-      if(/^\s*(?:الكمية|عدد الحصص|الحصص|Yield|Quantity|Servings|Makes)\s*:/.test(n.parentNode.textContent))continue;
+      if(/^\s*(?:الكمية|الناتج|عدد الحصص|الحصص|Yield|Quantity|Servings|Makes)\s*:/.test(n.parentNode.textContent))continue;
       if([AR].concat(EN).some(function(re){re.lastIndex=0;return re.test(n.nodeValue);})||/(?:تكفي|يكفي)\s+شخصين/.test(n.nodeValue)){base.set(n,n.nodeValue);seen.push(n);}
     }
   }
@@ -235,7 +235,7 @@ window.addEventListener("wt:language-changed",function(){setTimeout(init,600);})
    This is the single owner of that line: other scripts that rewrite it are corrected at once. */
 (function(){
   if(!/\/recipes\/(?!index|section|kitchens)[^\/]+\.html$/.test(location.pathname))return;
-  var HEAD=/^\s*(الكمية|عدد الحصص|الحصص|Yield|Quantity|Servings|Makes)\s*:\s*([\s\S]+?)\s*$/;
+  var HEAD=/^\s*(الكمية|الناتج|عدد الحصص|الحصص|Yield|Quantity|Servings|Makes)\s*:\s*([\s\S]+?)\s*$/;
   var BOX=/^(قالب|صينية|طبق|برطمان|(?:a |one )?[\d\sx×.-]*(?:cm )?(?:mou?ld|pan|tin|tray|dish|jar)\b)/i;
   var AR=[[/^(حصة|حصص|حصتان)$/,["حصة","حصتان","حصص","حصة"]],[/^(شخص|أشخاص|شخصاً|شخصين)$/,["شخص","شخصين","أشخاص","شخصاً"]],[/^(فرد|أفراد|فرداً)$/,["فرد","فردان","أفراد","فرداً"]],[/^(ساندويتش|ساندويتشات)$/,["ساندويتش","ساندويتشين","ساندويتشات","ساندويتش"]],[/^(قطعة|قطع)$/,["قطعة","قطعتين","قطع","قطعة"]]];
   var TOEN=[[/(\d+) قطع[ةه]? مطبق/g,"$1 mutabbaq pieces"],[/نحو|حوالي|تقريباً/g,"about"],[/(\d+) (أشخاص|شخصاً|شخصين|شخص|أفراد|فرداً|فرد)/g,"$1 people"],[/(\d+) (حصص|حصة|حصتان)/g,"$1 servings"],[/(\d+) (ساندويتشات|ساندويتش)/g,"$1 sandwiches"],[/(\d+) (قطعة|قطع)/g,"$1 pieces"],[/(\d+) (جراماً|جرام|جم)/g,"$1 g"],[/صينية/g,"tray"],[/قالب/g,"mould"],[/طبق فرن/g,"oven dish"],[/(^|[^\u0621-\u064A])طبق(?![\u0621-\u064A])/g,"$1dish"],[/برطمان/g,"jar"],[/سم/g,"cm"],[/قبل الثلج/g,"before ice"],[/، تكفي/g,", serves"],[/ يكفي/g,", serves"],[/،/g,","]];
