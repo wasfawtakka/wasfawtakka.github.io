@@ -1,4 +1,4 @@
-/* Wasfa w Takka shape fixes, Mohamed decision 2026-12-29.
+/* Wasfa w Takka shape fixes, design decision 2026-12-29.
    Heritage image on top on every screen, never at the side.
    Wide screens use the full width, buttons/cards keep clear gaps. */
 .kmain{margin-inline-start:0!important;padding:10px 12px!important}
