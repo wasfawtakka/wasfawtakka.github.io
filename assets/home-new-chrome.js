@@ -30,7 +30,7 @@ function paint(){
   if(trial){
     var home=document.querySelector('.wt-mobile-dock [data-nav="home"]'),s=document.querySelector('.wt-mobile-dock [data-nav="search"]');
     [[home,""],[s,"#search"]].forEach(function(p){
-      if(!p[0])return;var want=new URL("home-new.html"+(en?"?lang=en":"")+p[1],location.href).href;
+      if(!p[0])return;var want=new URL("./"+(en?"?lang=en":"")+p[1],location.href).href;
       if(p[0].href!==want)p[0].href=want;
     });
   }

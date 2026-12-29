@@ -10,11 +10,11 @@ function L(a,e){return en?e:a}
 function url(h){var p=h.split("#"),u=root+p[0]+(en?"?lang=en":"");return u+(p[1]?"#"+p[1]:"")}
 function el(t,c,h){var n=document.createElement(t);if(c)n.className=c;if(h!=null)n.innerHTML=h;return n}
 function link(h,a,e){return '<a href="'+url(h)+'">'+L(a,e)+'</a>'}
-var NAV=[["home-new.html#kitchens","المطابخ","Kitchens"],["home-new.html#saved","المحفوظة","Saved"],["home-new.html#fridge","الثلاجة","Fridge"],["home-new.html#tools","الأدوات","Tools"],["shopping.html","قائمة مشترياتي","Shopping list"],["recipes/index.html","فهرس الوصفات","Recipe index"],["about.html","من نحن","About us"],["contact.html","تواصل معنا","Contact"],["privacy.html","سياسة الخصوصية","Privacy policy"],["methodology.html","منهجية المراجعة","Review method"]];
+var NAV=[["./#kitchens","المطابخ","Kitchens"],["./#saved","المحفوظة","Saved"],["./#fridge","الثلاجة","Fridge"],["./#tools","الأدوات","Tools"],["shopping.html","قائمة مشترياتي","Shopping list"],["recipes/index.html","فهرس الوصفات","Recipe index"],["about.html","من نحن","About us"],["contact.html","تواصل معنا","Contact"],["privacy.html","سياسة الخصوصية","Privacy policy"],["methodology.html","منهجية المراجعة","Review method"]];
 function theme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light"}
-function icons(){return '<a class="wtu-ic" href="'+url("home-new.html#search")+'" aria-label="'+L("بحث","Search")+'">'+ICON.search+'</a><a class="wtu-ic" href="'+url("contact.html")+'" aria-label="'+L("تواصل معنا","Contact us")+'">'+ICON.mail+'</a>'}
+function icons(){return '<a class="wtu-ic" href="'+url("./#search")+'" aria-label="'+L("بحث","Search")+'">'+ICON.search+'</a><a class="wtu-ic" href="'+url("contact.html")+'" aria-label="'+L("تواصل معنا","Contact us")+'">'+ICON.mail+'</a>'}
 function header(){
-  var h=el("div","wtu-bar",'<button type="button" class="wtu-menu-btn" aria-expanded="false" aria-label="'+L("القائمة","Menu")+'">☰</button><a class="wtu-logo" href="'+url("home-new.html")+'">'+L("وصفة <b>وتكة</b>","Wasfa <b>w Takka</b>")+'</a>'+icons()+'<button type="button" class="wtu-theme"></button><button type="button" class="wtu-lang" aria-label="'+L("English","Arabic")+'" data-label="'+L("English","عربي")+'"></button>');
+  var h=el("div","wtu-bar",'<button type="button" class="wtu-menu-btn" aria-expanded="false" aria-label="'+L("القائمة","Menu")+'">☰</button><a class="wtu-logo" href="'+url("./")+'">'+L("وصفة <b>وتكة</b>","Wasfa <b>w Takka</b>")+'</a>'+icons()+'<button type="button" class="wtu-theme"></button><button type="button" class="wtu-lang" aria-label="'+L("English","Arabic")+'" data-label="'+L("English","عربي")+'"></button>');
   var menu=el("nav","wtu-menu",NAV.map(function(x){return link(x[0],x[1],x[2])}).join(""));
   document.body.insertBefore(menu,document.body.firstChild);document.body.insertBefore(h,menu);
   var t=h.querySelector(".wtu-theme");
@@ -107,7 +107,7 @@ window.addEventListener("wt:language-changed",function(){setTimeout(init,600);})
 (function(){
   function show(){document.documentElement.classList.remove("wt-boot");}
   if(!/\/recipes\/(?!index|section|kitchens)[^\/]+\.html$/.test(location.pathname)){if(window.__wtChromeReady)show();else window.addEventListener("wt:chrome-ready",show);return;}
-  var base=(document.querySelector('script[src*="wt-unify.js"]')||{}).src||"";
+  var base=(document.querySelector('script[src*="wt-unify.js?v=20261229c"]')||{}).src||"";
   if(!base){show();return;}
   function load(){
     if(!document.querySelector('link[href*="wt-recipe.css"]')){var l=document.createElement("link");l.rel="stylesheet";l.href=base.replace(/wt-unify\.js.*/,"wt-recipe.css?v=8");document.head.appendChild(l);}

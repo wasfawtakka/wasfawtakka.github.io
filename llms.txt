@@ -22,7 +22,7 @@
 - [مكرونة بصوص السبانخ](https://wasfawtakka.github.io/recipes/spinach-pasta.html)
 - [البرجر الكرسبي](https://wasfawtakka.github.io/recipes/crispy-chicken-burger.html)
 - [فيلي تشيز ستيك](https://wasfawtakka.github.io/recipes/philly-cheesesteak.html)
-- [صيادية السمك على طريقة الساحل السعودي](https://wasfawtakka.github.io/recipes/sayadiya-fish-rice.html)
+- [صيادية السمك بالساحل السعودي](https://wasfawtakka.github.io/recipes/sayadiya-fish-rice.html)
 - [المطبق الحجازي باللحم والكراث والبيض](https://wasfawtakka.github.io/recipes/hijazi-mutabbaq.html)
 - [الأرز الحساوي الأصلي باللحم](https://wasfawtakka.github.io/recipes/hasawi-rice-meat.html)
 - [الكنافة النابلسية بالجبنة](https://wasfawtakka.github.io/recipes/kunafa-nabulsi-cheese.html)
@@ -167,8 +167,8 @@
 - [إيدام دجاج حجازي بالطماطم والبطاطس مع أرز أبيض](https://wasfawtakka.github.io/recipes/idam-chicken-hijazi.html)
 - [كابلي لحم حجازي بالبرتقال والبطاطس](https://wasfawtakka.github.io/recipes/kabli-lamb-hijazi.html)
 - [زربيان لحم حجازي بالبطاطس المقلية والزبيب](https://wasfawtakka.github.io/recipes/zurbian-lamb-hijazi.html)
-- [أرز مدفون بالدجاج والخضار على الطريقة السعودية](https://wasfawtakka.github.io/recipes/madfoun-chicken.html)
-- [مرقة لحم وخضار على الطريقة النجدية مع أرز أبيض](https://wasfawtakka.github.io/recipes/marqa-lamb-najdi.html)
+- [أرز مدفون سعودي بالدجاج والخضار](https://wasfawtakka.github.io/recipes/madfoun-chicken.html)
+- [مرقة لحم وخضار نجدية مع أرز أبيض](https://wasfawtakka.github.io/recipes/marqa-lamb-najdi.html)
 
 ## أكلات مصرية
 
@@ -177,7 +177,7 @@
 - [ملوخية مصرية بالدجاج وطشة الثوم والكزبرة](https://wasfawtakka.github.io/recipes/molokhia-chicken.html)
 - [محشي كرنب بلدي بالأرز والخضرة](https://wasfawtakka.github.io/recipes/mahshi-cabbage.html)
 - [فتة لحم بقري مصرية بالخل والثوم](https://wasfawtakka.github.io/recipes/fatta-beef.html)
-- [حمام محشي بالفريك على الطريقة المصرية](https://wasfawtakka.github.io/recipes/hamam-freekeh.html)
+- [حمام محشي بالفريك المصري](https://wasfawtakka.github.io/recipes/hamam-freekeh.html)
 - [مسقعة مصرية بالباذنجان واللحم المفروم](https://wasfawtakka.github.io/recipes/moussaka-beef.html)
 - [أرز معمر فلاحي باللحم البقري والقشطة](https://wasfawtakka.github.io/recipes/roz-muammar.html)
 - [بصارة مصرية بالفول المدشوش والملوخية الناشفة](https://wasfawtakka.github.io/recipes/besara.html)
@@ -185,7 +185,7 @@
 - [قلقاس مصري بالسلق واللحم](https://wasfawtakka.github.io/recipes/qalqas-chard-beef.html)
 - [طاجن تورلي باللحم والخضار المشكل](https://wasfawtakka.github.io/recipes/torli-lamb-vegetables.html)
 - [بط محمر محشي مرتة البصل والزبيب](https://wasfawtakka.github.io/recipes/duck-marta.html)
-- [دجاج محشي بالفريك على الطريقة المصرية](https://wasfawtakka.github.io/recipes/chicken-freekeh.html)
+- [دجاج مصري محشي بالفريك](https://wasfawtakka.github.io/recipes/chicken-freekeh.html)
 - [كفتة أرز مصرية بالصلصة](https://wasfawtakka.github.io/recipes/kofta-roz.html)
 - [ممبار محشي بالأرز والخضرة](https://wasfawtakka.github.io/recipes/mombar.html)
 - [فتة كوارع بالخل والثوم](https://wasfawtakka.github.io/recipes/fatta-kawarea.html)
@@ -239,7 +239,7 @@
 - [الكرعين بالحمص](https://wasfawtakka.github.io/recipes/kraaine-chickpeas.html)
 - [الشوا المغربي باللحم المشوي والخبز والخضار المشوية](https://wasfawtakka.github.io/recipes/choua-grilled-lamb.html)
 - [طاجين اللحم بالبطاطس والجزر](https://wasfawtakka.github.io/recipes/lamb-potato-carrot-tagine.html)
-- [الدجاج المعمر بالشعرية على الطريقة المغربية](https://wasfawtakka.github.io/recipes/stuffed-chicken-vermicelli-moroccan.html)
+- [الدجاج المعمر المغربي بالشعرية](https://wasfawtakka.github.io/recipes/stuffed-chicken-vermicelli-moroccan.html)
 - [طاجين اللحم بالفول الأخضر والخرشوف](https://wasfawtakka.github.io/recipes/lamb-fava-cardoon-tagine.html)
 
 ## المطبخ العراقي
@@ -299,7 +299,7 @@
 - [فطيرة لحم بالبطاطس](https://wasfawtakka.github.io/recipes/meat-potato-pie.html)
 - [كيش دجاج وفطر](https://wasfawtakka.github.io/recipes/chicken-mushroom-quiche.html)
 - [كيش سلمون وسبانخ](https://wasfawtakka.github.io/recipes/salmon-spinach-quiche.html)
-- [إمبانادا لحم كبيرة بالبطاطس على طريقة سالتا](https://wasfawtakka.github.io/recipes/beef-potato-empanadas.html)
+- [إمبانادا سالتا الكبيرة باللحم والبطاطس](https://wasfawtakka.github.io/recipes/beef-potato-empanadas.html)
 - [كالزوني دجاج وجبن](https://wasfawtakka.github.io/recipes/chicken-cheese-calzone.html)
 - [سترومبولي لحم بقري وجبن](https://wasfawtakka.github.io/recipes/beef-cheese-stromboli.html)
 - [فطيرة سمك بالبطاطس](https://wasfawtakka.github.io/recipes/fish-potato-pie.html)
@@ -480,7 +480,7 @@
 - [قليه ماهي (سمك جنوبي بالتمر الهندي والأعشاب)](https://wasfawtakka.github.io/recipes/ghalieh-mahi.html)
 - [كوفته تبريزي](https://wasfawtakka.github.io/recipes/kufteh-tabrizi.html)
 - [شيرين بلو بالدجاج (أرز حلو بقشر البرتقال)](https://wasfawtakka.github.io/recipes/shirin-polo-morgh.html)
-- [دولمه برگ (ورق عنب محشي على الطريقة الإيرانية)](https://wasfawtakka.github.io/recipes/dolmeh-barg.html)
+- [دولمه برگ (ورق عنب محشي إيراني)](https://wasfawtakka.github.io/recipes/dolmeh-barg.html)
 
 ## المطبخ الجزائري
 
@@ -562,7 +562,7 @@
 - [الرشوف الأردني بالعدس والجريش والجميد](https://wasfawtakka.github.io/recipes/rashouf.html)
 - [المجللة الجنوبية بالجميد والسمن البلدي](https://wasfawtakka.github.io/recipes/mjallala.html)
 - [صاجية اللحم الأردنية بالبصل والفليفلة](https://wasfawtakka.github.io/recipes/sajiyya-lamb.html)
-- [قلاية البندورة باللحم على الطريقة الأردنية](https://wasfawtakka.github.io/recipes/galayet-bandora.html)
+- [قلاية البندورة الأردنية باللحم](https://wasfawtakka.github.io/recipes/galayet-bandora.html)
 - [أوزي الدجاج الأردني بالبازيلا والجزر والمكسرات](https://wasfawtakka.github.io/recipes/ouzi-chicken.html)
 - [صيادية سمك العقبة بالأرز والبصل المحمر](https://wasfawtakka.github.io/recipes/sayadiya-aqaba.html)
 - [البامية باللحم وصلصة البندورة مع أرز بالشعيرية](https://wasfawtakka.github.io/recipes/okra-lamb.html)
@@ -616,7 +616,7 @@
 - [بان مي الدجاج الفيتنامي بعشبة الليمون](https://wasfawtakka.github.io/recipes/chicken-banh-mi.html)
 - [كاتسو ساندو الدجاج الياباني](https://wasfawtakka.github.io/recipes/chicken-katsu-sando.html)
 - [فادا باف البطاطس الهندي من مومباي](https://wasfawtakka.github.io/recipes/vada-pav.html)
-- [بوكادييو الكالاماري على طريقة مدريد](https://wasfawtakka.github.io/recipes/calamari-bocadillo.html)
+- [بوكادييو الكالاماري المدريدي](https://wasfawtakka.github.io/recipes/calamari-bocadillo.html)
 - [تورتا ميلانيزا الدجاج المكسيكية](https://wasfawtakka.github.io/recipes/chicken-milanesa-torta.html)
 - [فريكاسي تونسي بالتونة والهريسة](https://wasfawtakka.github.io/recipes/tunisian-fricasse-tuna.html)
 - [بانيني كابريزي بالموزاريلا والطماطم والبيستو](https://wasfawtakka.github.io/recipes/caprese-panini.html)

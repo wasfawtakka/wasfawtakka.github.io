@@ -5,15 +5,15 @@
   var isRecipeIndex=inRecipes&&(/\/recipes\/?$|\/recipes\/index\.html$/i).test(location.pathname);
   var root=window.__wtBase||(inRecipes?'../':(location.pathname.indexOf('/wasfa-takka-preview/')===0?'/wasfa-takka-preview/':'/'));
   var langQ=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')return '?lang='+q;return '';})();
-  var searchTarget=isRecipeIndex?'#find':root+'home-new.html'+langQ+'#search';
+  var searchTarget=isRecipeIndex?'#find':root+langQ+'#search';
   var dock=document.createElement('nav');
   dock.className='wt-mobile-dock';
   dock.style.setProperty('grid-template-columns','repeat(5,minmax(0,1fr))','important');
   dock.innerHTML=
-    '<a href="'+root+'home-new.html'+langQ+'" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span></span></a>'+
+    '<a href="'+root+langQ+'" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span></span></a>'+
     '<a href="'+root+'recipes/'+langQ+'" data-nav="recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg><span></span></a>'+
     '<a href="'+searchTarget+'" data-nav="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span></span></a>'+
-    '<a href="'+root+'home-new.html'+langQ+'#saved" data-nav="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span></span></a>'+
+    '<a href="'+root+langQ+'#saved" data-nav="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span></span></a>'+
     '<a href="'+root+'shopping.html'+langQ+'" data-nav="shopping"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l1 17H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M8 12h8"/></svg><span></span></a>';
   document.body.appendChild(dock);
   function updateLanguage(){

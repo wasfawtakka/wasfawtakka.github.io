@@ -1488,7 +1488,7 @@ menuBtn.addEventListener('click',function(){
   dictWaiters.push(cb);
   if(dictState==="loading")return;
   dictState="loading";
-  var early=document.querySelector('script[src*="takka-dict.js"]');
+  var early=document.querySelector('script[src*="takka-dict.js?v=20261229c"]');
   if(early&&!early.dataset.wtDictDone&&!early.dataset.wtDictError){
    dictAttempts++;
    var settledEarly=false;
@@ -1503,7 +1503,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261228e"):"assets/takka-dict.js?v=20261228e";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261229c"):"assets/takka-dict.js?v=20261229c";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -2156,7 +2156,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   }
  }
  if(window.WT_TRANSLATIONS)migrate();
- else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261228e";s.onload=migrate;document.head.appendChild(s);}
+ else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20261229c";s.onload=migrate;document.head.appendChild(s);}
 })();
 
 /* Device-final: dedupe/sync shopping stores, count badge, English leftovers */
@@ -3522,7 +3522,7 @@ function load(){
   if(data){apply();return;}
   if(loading)return;loading=true;
   var s=document.createElement("script");
-  s.src="../assets/en/"+slug+".js?v=20261229b";
+  s.src="../assets/en/"+slug+".js?v=20261229c";
   s.onload=function(){loading=false;data=window.__wtEnBody&&window.__wtEnBody[slug];if(isEn())apply();};
   s.onerror=function(){loading=false;};
   document.head.appendChild(s);
