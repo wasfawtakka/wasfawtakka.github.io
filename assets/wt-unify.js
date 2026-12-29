@@ -335,14 +335,18 @@ window.addEventListener("wt:language-changed",function(){setTimeout(init,600);})
 /* wt-back-dec29: one back box on every page except the home page. */
 (function(){
   var p=location.pathname.replace(/\/+$/,'');
-  if(p===''||/\/(index|home-new)(\.html)?$/.test(p))return;
+  if(p===''||/\/(index|home-new)(\.html)?$/.test(p)||/\/wasfa-takka-preview$/.test(p))return;
   if(document.querySelector('.wt-back'))return;
   function add(){
     if(document.querySelector('.wt-back'))return;
     var en=(document.documentElement.lang||'').indexOf('en')===0;
-    var a=document.createElement('a');a.className='wt-back';a.href='#';
+    var a=document.createElement('a');a.className='wt-back';
+    var q=en?'?lang=en':'';
+    var m=p.match(/\/recipes\/([^\/]+)\.html$/);
+    if(m&&m[1]!=='index'){var cat=window.WTU_CAT&&window.WTU_CAT[m[1]];a.href=(cat?'../kitchen-'+cat+'.html':'index.html')+q;}
+    else if(m){a.href='../'+q;}
+    else{a.href='./'+q;}
     a.textContent=en?'\u2190 Back':'\u2192 \u0631\u062c\u0648\u0639';
-    a.addEventListener('click',function(e){e.preventDefault();if(history.length>1)history.back();else location.href=p.indexOf('/recipes/')>-1?'../':'./';});
     var main=document.querySelector('main')||document.body;
     main.insertBefore(a,main.firstChild);
   }
