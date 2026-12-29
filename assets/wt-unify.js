@@ -331,3 +331,20 @@ window.addEventListener("wt:language-changed",function(){setTimeout(init,600);})
   [100,900,2000].forEach(function(d){setTimeout(fix,d);});
   window.addEventListener("wt:language-changed",function(){[400,1200].forEach(function(d){setTimeout(fix,d);});});
 })();
+
+/* wt-back-dec29: one back box on every page except the home page. */
+(function(){
+  var p=location.pathname.replace(/\/+$/,'');
+  if(p===''||/\/(index|home-new)(\.html)?$/.test(p))return;
+  if(document.querySelector('.wt-back'))return;
+  function add(){
+    if(document.querySelector('.wt-back'))return;
+    var en=(document.documentElement.lang||'').indexOf('en')===0;
+    var a=document.createElement('a');a.className='wt-back';a.href='#';
+    a.textContent=en?'\u2190 Back':'\u2192 \u0631\u062c\u0648\u0639';
+    a.addEventListener('click',function(e){e.preventDefault();if(history.length>1)history.back();else location.href=p.indexOf('/recipes/')>-1?'../':'./';});
+    var main=document.querySelector('main')||document.body;
+    main.insertBefore(a,main.firstChild);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+})();
