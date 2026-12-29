@@ -534,7 +534,7 @@ menuBtn.addEventListener('click',function(){
     var h=document.querySelector("h1");
     var og=document.querySelector('meta[property="og:image"]');
     if(h){
-      var item={url:location.pathname,title:h.textContent.trim(),img:og?og.getAttribute("content"):""};
+      var item={url:location.pathname,title:h.textContent.trim().replace(/^(طريقة عمل|How to make)\s+/,""),img:og?og.getAttribute("content"):""};
       var slug=slugOf(item.url);
       var list=read().filter(function(x){return slugOf(x.url)!==slug});
       list.unshift(item);save(clean(list).slice(0,8));
@@ -847,7 +847,7 @@ menuBtn.addEventListener('click',function(){
       }
     }
     paintScaleNote();paintScaleActions();
-    if(yieldEl)yieldEl.textContent=scaleServingsText(yieldBase);var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),servingNodes=[];while(walker.nextNode())servingNodes.push(walker.currentNode);servingNodes.forEach(function(n){if(!/(تكفي|يكفي|Serves|Servings\s*:|Yield\s*:|Makes|الكمية\s*:|الحصص\s*:|الناتج\s*:|نحو\s+\d+\s*(?:جراماً|جرامات|جرام|جم|مل|حصة|حصص|ساندويتش|قطعة|قطع)|تصنع\s+\d+|\d+\s*(?:كيلو|kg))/.test(n.nodeValue))return;var el=n.parentElement;if(!el||/^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName)||el===yieldEl||el.closest(".ing-sec li,main ol li,.wt-step-p,.sim,a,[class*=similar],[class*=related],[lang=\"en\"],.lang-en,article#en,.matazeez-en,.nutrition-box")||/بروتين|سعرات|protein|calories/i.test(n.nodeValue))return;if(n.__wtServingsBase==null)n.__wtServingsBase=n.nodeValue;var sv=scaleServingsText(n.__wtServingsBase);if(n.nodeValue!==sv)n.nodeValue=sv;});
+    if(yieldEl)yieldEl.textContent=scaleServingsText(yieldBase);var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),servingNodes=[];while(walker.nextNode())servingNodes.push(walker.currentNode);servingNodes.forEach(function(n){if(!/(تكفي|يكفي|Serves|Servings\s*:|Yield\s*:|Makes|الكمية\s*:|الحصص\s*:|الناتج\s*:|نحو\s+\d+\s*(?:جراماً|جرامات|جرام|جم|مل|حصة|حصص|ساندويتش|قطعة|قطع)|تصنع\s+\d+|\d+\s*(?:كيلو|kg))/.test(n.nodeValue))return;var el=n.parentElement;if(!el||/^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName)||el===yieldEl||el.closest(".ing-sec li,main ol li,.wt-step-p,.sim,a,[class*=similar],[class*=related],[lang=\"en\"],.lang-en,article#en,.matazeez-en,.nutrition-box,.wt-yshow")||/بروتين|سعرات|protein|calories/i.test(n.nodeValue))return;if(n.__wtServingsBase==null)n.__wtServingsBase=n.nodeValue;var sv=scaleServingsText(n.__wtServingsBase);if(n.nodeValue!==sv)n.nodeValue=sv;});
     items.forEach(function(li){paintIngredient(li,scaleText(li.dataset.wtScaleBase||li.textContent,factor,false));});
     steps.forEach(function(li,i){var timers=Array.prototype.slice.call(li.querySelectorAll(".timer-btn"));li.textContent=scaleText(stepBases[i],factor,true);timers.forEach(function(timer){li.appendChild(timer);});});
     lastFactor=factor;
@@ -925,7 +925,7 @@ menuBtn.addEventListener('click',function(){
 (function(){
  if(location.pathname.indexOf("/recipes/")===-1)return;
  var slug=location.pathname.split("/").pop().replace(/\.html$/i,"").toLowerCase();
- var h=document.querySelector("h1"),recipeName=h?h.textContent.trim():"";if(!recipeName)return;
+ var h=document.querySelector("h1"),recipeName=h?h.textContent.trim().replace(/^(طريقة عمل|How to make)\s+/,""):"";if(!recipeName)return;
  var toolsBox=document.querySelector(".tools");
  var oldTop=toolsBox?Array.prototype.slice.call(toolsBox.querySelectorAll("button")).find(function(b){return /ضيف لقائمة التسوق/.test(b.textContent);}):null;
  var bottomBtn=document.querySelector(".shop-add");if(!oldTop&&!bottomBtn)return;
@@ -3058,7 +3058,7 @@ function schemaYield(){
 function fmtNum(n){return Math.abs(n-Math.round(n))<0.01?String(Math.round(n)):String(Math.round(n*100)/100);}
 function syncServings(){
  var y=schemaYield();if(!y)return;
- if(/جرام|جم|gram|\d\s*g\b/i.test(String(y)))return; /* a weight is not a servings count */
+ if(/جرام|جم|gram|\d\s*g\b|×|سم|قالب|صينية|طبق/i.test(String(y)))return; /* weights and pan sizes are not a servings count */
  var m=String(y).replace(/حصتان/g,"2 حصص").replace(/شخصين/g,"2 أشخاص")
    .replace(/حصة واحدة/g,"1 حصة").replace(/شخص واحد/g,"1 شخص")
    .replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);})
@@ -3071,10 +3071,12 @@ function syncServings(){
  var unitAr=/ساندويتش/.test(y)?"ساندويتش":(/أشخاص|شخص/.test(y)?(lo===1?"شخص":lo===2?"شخصين":lo<=10?"أشخاص":"شخصاً"):(lo===1?"حصة":lo===2?"حصتان":lo<=10?"حصص":"حصة"));
  var unitEn=/ساندويتش/.test(y)?"sandwiches":(/أشخاص|شخص/.test(y)?"people":"servings");
  document.querySelectorAll(".wt-recipe-summary span").forEach(function(sp){
+  if(sp.classList.contains("wt-yshow"))return;
   if(/^(الكمية|عدد الحصص|Yield|Servings)\s*:/.test(sp.textContent.trim()))
    sp.textContent=en()?("Servings: "+val+" "+unitEn):("عدد الحصص: "+val+" "+unitAr);
  });
  document.querySelectorAll(".meta span").forEach(function(sp){
+  if(sp.classList.contains("wt-yshow"))return;
   var t=sp.textContent;
   if(/(تكفي|يكفي)\s*:?\s*\d/.test(t)&&factor===1)
    sp.textContent=t.replace(/((?:تكفي|يكفي)\s*:?\s*)\d+(?:[.,]\d+)?(?:\s*(?:إلى|–|-)\s*\d+(?:[.,]\d+)?)?(\s*(?:حصص|حصة|أشخاص|شخصاً|شخص))?/,

@@ -197,7 +197,7 @@ window.addEventListener("wt:language-changed",function(){setTimeout(init,600);})
   var EN=[new RegExp("((?:Quantity|Servings|Yield|Makes)\\s*:\\s*(?:about\\s+)?)(\\d+)"+R+"(?=\\s*(?:servings?|people|persons|tubes|[a-z]+ pieces|pieces))","gi"),
     new RegExp("(\\b(?:serves|serving)\\s*:?\\s*(?:about\\s+)?)(\\d+)"+R+"(?!\\d|\\s*(?:g\\b|cm|min|°))","gi"),
     new RegExp("((?:Yield|Makes)\\b[^.·\\d]{0,25})(\\d+)"+R+"(?=\\s*g\\b)","gi")];
-  var SKIP="a,ol,.related,.sim,.wtu-cards,[class*=similar],[class*=related],.scale-bar,.wtu-scale,.takka-plus,.nutrition-box,script,style";
+  var SKIP=".wt-yield,a,ol,.related,.sim,.wtu-cards,[class*=similar],[class*=related],.scale-bar,.wtu-scale,.takka-plus,.nutrition-box,script,style";
   var base=new WeakMap(),seen=[];
   function factor(){var p=document.querySelector('.wtu-scale [aria-pressed="true"]');return p?parseFloat(p.textContent.slice(1)):(window.__wtScaleFactor||1);}
   function fmt(n){return String(Math.round(n*100)/100);}
@@ -218,6 +218,7 @@ window.addEventListener("wt:language-changed",function(){setTimeout(init,600);})
     var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),n;
     while((n=w.nextNode())){
       if(base.has(n)||n.parentNode.closest(SKIP))continue;
+      if(/^\s*(?:الكمية|عدد الحصص|الحصص|Yield|Quantity|Servings|Makes)\s*:/.test(n.parentNode.textContent))continue;
       if([AR].concat(EN).some(function(re){re.lastIndex=0;return re.test(n.nodeValue);})||/(?:تكفي|يكفي)\s+شخصين/.test(n.nodeValue)){base.set(n,n.nodeValue);seen.push(n);}
     }
   }
@@ -228,4 +229,105 @@ window.addEventListener("wt:language-changed",function(){setTimeout(init,600);})
     setTimeout(paint,0);setTimeout(paint,450);setTimeout(paint,1100);
   },true);
   setTimeout(function(){if(factor()===1)collect();},2000);
+})();
+
+/* The "الكمية / Yield" line of every recipe follows the chosen multiple, whatever its unit.
+   This is the single owner of that line: other scripts that rewrite it are corrected at once. */
+(function(){
+  if(!/\/recipes\/(?!index|section|kitchens)[^\/]+\.html$/.test(location.pathname))return;
+  var HEAD=/^\s*(الكمية|عدد الحصص|الحصص|Yield|Quantity|Servings|Makes)\s*:\s*([\s\S]+?)\s*$/;
+  var BOX=/^(قالب|صينية|طبق|برطمان|(?:a |one )?[\d\sx×.-]*(?:cm )?(?:mou?ld|pan|tin|tray|dish|jar)\b)/i;
+  var AR=[[/^(حصة|حصص|حصتان)$/,["حصة","حصتان","حصص","حصة"]],[/^(شخص|أشخاص|شخصاً|شخصين)$/,["شخص","شخصين","أشخاص","شخصاً"]],[/^(فرد|أفراد|فرداً)$/,["فرد","فردان","أفراد","فرداً"]],[/^(ساندويتش|ساندويتشات)$/,["ساندويتش","ساندويتشين","ساندويتشات","ساندويتش"]],[/^(قطعة|قطع)$/,["قطعة","قطعتين","قطع","قطعة"]]];
+  var TOEN=[[/(\d+) قطع[ةه]? مطبق/g,"$1 mutabbaq pieces"],[/نحو|حوالي|تقريباً/g,"about"],[/(\d+) (أشخاص|شخصاً|شخصين|شخص|أفراد|فرداً|فرد)/g,"$1 people"],[/(\d+) (حصص|حصة|حصتان)/g,"$1 servings"],[/(\d+) (ساندويتشات|ساندويتش)/g,"$1 sandwiches"],[/(\d+) (قطعة|قطع)/g,"$1 pieces"],[/(\d+) (جراماً|جرام|جم)/g,"$1 g"],[/صينية/g,"tray"],[/قالب/g,"mould"],[/طبق فرن/g,"oven dish"],[/(^|[^\u0621-\u064A])طبق(?![\u0621-\u064A])/g,"$1dish"],[/برطمان/g,"jar"],[/سم/g,"cm"],[/قبل الثلج/g,"before ice"],[/، تكفي/g,", serves"],[/ يكفي/g,", serves"],[/،/g,","]];
+  function factor(){var p=document.querySelector('.wtu-scale [aria-pressed="true"]')||document.querySelector('.scale-bar button[aria-pressed="true"]');var f=p?parseFloat(p.textContent.replace(/[^\d.]/g,"")):NaN;return f||window.__wtScaleFactor||1;}
+  function isEn(){return (document.documentElement.lang||"").indexOf("en")===0;}
+  function fmt(n){return String(Math.round(n*100)/100);}
+  function word(v,unit){for(var i=0;i<AR.length;i++)if(AR[i][0].test(unit)){var k=AR[i][1];return v<=1?k[0]:v===2?k[1]:v<=10?k[2]:k[3];}return unit;}
+  function amount(body,f){
+    if(f===1)return body;
+    var t=body.replace(/(\d),(?=\d{3}(?!\d))/g,"$1").replace(/(\d+)\s+حصتان/g,"$1 حصص").replace(/حصتان/g,"2 حصص").replace(/شخصين/g,"2 أشخاص"),box=BOX.test(t);
+    t=t.replace(/(\d+(?:\.\d+)?(?:\s*[×x]\s*\d+(?:\.\d+)?)?)(\s*[–-]\s*(\d+(?:\.\d+)?))?(\s*)([\u0621-\u064Aً]+|[A-Za-z]+)?/g,function(m,a,range,b,gap,unit){
+      if(/[×x]/.test(a)||/^(سم|cm)$/i.test(unit||""))return m;
+      var v=(b?+b:+a)*f;
+      return fmt(a*f)+(b?"–"+fmt(b*f):"")+gap+(unit?word(v,unit):"");
+    });
+    return box?fmt(f)+" × "+t:t;
+  }
+  function english(t){TOEN.forEach(function(r){t=t.replace(r[0],r[1]);});return t;}
+  var schema="";
+  [].forEach.call(document.querySelectorAll('script[type="application/ld+json"]'),function(sc){try{var d=JSON.parse(sc.textContent);(d["@graph"]||[d]).forEach(function(o){if(o&&o.recipeYield)schema=String([].concat(o.recipeYield)[0]);});}catch(e){}});
+  var store=new WeakMap(),busy=false,used=false;
+  function spans(){return [].filter.call(document.querySelectorAll("main .meta span, .wt-recipe-summary span"),function(n){return !n.children.length&&!n.classList.contains("wt-mult")&&!n.classList.contains("wt-yshow")&&HEAD.test(n.textContent);});}
+  function paint(){
+    var f=factor(),en=isEn(),list=spans();
+    if(f!==1)used=true;
+    list.forEach(function(n){
+      /* the original stays as the other scripts know it; a multiplied copy of our own is shown instead */
+      var st=store.get(n)||{};store.set(n,st);
+      var lang=en?"en":"ar",shownEn=!/[\u0600-\u06FF]/.test(n.textContent),copy=st.copy;
+      if(f===1){
+        if(copy){copy.remove();st.copy=null;n.style.removeProperty("display");var back=st[lang]||(en&&st.ar?"Yield: "+english(st.ar.match(HEAD)[2]):null);if(back&&n.textContent!==back)n.textContent=back;return;}
+        if(shownEn===en&&!used)st[lang]=n.textContent;
+        if(en&&!shownEn){var cur=n.textContent.match(HEAD);var tx="Yield: "+english(cur[2]);if(!/[\u0600-\u06FF]/.test(tx))n.textContent=tx;}
+        return;
+      }
+      var arm=st.ar&&st.ar.match(HEAD),arBody=arm?arm[2]:schema,out=null;
+      if(!en&&arBody)out=(arm?arm[1]:"الكمية")+": "+amount(arBody,f);
+      if(en){
+        var em=st.en&&st.en.match(HEAD),body=em?amount(em[2],f):arBody?english(amount(arBody,f)):null;
+        if(body)out=(em?em[1]:"Yield")+": "+body;
+      }
+      if(!out)return;
+      if(!copy||!copy.isConnected){copy=st.copy=document.createElement("span");copy.className="wt-yield wt-yshow";n.after(copy);n.style.setProperty("display","none","important");}
+      if(copy.textContent!==out)copy.textContent=out;
+    });
+    /* recipes that state no yield anywhere: say which multiple is on, without inventing a number */
+    var meta=document.querySelector("main div.meta"),bar=document.querySelector("main .scale-bar, main .wtu-scale");
+    var old=document.querySelector("main .wt-mult"),text="";
+    if(f!==1&&!list.length){
+      var body=schema?amount(schema,f):"";if(body&&en){body=english(body);if(/[\u0600-\u06FF]/.test(body))body="";}
+      text=body?(en?"Yield: ":"الكمية: ")+body:(en?"Quantity: ×"+fmt(f)+" of the base recipe":"المضاعفة: ×"+fmt(f)+" من الوصفة الأساسية");
+    }
+    if(!text){if(old)old.remove();return;}
+    if(!old){
+      old=document.createElement(meta?"span":"p");old.className="wt-mult wt-yield";
+      if(meta)meta.appendChild(old);else if(bar)bar.after(old);else return;
+    }
+    if(old.textContent!==text)old.textContent=text;
+  }
+  function soon(){if(busy)return;busy=true;setTimeout(function(){busy=false;paint();},30);}
+  paint();
+  [300,900,1800,2600].forEach(function(d){setTimeout(paint,d);});
+  var main=document.querySelector("main");
+  if(main)new MutationObserver(soon).observe(main,{childList:true,characterData:true,subtree:true});
+  document.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest(".scale-bar button,.wtu-scale button,[data-factor],[data-remix]"))[60,500,1200].forEach(function(d){setTimeout(paint,d);});
+  },true);
+  window.addEventListener("wt:language-changed",function(){[100,700,1500].forEach(function(d){setTimeout(paint,d);});});
+})();
+
+/* English pages get "How to make …" on the recipe heading and tab title, like the Arabic "طريقة عمل …". */
+(function(){
+  if(!/\/recipes\/(?!index|section|kitchens)[^\/]+\.html$/.test(location.pathname))return;
+  if(/kofta-skewer\.html$/.test(location.pathname))return;
+  function tab(){
+    var t=document.title,ar=/^[^|]*[\u0621-\u064A]/.test(t);
+    if(ar&&!/^طريقة/.test(t))document.title="طريقة عمل "+t;
+    else if(!ar&&!/^how to /i.test(t))document.title="How to make "+t;
+  }
+  new MutationObserver(tab).observe(document.head,{childList:true,characterData:true,subtree:true});
+  [50,900,2000].forEach(function(d){setTimeout(tab,d);});
+  function fix(){
+    if((document.documentElement.lang||"").indexOf("en")!==0)return;
+    [].forEach.call(document.querySelectorAll("h1"),function(h){
+      var t=h.textContent.trim();
+      if(!t||/[\u0621-\u064A]/.test(t)||/^how to /i.test(t))return;
+      var n=h;while(n.firstChild&&n.firstChild.nodeType===1)n=n.firstChild;
+      n.insertBefore(document.createTextNode("How to make "),n.firstChild);
+    });
+  }
+  var main=document.querySelector("main")||document.body;
+  new MutationObserver(function(){setTimeout(fix,20);}).observe(main,{childList:true,characterData:true,subtree:true});
+  [100,900,2000].forEach(function(d){setTimeout(fix,d);});
+  window.addEventListener("wt:language-changed",function(){[400,1200].forEach(function(d){setTimeout(fix,d);});});
 })();
