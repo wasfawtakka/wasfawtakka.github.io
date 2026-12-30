@@ -1,0 +1,25 @@
+/* desktop layout; phones are not affected */
+.rbtn.off{visibility:hidden!important}
+.wtu-logo{white-space:pre}
+@media(min-width:900px){
+  html,body{overflow-x:clip}
+  .wt-mobile-dock{position:static!important;width:min(640px,calc(100% - 48px))!important;margin:24px auto!important;inset:auto!important;transform:none!important}
+  body header.sub,body header.top,body .wtu-header{max-width:1200px!important;margin-inline:auto!important;width:100%;box-sizing:border-box}
+  html body .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;max-width:1180px;margin-inline:auto!important}
+  html body .six{grid-template-columns:repeat(6,minmax(0,1fr))!important;max-width:1180px;margin-inline:auto!important}
+  html body .gr{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:1180px;margin-inline:auto!important}
+  html body .gr img{aspect-ratio:4/3;object-fit:cover;height:auto;width:100%}
+  html body .strip{flex-wrap:wrap;overflow:visible;justify-content:center}
+  html body .grid img{aspect-ratio:4/3;object-fit:cover;height:auto}
+  h1.k{max-width:1200px;margin-inline:auto!important;box-sizing:border-box;width:100%}
+  main.kmain{display:block!important;max-width:1200px!important;margin:0 auto!important;padding:0 16px 32px!important;box-sizing:border-box}
+  main.kmain .kheritage{position:relative!important;top:0!important;bottom:auto!important;inset:auto!important;width:100%!important;height:420px!important;min-height:0!important;margin:0 0 16px!important;border-radius:20px!important;overflow:hidden;z-index:1;background:#2a1a0a}
+  main.kmain .kheritage::before{content:"";position:absolute;inset:-30px;background:var(--wt-bg) center/cover;filter:blur(22px) brightness(.8)}
+  main.kmain .kheritage img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important}
+  main.kmain .kheritage.wt-land img{object-fit:cover!important}
+  main.kmain .list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:0!important;width:100%}
+  main.kmain .list .rrow{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center;min-height:68px;margin:0!important;box-sizing:border-box}
+  main.kmain .ract{display:grid!important;grid-template-columns:72px 72px!important;justify-content:end!important}
+  main.idx{max-width:1200px!important;margin-inline:auto!important;display:block}
+  main.idx .ccard{min-width:0}
+}

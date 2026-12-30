@@ -352,3 +352,9 @@ window.addEventListener("wt:language-changed",function(){setTimeout(init,600);})
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
 })();
+
+/* wt-desktop-dec30 */
+(function(){var s=document.currentScript,base=s&&s.src?s.src.replace(/wt-unify\.js.*$/,""):"assets/";
+var l=document.createElement("link");l.rel="stylesheet";l.href=base+"wt-desktop-dec30.css?v=1";document.head.appendChild(l);
+function bg(){var f=document.querySelector(".kheritage"),i=f&&f.querySelector("img");if(!i)return;var go=function(){f.style.setProperty("--wt-bg",'url("'+i.src+'")');if(i.naturalWidth>i.naturalHeight)f.classList.add("wt-land")};i.complete?go():i.addEventListener("load",go)}
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",bg):bg()})();
