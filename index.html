@@ -163,7 +163,7 @@ body.cooking .wt-mobile-dock { display: none !important; }
 .wt-sec h2{font-size:22px}
 html body .six{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px;max-width:1180px;margin-inline:auto}
 .six .wt-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.six .wt-card img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:center;display:block;background:var(--card)}
+.six .wt-card img{width:100%;aspect-ratio:4/4.8;object-fit:cover;object-position:center;display:block;background:var(--card);filter:saturate(1.3) contrast(1.08) brightness(1.04)}
 .six .wt-card p{margin:8px 6px;font-weight:700;font-size:12.5px;line-height:1.55;text-align:center;flex:1}
 .wt-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:auto 8px 8px}
 .six a.btn,.wt-acts a.btn{display:block;margin:0;padding:8px 2px;text-align:center;font-size:13px;background:#e8540f!important;color:#fff!important;border:0;border-radius:99px;min-width:0;overflow:hidden}.six a.btn.alt,.wt-acts a.btn.alt{background:transparent!important;color:var(--acc)!important;border:1.5px solid var(--acc)}
@@ -174,14 +174,14 @@ html body .six{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px;
 .wt-badge svg{width:34px;height:34px}
 .wt-door .btn{display:flex;align-items:center;justify-content:center;min-height:46px;width:min(160px,100%);max-width:100%;min-width:0;text-align:center;white-space:normal;line-height:1.5;overflow-wrap:break-word}
 .wt-day{display:grid;grid-template-columns:1.15fr 1fr;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
-.wt-day img{width:100%;height:100%;min-height:280px;object-fit:cover;object-position:center;display:block}
+.wt-day img{width:100%;height:100%;min-height:280px;object-fit:cover;object-position:center;display:block;filter:saturate(1.3) contrast(1.08) brightness(1.04)}
 .wt-day .wt-info{padding:26px 22px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px}
 .wt-day .wt-tag{background:#d97706;color:#fff;font-weight:700;padding:4px 16px;border-radius:99px;font-size:13px}
 .wt-day h3{color:var(--ink);font-size:26px;margin:0;line-height:1.5}
 .wt-day .wt-acts{width:100%;max-width:380px;margin:6px 0 0}
 .wt-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .wt-grid4 a{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:center}
-.wt-grid4 img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.wt-grid4 img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:center;display:block;filter:saturate(1.3) contrast(1.08) brightness(1.04)}
 .wt-grid4 b{display:block;padding:12px 4px;font-size:16px}
 .wt-browse{display:block;width:min(440px,100%);margin:14px auto 0;text-align:center}
 .wt-time{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
@@ -234,15 +234,15 @@ html body .six{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px;
 <section class="wt-sec"><h2 data-en="Recipe of the day">وصفة اليوم</h2><div class="wt-day" id="day"></div></section>
 <section class="wt-sec" id="kitchens"><h2 data-en="Kitchens">المطابخ</h2><div class="wt-grid4">
 <a href="kitchen-egyptian.html" data-in><img src="assets/cards/kitchen-egyptian.webp" alt="" loading="lazy"><b data-en="Egyptian kitchen">المطبخ المصري</b></a>
-<a href="kitchen-saudi.html" data-in><img src="assets/cards/kitchen-saudi.webp" alt="" loading="lazy"><b data-en="Saudi kitchen">المطبخ السعودي</b></a>
-<a href="kitchen-levantine.html" data-in><img src="assets/cards/kitchen-levantine.webp" alt="" loading="lazy"><b data-en="Levantine kitchen">المطبخ الشامي</b></a>
+<a href="kitchen-saudi.html" data-in><img src="recipes/images/hijazi-mutabbaq-640.webp" alt="" loading="lazy"><b data-en="Saudi kitchen">المطبخ السعودي</b></a>
+<a href="kitchen-levantine.html" data-in><img src="recipes/images/kibbeh-bil-laban-640.webp" alt="" loading="lazy"><b data-en="Levantine kitchen">المطبخ الشامي</b></a>
 <a href="kitchen-yemeni.html" data-in><img src="assets/cards/kitchen-yemeni.webp" alt="" loading="lazy"><b data-en="Yemeni kitchen">المطبخ اليمني</b></a>
 </div><a class="btn alt wt-browse" href="recipes/index.html#kitchens" data-in data-en="Browse all kitchens">تصفح كل المطابخ</a></section>
 <section class="wt-sec" id="sections"><h2 data-en="Sections">الأقسام</h2><div class="wt-grid4">
-<a href="kitchen-grills.html" data-in><img src="assets/cards/kitchen-grills.webp" alt="" loading="lazy"><b data-en="Grills">المشويات</b></a>
-<a href="kitchen-desserts.html" data-in><img src="assets/cards/kitchen-desserts.webp" alt="" loading="lazy"><b data-en="Desserts">الحلويات</b></a>
-<a href="kitchen-sauces.html" data-in><img src="assets/cards/kitchen-sauces.webp" alt="" loading="lazy"><b data-en="Sauces">الصوصات</b></a>
-<a href="kitchen-chicken.html" data-in><img src="assets/cards/kitchen-chicken.webp" alt="" loading="lazy"><b data-en="Chicken">الدجاج</b></a>
+<a href="kitchen-grills.html" data-in><img src="recipes/images/shish-tawook-640.webp" alt="" loading="lazy"><b data-en="Grills">المشويات</b></a>
+<a href="kitchen-desserts.html" data-in><img src="recipes/images/kunafa-nabulsi-cheese-640.webp" alt="" loading="lazy"><b data-en="Desserts">الحلويات</b></a>
+<a href="kitchen-sauces.html" data-in><img src="recipes/images/cheese-sauce-640.webp" alt="" loading="lazy"><b data-en="Sauces">الصوصات</b></a>
+<a href="kitchen-chicken.html" data-in><img src="recipes/images/buffalo-wings-640.webp" alt="" loading="lazy"><b data-en="Chicken">الدجاج</b></a>
 </div><a class="btn alt wt-browse" href="recipes/index.html#sections" data-in data-en="Browse all sections">تصفح كل الأقسام</a></section>
 <section class="wt-sec"><h2 data-en="By your time">على قد وقتك</h2><div class="wt-time">
 <button type="button" class="wt-t" data-time="15"><span class="wt-clock"><b>15</b><small data-en="minutes">دقيقة</small></span><h3 data-en="In a hurry?">مستعجل؟</h3><p data-en="Quick recipes in about 15 minutes">وصفات سريعة في حوالي 15 دقيقة</p><span class="btn alt" data-en="Show recipes">اعرض الوصفات</span></button>
@@ -326,8 +326,8 @@ function card(img,fallback,title){var n=el("div","","t"),i=el("img");i.alt=L("ص
 var EXCL=["shish-kebab", "chicken-biryani", "kunafa-nabulsi-cheese", "koshari-egyptian", "mandi-lamb", "fried-kibbeh-aleppo", "shish-tawook", "grilled-kofta-tahini", "choua-grilled-lamb", "urfa-kebab-bulgur"].concat(VIDS.map(function(x){return x[3]}));
 function wtActs(x){var a=el("a",L("شاهد","Watch"),"btn");a.href="https://www.youtube.com/watch?v="+x[0];a.target="_blank";a.rel="noopener";a.style.cssText="display:block;background:#e8540f;color:#fff;font-weight:700;text-align:center";var rd=el("a",L("اقرأ","Read"),"btn alt");rd.href=withLang("recipes/"+x[3]+".html");rd.style.cssText="display:block;background:transparent;color:#c2410c;font-weight:700;text-align:center";var acts=el("div","","wt-acts");acts.appendChild(a);acts.appendChild(rd);return acts}
 function wtImg(x){var i=el("img");i.alt=L("صورة طبق ","Photo of ")+L(x[1],x[2]);i.loading="lazy";i.src=x[3]==="crispy-chicken-broast"?"assets/broast-chicken-640.webp":"recipes/images/"+x[3]+"-640.webp";return i}
-function homeCards(){var six=$("#six");if(six){six.textContent="";daily(VIDS,6).forEach(function(x){var c=el("div","","wt-card");c.appendChild(wtImg(x));c.appendChild(el("p",L(x[1],x[2])));c.appendChild(wtActs(x));six.appendChild(c)})}
- var day=$("#day");if(day){day.textContent="";var x=daily(VIDS,7)[6];day.appendChild(wtImg(x));var info=el("div","","wt-info");info.appendChild(el("span",L("وصفة اليوم","Recipe of the day"),"wt-tag"));info.appendChild(el("h3",L(x[1],x[2])));info.appendChild(wtActs(x));day.appendChild(info)}}
+function homeCards(){var POOL=VIDS.filter(function(x){return ["lentil-soup","talbina","jareesh-najdi","saleeg-taifi"].indexOf(x[3])<0});var SIX=daily(POOL,6);var six=$("#six");if(six){six.textContent="";SIX.forEach(function(x){var c=el("div","","wt-card");c.appendChild(wtImg(x));c.appendChild(el("p",L(x[1],x[2])));c.appendChild(wtActs(x));six.appendChild(c)})}
+ var day=$("#day");if(day){day.textContent="";var REST=POOL.filter(function(x){return SIX.indexOf(x)<0});var x=REST[Math.floor((Date.now()+108e5)/864e5)%REST.length];day.appendChild(wtImg(x));var info=el("div","","wt-info");info.appendChild(el("span",L("وصفة اليوم","Recipe of the day"),"wt-tag"));info.appendChild(el("h3",L(x[1],x[2])));info.appendChild(wtActs(x));day.appendChild(info)}}
 function cards(){homeCards();all("[data-pool]").forEach(function(box){box.textContent="";daily(POOLS[box.dataset.pool].filter(function(r){return EXCL.indexOf(r[0])<0}),4).forEach(function(r){var a=el("a");a.href=withLang("recipes/"+r[0]+".html");a.appendChild(card("recipes/images/"+r[0]+"-640.webp","",L(r[1],r[2])));a.firstChild.style.height="100%";box.appendChild(a)})});
  var v=$("#vids");if(!v)return;v.textContent="";daily(VIDS,6).forEach(function(x){var c=card("https://i.ytimg.com/vi/"+x[0]+"/hqdefault.jpg",x[3]==="crispy-chicken-broast"?"assets/broast-chicken-640.webp":"recipes/images/"+x[3]+"-640.webp",L(x[1],x[2])),a=el("a",L("شاهد","Watch"),"btn");a.href="https://www.youtube.com/watch?v="+x[0];a.target="_blank";a.rel="noopener";var rd=el("a",L("اقرأ","Read"),"btn alt");rd.href=withLang("recipes/"+x[3]+".html");var acts=el("div","","acts");acts.appendChild(a);acts.appendChild(rd);c.appendChild(acts);v.appendChild(c)})}
 function apply(){root.lang=lang;root.dir=lang==="en"?"ltr":"rtl";
