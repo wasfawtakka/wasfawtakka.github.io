@@ -7,6 +7,7 @@
   body header.sub,body header.top,body .wtu-header{max-width:1200px!important;margin-inline:auto!important;width:100%;box-sizing:border-box}
   html body .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;max-width:1180px;margin-inline:auto!important}
   html body .six{grid-template-columns:repeat(6,minmax(0,1fr))!important;max-width:1180px;margin-inline:auto!important}
+  html body .six.eight{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   html body .gr{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:1180px;margin-inline:auto!important}
   html body .gr img{aspect-ratio:4/3;object-fit:cover;height:auto;width:100%}
   html body .strip{flex-wrap:wrap;overflow:visible;justify-content:center}
