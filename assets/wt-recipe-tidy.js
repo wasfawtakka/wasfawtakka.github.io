@@ -1,6 +1,6 @@
-/* trial layout for one recipe page: moves controls only, never recipe text or node order */
+/* recipe page layout: moves controls only, never recipe text or node order */
 (function(){
-var css='html body .wtu-row,html body main .wt-recipe-actions .jump-btn,html body main button.jump-btn,main>p:not(.identity),section.wt-notify{display:none!important}'
+var css='html body .wtu-row,html body main .wt-recipe-actions .jump-btn,html body main button.jump-btn,main>p.wtu-dup,section.wt-notify{display:none!important}'
 +'.wtu-rbar>*:nth-child(n+3){display:none!important}.wtu-rbar{justify-content:center}.wtu-rbar>*{flex:1}'
 +'.tidy-main{display:flex;gap:8px;margin:12px 0}.tidy-main>button{flex:1;min-height:52px;margin:0!important;border-radius:14px;font-weight:700}'
 +'.tidy-main .cook-btn{flex:1.5;background:#b4441a!important;color:#fff!important;border-color:#b4441a!important}'
@@ -15,14 +15,16 @@ var G=[['الأرز والعدس','Rice and lentils',[0,1,2,27,28,31,32,33]],['�
 function run(){
   var s=document.createElement("style");s.textContent=css;document.head.appendChild(s);
   var li=document.querySelectorAll("ul.ingredients>li"),n=0;
-  if(li.length===35)G.forEach(function(g){g[2].forEach(function(i,j){li[i].style.order=n++;if(!j){li[i].setAttribute("data-grp",g[0]);li[i].setAttribute("data-grp-en",g[1])}})});
-  var q=function(x){return document.querySelector(x)},pic=q("main picture"),row=document.createElement("div"),more=document.createElement("details");
-  row.className="tidy-main";[".cook-btn",".wt-fav-btn",".share-btn"].forEach(function(x){var e=q("main "+x);if(e)row.appendChild(e)});pic.after(row);
+  if(li.length===35&&/\/koshari-egyptian(\.html)?$/.test(location.pathname))G.forEach(function(g){g[2].forEach(function(i,j){li[i].style.order=n++;if(!j){li[i].setAttribute("data-grp",g[0]);li[i].setAttribute("data-grp-en",g[1])}})});
+  var q=function(x){return document.querySelector(x)},pic=q("main picture")||q("main>img")||q("main .meta")||q("main h1"),row=document.createElement("div"),more=document.createElement("details");
+  row.className="tidy-main";[".cook-btn",".wt-fav-btn",".share-btn"].forEach(function(x){var e=q("main "+x);if(e)row.appendChild(e)});var tb=q("main .tools");if(tb)[].slice.call(tb.children).forEach(function(e){var t=e.textContent;if(/احفظ الوصفة|محفوظة|Saved?\b/i.test(t)&&!row.querySelector(".wt-fav-btn,.fav")){e.classList.add("fav");row.appendChild(e)}else if((e.tagName==="A"&&(e.getAttribute("href")||"")[0]==="#")||(/وضع الطبخ|Cook(ing)? mode/i.test(t)&&row.querySelector(".cook-btn")))e.style.display="none"});
+  if(pic&&row.children.length)pic.after(row);
   more.className="tidy-more";more.innerHTML='<summary><span data-ar="أدوات إضافية" data-en="More tools">أدوات إضافية</span></summary>';
   if(document.documentElement.lang.indexOf("en")===0)more.querySelector("span").textContent="More tools";
   [".wt-menu-qr-link",".wt-print-preview-btn",".print-btn",".wt-clean-share"].forEach(function(x){var e=q("main "+x);if(e)more.appendChild(e)});
   var rel=q("main section.related"),remix=q("#remix"),trust=q(".wt-recipe-summary");
-  [remix,more,trust].forEach(function(e){if(e)rel.before(e)});
+  if(more.children.length===1)more=null;
+  [remix,more,trust].forEach(function(e){if(!e)return;if(rel)rel.before(e);else q("main").appendChild(e)});
 }
 window.addEventListener("load",function(){setTimeout(run,600)});
 })();
