@@ -103,6 +103,8 @@ function apply(){
   fold(q("#remix"),"عدّل الوصفة (ريمكس التكة)","Adjust this recipe (Takka remix)");
   fold(q("main section.rating-box"),"قيّم الوصفة","Rate this recipe");
   clean(main);
+  /* list items holding only a stray step number: hidden, so numbering stays clean */
+  [].forEach.call(main.querySelectorAll("ol>li"),function(e){if(/^\s*[\d٠-٩]+\s*[.)\-]?\s*$/.test(e.textContent))e.classList.add("cl-off")});
 }
 function fold(sec,ar,en){
   if(!sec||sec.parentNode.className==="tidy-fold")return;

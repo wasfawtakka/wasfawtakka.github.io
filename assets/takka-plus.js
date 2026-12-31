@@ -3639,11 +3639,12 @@ function partEn(p){
  if(m=p.match(/^تصنع\s+([\d٠-٩]+)\s+شرائح$/))return "Makes "+m[1]+" slices";
  if(m=p.match(/^قالب\s+([\d٠-٩]+)\s*سم$/))return m[1]+" cm pan";
  if(m=p.match(/^([\d٠-٩]+(?:\s*[–-]\s*[\d٠-٩]+)?)\s*(?:أشخاص|شخصاً)$/))return "Serves "+m[1].replace(/\s+/g,"");
+ if(m=p.match(/^([\d٠-٩]+)\s*(?:دقيقة|دقائق)$/))return m[1]+" min";
  return null;
 }
 function metaEn(t){
  var parts=t.split("·"),out=[],ok=true;
- parts.forEach(function(p){var e=partEn(p);if(e==null)ok=false;else out.push(e);});
+ parts.forEach(function(p){var e=AR.test(p)?partEn(p.trim()):p.trim();if(e==null)ok=false;else out.push(e);});
  return ok?out.join(" · "):null;
 }
 function sourceLabel(a){
@@ -3663,7 +3664,7 @@ function recipeTitle(slug,cb){
  fetch(base+slug+".js?v=202612302149").then(function(r){return r.text();}).then(function(s){
   var i=s.indexOf("={");if(i<0)return;
   var data=JSON.parse(s.slice(i+1).replace(/;\s*$/,""));
-  var t=(data.nodes&&data.nodes[0])||(data.title||"").replace(/\s*\|\s*Wasfa w Takka\s*$/,"");
+  var t=(data.title||"").replace(/\s*\|\s*Wasfa w Takka\s*$/,"")||(data.nodes&&data.nodes[0]);
   if(t&&!AR.test(t)){titleCache[slug]=t;cb(t);}
  }).catch(function(){});
 }
@@ -3726,7 +3727,15 @@ function run(){
   var m=href.match(/(?:^|\/)([a-z0-9-]+)\.html(?:[?#].*)?$/);
   if(m&&!/^(index|kitchens|section)$/.test(m[1])){
    var prefix=/التالي/.test(t)?"Next: ":(/السابق/.test(t)?"Previous: ":(/^←/.test(t)?"← ":""));
-   recipeTitle(m[1],function(title){if(isEn())setEn(a,prefix+title);});
+   recipeTitle(m[1],function(title){
+    if(!isEn())return;
+    if(!a.firstElementChild){setEn(a,prefix+title);return;}
+    /* card with image/meta inside: translate only its own title text */
+    Array.prototype.slice.call(a.childNodes).some(function(n){
+     if(n.nodeType!==3||!AR.test(n.nodeValue))return false;
+     var sp=document.createElement("span");sp.textContent=n.nodeValue;a.replaceChild(sp,n);setEn(sp,prefix+title);return true;
+    });
+   });
   }else if(/^https?:\/\//.test(href)&&href.indexOf("wasfawtakka.github.io")<0){
    setEn(a,sourceLabel(a));
   }
