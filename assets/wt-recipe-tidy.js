@@ -98,6 +98,10 @@ function apply(){
   [].slice.call(document.querySelectorAll("main>.btns")).forEach(function(e,i){if(i&&!e.querySelector(".wtu-video"))e.classList.add("wtu-off")});
   [].slice.call(document.querySelectorAll("main>p.proof")).forEach(function(e){e.classList.add("wtu-off")});
   var rel=q("main>section.related");
+  /* one similar list only: hide the second when it repeats the first */
+  var sim=q("main section.sim");
+  if(rel&&sim){var f=function(n){return[].map.call(n.querySelectorAll("a[href]"),function(x){return x.getAttribute("href").split("?")[0].split("/").pop()})},R=f(rel),S=f(sim);
+    if(S.length&&S.every(function(x){return R.indexOf(x)>-1}))sim.classList.add("cl-off")}
   [q("#remix"),more.children.length>1?more:null,q(".wt-recipe-summary")].forEach(function(e,i){if(!e||e.wtuDone)return;e.wtuDone=1;if(rel)rel.before(e);else main.appendChild(e)});
   var ins=q("main .wt-install-btn");if(ins&&!ins.wtuDone){ins.wtuDone=1;if(rel)rel.before(ins);else main.appendChild(ins)}
   fold(q("#remix"),"عدّل الوصفة (ريمكس التكة)","Adjust this recipe (Takka remix)");
