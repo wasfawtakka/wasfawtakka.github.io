@@ -18,7 +18,7 @@
   document.body.appendChild(dock);
   function updateLanguage(){
     var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
-    var labels=en?{home:'Home',recipes:'Recipes',search:'Search',saved:'Saved',shopping:'Shopping list'}:{home:'الرئيسية',recipes:'الوصفات',search:'بحث',saved:'المحفوظة',shopping:'مشترياتي'};
+    var labels=en?{home:'Home',recipes:'Recipes',search:'Search',saved:'Saved',shopping:'Shopping'}:{home:'الرئيسية',recipes:'الوصفات',search:'بحث',saved:'المحفوظة',shopping:'مشترياتي'};
     dock.setAttribute('aria-label',en?'Quick navigation':'التنقل السريع');
     dock.querySelectorAll('[data-nav]').forEach(function(link){
       var key=link.getAttribute('data-nav');

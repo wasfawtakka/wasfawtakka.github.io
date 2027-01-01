@@ -64,8 +64,8 @@ footer p{margin:.35rem auto;max-width:36rem}
 #shopList .shop-row{display:flex;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid rgba(232,184,75,.18)}#shopList .shop-row label{flex:1;min-width:0;display:flex;align-items:center;gap:.5rem}#shopList .shop-row span{overflow-wrap:anywhere}#shopList .shop-del{flex:0 0 auto;min-height:44px;padding:.3rem .9rem;border-radius:999px}
 @media print{.shop-del,.shop-group-del{display:none!important}}
 </style>
-<link rel="stylesheet" href="assets/takka-plus.css?v=20261226d">  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20261227a">
-  <script src="assets/takka-mobile-nav.js?v=20261229c" defer></script>
+<link rel="stylesheet" href="assets/takka-plus.css?v=20261226d">  <link rel="stylesheet" href="assets/takka-mobile-nav.css?v=20270101">
+  <script src="assets/takka-mobile-nav.js?v=20270101" defer></script>
 <script src="assets/shop-en.js?v=20261229c"></script>
 <script id="wt-early-dict">(function(){try{var q=new URLSearchParams(location.search).get("lang");var en=q==="en"||(q!=="ar"&&localStorage.getItem("wt-language")==="en");if(en){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("wt-en-loading");var st=document.createElement("style");st.textContent="html.wt-en-loading body{opacity:.92}";document.head.appendChild(st);setTimeout(function(){document.documentElement.classList.remove("wt-en-loading")},3000);var l=document.createElement("link");l.rel="preload";l.as="script";l.href="assets/takka-dict.js?v=20261230a";document.head.appendChild(l);var s=document.createElement("script");s.src="assets/takka-dict.js?v=20261230a";s.async=true;document.head.appendChild(s);}}catch(e){}})();</script><style id="wt-intro">main>p.meta{display:block!important}</style><link rel="stylesheet" href="assets/wt-unify.css?v=5">
 </head><body>
@@ -212,5 +212,5 @@ document.getElementById("shareBtn").onclick=function(){
  else{copyText(value,en?"Sharing was not available, so the list was copied ✓":"المشاركة مش متاحة، فاتنسخت القائمة ✓");}
 };
 document.getElementById("clearBtn").onclick=function(){var en=document.documentElement.lang==="en";var cl=this;if(cl.dataset.wtArmed!=="1"){cl.dataset.wtArmed="1";var txt=cl.textContent;cl.dataset.wtLabel=txt;cl.textContent=en?"Tap again to clear all":"دوس تاني لمسح الكل";setTimeout(function(){cl.dataset.wtArmed="";cl.textContent=txt;},5000);return;}cl.dataset.wtArmed="";cl.textContent=cl.dataset.wtLabel;var old=load();save([]);try{localStorage.removeItem("wt-shop");}catch(e){}render();window.dispatchEvent(new CustomEvent("wt:shopping-updated"));var m=document.getElementById("shopMsg");m.textContent=en?"List cleared. ":"اتمسحت القائمة. ";var u=document.createElement("button");u.type="button";u.textContent=en?"Undo":"تراجع";u.onclick=function(){save(old);render();window.dispatchEvent(new CustomEvent("wt:shopping-updated"));m.textContent=en?"Restored ✓":"رجعت القائمة ✓";};m.appendChild(u);};
-</script><script src="assets/wa.js?v=20261230b" defer></script><script src="assets/en-final.js" defer></script><script src="assets/wt-unify.js?v=20261230d" defer></script>
+</script><script src="assets/wa.js?v=20261230b" defer></script><script src="assets/en-final.js" defer></script><script src="assets/wt-unify.js?v=20270101c" defer></script>
 </body></html>
