@@ -3586,6 +3586,7 @@ function enLabel(a){
   var u=new URL(a.href);
   var slug=decodeURIComponent(u.pathname).replace(/\/+$/,"").split("/").pop().replace(/\.[a-z]+$/i,"").replace(/[-_]+/g," ").trim();
   var host=u.hostname.replace(/^www\./,"");
+  if(host==="whatsapp.com"&&/^\/channel\//.test(u.pathname))return "WhatsApp channel";
   return "Source: "+(slug?slug+" — ":"")+host;
  }catch(e){return "Source link";}
 }
@@ -3655,6 +3656,7 @@ function sourceLabel(a){
     .replace(/\.[a-z]+$/i,"").replace(/[-_]+/g," ")
     .replace(/[\u0600-\u06FF]+/g," ").replace(/\s+/g," ").trim();
   var host=u.hostname.replace(/^www\./,"");
+  if(host==="whatsapp.com"&&/^\/channel\//.test(u.pathname))return "WhatsApp channel";
   return "Source: "+(slug?slug+" — ":"")+host;
  }catch(e){return "Source link";}
 }
