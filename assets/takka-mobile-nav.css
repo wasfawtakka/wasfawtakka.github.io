@@ -1576,5 +1576,5 @@ html[data-theme="dark"] body:not(.wt-has-navbar)::before{background:#180c04}
 .wt-mobile-dock{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 
 /* 20270101: badge beside the bag icon, not on top of it */
-.wt-mobile-dock a[data-nav="shopping"] .wt-shop-count{top:0!important;right:auto!important;left:calc(50% + 10px)!important;inset-inline-end:auto;min-width:18px!important}
+.wt-mobile-dock a[data-nav="shopping"] .wt-shop-count{top:0!important;right:auto!important;left:calc(50% + 10px)!important;min-width:18px!important}
 .wt-mobile-dock a span:not(.wt-shop-count){white-space:nowrap}
