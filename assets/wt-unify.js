@@ -58,7 +58,7 @@ function recipe(){
     if(!/وصفات مشابهة|وصفات قريبة|قد تعجبك|More .*Recipes|Similar|Related/i.test(h.textContent))return;
     var box=h.nextElementSibling;if(!box)box=h.parentNode;var as=box.querySelectorAll('a[href$=".html"],a[href*=".html?"]');if(!as.length)return;
     box.classList.add("wtu-cards");
-    [].forEach.call(as,function(a){var s=(a.getAttribute("href").match(/([a-z0-9-]+)\.html/)||[])[1];if(!s||a.querySelector("img"))return;var i=el("img");i.src="images/"+s+"-640.webp";i.alt="";i.loading="lazy";i.onerror=function(){i.remove()};a.insertBefore(i,a.firstChild)});
+    [].forEach.call(as,function(a){var s=(a.getAttribute("href").match(/([a-z0-9-]+)\.html/)||[])[1];if(!s||a.querySelector("img"))return;var i=el("img");i.src="images/"+s+"-640.webp";i.alt="";i.loading="lazy";i.onerror=function(){i.onerror=function(){i.remove()};i.src="images/"+s+".jpg"};a.insertBefore(i,a.firstChild)});
   });
   [].forEach.call(document.querySelectorAll("img[data-alt-en]"),function(i){if(en)i.alt=i.getAttribute("data-alt-en")});
 }
@@ -383,3 +383,6 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",bg)
 
 /* 20270101: safety bullets stay inside the card on phones */
 (function(){var s=document.createElement("style");s.textContent='html body main.wtc:not(#_):not(#__) section.card:not(.sim):not(.related):not(.ing-sec)>ul,main section.card:not(.sim):not(.related):not(.ing-sec)>ul{padding-inline-start:1.4em!important}';document.head.appendChild(s)})();
+
+/* 20270101: drop the loading spacer once the recipe buttons exist; readable warning box */
+(function(){var s=document.createElement("style");s.textContent='html body main .metric>b{display:block}html body main:has(> .wt-recipe-actions) > h1::after{display:none!important;height:0!important}html body main p.warning,html body main p.warning b{color:#4a2a06!important}html body main p.warning{background:#fff1d6!important}html[data-theme=dark] body main p.warning,html[data-theme=dark] body main p.warning b,body.dark main p.warning,body.dark main p.warning b{color:#ffe7bd!important}html[data-theme=dark] body main p.warning,body.dark main p.warning{background:#3a2608!important}';document.head.appendChild(s)})();
