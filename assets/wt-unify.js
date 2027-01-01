@@ -358,3 +358,22 @@ window.addEventListener("wt:language-changed",function(){setTimeout(init,600);})
 var l=document.createElement("link");l.rel="stylesheet";l.href=base+"wt-desktop-dec30.css?v=1";document.head.appendChild(l);
 function bg(){var f=document.querySelector(".kheritage"),i=f&&f.querySelector("img");if(!i)return;var go=function(){f.style.setProperty("--wt-bg",'url("'+i.src+'")');if(i.naturalWidth>i.naturalHeight)f.classList.add("wt-land")};i.complete?go():i.addEventListener("load",go)}
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",bg):bg()})();
+
+/* wt-back-from: a recipe's back button returns to the page the visitor came from (search results or section). */
+(function(){
+  var p=location.pathname.replace(/\/+$/,''),m=p.match(/\/recipes\/([^\/]+)\.html$/);
+  if(!m||m[1]==='index'||m[1]==='section'||/^kitchen/.test(m[1]))return;
+  var key='wtu-from:'+p;
+  function get(){try{return sessionStorage.getItem(key)}catch(e){return null}}
+  try{
+    var r=document.referrer;
+    if(!r)sessionStorage.removeItem(key);
+    else{var u=new URL(r);if(u.origin===location.origin&&u.pathname.replace(/\/+$/,'')!==p)sessionStorage.setItem(key,r);}
+  }catch(e){}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a.wt-back'),from=get();
+    if(!a||!from)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(document.referrer===from&&history.length>1)history.back();else location.href=from;
+  },true);
+})();

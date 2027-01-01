@@ -42,3 +42,10 @@ function sync(){isEn()?run():restore();}
 window.addEventListener("wt:language-changed",function(){setTimeout(sync,200);setTimeout(sync,1200);});
 window.addEventListener("wt:recipe-content-updated",function(){setTimeout(sync,100);});
 })();
+
+/* wt-keep-query: keep the typed search in the address, so coming back from a recipe shows the same results. */
+(function(){
+  function set(v){var u=new URL(location.href);if(v){u.searchParams.set('q',v);if(!/\/recipes\//.test(u.pathname))u.hash='search';}else u.searchParams.delete('q');history.replaceState(history.state,'',u);}
+  document.addEventListener('input',function(e){if(e.target&&e.target.id==='q'&&(document.getElementById('res')||document.getElementById('hits')))set(e.target.value.trim());});
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#sclose'))set('');});
+})();
