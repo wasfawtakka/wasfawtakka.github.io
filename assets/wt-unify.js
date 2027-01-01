@@ -380,3 +380,6 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",bg)
 
 /* 20270101: dock shopping badge sits beside the bag icon; one-line labels */
 (function(){var s=document.createElement("style");s.textContent='.wt-mobile-dock a[data-nav="shopping"]{position:relative!important}.wt-mobile-dock a[data-nav="shopping"] .wt-shop-count{position:absolute!important;top:0!important;right:auto!important;left:calc(50% + 10px)!important;margin:0!important;min-width:18px!important}.wt-mobile-dock a span:not(.wt-shop-count){white-space:nowrap!important}';document.head.appendChild(s)})();
+
+/* 20270101: safety bullets stay inside the card on phones */
+(function(){var s=document.createElement("style");s.textContent='html body main.wtc:not(#_):not(#__) section.card:not(.sim):not(.related):not(.ing-sec)>ul,main section.card:not(.sim):not(.related):not(.ing-sec)>ul{padding-inline-start:1.4em!important}';document.head.appendChild(s)})();

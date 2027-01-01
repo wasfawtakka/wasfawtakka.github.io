@@ -49,3 +49,12 @@ window.addEventListener("wt:recipe-content-updated",function(){setTimeout(sync,1
   document.addEventListener('input',function(e){if(e.target&&e.target.id==='q'&&(document.getElementById('res')||document.getElementById('hits')))set(e.target.value.trim());});
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#sclose'))set('');});
 })();
+
+/* 20270101: English names for video links (screen readers); Enter in home search jumps to the results */
+(function(){
+var N={"إنشيلاداس اللحم":"Beef Enchiladas","فتة الحمص":"Hummus Fatteh","الدجاج الكوري":"Korean Chicken","برجر كرسبي":"Crispy Burger","تشيز كيك الكراميل":"Caramel Cheesecake","إسكندر كباب":"Iskender Kebab","برجر دجاج مشوي":"Grilled Chicken Burger","تمبورا الجمبري":"Shrimp Tempura"};
+function videos(){var en=document.documentElement.lang==="en";document.querySelectorAll('a[href*="youtube.com/shorts"]').forEach(function(a){var ar=a.dataset.wtName||a.getAttribute("title");if(!N[ar])return;a.dataset.wtName=ar;a.setAttribute("title",en?N[ar]:ar);a.setAttribute("aria-label",en?"Watch "+N[ar]+" on YouTube":"شاهد "+ar+" على يوتيوب")})}
+videos();setTimeout(videos,1500);
+new MutationObserver(videos).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+document.addEventListener("keydown",function(e){var t=e.target;if(e.key!=="Enter"||!t||t.id!=="q")return;e.preventDefault();t.blur();setTimeout(function(){var r=document.getElementById("res");if(r)window.scrollTo({top:r.getBoundingClientRect().top+window.scrollY-76,behavior:"smooth"})},250)},true);
+})();
