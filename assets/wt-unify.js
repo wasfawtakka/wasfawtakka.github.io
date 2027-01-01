@@ -28,7 +28,7 @@ function footer(){
   var sec=el("section","wtu-platforms","<h2>"+L("منصاتنا","Follow us")+"</h2>"+SOC);
   if(en)[].forEach.call(sec.querySelectorAll("[data-en]"),function(s){s.textContent=s.getAttribute("data-en")});
   if(en)[].forEach.call(sec.querySelectorAll("[data-al]"),function(a){a.setAttribute("aria-label",a.getAttribute("data-al"))});
-  var f=el("footer","wtu-footer",'<div class="wtu-logo">'+L("وصفة <b>وتكة</b>","Wasfa <b>w Takka</b>")+'</div><div class="wtu-icons">'+icons()+'</div><nav>'+NAV.map(function(x){return link(x[0],x[1],x[2])}).join("")+'</nav><p>'+L("صلوا على النبي ﷺ","Send blessings upon the Prophet ﷺ")+'</p><p>'+L("© 2026 وصفة وتكة — جميع الحقوق محفوظة","© 2026 Wasfa w Takka — All rights reserved")+'</p>');
+  var f=el("footer","wtu-footer",'<div class="wtu-logo">'+L("وصفة <b>وتكة</b>","Wasfa <b>w Takka</b>")+'</div><div class="wtu-icons">'+icons()+'</div><nav>'+NAV.map(function(x){return link(x[0],x[1],x[2])}).join("")+'</nav><p>'+L("صلوا على النبي ﷺ","Send blessings upon the Prophet ﷺ")+'</p><p>'+L("© 2027 وصفة وتكة — جميع الحقوق محفوظة","© 2027 Wasfa w Takka — All rights reserved")+'</p>');
   document.body.appendChild(sec);document.body.appendChild(f);
 }
 function recipe(){
@@ -388,3 +388,33 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",bg)
 (function(){var s=document.createElement("style");s.textContent='html body main .metric>b{display:block}html body main:has(> .wt-recipe-actions) > h1::after{display:none!important;height:0!important}html body main p.warning,html body main p.warning b{color:#4a2a06!important}html body main p.warning{background:#fff1d6!important}html[data-theme=dark] body main p.warning,html[data-theme=dark] body main p.warning b,body.dark main p.warning,body.dark main p.warning b{color:#ffe7bd!important}html[data-theme=dark] body main p.warning,body.dark main p.warning{background:#3a2608!important}';document.head.appendChild(s)})();
 /* center the two-line channel label */
 (function(){var s=document.createElement("style");s.textContent='a[href*="whatsapp.com/channel"]>span{display:block;text-align:center}';document.head.appendChild(s)})();
+/* 20270102: times and servings at the top of each recipe, only from the recipe's own data; spacing in name/amount lists */
+(function(){
+"use strict";
+var st=document.createElement("style");st.textContent="html body ul.ing li>b{margin-inline-start:.45em}.wt-top{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.wt-top>div{flex:1 1 90px;border:1px solid var(--line,#eadfce);border-radius:14px;background:var(--card,transparent);padding:8px 10px;text-align:center}.wt-top small{display:block;font-size:12px;opacity:.75}.wt-top strong{display:block;font-size:14px;line-height:1.6}";document.head.appendChild(st);
+if(!/\/recipes\/(?!index)[^\/]+\.html$/.test(location.pathname))return;
+function run(){
+ if(document.querySelector(".wt-top,.metric"))return;
+ var r=null;[].some.call(document.querySelectorAll('script[type="application/ld+json"]'),function(s){try{var j=JSON.parse(s.textContent);[].concat(j["@graph"]||j).some(function(o){if(o&&[].concat(o["@type"]).indexOf("Recipe")>-1){r=o;return true}})}catch(e){}return !!r});
+ var h=document.querySelector("h1");if(!r||!h)return;
+ var m=h.closest("main,article")||document.body;
+ if(/تحضير نحو|Prep: about/.test(m.textContent.slice(0,600)))return;
+ var box=document.createElement("div"),factor=1;box.className="wt-top";
+ function en(){return document.documentElement.lang==="en"}
+ function dur(v){var x=/^PT(?:(\d+)H)?(?:(\d+)M)?$/.exec(v||"");if(!x||!(+x[1]||+x[2]))return"";var a=+x[1]||0,b=+x[2]||0;return en()?[a?a+" h":"",b?b+" min":""].join(" ").trim():[a?a+" ساعة":"",b?b+" دقيقة":""].filter(Boolean).join(" و")}
+ function serves(){var y=String([].concat(r.recipeYield||"")[0]||""),x=/^(\d+)\s*(حصص|حصة|أشخاص|أفراد|servings?)?/.exec(y);if(!y)return null;
+  var isS=x&&x[2];if(isS){var n=+(x[1]*factor).toFixed(1);return [en()?"Serves":"عدد الحصص",en()?String(n):(factor===1?y:n+" حصة")]}
+  if(en()&&/[\u0600-\u06FF]/.test(y))return null;return [en()?"Yield":"الكمية",y]}
+ function draw(){
+  var a=[[en()?"Prep time":"وقت التحضير",dur(r.prepTime)],[en()?"Cook time":"وقت الطهي",dur(r.cookTime)]];
+  if(!a[0][1]&&!a[1][1])a.push([en()?"Total time":"الوقت الكلي",dur(r.totalTime)]);
+  var s=serves();if(s)a.push(s);box.textContent="";
+  a.forEach(function(p){if(!p[1])return;var d=document.createElement("div"),l=document.createElement("small"),v=document.createElement("strong");l.textContent=p[0];v.textContent=p[1];d.appendChild(l);d.appendChild(v);box.appendChild(d)});
+  box.style.display=box.firstChild?"":"none";
+ }
+ draw();h.insertAdjacentElement("afterend",box);
+ new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");var x=b&&/×\s*(0\.5|1|2|3)|(0\.5|1|2|3)\s*×/.exec(b.textContent);if(x){factor=+(x[1]||x[2]);draw()}},true);
+}
+if(document.readyState!=="loading")run();else addEventListener("DOMContentLoaded",run);
+})();

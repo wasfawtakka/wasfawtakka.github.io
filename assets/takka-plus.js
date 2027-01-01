@@ -1488,7 +1488,7 @@ menuBtn.addEventListener('click',function(){
   dictWaiters.push(cb);
   if(dictState==="loading")return;
   dictState="loading";
-  var early=document.querySelector('script[src*="takka-dict.js?v=202612311200"]');
+  var early=document.querySelector('script[src*="takka-dict.js?v=20270102a"]');
   if(early&&!early.dataset.wtDictDone&&!early.dataset.wtDictError){
    dictAttempts++;
    var settledEarly=false;
@@ -1503,7 +1503,7 @@ menuBtn.addEventListener('click',function(){
    return;
   }
   var me=document.querySelector('script[src*="takka-plus.js"]');
-  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20261229c"):"assets/takka-dict.js?v=202612311200";
+  var src=me?me.getAttribute("src").replace(/takka-plus\.js.*$/,"takka-dict.js?v=20270102a"):"assets/takka-dict.js?v=20270102a";
   dictAttempts++;
   var s=document.createElement("script");s.src=src;s.async=true;
   var settled=false,timer=setTimeout(function(){if(settled)return;settled=true;if(hasReadyDict()){finishDictLoad(true);return;}if(s.parentNode)s.parentNode.removeChild(s);dictAttemptFailed();},6000);
@@ -2156,7 +2156,7 @@ record.addedNodes.forEach(function(node){translateAdded(node);});
   }
  }
  if(window.WT_TRANSLATIONS)migrate();
- else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=202612311200";s.onload=migrate;document.head.appendChild(s);}
+ else{var s=document.createElement("script");s.src=base+"takka-dict.js?v=20270102a";s.onload=migrate;document.head.appendChild(s);}
 })();
 
 /* Device-final: dedupe/sync shopping stores, count badge, English leftovers */
@@ -3526,7 +3526,7 @@ function load(){
   if(data){apply();return;}
   if(loading)return;loading=true;
   var s=document.createElement("script");
-  s.src="../assets/en/"+slug+".js?v=202701011500";
+  s.src="../assets/en/"+slug+".js?v=202701020100";
   s.onload=function(){loading=false;data=window.__wtEnBody&&window.__wtEnBody[slug];if(isEn())apply();};
   s.onerror=function(){loading=false;};
   document.head.appendChild(s);
@@ -3662,7 +3662,7 @@ var titleCache={};
 function recipeTitle(slug,cb){
  if(titleCache[slug]){cb(titleCache[slug]);return;}
  var base=/\/recipes\//.test(location.pathname)?"../assets/en/":"assets/en/";
- fetch(base+slug+".js?v=202701011500").then(function(r){return r.text();}).then(function(s){
+ fetch(base+slug+".js?v=202701020100").then(function(r){return r.text();}).then(function(s){
   var i=s.indexOf("={");if(i<0)return;
   var data=JSON.parse(s.slice(i+1).replace(/;\s*$/,""));
   var t=(data.title||"").replace(/\s*\|\s*Wasfa w Takka\s*$/,"").replace(/^How to make\s+(.)/i,function(m,c){return c.toUpperCase()})||(data.nodes&&data.nodes[0]);
