@@ -11,6 +11,10 @@ var mobileUA=/Android|iPhone|iPad|iPod/i.test(ua);
 var touch=(navigator.maxTouchPoints||0)>0||"ontouchstart" in window;
 var phoneScreen=!!(window.screen&&screen.width&&screen.width<=900);
 var desktopMode=touch&&phoneScreen&&!mobileUA;
+/* Android browsers: hand the link straight to the WhatsApp app, with the web page as fallback.
+   In-app browsers (webviews) block intent://, so they keep the https link. */
+var APP=/Android/i.test(ua)&&!/; wv\)|FBAN|FBAV|Instagram|TikTok|musical_ly|BytedanceWebview|Line\//i.test(ua);
+var INTENT="intent://whatsapp.com/channel/"+ID+"#Intent;scheme=https;package=com.whatsapp;S.browser_fallback_url="+encodeURIComponent(WEB)+";end";
 var CH=/whatsapp\.com\/channel\/|^whatsapp:\/\/channel\/|(^|\/)whatsapp\.html($|[?#])|^intent:\/\/(whatsapp\.com\/)?channel\//;
 var SHARE=/^https:\/\/(wa\.me\/|api\.whatsapp\.com\/send)\/?\?(?:.*&)?text=([^&#]*)/;
 function set(a,k,v){if(a.getAttribute(k)!==v)a.setAttribute(k,v)}
@@ -18,9 +22,9 @@ function fix(a){
   var h=a.getAttribute("href")||"",m;
   if(CH.test(h)){
     /* Official https channel link in the top frame: in-app browsers block
-       new windows and intent:// hand-offs, so never use either here.
+       new windows, so stay in the top frame.
        Desktop-site mode on a phone: app scheme, same top frame. */
-    set(a,"href",desktopMode?"whatsapp://channel/"+ID:WEB);set(a,"target","_top");set(a,"rel","noopener");
+    set(a,"href",desktopMode?"whatsapp://channel/"+ID:(APP?INTENT:WEB));set(a,"target","_top");set(a,"rel","noopener");
   }else if((m=h.match(SHARE))){
     set(a,"target","_top");set(a,"rel","noopener");
   }

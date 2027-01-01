@@ -45,7 +45,7 @@ function draw(){
 function search(term){
  q=norm((typeof term==="string"?term:input.value).trim());limit=STEP;draw();
  if(!q||loading)return;loading=true;
- var s=document.createElement("script");s.src="home-search-data.js?v=20261230a";
+ var s=document.createElement("script");s.src="home-search-data.js?v=20270102b";
  s.onload=function(){(window.RECIPES||[]).forEach(function(r){ings[r[0]]=norm((r[4]||[]).join(" ")+" "+JSON.stringify(r[5]||""))});draw()};
  s.onerror=function(){loading=false};document.head.appendChild(s);
 }
