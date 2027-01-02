@@ -38,7 +38,7 @@ function hit(x){
 }
 function draw(){
  var n=0;items.forEach(function(x){var ok=hit(x);if(ok)n++;var show=ok&&n<=limit;x.r.hidden=!show;if(show)thumb(x)});
- out.textContent=n?L("عدد الوصفات: "+n,n+" recipes"):L("مفيش وصفات مطابقة.","No matching recipes.");
+ out.textContent=n?L("عدد الوصفات: "+n,n+(n===1?" recipe":" recipes")):L("مفيش وصفات مطابقة.","No matching recipes.");
  more.hidden=n<=limit;more.textContent=L("اعرض المزيد ("+(n-limit)+")","Show more ("+(n-limit)+")");
 }
 /* ingredient text is fetched only when the visitor searches */

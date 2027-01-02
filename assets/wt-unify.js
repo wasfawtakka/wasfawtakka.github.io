@@ -391,7 +391,7 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",bg)
 /* 20270102: times and servings at the top of each recipe, only from the recipe's own data; spacing in name/amount lists */
 (function(){
 "use strict";
-var st=document.createElement("style");st.textContent="html body ul.ing li>b{margin-inline-start:.45em}.wt-top{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.wt-top>div{flex:1 1 90px;border:1px solid var(--line,#eadfce);border-radius:14px;background:var(--card,transparent);padding:8px 10px;text-align:center}.wt-top small{display:block;font-size:12px;opacity:.75}.wt-top strong{display:block;font-size:14px;line-height:1.6}";document.head.appendChild(st);
+var st=document.createElement("style");st.textContent="html body ul.ing li>b{margin-inline-start:.45em}.wt-top{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.wt-top>div{flex:1 1 90px;border:1px solid var(--line,#eadfce);border-radius:14px;background:var(--card,transparent);padding:8px 10px;text-align:center}.wt-top small{display:block;font-size:12px;opacity:.75}.wt-dupx{display:none!important}.wt-top strong{display:block;font-size:14px;line-height:1.6}";document.head.appendChild(st);
 if(!/\/recipes\/(?!index)[^\/]+\.html$/.test(location.pathname))return;
 function run(){
  if(document.querySelector(".wt-top,.metric"))return;
@@ -410,11 +410,19 @@ function run(){
  function draw(){
   var a=[[en()?"Prep time":"وقت التحضير",dur(r.prepTime)||txt(F.p)],[en()?"Cook time":"وقت الطهي",dur(r.cookTime)||txt(F.c)]];
   if(!a[0][1]&&!a[1][1])a.push([en()?"Total time":"الوقت الكلي",dur(r.totalTime)]);
+  if(!a[1][1]&&F.cm)a[1]=[en()?"Cooking (from steps)":"الطهي (من الخطوات)",en()?"at least "+F.cm+" min":F.cm+" دقيقة على الأقل"];
+  if(F.wm)a.push([en()?"Waiting (from steps)":"الانتظار (من الخطوات)",en()?"at least "+F.wm+" min":F.wm+" دقيقة على الأقل"]);
   var s=serves();if(s)a.push(s);box.textContent="";
   a.forEach(function(p){if(!p[1])return;var d=document.createElement("div"),l=document.createElement("small"),v=document.createElement("strong");l.textContent=p[0];v.textContent=p[1];d.appendChild(l);d.appendChild(v);box.appendChild(d)});
   box.style.display=box.firstChild?"":"none";
  }
  draw();h.insertAdjacentElement("afterend",box);
+ /* hide lines that only repeat what the strip already says */
+ function dedupe(){if(!serves())return;
+  [].forEach.call(document.querySelectorAll("main .meta span,.wt-recipe-summary span"),function(x){if(/^\s*(الحصص|الكمية|عدد الحصص|Servings|Serves|Yield)\s*:/.test(x.textContent))x.classList.add("wt-dupx")});
+  [].forEach.call(document.querySelectorAll("main p.identity"),function(x){if(/بالمقادير بالجرام وخطوات واضحة|with gram (measurements|quantities) and clear steps|in grams and clear steps/i.test(x.textContent))x.classList.add("wt-dupx")});
+ }
+ dedupe();setTimeout(dedupe,1500);new MutationObserver(function(){setTimeout(dedupe,400)}).observe(document.documentElement,{attributes:true,attributeFilter:["lang","class"]});
  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");var x=b&&/×\s*(0\.5|1|2|3)|(0\.5|1|2|3)\s*×/.exec(b.textContent);if(x){factor=+(x[1]||x[2]);draw()}},true);
 }

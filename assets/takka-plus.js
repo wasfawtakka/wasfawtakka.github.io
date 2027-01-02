@@ -1595,7 +1595,7 @@ menuBtn.addEventListener('click',function(){
   if(m=key.match(/^قالب\s+(\d+)\s+سم$/))return m[1]+" cm pan";
   if(m=key.match(/^نحو\s+(\d+)\s+جرام$/))return "About "+m[1]+" g";
   if(m=key.match(/^(\d+)\s+دقيقة$/))return m[1]+" min";
-  if(m=key.match(/^(\d+)\s+(?:وصفة|وصفات)(?:\s+فريدة)?$/))return m[1]+" recipes";
+  if(m=key.match(/^(\d+)\s+(?:وصفة|وصفات)(?:\s+فريدة)?$/))return m[1]+(m[1]==="1"?" recipe":" recipes");
   if(m=key.match(/^عندي\s+(.+)$/)){var ing=translatePhrase(m[1]);if(ing)return "I have: "+ing;}
   if(m=key.match(/^شاهد فيديو\s+(.+)$/)){var t=translatePhrase(m[1]);if(t)return "Watch the "+t+" video";}
   if(m=key.match(/^شاهد\s+(.+)\s+على إنستجرام$/)){var t2=translatePhrase(m[1]);if(t2)return "Watch "+t2+" on Instagram";}
@@ -3318,7 +3318,7 @@ var EXACT={
 function translateExact(t){
  if(EXACT[t])return EXACT[t];
  var m;
- if(m=t.match(/^(\d+)\s+(?:وصفة|وصفات)$/))return m[1]+" recipes";
+ if(m=t.match(/^(\d+)\s+(?:وصفة|وصفات)$/))return m[1]+(m[1]==="1"?" recipe":" recipes");
  if(m=t.match(/^يوتيوب · (\d+) ديسمبر$/))return "YouTube · December "+m[1];
  if(m=t.match(/^تكفي:?\s*(\d+)\s*حصص?(?:،\s*صينية\s*(\d+)\s*سنتيمتراً)?$/))return "Serves: "+m[1]+" servings"+(m[2]?(", "+m[2]+" cm pan"):"");
  if(m=t.match(/^التحضير النشط: (\d+) إلى (\d+) دقيقة \(تقدير\)$/))return "Active prep: "+m[1]+" to "+m[2]+" minutes (estimate)";
@@ -3447,7 +3447,7 @@ var m=location.pathname.match(/\/recipes\/([^\/]+)\.html$/);
 if(!m)return;
 var slug=m[1];
 if(slug==="index"||slug==="kitchens"||slug==="section")return;
-var EXCL=".related,.sim,.comments-section,.recipe-en,.takka-plus,.wt-recipe-actions,.recipe-actions,.recipe-actions-x,.btns,.nutrition-box,.rating-box,.tested-badge,.scale-bar,.scale-actions,.scale-note,#shopBox,#tpListenBar,.wt-recipe-summary,.wt-toast,#cook-mode";
+var EXCL=".related,.sim,.comments-section,.recipe-en,.takka-plus,.wt-recipe-actions,.recipe-actions,.recipe-actions-x,.btns,.nutrition-box,.rating-box,.tested-badge,.scale-bar,.scale-actions,.scale-note,#shopBox,#tpListenBar,.wtu-off,.wt-recipe-summary,.wt-toast,#cook-mode";
 var AR=/[\u0600-\u06FF]/;
 function isEn(){
   try{
