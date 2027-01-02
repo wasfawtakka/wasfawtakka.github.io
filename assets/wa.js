@@ -4,11 +4,12 @@
 var ID="0029VbETNaaFsn0igE6r0z24",WEB="https://whatsapp.com/channel/"+ID;
 var CH=/whatsapp\.com\/channel\/|^whatsapp:\/\/channel\/|(^|\/)whatsapp\.html($|[?#])|^intent:\/\/(whatsapp\.com\/)?channel\//;
 var SHARE=/^https:\/\/(wa\.me\/|api\.whatsapp\.com\/send)\/?\?(?:.*&)?text=([^&#]*)/;
+var DESK=!!(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches);
 function set(a,k,v){if(a.getAttribute(k)!==v)a.setAttribute(k,v)}
 function fix(a){
   var h=a.getAttribute("href")||"",m;
   if(CH.test(h)){
-    set(a,"href",WEB);set(a,"target","_top");set(a,"rel","noopener");
+    set(a,"href",WEB);set(a,"target",DESK?"_blank":"_top");set(a,"rel","noopener");
   }else if((m=h.match(SHARE))){
     set(a,"target","_top");set(a,"rel","noopener");
   }

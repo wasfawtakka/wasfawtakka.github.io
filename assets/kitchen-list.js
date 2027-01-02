@@ -17,7 +17,12 @@ document.head.appendChild(css);
 var box=document.createElement("div");box.className="kf";
 var input=document.createElement("input");input.type="search";box.appendChild(input);
 function chip(){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");box.appendChild(b);return b}
-var CH=[["دجاج","Chicken"],["لحم","Meat"],["أرز","Rice"]].map(function(c){
+var PG=(location.pathname.match(/kitchen-([a-z-]+)\.html/)||[])[1]||"";
+var CH=[["دجاج","Chicken"],["لحم","Meat"],["أرز","Rice"]].filter(function(c){
+ if(/^(desserts|drinks-cold|drinks-hot|pickles|sauces)$/.test(PG))return false;
+ if(PG==="chicken"&&c[0]!=="أرز")return false;
+ var w=norm(c[0]),e=c[1].toLowerCase();return items.filter(function(x){return x.t.indexOf(w)>-1||x.t.indexOf(e)>-1}).length>=3;
+}).map(function(c){
  var b=chip();b.onclick=function(){var on=b.getAttribute("aria-pressed")!=="true";CH.forEach(function(x){x.b.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed",on);input.value="";search(on?c[0]:"")};
  return {b:b,c:c};
 });
@@ -45,7 +50,7 @@ function draw(){
 function search(term){
  q=norm((typeof term==="string"?term:input.value).trim());limit=STEP;draw();
  if(!q||loading)return;loading=true;
- var s=document.createElement("script");s.src="home-search-data.js?v=20270102b";
+ var s=document.createElement("script");s.src="home-search-data.js?v=20270102e";
  s.onload=function(){(window.RECIPES||[]).forEach(function(r){ings[r[0]]=norm((r[4]||[]).join(" ")+" "+JSON.stringify(r[5]||""))});draw()};
  s.onerror=function(){loading=false};document.head.appendChild(s);
  var e=document.createElement("script");e.src="assets/en-ingredients.js?v=20270102c";

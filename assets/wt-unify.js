@@ -107,7 +107,7 @@ window.addEventListener("wt:language-changed",function(){setTimeout(init,600);})
 (function(){
   function show(){document.documentElement.classList.remove("wt-boot");}
   if(!/\/recipes\/(?!index|section|kitchens)[^\/]+\.html$/.test(location.pathname)){if(window.__wtChromeReady)show();else window.addEventListener("wt:chrome-ready",show);return;}
-  var base=(document.querySelector('script[src*="wt-unify.js?v=20261229c"]')||{}).src||"";
+  var base=(document.querySelector('script[src*="wt-unify.js?v=20270102e"]')||{}).src||"";
   if(!base){show();return;}
   function load(){
     if(!document.querySelector('link[href*="wt-recipe.css"]')){var l=document.createElement("link");l.rel="stylesheet";l.href=base.replace(/wt-unify\.js.*/,"wt-recipe.css?v=8");document.head.appendChild(l);}
@@ -409,16 +409,20 @@ function run(){
   if(en()&&/[\u0600-\u06FF]/.test(y))return null;return [en()?"Yield":"الكمية",y]}
  function draw(){
   var a=[[en()?"Prep time":"وقت التحضير",dur(r.prepTime)||txt(F.p)],[en()?"Cook time":"وقت الطهي",dur(r.cookTime)||txt(F.c)]];
-  if(!a[0][1]&&!a[1][1])a.push([en()?"Total time":"الوقت الكلي",dur(r.totalTime)]);
-  if(!a[1][1]&&F.cm)a[1]=[en()?"Cooking (from steps)":"الطهي (من الخطوات)",en()?"at least "+F.cm+" min":F.cm+" دقيقة على الأقل"];
+    if(!a[1][1]&&F.cm)a[1]=[en()?"Cooking (from steps)":"الطهي (من الخطوات)",en()?"at least "+F.cm+" min":F.cm+" دقيقة على الأقل"];
   if(F.wm)a.push([en()?"Waiting (from steps)":"الانتظار (من الخطوات)",en()?"at least "+F.wm+" min":F.wm+" دقيقة على الأقل"]);
+  function mm(v){var x=/^PT(?:(\d+)H)?(?:(\d+)M)?$/.exec(v||"");return x?(+x[1]||0)*60+(+x[2]||0):0}
+  var pm=mm(r.prepTime),cm=mm(r.cookTime)||F.cm||0,wm=F.wm||0,tm=mm(r.totalTime),sum=pm+cm+(pm>=wm?0:wm),T=Math.max(tm,(cm&&(pm||wm))?sum:0);
+  if(T){var least=!tm&&(!pm||!mm(r.cookTime)),hh=Math.floor(T/60),mi=T%60,v=en()?[hh?hh+" h":"",mi?mi+" min":""].join(" ").trim():[hh?hh+" ساعة":"",mi?mi+" دقيقة":""].filter(Boolean).join(" و");a.push([en()?"Total time":"الوقت الإجمالي",least?(en()?"at least "+v:v+" على الأقل"):v])}
   var s=serves();if(s)a.push(s);box.textContent="";
   a.forEach(function(p){if(!p[1])return;var d=document.createElement("div"),l=document.createElement("small"),v=document.createElement("strong");l.textContent=p[0];v.textContent=p[1];d.appendChild(l);d.appendChild(v);box.appendChild(d)});
   box.style.display=box.firstChild?"":"none";
  }
  draw();h.insertAdjacentElement("afterend",box);
  /* hide lines that only repeat what the strip already says */
- function dedupe(){if(!serves())return;
+ function dedupe(){
+  [].forEach.call(document.querySelectorAll("main h1~p:not([class])"),function(x){var t=x.textContent.trim();if((/^طريقة عمل /.test(t)&&/(بالمقادير بالجرام والخطوات المضبوطة من وصفة وتكة|بالمقادير بالجرام وخطوات واضحة)/.test(t))||(/^How to make /.test(t)&&/gram (measurements|quantities).{0,40}steps/i.test(t)))x.classList.add("wt-dupx")});
+  if(!serves())return;
   [].forEach.call(document.querySelectorAll("main .meta span,.wt-recipe-summary span"),function(x){if(/^\s*(الحصص|الكمية|عدد الحصص|Servings|Serves|Yield)\s*:/.test(x.textContent))x.classList.add("wt-dupx")});
   [].forEach.call(document.querySelectorAll("main p.identity"),function(x){if(/بالمقادير بالجرام وخطوات واضحة|with gram (measurements|quantities) and clear steps|in grams and clear steps/i.test(x.textContent))x.classList.add("wt-dupx")});
  }
