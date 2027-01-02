@@ -27,6 +27,8 @@ var CH=[["دجاج","Chicken"],["لحم","Meat"],["أرز","Rice"]].filter(funct
  return {b:b,c:c};
 });
 var vb=null;if(items.some(function(x){return x.v})&&!items.every(function(x){return x.v})){vb=chip();vb.onclick=function(){vid=!vid;vb.setAttribute("aria-pressed",vid);limit=STEP;draw()}}
+var clr=chip();clr.removeAttribute("aria-pressed");clr.hidden=true;clr.style.cssText="border-color:var(--acc);color:var(--acc);width:100%";
+clr.onclick=function(){input.value="";q="";vid=false;CH.forEach(function(x){x.b.setAttribute("aria-pressed","false")});if(vb)vb.setAttribute("aria-pressed","false");limit=STEP;draw()};
 var out=document.createElement("output");box.appendChild(out);
 list.insertBefore(box,list.firstChild);
 var more=document.createElement("button");more.type="button";more.className="kmore";list.appendChild(more);
@@ -44,13 +46,14 @@ function hit(x){
 function draw(){
  var n=0;items.forEach(function(x){var ok=hit(x);if(ok)n++;var show=ok&&n<=limit;x.r.hidden=!show;if(show)thumb(x)});
  out.textContent=n?L("عدد الوصفات: "+n,n+(n===1?" recipe":" recipes")):L("مفيش وصفات مطابقة.","No matching recipes.");
+ clr.hidden=!(q||vid);clr.textContent=L("✕ مسح الفلاتر","✕ Clear filters");
  more.hidden=n<=limit;more.textContent=L("اعرض المزيد ("+(n-limit)+")","Show more ("+(n-limit)+")");
 }
 /* ingredient text is fetched only when the visitor searches */
 function search(term){
  q=norm((typeof term==="string"?term:input.value).trim());limit=STEP;draw();
  if(!q||loading)return;loading=true;
- var s=document.createElement("script");s.src="home-search-data.js?v=20270102e";
+ var s=document.createElement("script");s.src="home-search-data.js?v=20270102g";
  s.onload=function(){(window.RECIPES||[]).forEach(function(r){ings[r[0]]=norm((r[4]||[]).join(" ")+" "+JSON.stringify(r[5]||""))});draw()};
  s.onerror=function(){loading=false};document.head.appendChild(s);
  var e=document.createElement("script");e.src="assets/en-ingredients.js?v=20270102c";

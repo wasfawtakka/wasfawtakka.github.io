@@ -1159,7 +1159,7 @@ menuBtn.addEventListener('click',function(){
  });
  var steps=[].slice.call(document.querySelectorAll('ol li')).filter(function(li){return !li.closest('.recipe-en');});
  steps.forEach(function(li){
-   var matches=li.textContent.match(/(\d+)\s*(?:دقيقة|دقائق|دقيقه)/g)||[];
+   var matches=li.textContent.replace(/(?:كل|every)\s*\d+\s*(?:دقيقة|دقائق|دقيقه|minutes?|mins?)/gi,'').match(/(\d+)\s*(?:دقيقة|دقائق|دقيقه)/g)||[];
    var seenMins={};
    matches.forEach(function(mm){
    var mins=parseInt(mm,10); if(!mins||mins>240||seenMins[mins])return; seenMins[mins]=1;
@@ -1203,7 +1203,7 @@ menuBtn.addEventListener('click',function(){
  }
  var cookTimerIv=null,cookTimerEnd=0,cookTimerMins=0;
  function cookStepMins(){
-   var t=visibleSteps[i].textContent,m=t.match(/(\d+)\s*(?:دقيقة|دقائق|دقيقه|minutes?|mins?)/i),h=t.match(/(\d+)\s*(?:ساعة|ساعات|hours?)/i);
+   var t=visibleSteps[i].textContent.replace(/⏱.*$/,'').replace(/(?:كل|every)\s*\d+\s*(?:دقيقة|دقائق|دقيقه|minutes?|mins?)/gi,''),m=t.match(/(\d+)\s*(?:دقيقة|دقائق|دقيقه|minutes?|mins?)/i),h=t.match(/(\d+)\s*(?:ساعة|ساعات|hours?)/i);
    var n=m?parseInt(m[1],10):(h?parseInt(h[1],10)*60:(/ساعتين|ساعتان/.test(t)?120:0));return (n>0&&n<=720)?n:0;
  }
  var cookTimerLeft=0;

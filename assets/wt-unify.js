@@ -107,7 +107,7 @@ window.addEventListener("wt:language-changed",function(){setTimeout(init,600);})
 (function(){
   function show(){document.documentElement.classList.remove("wt-boot");}
   if(!/\/recipes\/(?!index|section|kitchens)[^\/]+\.html$/.test(location.pathname)){if(window.__wtChromeReady)show();else window.addEventListener("wt:chrome-ready",show);return;}
-  var base=(document.querySelector('script[src*="wt-unify.js?v=20270102e"]')||{}).src||"";
+  var base=(document.querySelector('script[src*="wt-unify.js?v=20270102h"]')||{}).src||"";
   if(!base){show();return;}
   function load(){
     if(!document.querySelector('link[href*="wt-recipe.css"]')){var l=document.createElement("link");l.rel="stylesheet";l.href=base.replace(/wt-unify\.js.*/,"wt-recipe.css?v=8");document.head.appendChild(l);}
@@ -391,7 +391,7 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",bg)
 /* 20270102: times and servings at the top of each recipe, only from the recipe's own data; spacing in name/amount lists */
 (function(){
 "use strict";
-var st=document.createElement("style");st.textContent="html body ul.ing li>b{margin-inline-start:.45em}.wt-top{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.wt-top>div{flex:1 1 90px;border:1px solid var(--line,#eadfce);border-radius:14px;background:var(--card,transparent);padding:8px 10px;text-align:center}.wt-top small{display:block;font-size:12px;opacity:.75}.wt-dupx{display:none!important}.wt-top strong{display:block;font-size:14px;line-height:1.6}";document.head.appendChild(st);
+var st=document.createElement("style");st.textContent="html body main .wt-dupx.wt-dupx:not(#_):not(#__):not(#___){display:none!important}html body ul.ing li>b{margin-inline-start:.45em}.wt-top{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.wt-top>div{flex:1 1 90px;border:1px solid var(--line,#eadfce);border-radius:14px;background:var(--card,transparent);padding:8px 10px;text-align:center}.wt-top small{display:block;font-size:12px;opacity:.75}.wt-dupx{display:none!important}.wt-top strong{display:block;font-size:14px;line-height:1.6}";document.head.appendChild(st);
 if(!/\/recipes\/(?!index)[^\/]+\.html$/.test(location.pathname))return;
 function run(){
  if(document.querySelector(".wt-top,.metric"))return;
@@ -405,7 +405,8 @@ function run(){
  function en(){return document.documentElement.lang==="en"}
  function dur(v){var x=/^PT(?:(\d+)H)?(?:(\d+)M)?$/.exec(v||"");if(!x||!(+x[1]||+x[2]))return"";var a=+x[1]||0,b=+x[2]||0;return en()?[a?a+" h":"",b?b+" min":""].join(" ").trim():[a?a+" ساعة":"",b?b+" دقيقة":""].filter(Boolean).join(" و")}
  function serves(){var y=String([].concat(r.recipeYield||(F.s?F.s+" حصص":""))[0]||""),x=/^(\d+)\s*(حصص|حصة|أشخاص|أفراد|servings?)?/.exec(y);if(!y)return null;
-  var isS=x&&x[2];if(isS){var n=+(x[1]*factor).toFixed(1);return [en()?"Serves":"عدد الحصص",en()?String(n):(factor===1?y:n+" حصة")]}
+  var g=/يكفي\s+(\d+)\s+حص/.exec(y);if(g&&en()&&!x)return ["Serves",String(+(g[1]*factor).toFixed(1))];
+ var isS=x&&x[2];if(isS){var n=+(x[1]*factor).toFixed(1);return [en()?"Serves":"عدد الحصص",en()?String(n):(factor===1?y:n+" حصة")]}
   if(en()&&/[\u0600-\u06FF]/.test(y))return null;return [en()?"Yield":"الكمية",y]}
  function draw(){
   var a=[[en()?"Prep time":"وقت التحضير",dur(r.prepTime)||txt(F.p)],[en()?"Cook time":"وقت الطهي",dur(r.cookTime)||txt(F.c)]];
@@ -413,13 +414,24 @@ function run(){
   if(F.wm)a.push([en()?"Waiting (from steps)":"الانتظار (من الخطوات)",en()?"at least "+F.wm+" min":F.wm+" دقيقة على الأقل"]);
   function mm(v){var x=/^PT(?:(\d+)H)?(?:(\d+)M)?$/.exec(v||"");return x?(+x[1]||0)*60+(+x[2]||0):0}
   var pm=mm(r.prepTime),cm=mm(r.cookTime)||F.cm||0,wm=F.wm||0,tm=mm(r.totalTime),sum=pm+cm+(pm>=wm?0:wm),T=Math.max(tm,(cm&&(pm||wm))?sum:0);
-  if(T){var least=!tm&&(!pm||!mm(r.cookTime)),hh=Math.floor(T/60),mi=T%60,v=en()?[hh?hh+" h":"",mi?mi+" min":""].join(" ").trim():[hh?hh+" ساعة":"",mi?mi+" دقيقة":""].filter(Boolean).join(" و");a.push([en()?"Total time":"الوقت الإجمالي",least?(en()?"at least "+v:v+" على الأقل"):v])}
+  if(T){var least=!tm&&(!pm||!mm(r.cookTime)),hh=Math.floor(T/60),mi=T%60,v=en()?[hh?hh+" h":"",mi?mi+" min":""].join(" ").trim():[hh?(hh===1?"ساعة":hh===2?"ساعتين":hh+(hh<11?" ساعات":" ساعة")):"",mi?mi+(mi>2&&mi<11?" دقائق":" دقيقة"):""].filter(Boolean).join(" و");a.push([en()?"Total time":"الوقت الإجمالي",least?(en()?"at least "+v:v+" على الأقل"):v])}
   var s=serves();if(s)a.push(s);box.textContent="";
   a.forEach(function(p){if(!p[1])return;var d=document.createElement("div"),l=document.createElement("small"),v=document.createElement("strong");l.textContent=p[0];v.textContent=p[1];d.appendChild(l);d.appendChild(v);box.appendChild(d)});
   box.style.display=box.firstChild?"":"none";
  }
  draw();h.insertAdjacentElement("afterend",box);
  /* hide lines that only repeat what the strip already says */
+ function covered(t){var w=document.querySelector("main .wt-top");if(!w)return false;var s=w.textContent;
+  if(/^(التحضير|تحضير|Prep)/.test(t))return /التحضير|Prep/.test(s);
+  if(/^(التسوية|الطهي|طهي|Cook)/.test(t))return /الطهي|Cook/.test(s);
+  if(/^(الناتج|الكمية|الحصص|تكفي|Yield|Servings|Serves|Makes)/.test(t))return /الكمية|الحصص|Yield|Serv/.test(s);
+  return false}
+ function tidy(){
+  [].forEach.call(document.querySelectorAll("main .meta span"),function(x){if(covered(x.textContent.trim()))x.classList.add("wt-dupx")});
+  [].forEach.call(document.querySelectorAll("main .cl-stats"),function(b){var k=[].map.call(b.children,function(c){return c.textContent.trim()});if(k.length&&k.every(covered))b.classList.add("wt-dupx")});
+ }
+ [600,1800,4000].forEach(function(ms){setTimeout(tidy,ms)});
+ window.addEventListener("wt:language-changed",function(){setTimeout(tidy,300)});
  function dedupe(){
   [].forEach.call(document.querySelectorAll("main h1~p:not([class])"),function(x){var t=x.textContent.trim();if((/^طريقة عمل /.test(t)&&/(بالمقادير بالجرام والخطوات المضبوطة من وصفة وتكة|بالمقادير بالجرام وخطوات واضحة)/.test(t))||(/^How to make /.test(t)&&/gram (measurements|quantities).{0,40}steps/i.test(t)))x.classList.add("wt-dupx")});
   if(!serves())return;

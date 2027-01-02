@@ -232,7 +232,7 @@ function withLang(h){var u=new URL(h,location.href);if(lang==="en")u.searchParam
 function el(tag,text,cls){var n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
 function recLink(r){var a=el("a",L(r[1],r[2]));a.href=withLang("recipes/"+r[0]+".html");return a}
 function norm(s){return s.replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase()}
-function load(){if(data||loading)return;loading=true;var s=el("script");s.src="home-search-data.js?v=20270102e";s.onload=function(){data=window.RECIPES;search();saved();fridge()};s.onerror=function(){loading=false;$("#res").textContent=L("تعذر تحميل الوصفات، جرّب تاني","Could not load recipes, try again")};document.body.appendChild(s)}
+function load(){if(data||loading)return;loading=true;var s=el("script");s.src="home-search-data.js?v=20270102g";s.onload=function(){data=window.RECIPES;search();saved();fridge()};s.onerror=function(){loading=false;$("#res").textContent=L("تعذر تحميل الوصفات، جرّب تاني","Could not load recipes, try again")};document.body.appendChild(s)}
 function fill(box,list,empty){box.textContent="";if(!list.length){box.appendChild(el("p",empty,"note"));return}list.forEach(function(r){box.appendChild(recLink(r))})}
 var AIRQ=/(ال)?قلايه (ال)?هوائيه|(ال)?اير ?فراير|air ?fryer/g,AIR=["crispy-restaurant-fries","joojeh-kabab","tavuk-sis-bulgur","moussaka-beef","crispy-meat-samosa","grilled-kofta-tahini","egyptian-taameya-fava","fluffy-sugar-donuts","crispy-mozzarella-potato-balls-kids","cauliflower-minced-beef-tomato-sauce"];
 var KABQ=/(ال)?(كبسه|كبسات)|\bkabsah?\b|\bkabseh\b|\bkapsa\b/,KAB=["kabsa-chicken-saudi","kabsa-lamb-saudi","chicken-madghout","bukhari-chicken","madhbi-chicken","machboos-lamb","hashi-madghout","madghout-lamb","madfoun-chicken","zurbian-chicken","zurbian-lamb-hijazi","mandi-lamb","madfoon-lamb","shrimp-machboos"],PANE=["crispy-chicken-pane","chicken-parmigiana","chicken-cordon-bleu-smoked-turkey","chicken-katsu-sando","chicken-milanesa-torta","homemade-baked-chicken-nuggets-kids","chicken-coxinha","croqueta-preparada-chicken","crispy-breaded-brain-pane"];
@@ -290,8 +290,13 @@ function menu(on){$("#menu").classList.toggle("on",on);$("#mbtn").setAttribute("
 $("#mbtn").onclick=function(){menu(!$("#menu").classList.contains("on"))};$("#menu").onclick=function(){menu(false)};
 $("#q").onfocus=$("#ing").onfocus=load;
 $("#q").oninput=function(){shown=20;load();search()};$("#ing").oninput=function(){load();fridge()};
-$("[data-search]").onclick=function(e){e.preventDefault();panel(true)};$("#dsearch").onclick=function(e){e.preventDefault();panel(true)};$("#sclose").onclick=function(){$("#q").value="";all("#fk,#fs,#ft").forEach(function(n){n.value=""});$("#fv").checked=false;$("#res").textContent="";shown=20;panel(false);if(location.hash==="#search")history.replaceState(null,"",location.pathname+location.search)};
-all("#fk,#fs,#ft,#fv").forEach(function(n){n.onchange=function(){shown=20;load();search()}});
+$("[data-search]").onclick=function(e){e.preventDefault();panel(true)};$("#dsearch").onclick=function(e){e.preventDefault();panel(true)};$("#sclose").onclick=function(){$("#q").value="";all("#fk,#fs,#ft").forEach(function(n){n.value=""});$("#fv").checked=false;var fc=$("#fclr");if(fc){fc.hidden=true;fc.style.display="none"}$("#res").textContent="";shown=20;panel(false);if(location.hash==="#search")history.replaceState(null,"",location.pathname+location.search)};
+var clr=document.createElement("button");clr.type="button";clr.id="fclr";clr.hidden=true;clr.setAttribute("data-en","✕ Clear filters");clr.textContent=document.documentElement.lang==="en"?"✕ Clear filters":"✕ مسح الفلاتر";
+clr.style.cssText="display:block;width:100%;min-height:46px;margin:10px 0;border:1.5px solid #b8400a;border-radius:14px;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer";
+$(".filters").insertAdjacentElement("afterend",clr);
+function clrState(){clr.hidden=!($("#fk").value||$("#fs").value||$("#ft").value||$("#fv").checked);clr.style.display=clr.hidden?"none":"block"}
+clr.onclick=function(){all("#fk,#fs,#ft").forEach(function(n){n.value=""});$("#fv").checked=false;shown=20;clrState();search()};
+all("#fk,#fs,#ft,#fv").forEach(function(n){n.onchange=function(){shown=20;load();clrState();search()}});clrState();
 $("#fbtn").onclick=function(){load();fridge();if(!$("#ing").value.trim()){$("#ing").focus()}else{$("#fres").scrollIntoView({block:"nearest"})}};
 if(location.hash==="#search")panel(true);window.addEventListener("hashchange",function(){panel(location.hash==="#search")});
 $("#rnd").addEventListener("click",function(){setTimeout(random,500)});
