@@ -3526,7 +3526,7 @@ function load(){
   if(data){apply();return;}
   if(loading)return;loading=true;
   var s=document.createElement("script");
-  s.src="../assets/en/"+slug+".js?v=202701020900";
+  s.src="../assets/en/"+slug+".js?v=202701021300";
   s.onload=function(){loading=false;data=window.__wtEnBody&&window.__wtEnBody[slug];if(isEn())apply();};
   s.onerror=function(){loading=false;};
   document.head.appendChild(s);
@@ -3664,7 +3664,7 @@ var titleCache={};
 function recipeTitle(slug,cb){
  if(titleCache[slug]){cb(titleCache[slug]);return;}
  var base=/\/recipes\//.test(location.pathname)?"../assets/en/":"assets/en/";
- fetch(base+slug+".js?v=202701020900").then(function(r){return r.text();}).then(function(s){
+ fetch(base+slug+".js?v=202701021300").then(function(r){return r.text();}).then(function(s){
   var i=s.indexOf("={");if(i<0)return;
   var data=JSON.parse(s.slice(i+1).replace(/;\s*$/,""));
   var t=(data.title||"").replace(/\s*\|\s*Wasfa w Takka\s*$/,"").replace(/^How to make\s+(.)/i,function(m,c){return c.toUpperCase()})||(data.nodes&&data.nodes[0]);
