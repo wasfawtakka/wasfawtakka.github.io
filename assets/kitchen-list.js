@@ -34,7 +34,7 @@ function thumb(x){
 }
 function hit(x){
  if(vid&&!x.v)return false;if(!q)return true;
- return q.split(/\s+/).every(function(w){return x.t.indexOf(w)>-1||(ings[x.s]||"").indexOf(w)>-1});
+ return q.split(/\s+/).every(function(w){return x.t.indexOf(w)>-1||(ings[x.s]||"").indexOf(w)>-1||((window.WT_EN_ING||{})[x.s]||"").indexOf(w)>-1});
 }
 function draw(){
  var n=0;items.forEach(function(x){var ok=hit(x);if(ok)n++;var show=ok&&n<=limit;x.r.hidden=!show;if(show)thumb(x)});
@@ -48,10 +48,12 @@ function search(term){
  var s=document.createElement("script");s.src="home-search-data.js?v=20270102b";
  s.onload=function(){(window.RECIPES||[]).forEach(function(r){ings[r[0]]=norm((r[4]||[]).join(" ")+" "+JSON.stringify(r[5]||""))});draw()};
  s.onerror=function(){loading=false};document.head.appendChild(s);
+ var e=document.createElement("script");e.src="assets/en-ingredients.js?v=20270102c";
+ e.onload=function(){draw()};document.head.appendChild(e);
 }
 input.oninput=function(){CH.forEach(function(x){x.b.setAttribute("aria-pressed","false")});search(input.value)};
 function labels(){
- input.placeholder=L("ابحث بالاسم أو المكوّن","Search by recipe name");input.setAttribute("aria-label",input.placeholder);
+ input.placeholder=L("ابحث بالاسم أو المكوّن","Search by name or ingredient");input.setAttribute("aria-label",input.placeholder);
  CH.forEach(function(x){x.b.textContent=L(x.c[0],x.c[1])});if(vb)vb.textContent=L("▶ بالفيديو","▶ With video");draw();
 }
 new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
