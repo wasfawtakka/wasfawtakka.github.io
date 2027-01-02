@@ -1157,9 +1157,14 @@ menuBtn.addEventListener('click',function(){
    li.title='دوس لما تحط المكوّن';
    li.addEventListener('click',function(){li.classList.toggle('ing-done');});
  });
+ /* "ساعة و45 دقيقة" / "1 hour and 45 minutes" are one duration (105), not 45 */
+ var HM=/(\d+\s*(?:ساعات|ساعة|hours?)|ساعتين|ساعتان|ساعة|ساعه|\b(?:an|one) hour)\s*(?:و\s*|and\s+)?(\d+\s*(?:دقيقة|دقائق|دقيقه|minutes?|mins?)|نصف(?!\s*ساعة)|ربع(?!\s*ساعة)|a half)/gi;
+ function joinHM(s){return s.replace(HM,function(all,h,m){
+   var hh=/ساعتين|ساعتان/.test(h)?2:(parseInt(h,10)||1),mm=/نصف|half/i.test(m)?30:/ربع/.test(m)?15:parseInt(m,10),n=hh*60+mm,ar=/[\u0600-\u06FF]/.test(all);
+   return n+(ar?' دقيقة':' minutes');});}
  var steps=[].slice.call(document.querySelectorAll('ol li')).filter(function(li){return !li.closest('.recipe-en');});
  steps.forEach(function(li){
-   var matches=li.textContent.replace(/(?:كل|every)\s*\d+\s*(?:دقيقة|دقائق|دقيقه|minutes?|mins?)/gi,'').match(/(\d+)\s*(?:دقيقة|دقائق|دقيقه)/g)||[];
+   var matches=joinHM(li.textContent).replace(/(?:كل|every)\s*\d+\s*(?:دقيقة|دقائق|دقيقه|minutes?|mins?)/gi,'').match(/(\d+)\s*(?:دقيقة|دقائق|دقيقه)/g)||[];
    var seenMins={};
    matches.forEach(function(mm){
    var mins=parseInt(mm,10); if(!mins||mins>240||seenMins[mins])return; seenMins[mins]=1;
@@ -1203,7 +1208,7 @@ menuBtn.addEventListener('click',function(){
  }
  var cookTimerIv=null,cookTimerEnd=0,cookTimerMins=0;
  function cookStepMins(){
-   var t=visibleSteps[i].textContent.replace(/⏱.*$/,'').replace(/(?:كل|every)\s*\d+\s*(?:دقيقة|دقائق|دقيقه|minutes?|mins?)/gi,''),m=t.match(/(\d+)\s*(?:دقيقة|دقائق|دقيقه|minutes?|mins?)/i),h=t.match(/(\d+)\s*(?:ساعة|ساعات|hours?)/i);
+   var t=joinHM(visibleSteps[i].textContent.replace(/⏱.*$/,'')).replace(/(?:كل|every)\s*\d+\s*(?:دقيقة|دقائق|دقيقه|minutes?|mins?)/gi,''),m=t.match(/(\d+)\s*(?:دقيقة|دقائق|دقيقه|minutes?|mins?)/i),h=t.match(/(\d+)\s*(?:ساعة|ساعات|hours?)/i);
    var n=m?parseInt(m[1],10):(h?parseInt(h[1],10)*60:(/ساعتين|ساعتان/.test(t)?120:0));return (n>0&&n<=720)?n:0;
  }
  var cookTimerLeft=0;
